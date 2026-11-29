@@ -1258,5 +1258,9 @@
   "https://eminwon.junggu.ulsan.kr/emwp/gov/mogaha/ntis/web/ofr/action/OfrAction.do?pageIndex=&jndinm=OfrNotAncmtEJB&context=NTIS&method=selectOfrNotAncmt&methodnm=selectOfrNotAncmtRegst&not_ancmt_mgt_no=37506&homepage_pbs_yn=Y&subCheck=Y&ofr_pageSize=10&not_ancmt_se_code=&title=&cha_dep_code_nm=&initValue=Y&countYn=Y&list_gubun=&not_ancmt_sj=": {
     "firstSeen": "2026-11-27T14:47:56.496Z",
     "org": "울산광역시 중구청"
+  },
+  "https://www.truckgonggo.com/notice/ulsangwon-haengsa-1107/": {
+    "firstSeen": "2026-11-29T14:03:45.556Z",
+    "org": "트럭공고"
   }
 }

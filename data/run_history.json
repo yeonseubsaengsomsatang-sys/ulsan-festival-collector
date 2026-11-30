@@ -1,30 +1,5 @@
 [
   {
-    "at": "2026-11-09T14:21:01.831Z",
-    "runId": "42633044591",
-    "event": "workflow_dispatch",
-    "retryOf": null,
-    "retryReason": null,
-    "govAllFailed": false,
-    "retryResult": null,
-    "okOrgs": 14,
-    "failedOrgs": [
-      {
-        "org": "울산쇠부리축제추진위원회",
-        "cause": "접근 차단(HTTP 403)"
-      },
-      {
-        "org": "태화강마두희축제추진위원회",
-        "cause": "접근 차단(HTTP 403)"
-      },
-      {
-        "org": "울산연극협회",
-        "cause": "접근 차단(HTTP 403)"
-      }
-    ],
-    "newItems": 0
-  },
-  {
     "at": "2026-11-10T13:21:55.689Z",
     "runId": "42823158937",
     "event": "schedule",
@@ -911,6 +886,18 @@
     "govAllFailed": false,
     "retryResult": null,
     "okOrgs": 16,
+    "failedOrgs": [],
+    "newItems": 0
+  },
+  {
+    "at": "2026-11-30T11:14:55.382Z",
+    "runId": "local",
+    "event": "local",
+    "retryOf": null,
+    "retryReason": null,
+    "govAllFailed": false,
+    "retryResult": null,
+    "okOrgs": 3,
     "failedOrgs": [],
     "newItems": 0
   }

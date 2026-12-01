@@ -1378,5 +1378,29 @@
   "https://eminwon.bsseogu.go.kr/emwp/gov/mogaha/ntis/web/ofr/action/OfrAction.do?pageIndex=&jndinm=OfrNotAncmtEJB&context=NTIS&method=selectOfrNotAncmt&methodnm=selectOfrNotAncmtRegst&not_ancmt_mgt_no=37236&homepage_pbs_yn=Y&subCheck=Y&ofr_pageSize=10&not_ancmt_se_code=&title=&cha_dep_code_nm=&initValue=Y&countYn=Y&list_gubun=&not_ancmt_sj=": {
     "firstSeen": "2026-12-01T06:54:51.721Z",
     "org": "부산광역시 서구청"
+  },
+  "https://www.junggu.ulsan.kr/board/view.ulsan?boardId=BBS_0000090&menuCd=DOM_000000102003002000&orderBy=TMP_FIELD4%20DESC,REGISTER_DATE%20DESC&paging=ok&startPage=1&dataSid=728401": {
+    "firstSeen": "2026-12-01T08:54:17.751Z",
+    "org": "울산광역시 중구청"
+  },
+  "https://www.haeundae.go.kr/tour/board/view.do?boardId=BBS_0000038&menuCd=DOM_000000104001001000&paging=ok&startPage=1&dataSid=3178557": {
+    "firstSeen": "2026-12-01T08:58:34.963Z",
+    "org": "부산광역시 해운대구청"
+  },
+  "https://www.haeundae.go.kr/tour/board/view.do?boardId=BBS_0000038&menuCd=DOM_000000104001001000&paging=ok&startPage=1&dataSid=3177837": {
+    "firstSeen": "2026-12-01T08:58:38.668Z",
+    "org": "부산광역시 해운대구청"
+  },
+  "https://www.haeundae.go.kr/tour/board/view.do?boardId=BBS_0000038&menuCd=DOM_000000104001001000&paging=ok&startPage=1&dataSid=3177787": {
+    "firstSeen": "2026-12-01T08:58:41.516Z",
+    "org": "부산광역시 해운대구청"
+  },
+  "https://www.suyeong.go.kr/board/view.suyeong?boardId=BBS_0000001&menuCd=DOM_000000103001001000&paging=ok&startPage=1&dataSid=373458": {
+    "firstSeen": "2026-12-01T08:59:04.625Z",
+    "org": "부산광역시 수영구청"
+  },
+  "https://www.suyeong.go.kr/board/view.suyeong?boardId=BBS_0000001&menuCd=DOM_000000103001001000&paging=ok&startPage=1&dataSid=381465": {
+    "firstSeen": "2026-12-01T08:59:08.183Z",
+    "org": "부산광역시 수영구청"
   }
 }

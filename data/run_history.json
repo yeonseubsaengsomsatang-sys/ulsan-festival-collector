@@ -1,30 +1,5 @@
 [
   {
-    "at": "2026-11-11T16:49:19.511Z",
-    "runId": "43061371949",
-    "event": "workflow_dispatch",
-    "retryOf": null,
-    "retryReason": null,
-    "govAllFailed": false,
-    "retryResult": null,
-    "okOrgs": 15,
-    "failedOrgs": [
-      {
-        "org": "울산쇠부리축제추진위원회",
-        "cause": "주소 없음(HTTP 404)"
-      },
-      {
-        "org": "태화강마두희축제추진위원회",
-        "cause": "접근 차단(HTTP 403)"
-      },
-      {
-        "org": "울산연극협회",
-        "cause": "접근 차단(HTTP 403)"
-      }
-    ],
-    "newItems": 0
-  },
-  {
     "at": "2026-11-11T18:15:17.073Z",
     "runId": "43075235324",
     "event": "schedule",
@@ -824,5 +799,34 @@
     "okOrgs": 18,
     "failedOrgs": [],
     "newItems": 27
+  },
+  {
+    "at": "2026-12-01T09:02:55.516Z",
+    "runId": "46611146982",
+    "event": "workflow_dispatch",
+    "retryOf": null,
+    "retryReason": null,
+    "govAllFailed": false,
+    "retryResult": null,
+    "okOrgs": 30,
+    "failedOrgs": [
+      {
+        "org": "부산광역시청",
+        "cause": "접속 시간 초과"
+      },
+      {
+        "org": "부산광역시 중구청",
+        "cause": "기타"
+      },
+      {
+        "org": "부산광역시 부산진구청",
+        "cause": "기타"
+      },
+      {
+        "org": "부산광역시 기장군청",
+        "cause": "페이지 구조 변경 의심"
+      }
+    ],
+    "newItems": 6
   }
 ]

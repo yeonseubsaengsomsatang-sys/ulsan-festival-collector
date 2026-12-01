@@ -5,12 +5,13 @@ on:
   # GitHub 예약 실행은 서버 사정에 따라 10~30분 이상 늦게 시작될 수 있음.
   # 예약 실행은 울산 게시판만 수집한다(COLLECT_SCOPE=ulsan).
   # 2026-12-01 변경(요청사항 — 부산 수집 추가): 예약 실행 범위를 울산+부산(COLLECT_SCOPE=ulsan-busan)으로.
-  # 실행 시각(아래 cron)은 그대로.
+  # 2026-12-01 변경(요청사항): 실행 시각을 14:00 → 14:23 KST(= 05:23 UTC), 20:00 → 20:37 KST(= 11:37 UTC)로.
+  # 정각(매시 0분)은 GitHub 예약 실행이 몰리는 시간이라 피한다(실측: 11/25~11/30 정각 예약이 평균 9.1시간,
+  # 최대 12.8시간 늦게 시작됨). 서버(GitHub)에서 도는 구조는 그대로라 PC가 꺼져 있어도 수집된다.
   schedule:
-    - cron: "0 5 * * *"
-    # 2026-11-09 추가(요청사항): 매일 20:00 KST(= 11:00 UTC) 예약 실행 1회 추가 — 예약 지연·누락과
-    # 관공서 간헐적 접속 실패에 대비. 기존 14:00 실행은 그대로 유지.
-    - cron: "0 11 * * *"
+    - cron: "23 5 * * *"
+    # 2026-11-09 추가(요청사항): 하루 2회째 예약 실행 — 예약 지연·누락과 관공서 간헐적 접속 실패에 대비.
+    - cron: "37 11 * * *"
   workflow_dispatch:
     inputs:
       scope:
@@ -87,7 +88,8 @@ jobs:
         run: |
           git config user.name "festival-collector-bot"
           git config user.email "actions@users.noreply.github.com"
-          git add data/seen.json data/collected.json data/board_status.json data/run_history.json
+          # 2026-12-01: data/tracked.json — 공개하지 않는 추적 대상 기록(collect.js TRACK_TARGETS). 홈페이지 배포 대상 아님.
+          git add data/seen.json data/collected.json data/board_status.json data/run_history.json data/tracked.json
           git diff --cached --quiet || git commit -m "chore: daily collection $(date -u +%Y-%m-%d)"
           git pull --rebase origin main
           git push

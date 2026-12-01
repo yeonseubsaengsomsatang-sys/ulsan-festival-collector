@@ -364,6 +364,7 @@
   .org-badge.official { background: var(--group-capital-bg); color: var(--group-capital); }
   .org-badge.private { background: var(--status-closed-bg); color: var(--status-closed-fg); }
   .org-badge.review { background: var(--status-unknown-bg); color: var(--status-unknown-fg); }
+  .org-badge.limit { background: var(--status-upcoming-bg); color: var(--status-upcoming-fg); }
   .link-warn {
     display: inline-flex;
     align-items: center;
@@ -1313,6 +1314,17 @@
     return cat ? `<span class="booth-badge">${escapeHtml(cat.label)}</span>` : "";
   }
 
+  // 2026-12-01 신설(요청사항): 참가 자격에 지역 제한이 확인된 공고만 "부산 업체만"·"울산 업체만" 배지를 붙인다.
+  // 수집기가 원문 근거로 local_only + 제한 지역을 채운 경우에만 — 확인되지 않은 공고는 판단하지 않고 배지 없음.
+  // 근거 문구에 업체·사업자 표현이 있으면 "업체만", 거주 표현만 있으면 "거주자만", 둘 다 없으면 "한정".
+  function regionLimitBadge(f) {
+    if (f.eligibilityCategory !== "local_only" || !f.restrictedRegion) return "";
+    const place = String(f.restrictedRegion).replace(/(특별자치시|특별자치도|광역시|특별시)$/, "");
+    const basis = f.eligibility || "";
+    const who = /업체|사업자|사업장|단체|소재/.test(basis) ? "업체만" : /거주/.test(basis) ? "거주자만" : "한정";
+    return `<span class="org-badge limit" title="참가 자격: ${escapeHtml(basis || f.restrictedRegion)}">${escapeHtml(place)} ${who}</span>`;
+  }
+
   // ---- 상세정보 보기 ----
   // DATA 배열 항목은 고유 id가 없으므로 getAllFestivals() 안에서의 위치를 임시 id로 쓴다.
   // DETAIL_LOOKUP은 매 렌더링마다 새로 채워지므로, 화면에 보이는 목록과 항상 일치한다.
@@ -1374,6 +1386,7 @@
         <span class="region-tag">${f.region || "-"}${f.city ? ` · ${escapeHtml(f.city)}` : ""}</span>
         ${orgBadge(f)}
         ${boothBadge(f)}
+        ${regionLimitBadge(f)}
         <span class="status-pill ${status}">${STATUS_LABEL[status]}</span>
       </div>`;
     const grid = `
@@ -1859,6 +1872,7 @@
           <span class="region-tag">${f.region || "-"}${f.city ? ` · ${escapeHtml(f.city)}` : ""}</span>
           ${orgBadge(f)}
           ${boothBadge(f)}
+          ${regionLimitBadge(f)}
         </div>
         <div class="fest-name">${detailTrigger(f, f.name)}</div>
         <div class="fest-period">축제 ${periodText(f.festivalStart, f.festivalEnd)}</div>
@@ -2715,6 +2729,7 @@
           <div class="card-tags">
             ${boothBadge(f)}
             ${orgBadge(f)}
+            ${regionLimitBadge(f)}
           </div>
           <div class="fest-name">${detailTrigger(f, f.name)}</div>
           <dl class="region-card-rows">

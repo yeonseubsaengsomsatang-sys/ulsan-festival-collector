@@ -2581,6 +2581,17 @@ const GENERAL_PARTICIPANT_TITLE_RE =
   /(자원\s*봉사|봉사자|서포터즈|기자단|관람객|수강생|교육생|채용|공연팀|버스킹|가요제|댄스|퍼레이드|경연|공모전|사생대회|아카데미|만남\s*행사|진행요원)/;
 const ATTACHMENT_BOOTH_RECRUIT_RE =
   /(부스|셀러|푸드트럭|판매자|판매대|매대|참가업체|참여업체|입점|먹거리)[^\n]{0,30}(모집|신청|접수|공모)|(모집|신청|공모)\s*(?:대상|분야|부문)[^\n]{0,40}(판매|부스|푸드트럭|셀러|체험|먹거리)/;
+// 2026-12-01 신설(요청사항 — 본문·첨부 기반 자동 승인, 고래밥상 참여단체 모집 누락): 모집 공고문의
+// "참여내용: 축제장 내 먹거리 부스 운영", "입점규모: 20개소"처럼 부스 운영 조건을 적은 표현. 단독으로는
+// 행사 안내에도 나올 수 있어, 제목에 모집·공모가 있을 때만 근거로 쓴다(hasBoothRecruitEvidence).
+// 실측: 고래밥상 추가모집 첨부는 "먹거리 부스 운영 … 추가모집"이 31자라 위 정규식(30자 이내)에 안 걸렸음.
+const BOOTH_OPERATION_EVIDENCE_RE =
+  /(먹거리|음식|식음료|판매|체험|홍보|플리마켓|프리마켓)\s*부스\s*(?:운영|참여|참가|입점)|입점\s*(?:규모|업체|신청|모집)|(?:부스|푸드트럭)\s*(?:배정|규격|사용료|참가비)/;
+function hasBoothRecruitEvidence(title, text) {
+  if (!text) return false;
+  if (ATTACHMENT_BOOTH_RECRUIT_RE.test(text)) return true;
+  return /모집|공모/.test(title) && BOOTH_OPERATION_EVIDENCE_RE.test(text);
+}
 // 본문에서 모집/접수/신청 기간 날짜 범위 추출 (2026-10-17: 날짜 표현 다양화 — 실제
 // 수집 데이터에서 "모집기간: YYYY.M.D~YYYY.M.D" 형태 하나만 잡던 기존 정규식이
 // "신청마감 YYYY-MM-DD"(마감일만 언급), "O월 O일부터 O월 O일까지"(연도 없는 한글 표현)
@@ -2952,6 +2963,7 @@ function refineNoticeByTitle(item, todayIso = new Date().toISOString()) {
 //       AND boothType이 null이 아님(판매부스/체험부스/프리마켓/푸드트럭 등으로 실제
 //         분류된 경우만 — 방어적 이중 확인, 이론상 recruit면 항상 채워져 있음)
 function decideAutoPublishStatus(cls) {
+  // 2026-12-01: 본문·첨부 근거로 확정된 공고도 fetchAndClassifyDetail에서 recruit로 바뀌어 여기서 함께 승인된다.
   if (cls.noticeType === "recruit" && cls.boothType) return "approved";
   return "pending";
 }
@@ -4599,7 +4611,7 @@ async function fetchAndClassifyDetail(detailUrl, title, region, postedDate, prel
     !GENERAL_PARTICIPANT_TITLE_RE.test(title)
   ) {
     const attText = await fetchAttachmentPdfText(rawHtml, detailUrl);
-    const evidence = [boothText, attText].find((t) => t && ATTACHMENT_BOOTH_RECRUIT_RE.test(t));
+    const evidence = [boothText, attText].find((t) => hasBoothRecruitEvidence(title, t));
     if (evidence) {
       cls = {
         noticeType: "review",
@@ -4669,11 +4681,33 @@ async function fetchAndClassifyDetail(detailUrl, title, region, postedDate, prel
     : attachments.length
       ? ` 첨부파일(${attachments.join(", ")})이 있으나 자동분석에 실패했거나 지원하지 않는 형식(이미지 등)이라 직접 확인이 필요함.`
       : "";
+  // 2026-12-01 신설(요청사항 — 제목에 모집 키워드가 없어도 실제 판매·체험부스 모집이면 자동 승인): "review"
+  // 중 ① 본문·첨부에 판매·체험업체 모집 근거가 있고 ② 모집기간(마감일)을 확인했고 ③ 결과·선정 공고, 일반 참가자
+  // 모집(자원봉사·수강생 등), 행사 소식·인력/용역 모집(refineNoticeByTitle 기준)이 아닌 것만 자동 승인 대상으로
+  // 표시한다(decideAutoPublishStatus). 모집기간을 못 찾은 공고는 행사 소식일 수 있어 계속 검토 대기.
+  const evidenceText = pdfText ? `${boothText}\n${pdfText}` : boothText;
+  if (
+    result.noticeType === "review" &&
+    result.applyEnd &&
+    !RESULT_TITLE_RE.test(title) &&
+    !GENERAL_PARTICIPANT_TITLE_RE.test(title) &&
+    refineNoticeByTitle({ name: title, noticeType: "review", status: "pending" }).noticeType === "review" &&
+    hasBoothRecruitEvidence(title, evidenceText)
+  ) {
+    // 모집공고로 확정(recruit) — 기존 자동 승인 기준(recruit + boothType)을 그대로 타고, 홈페이지에도 "모집"으로 표시된다.
+    result.autoApproveByBody = true;
+    result.noticeType = "recruit";
+    if (!result.boothType) result.boothType = detectBoothType(evidenceText);
+  }
+  // 자동 승인된 경우 classifyNotice의 "사람 확인 필요(자동 승인 안 함)" 사유 대신 자동 승인 근거를 쓴다(메모가 카드에 보임).
+  const reason = result.autoApproveByBody
+    ? "제목만으로는 부스 모집 여부가 불분명했지만 본문·첨부에서 판매·체험업체 모집 근거와 모집기간을 확인해 자동 승인함."
+    : cls.reason;
   if (result.recruitStatus === "unknown") {
-    result.memo = `${fetchFailNote}${cls.reason} 모집기간을 확인하지 못함 — 원문을 직접 확인하세요.${eligNote}${pdfNote}`;
+    result.memo = `${fetchFailNote}${reason} 모집기간을 확인하지 못함 — 원문을 직접 확인하세요.${eligNote}${pdfNote}`;
   } else {
     const periodText = result.applyStart ? `${result.applyStart}~${result.applyEnd}` : `~${result.applyEnd}(시작일 미확인)`;
-    result.memo = `${cls.reason} 모집기간(${periodText}) 확인됨.${eligNote}${pdfNote}`;
+    result.memo = `${reason} 모집기간(${periodText}) 확인됨.${eligNote}${pdfNote}`;
   }
   return result;
 }
@@ -4957,6 +4991,82 @@ function isBukguRelatedBoard(board) {
   return board.city === "북구" || /북구|쇠부리/.test(board.org);
 }
 
+// ---- 2026-12-01 신설(요청사항): 공개하지 않는 "추적 대상" ----
+// 연제고분판타지 축제 먹거리장터 운영 사업자 공모(접수 2026-12-01~12-14)의 선정 결과를 확인하기 위한 것.
+// 공고문상 먹거리부스·푸드트럭 입점 업체는 선정된 운영 사업자가 따로 모집하므로, 결과(업체명)를 알아야
+// 후속 모집 경로를 찾을 수 있다. 결과는 판매부스 모집공고가 아니라 data/tracked.json에만 기록한다
+// (홈페이지 배포 대상 아님 — pages.yml은 collected.json·board_status.json만 복사). 일반 수집으로 같은 글이
+// 들어와도 결과 공고는 RESULT_TITLE_RE로 general(대기)이 되고 자동 승인 대상에서도 빠진다.
+// 확인 방법: ① 연제구청 게시판 2곳 직접(키워드 필터 없이 제목 전체) ② 이번까지 수집된 부산 공고(고시공고 포함) 제목.
+const TRACKED_PATH = path.join(DATA_DIR, "tracked.json");
+const TRACK_TARGETS = [
+  {
+    id: "yeonje-gobun-8th-food-operator-result",
+    label: "제8회 연제고분판타지 축제 먹거리장터 운영 사업자 선정 결과",
+    org: "부산광역시 연제구청",
+    region: "부산",
+    boards: [
+      "https://www.yeonje.go.kr/portal/bbs/list.do?ptIdx=10&mId=0206010000",
+      "https://www.yeonje.go.kr/portal/contents.do?mId=0206020000",
+    ],
+    // 주제(연제고분·먹거리장터)와 결과 표현이 둘 다 있어야 함 — 원래 공모 공고("… 선정 공모 알림")는 제외됨.
+    subjectRe: /연제\s*고분|먹거리\s*장터/,
+    resultRe: /선정\s*결과|결과\s*(?:공고|안내|알림|발표)|우선\s*협상|선정\s*(?:공고|안내|업체|자)|최종\s*선정/,
+    note: "공모 접수 2026-12-01~12-14 이후 선정 결과 게시 예상. 입점 업체(먹거리부스·푸드트럭) 후속 모집 경로 확인용 — 공개 목록에 올리지 않음.",
+  },
+];
+function matchesTrackTarget(target, title) {
+  return target.subjectRe.test(title) && target.resultRe.test(title);
+}
+async function runTrackTargets(collectedItems) {
+  const prev = fs.existsSync(TRACKED_PATH) ? JSON.parse(fs.readFileSync(TRACKED_PATH, "utf8")) : [];
+  const out = [];
+  for (const t of TRACK_TARGETS) {
+    const old = prev.find((p) => p.id === t.id);
+    if (!inScope({ org: t.org, region: t.region })) {
+      if (old) out.push(old); // 이번 수집 범위 밖(울산만·kr-local 등) — 마지막 기록 유지
+      continue;
+    }
+    const matches = [...((old && old.matches) || [])];
+    const add = (title, url, source) => {
+      if (!matches.some((x) => x.url === url)) matches.push({ title, url, source, foundAt: new Date().toISOString() });
+    };
+    const boardsChecked = [];
+    for (const url of t.boards) {
+      try {
+        const html = await fetchText(url);
+        // 연제구청 목록 링크 형식(extractBusanPortalBbsCandidates와 같음) — 키워드 필터 없이 모든 글 제목을 본다.
+        for (const m of html.matchAll(new RegExp(BUSAN_PORTAL_BBS_RE.source, "g"))) {
+          const [bIdx, ptIdx, mId] = m[1] ? [m[1], m[2], m[3]] : [m[4], m[5], m[6]];
+          const title = cleanTitle(decodeEntities(m[7].replace(/<[^>]*>/g, " ")).replace(/\s+/g, " ").trim());
+          if (matchesTrackTarget(t, title)) add(title, new URL(`/portal/bbs/view.do?bIdx=${bIdx}&ptIdx=${ptIdx}&mId=${mId}`, url).href, "연제구청 게시판 직접 확인");
+        }
+        boardsChecked.push({ url, ok: true });
+      } catch (err) {
+        boardsChecked.push({ url, ok: false, error: describeFetchError(err) });
+      }
+    }
+    for (const it of collectedItems) {
+      if (it.region === t.region && matchesTrackTarget(t, it.name || "")) add(it.name, it.sourceUrl, `수집 공고(${it.sourceOrg})`);
+    }
+    out.push({
+      id: t.id,
+      label: t.label,
+      note: t.note,
+      status: matches.length ? "found" : "waiting",
+      checkedAt: new Date().toISOString(),
+      boardsChecked,
+      matches,
+    });
+    console.log(
+      `[추적] ${t.label}: ${matches.length ? `발견 ${matches.length}건 — ${matches.map((x) => x.title).join(" / ")}` : "아직 없음"}` +
+        ` (게시판 ${boardsChecked.filter((b) => b.ok).length}/${boardsChecked.length}곳 확인)`
+    );
+  }
+  fs.mkdirSync(DATA_DIR, { recursive: true });
+  fs.writeFileSync(TRACKED_PATH, JSON.stringify(out, null, 2));
+}
+
 async function main() {
   if (BUKGU_ONLY) {
     console.log("=== COLLECT_SCOPE=bukgu — 울산 북구 관련 게시판만 수집합니다 ===\n");
@@ -5227,7 +5337,8 @@ async function main() {
         seen[c.url] = { firstSeen: new Date().toISOString(), org: board.org };
 
         const cls = await fetchAndClassifyDetail(c.url, c.title, board.region, c.postedDate || null, c.detailHtml || null, {
-          attachmentReview: board.region === "울산", // 2026-11-08: 주최기관 한정 → 울산 게시판 전체로 확대
+          // 2026-11-08: 주최기관 한정 → 울산 게시판 전체로 확대. 2026-12-01: 부산 게시판도(본문·첨부 기반 자동 승인).
+          attachmentReview: board.region === "울산" || board.region === "부산",
         });
         newItems.push({
           id: `gh-${require("crypto").createHash("sha256").update(c.url).digest("base64url").slice(0, 16)}`,
@@ -5327,7 +5438,7 @@ async function main() {
         }
 
         const cls = await fetchAndClassifyDetail(detailUrl, title, board.region, null, null, {
-          attachmentReview: board.region === "울산", // 2026-11-08: 고시공고도 본문·첨부 모집 문맥 확인
+          attachmentReview: board.region === "울산" || board.region === "부산", // 2026-11-08: 고시공고도 본문·첨부 모집 문맥 확인(2026-12-01 부산 추가)
         });
         newItems.push({
           id: `gh-${require("crypto").createHash("sha256").update(detailUrl).digest("base64url").slice(0, 16)}`,
@@ -5733,6 +5844,13 @@ async function main() {
     a.status === b.status ? a.region.localeCompare(b.region, "ko") : a.status === "fetch_failed" ? -1 : 1
   );
 
+  // 2026-12-01: 공개하지 않는 추적 대상(TRACK_TARGETS) 확인 — 실패해도 수집 결과 저장에는 영향 없게 한다.
+  try {
+    await runTrackTargets(merged);
+  } catch (err) {
+    console.log(`[추적] 확인 실패 — ${describeFetchError(err)}`);
+  }
+
   fs.mkdirSync(DATA_DIR, { recursive: true });
   fs.writeFileSync(SEEN_PATH, JSON.stringify(seen, null, 2));
   fs.writeFileSync(OUT_PATH, JSON.stringify(merged, null, 2));
@@ -5887,6 +6005,8 @@ const ALL_BOARDS = [
 ];
 
 module.exports = {
+  TRACK_TARGETS,
+  matchesTrackTarget,
   extractUicCandidates,
   ULSAN_FACILITIES_BOARDS,
   extractYesulsanCandidates,

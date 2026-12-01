@@ -4936,7 +4936,12 @@ const BUSAN_ONLY = process.env.COLLECT_SCOPE === "busan";
 // 200 정상 — 2026-11-12 실측). 그래서 사용자 PC에서 COLLECT_SCOPE=kr-local로 이 기관들만
 // 따로 수집해 push하고(scripts/collect-kr-local.ps1), Actions에서는 아예 건너뛰어 PC가 기록한
 // 마지막 상태를 "실패"로 덮어쓰지 않게 한다.
-const KR_IP_ONLY_ORGS = new Set(["울산쇠부리축제추진위원회", "태화강마두희축제추진위원회", "울산연극협회"]);
+// 2026-12-01 추가(요청사항 — 부산 실패 3곳): 부산시청·부산 중구청·부산진구청도 Actions에서만 연결 단계 실패
+// (연결 시간 초과·소켓 끊김·빈 응답, 3회 재시도 모두), 같은 시각 로컬 한국 IP에서는 200 정상 — 같은 방식으로 PC 수집.
+const KR_IP_ONLY_ORGS = new Set([
+  "울산쇠부리축제추진위원회", "태화강마두희축제추진위원회", "울산연극협회",
+  "부산광역시청", "부산광역시 중구청", "부산광역시 부산진구청",
+]);
 const KR_LOCAL_ONLY = process.env.COLLECT_SCOPE === "kr-local";
 const ON_GITHUB_ACTIONS = process.env.GITHUB_ACTIONS === "true";
 function inScope(board) {

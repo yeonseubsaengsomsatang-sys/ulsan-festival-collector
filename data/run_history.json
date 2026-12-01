@@ -1,17 +1,5 @@
 [
   {
-    "at": "2026-11-12T07:44:51.569Z",
-    "runId": "local",
-    "event": "local",
-    "retryOf": null,
-    "retryReason": null,
-    "govAllFailed": false,
-    "retryResult": null,
-    "okOrgs": 3,
-    "failedOrgs": [],
-    "newItems": 17
-  },
-  {
     "at": "2026-11-12T08:15:27.460Z",
     "runId": "local",
     "event": "local",
@@ -827,6 +815,18 @@
         "cause": "기타"
       }
     ],
+    "newItems": 0
+  },
+  {
+    "at": "2026-12-01T11:34:09.095Z",
+    "runId": "local",
+    "event": "local",
+    "retryOf": null,
+    "retryReason": null,
+    "govAllFailed": false,
+    "retryResult": null,
+    "okOrgs": 6,
+    "failedOrgs": [],
     "newItems": 0
   }
 ]

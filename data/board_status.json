@@ -220,42 +220,6 @@
     "checkedAt": "2026-10-24T05:57:56.587Z"
   },
   {
-    "org": "부산광역시청",
-    "region": "부산",
-    "status": "fetch_failed",
-    "boards": 1,
-    "okBoards": 0,
-    "failedBoards": 1,
-    "lastError": "fetch failed (원인: UND_ERR_CONNECT_TIMEOUT)",
-    "failureType": "접속 시간 초과",
-    "checkedAt": "2026-12-01T11:32:36.434Z",
-    "collectedBy": "github"
-  },
-  {
-    "org": "부산광역시 중구청",
-    "region": "부산",
-    "status": "fetch_failed",
-    "boards": 1,
-    "okBoards": 0,
-    "failedBoards": 1,
-    "lastError": "fetch failed (원인: UND_ERR_SOCKET)",
-    "failureType": "기타",
-    "checkedAt": "2026-12-01T11:32:36.434Z",
-    "collectedBy": "github"
-  },
-  {
-    "org": "부산광역시 부산진구청",
-    "region": "부산",
-    "status": "fetch_failed",
-    "boards": 2,
-    "okBoards": 0,
-    "failedBoards": 2,
-    "lastError": "page.goto: net::ERR_EMPTY_RESPONSE at https://eminwon.busanjin.go.kr/emwp/jsp/ofr/OfrNotAncmtLSub.jsp?list_gubun=A&not_ancmt_se_code=01,02,04\nCall log:\n  - navigating to \"https://eminwon.busanjin.go.kr/emwp/jsp/ofr/OfrNotAncmtLSub.jsp?list_gubun=A&not_ancmt_se_code=01,02,04\", waiting until \"networkidle\"\n",
-    "failureType": "기타",
-    "checkedAt": "2026-12-01T11:32:36.435Z",
-    "collectedBy": "github"
-  },
-  {
     "org": "전라남도 목포시청",
     "region": "전남",
     "status": "fetch_failed",
@@ -484,6 +448,39 @@
     "failedBoards": 0,
     "lastError": null,
     "checkedAt": "2026-10-24T05:57:56.587Z"
+  },
+  {
+    "org": "부산광역시청",
+    "region": "부산",
+    "status": "ok",
+    "boards": 1,
+    "okBoards": 1,
+    "failedBoards": 0,
+    "lastError": null,
+    "checkedAt": "2026-12-01T11:34:09.069Z",
+    "collectedBy": "local"
+  },
+  {
+    "org": "부산광역시 중구청",
+    "region": "부산",
+    "status": "ok",
+    "boards": 1,
+    "okBoards": 1,
+    "failedBoards": 0,
+    "lastError": null,
+    "checkedAt": "2026-12-01T11:34:09.069Z",
+    "collectedBy": "local"
+  },
+  {
+    "org": "부산광역시 부산진구청",
+    "region": "부산",
+    "status": "ok",
+    "boards": 2,
+    "okBoards": 2,
+    "failedBoards": 0,
+    "lastError": null,
+    "checkedAt": "2026-12-01T11:34:09.069Z",
+    "collectedBy": "local"
   },
   {
     "org": "부산광역시 기장군청",
@@ -795,7 +792,7 @@
     "okBoards": 2,
     "failedBoards": 0,
     "lastError": null,
-    "checkedAt": "2026-12-01T05:30:07.105Z",
+    "checkedAt": "2026-12-01T11:34:09.069Z",
     "collectedBy": "local"
   },
   {
@@ -806,7 +803,7 @@
     "okBoards": 2,
     "failedBoards": 0,
     "lastError": null,
-    "checkedAt": "2026-12-01T05:30:07.105Z",
+    "checkedAt": "2026-12-01T11:34:09.069Z",
     "collectedBy": "local"
   },
   {
@@ -817,7 +814,7 @@
     "okBoards": 1,
     "failedBoards": 0,
     "lastError": null,
-    "checkedAt": "2026-12-01T05:30:07.105Z",
+    "checkedAt": "2026-12-01T11:34:09.069Z",
     "collectedBy": "local"
   },
   {

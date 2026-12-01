@@ -10207,7 +10207,7 @@
     "festivalStart": "2027-04-02",
     "festivalEnd": "2027-04-04",
     "applyLink": "https://www.yeonje.go.kr/portal/bbs/view.do?bIdx=132432&ptIdx=10&mId=0206010000",
-    "venue": null,
+    "venue": "온천천 시민공원 및 연산동 고분군 일원",
     "boothCount": null,
     "fee": null,
     "facilities": null,
@@ -10217,7 +10217,7 @@
     "ulsanEligible": "unknown",
     "eligibilityCategory": "unknown",
     "restrictedRegion": null,
-    "attachmentParsed": false,
+    "attachmentParsed": true,
     "linkStatus": "ok",
     "linkCheckedAt": "2026-12-01T09:17:11.943Z",
     "linkCheckDetail": null,
@@ -10226,7 +10226,7 @@
     "organizerType": "official",
     "noticeType": "review",
     "recruitStatus": "open",
-    "memo": "자동수집(GitHub Actions, 부산광역시 연제구청 — 검증된 공식 URL). 제목만으로는 모집공고 여부가 불분명하지만 본문에 부스 관련 표현이 있어 사람 확인 필요. 모집기간(2026-12-01~2026-12-14) 확인됨. (2026-12-01 상세정보 재추출)"
+    "memo": "자동수집(GitHub Actions, 부산광역시 연제구청 — 검증된 공식 URL). 제목만으로는 모집공고 여부가 불분명하지만 본문에 부스 관련 표현이 있어 사람 확인 필요. 모집기간(2026-12-01~2026-12-14) 확인됨. 첨부 HWPX 공고문에서 세부정보(행사 장소)를 추가로 확인함. 참가자격은 공고문상 \"부산광역시 소재 업체\"(사업자등록 업종에 행사대행·이벤트·먹거리장터 운영 중 하나) — 자동판정 생략. (2026-12-01 상세정보 재추출)"
   },
   {
     "id": "gh-8LJaxNAMiOfwL8qW",

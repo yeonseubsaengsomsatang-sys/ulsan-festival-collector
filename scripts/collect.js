@@ -3939,6 +3939,9 @@ const MADUHEE_FILE_RE =/href='(download\.php\?db=notice_2013[^']*?&name=([^']+?\
 // .hwpx가 그대로 내려옴(HTTP 200). 다른 사이트 동작이 바뀌지 않도록 uic.or.kr에서만 쓴다.
 const UIC_FILE_RE =
   /fn_egov_downFile\('([^']+)'\)[^>]*>\s*(?:\d+\.\s*)?([^<]{1,200}?\.(?:pdf|hwpx|hwp))/gi;
+// 2026-12-01 신설: 전자정부프레임워크 2인자 첨부(부산 연제구 실측) — extractAttachmentPdfUrls 참고.
+const EGOV_DOWNFILE2_RE =
+  /fn_egov_downFile\('([^']+)',\s*'([^']+)'\)[^>]*>\s*(?:<span>)?\s*([^<]{1,200}?\.(?:pdf|hwpx|hwp))/gi;
 const SOEBURI_FILE_RE =
   /<a href="([^"]*act=procFileDownload[^"]*)"[^>]*>\s*(?:\[[^\]]*\]\s*)?([^<]{1,200}?\.(pdf|hwpx|hwp))/gi;
 
@@ -4068,6 +4071,23 @@ function extractAttachmentPdfUrls(html, pageUrl) {
     }
     if (out.length) return out.slice(0, 2);
   }
+
+  // 2026-12-01 신설(요청사항 — 부산 연제구 hwpx 첨부 미분석): 표준 전자정부프레임워크 2인자 형식
+  // onclick="fn_egov_downFile('ID','순번')" 뒤 <span>파일명</span>. 실측: 같은 사이트의
+  // /cmm/fms/FileDown.do?atchFileId=ID&fileSn=순번 을 GET으로 받으면 원본 .hwpx가 그대로 내려옴(HTTP 200).
+  // 위 uic.or.kr 1인자 형식과는 겹치지 않는다.
+  const egovFile = new RegExp(EGOV_DOWNFILE2_RE.source, "gi");
+  while ((m = egovFile.exec(html))) {
+    const kind = attachmentKindOf(m[3].trim());
+    if (!kind) continue;
+    try {
+      const origin = new URL(pageUrl).origin;
+      out.push({ url: `${origin}/cmm/fms/FileDown.do?atchFileId=${encodeURIComponent(m[1])}&fileSn=${encodeURIComponent(m[2])}`, kind });
+    } catch {
+      /* ignore */
+    }
+  }
+  if (out.length) return out.slice(0, 2);
 
   const maduheeFile = new RegExp(MADUHEE_FILE_RE.source, "gi");
   while ((m = maduheeFile.exec(html))) {

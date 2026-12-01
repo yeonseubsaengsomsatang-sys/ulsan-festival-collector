@@ -1402,5 +1402,17 @@
   "https://www.suyeong.go.kr/board/view.suyeong?boardId=BBS_0000001&menuCd=DOM_000000103001001000&paging=ok&startPage=1&dataSid=381465": {
     "firstSeen": "2026-12-01T08:59:08.183Z",
     "org": "부산광역시 수영구청"
+  },
+  "https://www.haeundae.go.kr/board/view.do?boardId=BBS_0000038&menuCd=DOM_000000104001001000&paging=ok&startPage=1&dataSid=3177837": {
+    "firstSeen": "2026-12-01T09:08:24.616Z",
+    "org": "(2026-12-01 중복 보정 — 정규화 주소)"
+  },
+  "https://www.haeundae.go.kr/board/view.do?boardId=BBS_0000038&menuCd=DOM_000000104001001000&paging=ok&startPage=1&dataSid=3177787": {
+    "firstSeen": "2026-12-01T09:08:24.619Z",
+    "org": "(2026-12-01 중복 보정 — 정규화 주소)"
+  },
+  "https://www.haeundae.go.kr/board/view.do?boardId=BBS_0000038&menuCd=DOM_000000104001001000&paging=ok&startPage=1&dataSid=3178557": {
+    "firstSeen": "2026-12-01T09:08:24.619Z",
+    "org": "(2026-12-01 중복 보정 — 정규화 주소)"
   }
 }

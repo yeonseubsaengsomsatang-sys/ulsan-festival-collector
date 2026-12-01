@@ -1438,7 +1438,12 @@ function extractBusanGuCmsCandidates(html, pageUrl) {
     if (!NEW_SITE_KEYWORD_RE.test(title) || NOISE_RE.test(title)) return;
     let absUrl;
     try {
-      absUrl = new URL(decodeEntities(m[1]), pageUrl).href;
+      const u = new URL(decodeEntities(m[1]), pageUrl);
+      // 2026-12-01 수정(GitHub Actions 첫 실행에서 발견 — 같은 글 5건 중복 수집): 해운대·수영 등은 같은 글
+      // 링크 앞에 /reserve/·/tour/·/library/ 같은 하위 사이트 경로가 요청마다 다르게 붙어 중복 판정 키
+      // (경로+dataSid)가 바뀌었다. 앞 경로를 떼어 /board/view.<확장자>로 맞춘다(뗀 주소로 같은 글이 열림 — 실측).
+      u.pathname = u.pathname.replace(/^\/[^/]+(?=\/board\/view\.)/, "");
+      absUrl = u.href;
     } catch {
       return;
     }

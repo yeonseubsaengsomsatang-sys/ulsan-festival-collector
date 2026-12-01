@@ -10736,7 +10736,8 @@
     "organizerType": "official",
     "noticeType": "general",
     "recruitStatus": "unknown",
-    "memo": "자동수집(GitHub Actions, 부산광역시 해운대구청 — 검증된 공식 URL). 제목상 모집공고가 아니라 일반 축제 개최/소식으로 분류됨."
+    "memo": "자동수집(GitHub Actions, 부산광역시 해운대구청 — 검증된 공식 URL). 제목상 모집공고가 아니라 일반 축제 개최/소식으로 분류됨.",
+    "duplicateOf": "gh-9oeBdTw-qauyZGuj"
   },
   {
     "id": "gh-KX1g2v1-kmYEaUSj",
@@ -10770,7 +10771,8 @@
     "organizerType": "official",
     "noticeType": "general",
     "recruitStatus": "unknown",
-    "memo": "자동수집(GitHub Actions, 부산광역시 해운대구청 — 검증된 공식 URL). 제목상 부스/셀러 모집이 아니라 일반 참가자·교육프로그램·자원봉사 등 모집으로 분류됨."
+    "memo": "자동수집(GitHub Actions, 부산광역시 해운대구청 — 검증된 공식 URL). 제목상 부스/셀러 모집이 아니라 일반 참가자·교육프로그램·자원봉사 등 모집으로 분류됨.",
+    "duplicateOf": "gh-8oByyI8erJxdxQSA"
   },
   {
     "id": "gh-X9Qhmk-RIeQp26kJ",
@@ -10804,7 +10806,8 @@
     "organizerType": "official",
     "noticeType": "general",
     "recruitStatus": "unknown",
-    "memo": "자동수집(GitHub Actions, 부산광역시 수영구청 — 검증된 공식 URL). 제목상 부스/셀러 모집이 아니라 일반 참가자·교육프로그램·자원봉사 등 모집으로 분류됨."
+    "memo": "자동수집(GitHub Actions, 부산광역시 수영구청 — 검증된 공식 URL). 제목상 부스/셀러 모집이 아니라 일반 참가자·교육프로그램·자원봉사 등 모집으로 분류됨.",
+    "duplicateOf": "gh-T5jDbyzsJpSXZeKR"
   },
   {
     "id": "gh-aak_mDzPZyQ6IWbT",
@@ -10838,6 +10841,7 @@
     "organizerType": "official",
     "noticeType": "general",
     "recruitStatus": "unknown",
-    "memo": "자동수집(GitHub Actions, 부산광역시 수영구청 — 검증된 공식 URL). 제목상 부스/셀러 모집이 아니라 일반 참가자·교육프로그램·자원봉사 등 모집으로 분류됨."
+    "memo": "자동수집(GitHub Actions, 부산광역시 수영구청 — 검증된 공식 URL). 제목상 부스/셀러 모집이 아니라 일반 참가자·교육프로그램·자원봉사 등 모집으로 분류됨.",
+    "duplicateOf": "gh-Vnu1Oo2Az0WGewjP"
   }
 ]

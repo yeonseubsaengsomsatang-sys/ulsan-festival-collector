@@ -220,16 +220,6 @@
     "checkedAt": "2026-10-24T05:57:56.587Z"
   },
   {
-    "org": "부산광역시청",
-    "region": "부산",
-    "status": "fetch_failed",
-    "boards": 1,
-    "okBoards": 0,
-    "failedBoards": 1,
-    "lastError": "fetch failed (원인: UND_ERR_CONNECT_TIMEOUT)",
-    "checkedAt": "2026-10-24T05:57:56.587Z"
-  },
-  {
     "org": "전라남도 목포시청",
     "region": "전남",
     "status": "fetch_failed",
@@ -458,6 +448,204 @@
     "failedBoards": 0,
     "lastError": null,
     "checkedAt": "2026-10-24T05:57:56.587Z"
+  },
+  {
+    "org": "부산광역시청",
+    "region": "부산",
+    "status": "ok",
+    "boards": 1,
+    "okBoards": 1,
+    "failedBoards": 0,
+    "lastError": null,
+    "checkedAt": "2026-12-01T06:56:28.362Z",
+    "collectedBy": "local"
+  },
+  {
+    "org": "부산광역시 중구청",
+    "region": "부산",
+    "status": "ok",
+    "boards": 1,
+    "okBoards": 1,
+    "failedBoards": 0,
+    "lastError": null,
+    "checkedAt": "2026-12-01T06:56:28.362Z",
+    "collectedBy": "local"
+  },
+  {
+    "org": "부산광역시 서구청",
+    "region": "부산",
+    "status": "ok",
+    "boards": 2,
+    "okBoards": 2,
+    "failedBoards": 0,
+    "lastError": null,
+    "checkedAt": "2026-12-01T06:56:28.362Z",
+    "collectedBy": "local"
+  },
+  {
+    "org": "부산광역시 동구청",
+    "region": "부산",
+    "status": "ok",
+    "boards": 2,
+    "okBoards": 2,
+    "failedBoards": 0,
+    "lastError": null,
+    "checkedAt": "2026-12-01T06:56:28.362Z",
+    "collectedBy": "local"
+  },
+  {
+    "org": "부산광역시 영도구청",
+    "region": "부산",
+    "status": "ok",
+    "boards": 2,
+    "okBoards": 2,
+    "failedBoards": 0,
+    "lastError": null,
+    "checkedAt": "2026-12-01T06:56:28.362Z",
+    "collectedBy": "local"
+  },
+  {
+    "org": "부산광역시 부산진구청",
+    "region": "부산",
+    "status": "ok",
+    "boards": 2,
+    "okBoards": 2,
+    "failedBoards": 0,
+    "lastError": null,
+    "checkedAt": "2026-12-01T06:56:28.362Z",
+    "collectedBy": "local"
+  },
+  {
+    "org": "부산광역시 동래구청",
+    "region": "부산",
+    "status": "ok",
+    "boards": 2,
+    "okBoards": 2,
+    "failedBoards": 0,
+    "lastError": null,
+    "checkedAt": "2026-12-01T06:56:28.362Z",
+    "collectedBy": "local"
+  },
+  {
+    "org": "부산광역시 남구청",
+    "region": "부산",
+    "status": "ok",
+    "boards": 2,
+    "okBoards": 2,
+    "failedBoards": 0,
+    "lastError": null,
+    "checkedAt": "2026-12-01T06:56:28.362Z",
+    "collectedBy": "local"
+  },
+  {
+    "org": "부산광역시 북구청",
+    "region": "부산",
+    "status": "ok",
+    "boards": 2,
+    "okBoards": 2,
+    "failedBoards": 0,
+    "lastError": null,
+    "checkedAt": "2026-12-01T06:56:28.362Z",
+    "collectedBy": "local"
+  },
+  {
+    "org": "부산광역시 해운대구청",
+    "region": "부산",
+    "status": "ok",
+    "boards": 2,
+    "okBoards": 2,
+    "failedBoards": 0,
+    "lastError": null,
+    "checkedAt": "2026-12-01T06:56:28.362Z",
+    "collectedBy": "local"
+  },
+  {
+    "org": "부산광역시 사하구청",
+    "region": "부산",
+    "status": "ok",
+    "boards": 2,
+    "okBoards": 2,
+    "failedBoards": 0,
+    "lastError": null,
+    "checkedAt": "2026-12-01T06:56:28.362Z",
+    "collectedBy": "local"
+  },
+  {
+    "org": "부산광역시 금정구청",
+    "region": "부산",
+    "status": "ok",
+    "boards": 1,
+    "okBoards": 1,
+    "failedBoards": 0,
+    "lastError": null,
+    "checkedAt": "2026-12-01T06:56:28.362Z",
+    "collectedBy": "local"
+  },
+  {
+    "org": "부산광역시 연제구청",
+    "region": "부산",
+    "status": "ok",
+    "boards": 3,
+    "okBoards": 2,
+    "failedBoards": 1,
+    "lastError": null,
+    "checkedAt": "2026-12-01T06:56:28.362Z",
+    "collectedBy": "local"
+  },
+  {
+    "org": "부산광역시 수영구청",
+    "region": "부산",
+    "status": "ok",
+    "boards": 3,
+    "okBoards": 3,
+    "failedBoards": 0,
+    "lastError": null,
+    "checkedAt": "2026-12-01T06:56:28.362Z",
+    "collectedBy": "local"
+  },
+  {
+    "org": "부산광역시 사상구청",
+    "region": "부산",
+    "status": "ok",
+    "boards": 2,
+    "okBoards": 2,
+    "failedBoards": 0,
+    "lastError": null,
+    "checkedAt": "2026-12-01T06:56:28.362Z",
+    "collectedBy": "local"
+  },
+  {
+    "org": "부산관광공사",
+    "region": "부산",
+    "status": "ok",
+    "boards": 2,
+    "okBoards": 2,
+    "failedBoards": 0,
+    "lastError": null,
+    "checkedAt": "2026-12-01T06:56:28.362Z",
+    "collectedBy": "local"
+  },
+  {
+    "org": "부산광역시 강서구청",
+    "region": "부산",
+    "status": "ok",
+    "boards": 1,
+    "okBoards": 1,
+    "failedBoards": 0,
+    "lastError": null,
+    "checkedAt": "2026-12-01T06:56:28.362Z",
+    "collectedBy": "local"
+  },
+  {
+    "org": "부산광역시 기장군청",
+    "region": "부산",
+    "status": "ok",
+    "boards": 1,
+    "okBoards": 1,
+    "failedBoards": 0,
+    "lastError": null,
+    "checkedAt": "2026-12-01T06:56:28.362Z",
+    "collectedBy": "local"
   },
   {
     "org": "서울특별시 강남구청",

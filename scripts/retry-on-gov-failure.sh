@@ -26,7 +26,8 @@ if [ "${IS_RETRY:-false}" = "true" ]; then
   say "이미 자동 재실행된 실행이라 추가 재실행 안 함(최대 1회, 무한 반복 방지)"
   exit 0
 fi
-if [ "${SCOPE:-ulsan}" != "ulsan" ]; then
+# 2026-12-01: 예약 실행 기본 범위가 ulsan-busan으로 바뀜 — 울산이 포함된 두 범위만 재실행 대상.
+if [ "${SCOPE:-ulsan}" != "ulsan" ] && [ "${SCOPE}" != "ulsan-busan" ]; then
   say "수집 범위가 ${SCOPE} — 울산 범위가 아니라 재실행 안 함"
   exit 0
 fi
@@ -42,7 +43,7 @@ if [ "$others" -gt 0 ]; then
   exit 0
 fi
 
-if gh workflow run collect.yml -f scope=ulsan -f retry=true -f retry_of="${RUN_ID}" -f retry_reason="${REASON:-?}"; then
+if gh workflow run collect.yml -f scope="${SCOPE:-ulsan}" -f retry=true -f retry_of="${RUN_ID}" -f retry_reason="${REASON:-?}"; then
   say "관공서 전체 실패(${REASON:-?}) — 새 서버에서 1회 재실행을 요청함(원 실행 #${RUN_ID})"
 else
   say "재실행 요청에 실패함 — 다음 예약 실행에서 다시 수집됨"

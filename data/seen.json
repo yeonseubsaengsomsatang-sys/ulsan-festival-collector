@@ -1270,5 +1270,113 @@
   "https://www.ulju.ulsan.kr/muniroom/bbs/view.do?bIdx=71188&ptIdx=372&mId=0102000000": {
     "firstSeen": "2026-11-30T23:48:20.496Z",
     "org": "울산광역시 울주군청"
+  },
+  "https://www.bsdonggu.go.kr/board/view.donggu?boardId=BBS_0000319&menuCd=DOM_000000102002004000&paging=ok&startPage=1&dataSid=5096657": {
+    "firstSeen": "2026-12-01T06:53:35.526Z",
+    "org": "부산광역시 동구청"
+  },
+  "https://www.bsdonggu.go.kr/board/view.donggu?boardId=BBS_0000319&menuCd=DOM_000000102002004000&paging=ok&startPage=1&dataSid=5094930": {
+    "firstSeen": "2026-12-01T06:53:36.043Z",
+    "org": "부산광역시 동구청"
+  },
+  "https://www.yeongdo.go.kr/00000/00007/00008.web?gcode=1025&idx=334876&amode=view&": {
+    "firstSeen": "2026-12-01T06:53:40.809Z",
+    "org": "부산광역시 영도구청"
+  },
+  "https://www.yeongdo.go.kr/00000/00007/02409.web?gcode=1026&idx=334796&amode=view&": {
+    "firstSeen": "2026-12-01T06:53:45.918Z",
+    "org": "부산광역시 영도구청"
+  },
+  "https://www.busanjin.go.kr/board/view.busanjin?boardId=BBS_0000009&menuCd=DOM_000000110001001000&paging=ok&startPage=1&dataSid=3982080": {
+    "firstSeen": "2026-12-01T06:53:47.798Z",
+    "org": "부산광역시 부산진구청"
+  },
+  "https://www.busanjin.go.kr/board/view.busanjin?boardId=BBS_0000009&menuCd=DOM_000000110001001000&paging=ok&startPage=1&dataSid=3981805": {
+    "firstSeen": "2026-12-01T06:53:49.090Z",
+    "org": "부산광역시 부산진구청"
+  },
+  "https://www.dongnae.go.kr/board/view.dongnae?boardId=BBS_0000012&menuCd=DOM_000000103001001000&startPage=1&dataSid=900727": {
+    "firstSeen": "2026-12-01T06:53:52.896Z",
+    "org": "부산광역시 동래구청"
+  },
+  "https://www.bsnamgu.go.kr/board/view.namgu?boardId=BBS_0000001&menuCd=DOM_000000105001001000&startPage=1&dataSid=714657": {
+    "firstSeen": "2026-12-01T06:53:55.798Z",
+    "org": "부산광역시 남구청"
+  },
+  "https://www.haeundae.go.kr/reserve/board/view.do?boardId=BBS_0000038&menuCd=DOM_000000104001001000&paging=ok&startPage=1&dataSid=3177837": {
+    "firstSeen": "2026-12-01T06:54:00.212Z",
+    "org": "부산광역시 해운대구청"
+  },
+  "https://www.haeundae.go.kr/reserve/board/view.do?boardId=BBS_0000038&menuCd=DOM_000000104001001000&paging=ok&startPage=1&dataSid=3177787": {
+    "firstSeen": "2026-12-01T06:54:02.558Z",
+    "org": "부산광역시 해운대구청"
+  },
+  "https://www.saha.go.kr/portal/bbs/view.do?bIdx=155647&ptIdx=22&mId=0301010000": {
+    "firstSeen": "2026-12-01T06:54:07.445Z",
+    "org": "부산광역시 사하구청"
+  },
+  "https://www.saha.go.kr/portal/bbs/view.do?bIdx=155643&ptIdx=22&mId=0301010000": {
+    "firstSeen": "2026-12-01T06:54:09.313Z",
+    "org": "부산광역시 사하구청"
+  },
+  "https://www.geumjeong.go.kr/board/view.geumj?boardId=BBS_0000004&menuCd=DOM_000000124002001000&paging=ok&startPage=1&categoryCode2=1&dataSid=979345": {
+    "firstSeen": "2026-12-01T06:54:12.175Z",
+    "org": "부산광역시 금정구청"
+  },
+  "https://www.yeonje.go.kr/portal/bbs/view.do?bIdx=131191&ptIdx=10&mId=0206010000": {
+    "firstSeen": "2026-12-01T06:54:13.751Z",
+    "org": "부산광역시 연제구청"
+  },
+  "https://www.yeonje.go.kr/portal/bbs/view.do?bIdx=132432&ptIdx=10&mId=0206010000": {
+    "firstSeen": "2026-12-01T06:54:15.538Z",
+    "org": "부산광역시 연제구청"
+  },
+  "https://www.yeonje.go.kr/portal/bbs/view.do?bIdx=132431&ptIdx=10&mId=0206010000": {
+    "firstSeen": "2026-12-01T06:54:17.277Z",
+    "org": "부산광역시 연제구청"
+  },
+  "https://www.yeonje.go.kr/portal/bbs/view.do?bIdx=131875&ptIdx=11&mId=0206020000": {
+    "firstSeen": "2026-12-01T06:54:19.868Z",
+    "org": "부산광역시 연제구청"
+  },
+  "https://www.yeonje.go.kr/portal/bbs/view.do?bIdx=129581&ptIdx=11&mId=0206020000": {
+    "firstSeen": "2026-12-01T06:54:21.670Z",
+    "org": "부산광역시 연제구청"
+  },
+  "https://www.yeonje.go.kr/portal/bbs/view.do?bIdx=129391&ptIdx=11&mId=0206020000": {
+    "firstSeen": "2026-12-01T06:54:23.428Z",
+    "org": "부산광역시 연제구청"
+  },
+  "https://www.yeonje.go.kr/portal/bbs/view.do?bIdx=129383&ptIdx=11&mId=0206020000": {
+    "firstSeen": "2026-12-01T06:54:25.178Z",
+    "org": "부산광역시 연제구청"
+  },
+  "https://www.suyeong.go.kr/library/board/view.suyeong?boardId=BBS_0000001&menuCd=DOM_000000103001001000&paging=ok&startPage=1&dataSid=373458": {
+    "firstSeen": "2026-12-01T06:54:30.792Z",
+    "org": "부산광역시 수영구청"
+  },
+  "https://www.suyeong.go.kr/library/board/view.suyeong?boardId=BBS_0000001&menuCd=DOM_000000103001001000&paging=ok&startPage=1&dataSid=381465": {
+    "firstSeen": "2026-12-01T06:54:34.150Z",
+    "org": "부산광역시 수영구청"
+  },
+  "https://bto.or.kr/kor/CMS/Board/Board.do?mCode=MN090&mode=view&mgr_seq=65&board_seq=5511": {
+    "firstSeen": "2026-12-01T06:54:42.874Z",
+    "org": "부산관광공사"
+  },
+  "https://bto.or.kr/kor/CMS/Board/Board.do?mCode=MN090&mode=view&mgr_seq=65&board_seq=5501": {
+    "firstSeen": "2026-12-01T06:54:43.144Z",
+    "org": "부산관광공사"
+  },
+  "https://bto.or.kr/kor/CMS/Board/Board.do?mCode=MN090&mode=view&mgr_seq=65&board_seq=5471": {
+    "firstSeen": "2026-12-01T06:54:43.337Z",
+    "org": "부산관광공사"
+  },
+  "https://bto.or.kr/kor/CMS/Board/Board.do?mCode=MN090&mode=view&mgr_seq=65&board_seq=5470": {
+    "firstSeen": "2026-12-01T06:54:43.536Z",
+    "org": "부산관광공사"
+  },
+  "https://eminwon.bsseogu.go.kr/emwp/gov/mogaha/ntis/web/ofr/action/OfrAction.do?pageIndex=&jndinm=OfrNotAncmtEJB&context=NTIS&method=selectOfrNotAncmt&methodnm=selectOfrNotAncmtRegst&not_ancmt_mgt_no=37236&homepage_pbs_yn=Y&subCheck=Y&ofr_pageSize=10&not_ancmt_se_code=&title=&cha_dep_code_nm=&initValue=Y&countYn=Y&list_gubun=&not_ancmt_sj=": {
+    "firstSeen": "2026-12-01T06:54:51.721Z",
+    "org": "부산광역시 서구청"
   }
 }

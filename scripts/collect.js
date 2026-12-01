@@ -248,7 +248,25 @@ const EMINWON_PLAYWRIGHT_BOARDS = [
   // 2026-11-11 추가(요청사항 — 울산 수집 기관 추가): 울주군만 빠져 있었음. 실측: 다른 구와
   // 같은 eminwon 화면이며, 기본 목록은 "고시"만 보여 북구·중구처럼 고시+공고 전체 조건을 쓴다.
   { org: "울산광역시 울주군청", sourceOrg: "울주군청 고시공고(eminwon)", host: "eminwon.ulju.ulsan.kr", city: "울주", query: "?list_gubun=A&not_ancmt_se_code=01,02,04" },
-].map((b) => ({ ...b, region: "울산", listUrl: `https://${b.host}/emwp/jsp/ofr/OfrNotAncmtLSub.jsp${b.query || ""}` }));
+  // 2026-12-01 추가(요청사항 — 부산 수집): 부산 구·군도 같은 eminwon 화면. 16곳을 실측해 헤드리스
+  // 브라우저로 목록이 읽히는 11곳만 등록(고시+공고 전체 조건 — 동래·기장은 기본 목록이 안 읽힘).
+  // SKIPPED: 중구·동구·금정·사상(목록 글 링크가 15초 안에 안 나타남), 영도(eminwon 주소가 HTTP 400).
+  ...[
+    ["서구청", "eminwon.bsseogu.go.kr", "서구"],
+    ["부산진구청", "eminwon.busanjin.go.kr", "부산진구"],
+    ["동래구청", "eminwon.dongnae.go.kr", "동래구"],
+    ["남구청", "eminwon.bsnamgu.go.kr", "남구"],
+    ["북구청", "eminwon.bsbukgu.go.kr", "북구"],
+    ["해운대구청", "eminwon.haeundae.go.kr", "해운대구"],
+    ["사하구청", "eminwon.saha.go.kr", "사하구"],
+    ["강서구청", "eminwon.bsgangseo.go.kr", "강서구"],
+    ["연제구청", "eminwon.yeonje.go.kr", "연제구"],
+    ["수영구청", "eminwon.suyeong.go.kr", "수영구"],
+    ["기장군청", "eminwon.gijang.go.kr", "기장군"],
+  ].map(([name, host, city]) => ({
+    org: `부산광역시 ${name}`, sourceOrg: `부산 ${name} 고시공고(eminwon)`, host, city, region: "부산", query: "?list_gubun=A&not_ancmt_se_code=01,02,04",
+  })),
+].map((b) => ({ ...b, region: b.region || "울산", listUrl: `https://${b.host}/emwp/jsp/ofr/OfrNotAncmtLSub.jsp${b.query || ""}` }));
 
 // 2026-10-23 신설: 북구청 산하 행사 주관기관(울산쇠부리축제추진위원회) 공식 공지사항 —
 // 순수 HTTP로 서버 렌더링되는 일반 게시판이라(extractSoeburiCandidates 참고) 아래
@@ -1392,6 +1410,127 @@ const NATIONWIDE_PHASE3_BOARDS = [
     extractor: extractDaejeonCandidates,
   },
 ];
+
+// ---- 2026-12-01 신설(요청사항 — "부산쪽 정보도 수집", 부산 구·군 16곳 전체 조사): 부산은
+// 부산시청 보도자료 1곳뿐이라 부산 공고가 0건이었음. 실제 fetch로 목록·상세 GET을 직접
+// 확인한 게시판만 등록(추측 등록 없음). 첫 쪽만 읽는다(매일 2회 실행으로 새 글을 따라감).
+//   - 구청 공통 CMS(중구·서구·동구·부산진·동래·남구·북구·해운대·금정·수영·사상): 글 링크가
+//     /board/view.<확장자>?boardId=...&dataSid=N — extractBusanGuCmsCandidates 하나로 처리.
+//   - 연제·사하: 링크가 href="#" + onclick(goTo.view / boardView)이지만 /portal/bbs/view.do?
+//     bIdx=N&ptIdx=N 상세를 GET으로 바로 열 수 있음(실측).
+//   - 영도: ?gcode=...&idx=N&amode=view, 부산관광공사: ?mCode=...&mode=view&board_seq=N.
+//   - 고시공고(eminwon)는 EMINWON_PLAYWRIGHT_BOARDS의 BUSAN_EMINWON_BOARDS 참고.
+//   - SKIPPED: 부산문화재단(목록을 JS로 그림 — 서버 HTML에 글 없음), 강서·기장 홈페이지
+//     게시판(목록이 서버 HTML에 없음 — 두 곳은 eminwon 고시공고로 수집), 사하 주요행사
+//     (최신 글이 2025년), 동래 문화행사·남구 행사/교육(서버 HTML에 글 목록 없음).
+const BUSAN_GU_CMS_LINK_RE = /<a\s[^>]*href="((?:[^"]*\/)?view\.[a-z]+\?[^"]*dataSid=(\d+)[^"]*)"[^>]*>([\s\S]{1,800}?)<\/a>/g;
+function extractBusanGuCmsCandidates(html, pageUrl) {
+  const out = [];
+  const seenSid = new Set();
+  const matches = [...html.matchAll(new RegExp(BUSAN_GU_CMS_LINK_RE.source, "g"))];
+  matches.forEach((m, i) => {
+    if (seenSid.has(m[2])) return;
+    // 서구는 앵커 안에 제목(btxt)·요약(stxt)·날짜가 같이 들어 있어 제목 span만 쓴다.
+    const btxt = m[3].match(/<span class="btxt">([\s\S]*?)<\/span>/);
+    const raw = (btxt ? btxt[1] : m[3]).replace(/<[^>]*>/g, " ");
+    const title = cleanTitle(decodeEntities(raw).replace(/\s+/g, " ").trim());
+    if (title.length < 4 || title.length > 200) return;
+    if (!NEW_SITE_KEYWORD_RE.test(title) || NOISE_RE.test(title)) return;
+    let absUrl;
+    try {
+      absUrl = new URL(decodeEntities(m[1]), pageUrl).href;
+    } catch {
+      return;
+    }
+    seenSid.add(m[2]);
+    // 게시일: 이 글 앵커부터 다음 글 앵커 전까지(같은 행)에서 처음 나오는 날짜.
+    const rowEnd = i + 1 < matches.length ? matches[i + 1].index : m.index + m[0].length + 600;
+    const d = html.slice(m.index, rowEnd).match(/20\d\d[-.]\d{2}[-.]\d{2}/);
+    out.push({ title, url: absUrl, ...(d ? { postedDate: d[0].replace(/\./g, "-") } : {}) });
+  });
+  return out;
+}
+
+// 연제구청(goTo.view + data-action)·사하구청(boardView('listForm', 작성자, 'Y', bIdx, ptIdx, mId, ...)).
+const BUSAN_PORTAL_BBS_RE = /<a\s[^>]*onclick="(?:goTo\.view\('list',\s*'(\d+)',\s*'(\d+)',\s*'(\d+)'\)|boardView\('listForm',\s*'[^']*',\s*'[^']*',\s*'(\d+)',\s*'(\d+)',\s*'(\d+)')[^"]*"[^>]*>([\s\S]{1,600}?)<\/a>/g;
+function extractBusanPortalBbsCandidates(html, pageUrl) {
+  const out = [];
+  const matches = [...html.matchAll(new RegExp(BUSAN_PORTAL_BBS_RE.source, "g"))];
+  matches.forEach((m, i) => {
+    const [bIdx, ptIdx, mId] = m[1] ? [m[1], m[2], m[3]] : [m[4], m[5], m[6]];
+    const title = cleanTitle(decodeEntities(m[7].replace(/<[^>]*>/g, " ")).replace(/\s+/g, " ").trim());
+    if (title.length < 4 || title.length > 200) return;
+    if (!NEW_SITE_KEYWORD_RE.test(title) || NOISE_RE.test(title)) return;
+    const absUrl = new URL(`/portal/bbs/view.do?bIdx=${bIdx}&ptIdx=${ptIdx}&mId=${mId}`, pageUrl).href;
+    const rowEnd = i + 1 < matches.length ? matches[i + 1].index : m.index + m[0].length + 800;
+    const d = html.slice(m.index, rowEnd).match(/20\d\d[-.]\d{2}[-.]\d{2}/);
+    out.push({ title, url: absUrl, ...(d ? { postedDate: d[0].replace(/\./g, "-") } : {}) });
+  });
+  return out;
+}
+
+// 영도구청: <a href="?gcode=N&amp;idx=N&amp;amode=view&amp;" class="a1"> 안 <strong class="t1">제목,
+// 날짜는 뒤의 <span class="t3">.
+const YEONGDO_ITEM_RE =
+  /<a href="(\?[^"]*idx=\d+[^"]*amode=view[^"]*)"[^>]*>\s*<span class="wrap1texts">\s*<strong class="t1">\s*([^<]{4,200}?)\s*<[\s\S]{0,1500}?<span class="t3">(\d{4}-\d{2}-\d{2})<\/span>/g;
+// 부산관광공사: <a href='?mCode=MN090&mode=view&mgr_seq=N&board_seq=N'>제목</a>, 날짜는 <td class="date">.
+const BTO_ITEM_RE =
+  /<a href='(\?mCode=MN\d+&(?:amp;)?mode=view&(?:amp;)?mgr_seq=\d+&(?:amp;)?board_seq=\d+)'>\s*([^<]{4,200}?)\s*<\/a>[\s\S]{0,400}?<td class="date">(\d{4}-\d{2}-\d{2})<\/td>/g;
+function makeBusanSimpleExtractor(itemRe) {
+  return (html, pageUrl) => {
+    const out = [];
+    const re = new RegExp(itemRe.source, "g");
+    let m;
+    while ((m = re.exec(html))) {
+      const title = cleanTitle(decodeEntities(m[2]).replace(/\s+/g, " ").trim());
+      if (title.length < 4 || title.length > 200) continue;
+      if (!NEW_SITE_KEYWORD_RE.test(title) || NOISE_RE.test(title)) continue;
+      let absUrl;
+      try {
+        absUrl = new URL(decodeEntities(m[1]), pageUrl).href;
+      } catch {
+        continue;
+      }
+      out.push({ title, url: absUrl, postedDate: m[3] });
+    }
+    return out;
+  };
+}
+const extractYeongdoCandidates = makeBusanSimpleExtractor(YEONGDO_ITEM_RE);
+const extractBtoCandidates = makeBusanSimpleExtractor(BTO_ITEM_RE);
+
+const BUSAN_BOARDS = [
+  // [기관, 게시판 이름, 시·군·구, 목록 URL, 추출기]
+  ["부산광역시 중구청", "중구청 공지사항", "중구", "https://www.bsjunggu.go.kr/index.junggu?menuCd=DOM_000000103001001000", extractBusanGuCmsCandidates],
+  ["부산광역시 서구청", "서구청 알림사항", "서구", "https://www.bsseogu.go.kr/board/list.bsseogu?boardId=BBS_0000039&menuCd=DOM_000000103001012000&contentsSid=877&cpath=", extractBusanGuCmsCandidates],
+  ["부산광역시 동구청", "동구청 알림마당", "동구", "https://www.bsdonggu.go.kr/index.donggu?menuCd=DOM_000000102002004000", extractBusanGuCmsCandidates],
+  ["부산광역시 동구청", "동구청 행사/교육", "동구", "https://www.bsdonggu.go.kr/index.donggu?menuCd=DOM_000000103001007000", extractBusanGuCmsCandidates],
+  ["부산광역시 영도구청", "영도구청 공지사항", "영도구", "https://www.yeongdo.go.kr/00000/00007/00008.web", extractYeongdoCandidates],
+  ["부산광역시 영도구청", "영도구청 행사/교육", "영도구", "https://www.yeongdo.go.kr/00000/00007/02409.web", extractYeongdoCandidates],
+  ["부산광역시 부산진구청", "부산진구청 공지사항", "부산진구", "https://www.busanjin.go.kr/index.busanjin?menuCd=DOM_000000110001001000", extractBusanGuCmsCandidates],
+  ["부산광역시 동래구청", "동래구청 구정소식", "동래구", "https://www.dongnae.go.kr/index.dongnae?menuCd=DOM_000000103001001000", extractBusanGuCmsCandidates],
+  ["부산광역시 남구청", "남구청 공지사항", "남구", "https://www.bsnamgu.go.kr/board/list.namgu?boardId=BBS_0000001&menuCd=DOM_000000105001001000", extractBusanGuCmsCandidates],
+  ["부산광역시 북구청", "북구청 새소식", "북구", "https://www.bsbukgu.go.kr/board/list.bsbukgu?boardId=BBS_0000023&menuCd=DOM_000000105001001000&contentsSid=368", extractBusanGuCmsCandidates],
+  ["부산광역시 해운대구청", "해운대구청 공지사항", "해운대구", "https://www.haeundae.go.kr/index.do?menuCd=DOM_000000104001001000", extractBusanGuCmsCandidates],
+  ["부산광역시 사하구청", "사하구청 공지사항", "사하구", "https://www.saha.go.kr/portal/contents.do?mId=0301010000", extractBusanPortalBbsCandidates],
+  ["부산광역시 금정구청", "금정구청 공지사항", "금정구", "https://www.geumjeong.go.kr/index.geumj?menuCd=DOM_000000124002001000", extractBusanGuCmsCandidates],
+  ["부산광역시 연제구청", "연제구청 알림사항", "연제구", "https://www.yeonje.go.kr/portal/bbs/list.do?ptIdx=10&mId=0206010000", extractBusanPortalBbsCandidates],
+  ["부산광역시 연제구청", "연제구청 행사/교육", "연제구", "https://www.yeonje.go.kr/portal/contents.do?mId=0206020000", extractBusanPortalBbsCandidates],
+  ["부산광역시 수영구청", "수영구청 알림마당", "수영구", "https://www.suyeong.go.kr/index.suyeong?menuCd=DOM_000000103001001000", extractBusanGuCmsCandidates],
+  ["부산광역시 수영구청", "수영구청 행사안내", "수영구", "https://www.suyeong.go.kr/index.suyeong?menuCd=DOM_000000103001011000", extractBusanGuCmsCandidates],
+  ["부산광역시 사상구청", "사상구청 공지사항", "사상구", "https://www.sasang.go.kr/index.sasang?menuCd=DOM_000000104008001000", extractBusanGuCmsCandidates],
+  ["부산광역시 사상구청", "사상구청 공연/전시/행사", "사상구", "https://www.sasang.go.kr/tour/board/list.sasang?boardId=BBS_0000006&menuCd=DOM_000000603004000000&contentsSid=746&cpath=%2Ftour", extractBusanGuCmsCandidates],
+  ["부산관광공사", "부산관광공사 공고·행사", "부산", "https://bto.or.kr/kor/CMS/Board/Board.do?mCode=MN090", extractBtoCandidates],
+  ["부산관광공사", "부산관광공사 공지사항", "부산", "https://bto.or.kr/kor/CMS/Board/Board.do?mCode=MN045", extractBtoCandidates],
+].map(([org, sourceOrg, city, url, extractor]) => ({
+  org,
+  // 울산 게시판 이름(예: "북구청 고시공고")과 겹치지 않게 "부산 "을 붙인다.
+  sourceOrg: sourceOrg.startsWith("부산") ? sourceOrg : `부산 ${sourceOrg}`,
+  url,
+  region: "부산",
+  city,
+  extractor,
+}));
 
 // ---- 2026-10-19 전국 확대 4단계: 기관 1개뿐이던 지역(강원·충북·전남)에 기초단체를
 // 하나씩 더 추가 — 실제 fetch + 정규식 매치로 직접 검증(각 8~15건) 후 등록.
@@ -4728,6 +4867,10 @@ const BUKGU_ONLY = process.env.COLLECT_SCOPE === "bukgu";
 // 2026-11-03 신설(요청사항): COLLECT_SCOPE=ulsan — 울산 게시판(region "울산")만 수집.
 // 매일 자동 실행(cron)의 기본 범위. 다른 지역의 기존 데이터·기관 상태는 그대로 보존.
 const ULSAN_ONLY = process.env.COLLECT_SCOPE === "ulsan";
+// 2026-12-01 신설(요청사항 — 부산 수집 추가): COLLECT_SCOPE=ulsan-busan — 울산 + 부산 게시판. 매일 자동
+// 실행(cron)의 새 기본 범위. COLLECT_SCOPE=busan은 부산 게시판만(수동 실행·시험용).
+const ULSAN_BUSAN = process.env.COLLECT_SCOPE === "ulsan-busan";
+const BUSAN_ONLY = process.env.COLLECT_SCOPE === "busan";
 // 2026-11-12 신설(요청사항 — 울산 실패 3곳 복구): 아래 기관들은 해외 IP(GitHub Actions)를
 // 호스팅사 방화벽에서 막아 등록 후 한 번도 Actions 수집에 성공한 적이 없음(로컬 한국 IP에서는
 // 200 정상 — 2026-11-12 실측). 그래서 사용자 PC에서 COLLECT_SCOPE=kr-local로 이 기관들만
@@ -4741,6 +4884,8 @@ function inScope(board) {
   if (ON_GITHUB_ACTIONS && KR_IP_ONLY_ORGS.has(board.org)) return false;
   if (BUKGU_ONLY) return isBukguRelatedBoard(board);
   if (ULSAN_ONLY) return (board.region || "울산") === "울산";
+  if (ULSAN_BUSAN) return ["울산", "부산"].includes(board.region || "울산");
+  if (BUSAN_ONLY) return board.region === "부산";
   return true;
 }
 function isBukguRelatedBoard(board) {
@@ -4753,6 +4898,12 @@ async function main() {
   }
   if (ULSAN_ONLY) {
     console.log("=== COLLECT_SCOPE=ulsan — 울산 게시판만 수집합니다 ===\n");
+  }
+  if (ULSAN_BUSAN) {
+    console.log("=== COLLECT_SCOPE=ulsan-busan — 울산·부산 게시판을 수집합니다 ===\n");
+  }
+  if (BUSAN_ONLY) {
+    console.log("=== COLLECT_SCOPE=busan — 부산 게시판만 수집합니다 ===\n");
   }
   if (KR_LOCAL_ONLY) {
     console.log(`=== COLLECT_SCOPE=kr-local — 해외 IP 차단 기관(${[...KR_IP_ONLY_ORGS].join(", ")})만 수집합니다 ===\n`);
@@ -4979,6 +5130,7 @@ async function main() {
     ...NATIONWIDE_PHASE1_BOARDS,
     ...NATIONWIDE_PHASE2_BOARDS,
     ...NATIONWIDE_PHASE3_BOARDS,
+    ...BUSAN_BOARDS,
     ...NATIONWIDE_PHASE4_BOARDS,
     ...NATIONWIDE_PHASE5_BOARDS,
     ...NATIONWIDE_PHASE6_BOARDS,
@@ -5079,9 +5231,9 @@ async function main() {
           schoolExcludedTotal++;
           continue; // 요청사항 — 학교 주관/대상 모집공고는 수집 대상에서 제외
         }
-        if (isOutsideUlsanTitle(c.title)) {
+        if (board.region === "울산" && isOutsideUlsanTitle(c.title)) {
           outsideExcludedTotal++;
-          continue; // 요청사항 — 울산 외 지역 행사 안내 제외
+          continue; // 요청사항 — 울산 외 지역 행사 안내 제외(울산 게시판만 — 2026-12-01 부산 eminwon 추가)
         }
         const detailUrl = buildEminwonDetailUrl(board.host, c.id);
         if (seen[detailUrl]) {
@@ -5479,7 +5631,7 @@ async function main() {
     // 2026-11-03 수정(요청사항 — 기존 데이터 삭제 금지): 부분 범위(ulsan/bukgu) 실행에서는
     // 45일 정리를 하지 않고, 전체 실행에서도 사람이 승인한(approved) 항목은 지우지 않는다.
     [...existingCollected, ...newItems].filter(
-      (i) => ULSAN_ONLY || BUKGU_ONLY || KR_LOCAL_ONLY || i.status === "approved" || new Date(i.collectedAt).getTime() >= cutoff
+      (i) => ULSAN_ONLY || ULSAN_BUSAN || BUSAN_ONLY || BUKGU_ONLY || KR_LOCAL_ONLY || i.status === "approved" || new Date(i.collectedAt).getTime() >= cutoff
     ).map((i) => refineNoticeByTitle(i))
   );
 
@@ -5659,6 +5811,7 @@ const ALL_BOARDS = [
   ...NATIONWIDE_PHASE1_BOARDS,
   ...NATIONWIDE_PHASE2_BOARDS,
   ...NATIONWIDE_PHASE3_BOARDS,
+  ...BUSAN_BOARDS,
   ...NATIONWIDE_PHASE4_BOARDS,
   ...NATIONWIDE_PHASE5_BOARDS,
   ...NATIONWIDE_PHASE6_BOARDS,

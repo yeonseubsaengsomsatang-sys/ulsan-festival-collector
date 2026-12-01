@@ -2700,8 +2700,16 @@ const APPLY_PERIOD_ANNOUNCE_RE =
 // 대안이 못 잡았음.
 // 2026-12-01 추가(다섯째 대안, 요청사항 — 부산 연제구 먹거리장터 공고 실측): "부산광역시 소재 업체"처럼
 // "~시/군/구 소재 업체·사업자"로 참가자격을 한정하는 표현. 둘째 대안("~시 거주자")과 같은 성격.
+// 2026-12-01 확대(요청사항 — 內·내·관내·소재 업체·소재 사업자·사업장 소재지 표현): 실측 "※울산광역시 內 사업자
+// 소재하고 있는 업체, 단체만"(고래밥상 모집 공고)을 못 읽었음.
+//   - 둘째·다섯째 대안: 지역명 뒤 "관내"뿐 아니라 "內"·"내"도 허용, "소재한/소재하는/소재하고 있는 업체·사업자·
+//     사업장·기업·단체"까지.
+//   - 여섯째 대안: "~시 內(내·관내) 사업자(사업장·업체·단체) 소재하고 있는/등록된/둔".
+//   - 일곱째 대안: "사업장 소재지(주소지)가 ~시인/~시 관내인". 지역명 뒤에 "인·이며·관내·내"가 붙어야 해서
+//     신청서 서식의 "사업장 소재지: 울산광역시 남구 …" 같은 주소 칸은 걸리지 않는다.
+// 앞뒤의 우선·우대·가점 문구는 findLocalBizEligibility가 걸러낸다(불분명하면 판단하지 않음).
 const ELIGIBILITY_LOCAL_BIZ_RE =
-  /([가-힣]{2,6}(?:시|군|구))에\s*사업(?:장|자)[을를]\s*(?:둔|두고|두거나)|([가-힣]{2,6}(?:특별시|광역시|시|군|구))\s*(?:관내\s*)?거주(?:자|하는)?\s*(?:및\s*사업자)?|([가-힣]{2,6})\s*지역\s*거주(?:자|하는)?|([가-힣]{2,6}(?:특별시|광역시|시|군|구))에\s*[^.\n]{0,20}?사업자\s*등록이?\s*된|([가-힣]{2,6}(?:특별시|광역시|시|군|구))\s*(?:관내\s*)?소재(?:한)?\s*(?:업체|사업자|기업)/;
+  /([가-힣]{2,6}(?:시|군|구))에\s*사업(?:장|자)[을를]\s*(?:둔|두고|두거나)|([가-힣]{2,6}(?:특별시|광역시|시|군|구))\s*(?:(?:관내|內|내)\s*)?거주(?:자|하는)?\s*(?:및\s*사업자)?|([가-힣]{2,6})\s*지역\s*거주(?:자|하는)?|([가-힣]{2,6}(?:특별시|광역시|시|군|구))에\s*[^.\n]{0,20}?사업자\s*등록이?\s*된|([가-힣]{2,6}(?:특별시|광역시|시|군|구))\s*(?:(?:관내|內|내)\s*)?소재(?:한|하는|하고\s*있는)?\s*(?:업체|사업자|사업장|기업|단체)|([가-힣]{2,6}(?:특별시|광역시|시|군|구))\s*(?:관내|內|내)\s*(?:에\s*)?(?:사업자|사업장|업체|단체)[을를가이]?\s*(?:소재|등록|두고|둔|있는)|사업장\s*(?:소재지|주소지?)\s*(?:가|이|[:：])?\s*([가-힣]{2,6}(?:특별시|광역시|시|군|구))\s*(?:인|이며|관내|內|내)/;
 // 2026-12-01 신설(요청사항 — 참가자격 오판정): "연제구 거주 영업자를 우선 선정"처럼 우대 조건에 나오는
 // 지역 문구를 참가자격 한정으로 오인했다(실제 자격은 앞 문단의 "부산광역시 소재 업체"). 문구 바로 앞뒤에
 // 우선·우대·가점·가산점이 있으면 건너뛰고 다음 후보를 본다.
@@ -3108,6 +3116,65 @@ function refreshFleamoaItem(existing, fresh) {
   }
   return changes;
 }
+// 2026-12-01 신설(요청사항 — 민간 모집 경로 자동 승인): 플리모아 등 모음 사이트 공고는 "주최 측 모집 원문"에서
+// 모집기간과 신청방법이 확인될 때만 자동 승인하고, 확인할 수 없으면 기존처럼 검토 대기로 둔다(새로 수집하는 공고만 —
+// 이미 수집된 공고에는 소급하지 않음). 블로그·카페·SNS·모음 사이트 글은 주최 측이 쓴 원문인지 자동으로 확인할 수
+// 없어 열지 않는다(실측: 플리모아의 "원문" 네이버 블로그 4건은 제3자가 인스타그램 공지를 소개한 글이었음).
+const UNVERIFIABLE_ORIGINAL_HOST_RE =
+  /(^|\.)(blog\.naver\.com|cafe\.naver\.com|naver\.me|instagram\.com|facebook\.com|band\.us|tistory\.com|kakao\.com|youtube\.com|twitter\.com|x\.com|fleamoa\.com|truckgonggo\.com)$/i;
+async function verifyPrivateOriginal(item) {
+  let host = null;
+  try {
+    host = item.originalUrl ? new URL(item.originalUrl).host : null;
+  } catch {
+    host = null;
+  }
+  if (!host) {
+    item.memo = `${item.memo} [자동 승인 안 함: 주최 측 원문 링크 없음]`;
+    return item;
+  }
+  if (UNVERIFIABLE_ORIGINAL_HOST_RE.test(host)) {
+    item.memo = `${item.memo} [자동 승인 안 함: 원문이 블로그·카페·SNS(${host})라 주최 측 원문인지 확인 불가]`;
+    return item;
+  }
+  let c;
+  try {
+    c = await fetchAndClassifyDetail(item.originalUrl, item.name, item.region, null, null, { attachmentReview: true });
+  } catch (err) {
+    item.memo = `${item.memo} [자동 승인 안 함: 원문 확인 실패 — ${describeFetchError(err)}]`;
+    return item;
+  }
+  const ok = c.linkStatus === "ok" && c.noticeType === "recruit" && c.boothType && c.applyEnd && c.applyMethod;
+  if (!ok) {
+    const missing = [
+      c.linkStatus !== "ok" && "원문 접속",
+      !(c.noticeType === "recruit" && c.boothType) && "판매·체험부스 모집 근거",
+      !c.applyEnd && "모집기간",
+      !c.applyMethod && "신청방법",
+    ].filter(Boolean);
+    item.memo = `${item.memo} [자동 승인 안 함: 주최 측 원문(${host})에서 ${missing.join("·")} 확인 안 됨]`;
+    return item;
+  }
+  Object.assign(item, {
+    status: "approved",
+    noticeType: "recruit",
+    boothType: item.boothType || c.boothType,
+    applyStart: c.applyStart,
+    applyEnd: c.applyEnd,
+    recruitStatus: c.recruitStatus,
+    applyMethod: c.applyMethod,
+    applyLink: c.applyLink || item.applyLink,
+    venue: item.venue || c.venue,
+    eligibility: c.eligibility,
+    ulsanEligible: c.ulsanEligible,
+    eligibilityCategory: c.eligibilityCategory,
+    restrictedRegion: c.restrictedRegion,
+    attachmentParsed: c.attachmentParsed,
+  });
+  item.memo = `${item.memo} [주최 측 원문(${host})에서 모집기간(${c.applyStart || "?"}~${c.applyEnd})·신청방법 확인 → 자동 승인]`;
+  return item;
+}
+
 function buildFleamoaItem(m, nowIso = new Date().toISOString()) {
   const title = cleanTitle((m.title || m.listText || "").replace(/\s+/g, " ").trim());
   const f = m.fields || {};
@@ -3857,7 +3924,7 @@ function detectEligibility(bodyText, boardRegion) {
       eligibility: localBiz[0].replace(/\s+/g, " ").trim(),
       ulsanEligible: boardRegion === "울산" ? "yes" : "no",
       eligibilityCategory: "local_only",
-      restrictedRegion: localBiz[1] || localBiz[2] || localBiz[3] || localBiz[4] || localBiz[5],
+      restrictedRegion: localBiz.slice(1).find(Boolean),
     };
   }
   // 근거 문구가 없거나 모순되게 여러 패턴이 동시에 매치되면 — 추측하지 않고 unknown 유지
@@ -5518,6 +5585,7 @@ async function main() {
           console.log(`  [중복 건너뜀] 플리모아 "${item.name}" = 기존 "${d.name}" (${d.sourceOrg})`);
           continue;
         }
+        await verifyPrivateOriginal(item); // 2026-12-01: 주최 측 원문으로 기간·신청방법 확인되면 자동 승인(새 공고만)
         newItems.push(item);
         added++;
       }
@@ -6005,6 +6073,7 @@ const ALL_BOARDS = [
 ];
 
 module.exports = {
+  verifyPrivateOriginal,
   TRACK_TARGETS,
   matchesTrackTarget,
   extractUicCandidates,

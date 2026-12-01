@@ -3845,6 +3845,16 @@ function stripHtml(html) {
     .trim();
 }
 
+// 2026-12-01 신설: 사이트 공통 메뉴 링크(<a>…</a>) 제거 — 부스 키워드 판정용. 메뉴 항목은 게시판 목록·
+// 콘텐츠 페이지(list.do / contents.do / index.xxx?menuCd= / sublink.do / 영도 .web 메뉴)로 가고, 게시글 본문
+// 속 링크(첨부파일 다운로드·신청 페이지 등)는 이런 주소가 아니다(사하·연제 실측).
+const NAV_LINK_HREF_RE = /\/(?:list|contents)\.do(?:[?#]|$)|\/sublink\.do(?:[?#]|$)|\/index\.[a-z]+\?(?:[^"]*&)?menuCd=|^\/[\d/]+\.web$/i;
+function removeNavLinks(html) {
+  return html.replace(/<a\s[^>]*href="([^"]*)"[^>]*>[\s\S]*?<\/a>/gi, (whole, href) =>
+    NAV_LINK_HREF_RE.test(href.replace(/&amp;/g, "&")) ? " " : whole
+  );
+}
+
 // 2026-10-21 신설: 위 stripHtml()은 날짜/자격 판정용으로 전부 공백 한 줄로 뭉개는데,
 // "행사명 : ... / 행사장소 : ... / 모집규모 : ..." 처럼 한 줄에 한 항목인 공고는 줄바꿈이
 // 없어지면 값이 다음 항목까지 전부 삼켜버리는 문제가 실측으로 확인됨(경주 사례). 신규
@@ -4531,7 +4541,11 @@ async function fetchAndClassifyDetail(detailUrl, title, region, postedDate, prel
     result.linkCheckDetail = linkErr.detail;
   }
 
-  let cls = classifyNotice(title, bodyText);
+  // 2026-12-01 수정(점검에서 발견 — 부산 사하·연제 글 9건이 '나눔장터'로 오분류): 상세페이지 HTML에는
+  // 사이트 공통 메뉴("재활용품 나눔장터" 등)가 통째로 들어 있어, 부스 키워드 판정이 메뉴 글자에 걸렸다.
+  // 부스 판정에만 메뉴·목록 페이지로 가는 링크 글자를 뺀 본문을 쓴다(날짜·자격 등 다른 추출은 그대로).
+  const boothText = rawHtml ? stripHtml(removeNavLinks(rawHtml)) : bodyText;
+  let cls = classifyNotice(title, boothText);
   // 2026-11-08 신설: 행사 주최기관 게시판(opts.attachmentReview)에서만 — 제목이 "고래밥상 참여단체
   // 모집"처럼 부스 단어 없이 일반 모집으로 보이고 본문은 첨부 공고문뿐인 경우, 첨부에 부스 관련
   // 표현이 있으면 "review"(관리자 검토 대기)로 올린다. 자동 승인 대상(recruit)으로는 절대 바꾸지 않음.
@@ -4547,7 +4561,7 @@ async function fetchAndClassifyDetail(detailUrl, title, region, postedDate, prel
     !GENERAL_PARTICIPANT_TITLE_RE.test(title)
   ) {
     const attText = await fetchAttachmentPdfText(rawHtml, detailUrl);
-    const evidence = [bodyText, attText].find((t) => t && ATTACHMENT_BOOTH_RECRUIT_RE.test(t));
+    const evidence = [boothText, attText].find((t) => t && ATTACHMENT_BOOTH_RECRUIT_RE.test(t));
     if (evidence) {
       cls = {
         noticeType: "review",

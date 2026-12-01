@@ -10076,7 +10076,7 @@
     "fee": null,
     "facilities": null,
     "applyMethod": null,
-    "boothType": "나눔장터",
+    "boothType": null,
     "eligibility": null,
     "ulsanEligible": "unknown",
     "eligibilityCategory": "unknown",
@@ -10088,9 +10088,9 @@
     "collectedAt": "2026-12-01T06:54:09.312Z",
     "status": "pending",
     "organizerType": "official",
-    "noticeType": "review",
+    "noticeType": "general",
     "recruitStatus": "unknown",
-    "memo": "자동수집(GitHub Actions, 부산광역시 사하구청 — 검증된 공식 URL). 제목은 일반 참가자·프로그램 모집으로 보이지만 본문에 부스 관련 표현이 있어 사람 확인 필요."
+    "memo": "자동수집(GitHub Actions, 부산광역시 사하구청 — 검증된 공식 URL). 제목상 부스/셀러 모집이 아니라 일반 참가자·교육프로그램·자원봉사 등 모집으로 분류됨. (2026-12-01 재분류: 사이트 메뉴의 \"나눔장터\" 글자를 본문으로 오인했던 것을 바로잡음)"
   },
   {
     "id": "gh-IN1WeS7_B9ujsOCL",
@@ -10110,7 +10110,7 @@
     "fee": null,
     "facilities": null,
     "applyMethod": null,
-    "boothType": "나눔장터",
+    "boothType": null,
     "eligibility": null,
     "ulsanEligible": "unknown",
     "eligibilityCategory": "unknown",
@@ -10122,9 +10122,9 @@
     "collectedAt": "2026-12-01T06:54:11.118Z",
     "status": "pending",
     "organizerType": "official",
-    "noticeType": "review",
+    "noticeType": "general",
     "recruitStatus": "unknown",
-    "memo": "자동수집(GitHub Actions, 부산광역시 사하구청 — 검증된 공식 URL). 제목은 일반 참가자·프로그램 모집으로 보이지만 본문에 부스 관련 표현이 있어 사람 확인 필요."
+    "memo": "자동수집(GitHub Actions, 부산광역시 사하구청 — 검증된 공식 URL). 제목상 부스/셀러 모집이 아니라 일반 참가자·교육프로그램·자원봉사 등 모집으로 분류됨. (2026-12-01 재분류: 사이트 메뉴의 \"나눔장터\" 글자를 본문으로 오인했던 것을 바로잡음)"
   },
   {
     "id": "gh-Ml5owLg-Sm_pmQBT",
@@ -10178,7 +10178,7 @@
     "fee": null,
     "facilities": null,
     "applyMethod": null,
-    "boothType": "나눔장터",
+    "boothType": null,
     "eligibility": null,
     "ulsanEligible": "unknown",
     "eligibilityCategory": "unknown",
@@ -10190,9 +10190,9 @@
     "collectedAt": "2026-12-01T06:54:15.538Z",
     "status": "pending",
     "organizerType": "official",
-    "noticeType": "review",
+    "noticeType": "general",
     "recruitStatus": "unknown",
-    "memo": "자동수집(GitHub Actions, 부산광역시 연제구청 — 검증된 공식 URL). 제목은 일반 참가자·프로그램 모집으로 보이지만 본문에 부스 관련 표현이 있어 사람 확인 필요."
+    "memo": "자동수집(GitHub Actions, 부산광역시 연제구청 — 검증된 공식 URL). 제목상 부스/셀러 모집이 아니라 일반 참가자·교육프로그램·자원봉사 등 모집으로 분류됨. (2026-12-01 재분류: 사이트 메뉴의 \"나눔장터\" 글자를 본문으로 오인했던 것을 바로잡음)"
   },
   {
     "id": "gh-08n5EQrKjd5eKH5j",
@@ -10246,7 +10246,7 @@
     "fee": null,
     "facilities": null,
     "applyMethod": null,
-    "boothType": "나눔장터",
+    "boothType": null,
     "eligibility": null,
     "ulsanEligible": "unknown",
     "eligibilityCategory": "unknown",
@@ -10258,9 +10258,9 @@
     "collectedAt": "2026-12-01T06:54:19.073Z",
     "status": "pending",
     "organizerType": "official",
-    "noticeType": "review",
+    "noticeType": "general",
     "recruitStatus": "unknown",
-    "memo": "자동수집(GitHub Actions, 부산광역시 연제구청 — 검증된 공식 URL). 제목만으로는 모집공고 여부가 불분명하지만 본문에 부스 관련 표현이 있어 사람 확인 필요."
+    "memo": "자동수집(GitHub Actions, 부산광역시 연제구청 — 검증된 공식 URL). 제목상 모집공고가 아니라 일반 축제 개최/소식으로 분류됨. (2026-12-01 재분류: 사이트 메뉴의 \"나눔장터\" 글자를 본문으로 오인했던 것을 바로잡음)"
   },
   {
     "id": "gh--VaHZoxmRve4_vpd",
@@ -10280,7 +10280,7 @@
     "fee": null,
     "facilities": null,
     "applyMethod": null,
-    "boothType": "나눔장터",
+    "boothType": null,
     "eligibility": null,
     "ulsanEligible": "unknown",
     "eligibilityCategory": "unknown",
@@ -10292,9 +10292,9 @@
     "collectedAt": "2026-12-01T06:54:21.670Z",
     "status": "pending",
     "organizerType": "official",
-    "noticeType": "review",
+    "noticeType": "general",
     "recruitStatus": "unknown",
-    "memo": "자동수집(GitHub Actions, 부산광역시 연제구청 — 검증된 공식 URL). 제목은 일반 참가자·프로그램 모집으로 보이지만 본문에 부스 관련 표현이 있어 사람 확인 필요."
+    "memo": "자동수집(GitHub Actions, 부산광역시 연제구청 — 검증된 공식 URL). 제목상 부스/셀러 모집이 아니라 일반 참가자·교육프로그램·자원봉사 등 모집으로 분류됨. (2026-12-01 재분류: 사이트 메뉴의 \"나눔장터\" 글자를 본문으로 오인했던 것을 바로잡음)"
   },
   {
     "id": "gh-I9Ogz3ZCPO-b31eo",
@@ -10314,7 +10314,7 @@
     "fee": null,
     "facilities": null,
     "applyMethod": null,
-    "boothType": "나눔장터",
+    "boothType": null,
     "eligibility": null,
     "ulsanEligible": "unknown",
     "eligibilityCategory": "unknown",
@@ -10326,9 +10326,9 @@
     "collectedAt": "2026-12-01T06:54:23.427Z",
     "status": "pending",
     "organizerType": "official",
-    "noticeType": "review",
+    "noticeType": "general",
     "recruitStatus": "unknown",
-    "memo": "자동수집(GitHub Actions, 부산광역시 연제구청 — 검증된 공식 URL). 제목은 일반 참가자·프로그램 모집으로 보이지만 본문에 부스 관련 표현이 있어 사람 확인 필요."
+    "memo": "자동수집(GitHub Actions, 부산광역시 연제구청 — 검증된 공식 URL). 제목상 부스/셀러 모집이 아니라 일반 참가자·교육프로그램·자원봉사 등 모집으로 분류됨. (2026-12-01 재분류: 사이트 메뉴의 \"나눔장터\" 글자를 본문으로 오인했던 것을 바로잡음)"
   },
   {
     "id": "gh-fq2NaoNxzWP_fs2h",
@@ -10348,7 +10348,7 @@
     "fee": null,
     "facilities": null,
     "applyMethod": null,
-    "boothType": "나눔장터",
+    "boothType": null,
     "eligibility": null,
     "ulsanEligible": "unknown",
     "eligibilityCategory": "unknown",
@@ -10360,9 +10360,9 @@
     "collectedAt": "2026-12-01T06:54:25.178Z",
     "status": "pending",
     "organizerType": "official",
-    "noticeType": "review",
+    "noticeType": "general",
     "recruitStatus": "unknown",
-    "memo": "자동수집(GitHub Actions, 부산광역시 연제구청 — 검증된 공식 URL). 제목은 일반 참가자·프로그램 모집으로 보이지만 본문에 부스 관련 표현이 있어 사람 확인 필요."
+    "memo": "자동수집(GitHub Actions, 부산광역시 연제구청 — 검증된 공식 URL). 제목상 부스/셀러 모집이 아니라 일반 참가자·교육프로그램·자원봉사 등 모집으로 분류됨. (2026-12-01 재분류: 사이트 메뉴의 \"나눔장터\" 글자를 본문으로 오인했던 것을 바로잡음)"
   },
   {
     "id": "gh-el3pyC1tklUzX8kt",
@@ -10382,7 +10382,7 @@
     "fee": null,
     "facilities": null,
     "applyMethod": null,
-    "boothType": "나눔장터",
+    "boothType": null,
     "eligibility": null,
     "ulsanEligible": "unknown",
     "eligibilityCategory": "unknown",
@@ -10394,9 +10394,9 @@
     "collectedAt": "2026-12-01T06:54:26.905Z",
     "status": "pending",
     "organizerType": "official",
-    "noticeType": "review",
+    "noticeType": "general",
     "recruitStatus": "unknown",
-    "memo": "자동수집(GitHub Actions, 부산광역시 연제구청 — 검증된 공식 URL). 제목은 일반 참가자·프로그램 모집으로 보이지만 본문에 부스 관련 표현이 있어 사람 확인 필요."
+    "memo": "자동수집(GitHub Actions, 부산광역시 연제구청 — 검증된 공식 URL). 제목상 부스/셀러 모집이 아니라 일반 참가자·교육프로그램·자원봉사 등 모집으로 분류됨. (2026-12-01 재분류: 사이트 메뉴의 \"나눔장터\" 글자를 본문으로 오인했던 것을 바로잡음)"
   },
   {
     "id": "gh-T5jDbyzsJpSXZeKR",

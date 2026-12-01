@@ -2687,8 +2687,23 @@ const APPLY_PERIOD_ANNOUNCE_RE =
 // "~시/군/구에 ...사업자등록이 된"으로 표현하는 경우(2026 울산옹기축제 플리마켓 모집
 // 공고 .hwp 첨부파일 실측 확인) — "사업장을 둔"과는 다른 phrasing이라 기존 첫째
 // 대안이 못 잡았음.
+// 2026-12-01 추가(다섯째 대안, 요청사항 — 부산 연제구 먹거리장터 공고 실측): "부산광역시 소재 업체"처럼
+// "~시/군/구 소재 업체·사업자"로 참가자격을 한정하는 표현. 둘째 대안("~시 거주자")과 같은 성격.
 const ELIGIBILITY_LOCAL_BIZ_RE =
-  /([가-힣]{2,6}(?:시|군|구))에\s*사업(?:장|자)[을를]\s*(?:둔|두고|두거나)|([가-힣]{2,6}(?:특별시|광역시|시|군|구))\s*(?:관내\s*)?거주(?:자|하는)?\s*(?:및\s*사업자)?|([가-힣]{2,6})\s*지역\s*거주(?:자|하는)?|([가-힣]{2,6}(?:특별시|광역시|시|군|구))에\s*[^.\n]{0,20}?사업자\s*등록이?\s*된/;
+  /([가-힣]{2,6}(?:시|군|구))에\s*사업(?:장|자)[을를]\s*(?:둔|두고|두거나)|([가-힣]{2,6}(?:특별시|광역시|시|군|구))\s*(?:관내\s*)?거주(?:자|하는)?\s*(?:및\s*사업자)?|([가-힣]{2,6})\s*지역\s*거주(?:자|하는)?|([가-힣]{2,6}(?:특별시|광역시|시|군|구))에\s*[^.\n]{0,20}?사업자\s*등록이?\s*된|([가-힣]{2,6}(?:특별시|광역시|시|군|구))\s*(?:관내\s*)?소재(?:한)?\s*(?:업체|사업자|기업)/;
+// 2026-12-01 신설(요청사항 — 참가자격 오판정): "연제구 거주 영업자를 우선 선정"처럼 우대 조건에 나오는
+// 지역 문구를 참가자격 한정으로 오인했다(실제 자격은 앞 문단의 "부산광역시 소재 업체"). 문구 바로 앞뒤에
+// 우선·우대·가점·가산점이 있으면 건너뛰고 다음 후보를 본다.
+const ELIGIBILITY_PREFERENCE_RE = /우선|우대|가점|가산점/;
+function findLocalBizEligibility(text) {
+  const re = new RegExp(ELIGIBILITY_LOCAL_BIZ_RE.source, "g");
+  let m;
+  while ((m = re.exec(text))) {
+    const around = text.slice(Math.max(0, m.index - 15), m.index + m[0].length + 30);
+    if (!ELIGIBILITY_PREFERENCE_RE.test(around)) return m;
+  }
+  return null;
+}
 
 function cleanValue(s) {
   return s ? s.replace(/\s+/g, " ").trim() : null;
@@ -3802,7 +3817,7 @@ function detectEligibility(bodyText, boardRegion) {
   }
   const outsideOk = ELIGIBILITY_OUTSIDE_OK_RE.exec(bodyText);
   const outsideNo = ELIGIBILITY_OUTSIDE_NO_RE.exec(bodyText);
-  const localBiz = ELIGIBILITY_LOCAL_BIZ_RE.exec(bodyText);
+  const localBiz = findLocalBizEligibility(bodyText);
 
   if (outsideOk && !outsideNo) {
     return {
@@ -3830,7 +3845,7 @@ function detectEligibility(bodyText, boardRegion) {
       eligibility: localBiz[0].replace(/\s+/g, " ").trim(),
       ulsanEligible: boardRegion === "울산" ? "yes" : "no",
       eligibilityCategory: "local_only",
-      restrictedRegion: localBiz[1] || localBiz[2] || localBiz[3] || localBiz[4],
+      restrictedRegion: localBiz[1] || localBiz[2] || localBiz[3] || localBiz[4] || localBiz[5],
     };
   }
   // 근거 문구가 없거나 모순되게 여러 패턴이 동시에 매치되면 — 추측하지 않고 unknown 유지

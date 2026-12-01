@@ -2657,8 +2657,11 @@ const APPLY_LINK_RE =
 // 2026-10-22 수정: "○ (일시) 2026. 10. 31.(토) 16:00~20:00"처럼 라벨을 괄호로 감싸고
 // 콜론 없이 바로 날짜가 오는 양식(세종시 반곡동 플리마켓 모집 실측 사례)도 잡도록,
 // 구분자로 콜론 또는 라벨 뒤 ")" 중 하나를 허용한다.
+// 2026-12-01 수정(요청사항 — 부산 연제구 "접수기간: 2026. 12. 1.(화) 09:00~12. 14.(월) 18:00" 미추출): 시작일
+// 뒤의 시각(09:00)을 허용한다. 대신 "(토) 16:00~20:00" 같은 같은 날 시간 범위를 날짜 범위로 읽지 않도록,
+// 끝 날짜 숫자 바로 뒤에 숫자나 ":"(시각)가 오면 날짜로 인정하지 않는다.
 const LABELED_DATE_RANGE_RE =
-  /([가-힣](?:\s*[가-힣]){0,3})\s*(?:[:：]|\))\s*(\d{4})[.\-/]\s*(\d{1,2})[.\-/]\s*(\d{1,2})\.?\s*(?:\([^)]{0,4}\))?\s*(?:~|-|부터)\s*(?:(\d{4})[.\-/]\s*)?(?:(\d{1,2})[.\-/]\s*)?(\d{1,2})\.?\s*(?:\([^)]{0,4}\))?/g;
+  /([가-힣](?:\s*[가-힣]){0,3})\s*(?:[:：]|\))\s*(\d{4})[.\-/]\s*(\d{1,2})[.\-/]\s*(\d{1,2})\.?\s*(?:\([^)]{0,4}\))?\s*(?:\d{1,2}:\d{2}\s*)?(?:~|-|부터)\s*(?:(\d{4})[.\-/]\s*)?(?:(\d{1,2})[.\-/]\s*)?(\d{1,2})(?!\d)\.?\s*(?:\([^)]{0,4}\))?(?!\s*:)/g;
 // 마감일을 "공고일 ~ M.D" 형태(연도 없이, 시작일은 "공고일"이라는 말로만 표현)로 쓰는
 // 경우가 실제로 많음(경주 사례로 확인) — 이 경우 공고가 이미 게시됐다는 사실 자체가
 // "시작됨"의 증거이므로, 기존 "마감일만 있는 경우"(unknown 유지)보다 한 단계 더 확실하게
@@ -4576,7 +4579,10 @@ async function fetchAndClassifyDetail(detailUrl, title, region, postedDate, prel
   // 2026-11-08: 울산 게시판(opts.attachmentReview)의 "review"(검토 대기) 공고도 아래에서 모집기간·장소 등을
   // 같은 방식으로 뽑아 관리자가 검토할 때 볼 수 있게 한다. 승인 판정은 decideAutoPublishStatus가 recruit만
   // 승인하므로 review는 그대로 검토 대기(pending)로 남는다.
-  if (result.noticeType !== "recruit" && !(opts.attachmentReview && result.noticeType === "review")) {
+  // 2026-12-01 확대(요청사항 — 부산 공고 마감일·신청방법 미추출): 부산 게시판의 "review"도 같은 방식으로
+  // 추출한다(울산 전용인 첨부 기반 review 승격 — opts.attachmentReview — 은 그대로 울산만).
+  const extractReviewFields = opts.attachmentReview || region === "부산";
+  if (result.noticeType !== "recruit" && !(extractReviewFields && result.noticeType === "review")) {
     result.recruitStatus = "unknown";
     result.memo = `${fetchFailNote}${cls.reason}`;
     return result;

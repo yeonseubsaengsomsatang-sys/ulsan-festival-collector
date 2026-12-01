@@ -30,12 +30,39 @@ function isRealTitle(text) {
 // 헤드리스 브라우저로 목록 페이지를 렌더링해 "키워드와 맞는 글의 제목 + 상세조회 ID"만
 // 뽑아낸다. not_ancmt_se_code 파라미터를 생략하면 고시·공고 전체 카테고리가 한 번에
 // 나옴(실측 확인) — 카테고리 코드를 추측할 필요가 없어, 분류는 전부 keywordRe에 맡긴다.
+// 2026-12-01 신설(요청사항 — 부산 기장군 고시공고 실패): eminwon 서버가 간헐적으로 "400 Bad Request
+// (Request header field is missing ':' separator)" 화면을 돌려줌(실측: 기장 같은 주소 3번 중 1번). 예전엔
+// 한 번 실패하면 바로 기관 실패였다 — 일반 게시판 fetchText와 같이 최초 1회 + 재시도 2회(3초 간격)로 읽는다.
+// 오류 화면(HTTP 400 이상)은 글 링크를 15초 기다리지 않고 바로 재시도한다. 성공하면 동작은 이전과 같다.
+const EMINWON_MAX_RETRIES = 2;
+const EMINWON_RETRY_DELAY_MS = 3000;
 async function fetchEminwonCandidates(listUrl, keywordRe, noiseRe) {
+  let lastErr;
+  for (let attempt = 1; attempt <= EMINWON_MAX_RETRIES + 1; attempt++) {
+    try {
+      return await fetchEminwonCandidatesOnce(listUrl, keywordRe, noiseRe);
+    } catch (err) {
+      lastErr = err;
+      if (attempt <= EMINWON_MAX_RETRIES) {
+        console.log(`  [eminwon 목록 실패 ${attempt}/${EMINWON_MAX_RETRIES + 1}] ${listUrl} — ${err.message.split("\n")[0]} — ${EMINWON_RETRY_DELAY_MS / 1000}초 후 재시도`);
+        await new Promise((r) => setTimeout(r, EMINWON_RETRY_DELAY_MS));
+      }
+    }
+  }
+  throw lastErr;
+}
+
+async function fetchEminwonCandidatesOnce(listUrl, keywordRe, noiseRe) {
   const chromium = loadChromium();
   const browser = await chromium.launch();
   try {
     const page = await browser.newPage();
-    await page.goto(listUrl, { waitUntil: "networkidle", timeout: LIST_WAIT_TIMEOUT_MS });
+    const res = await page.goto(listUrl, { waitUntil: "networkidle", timeout: LIST_WAIT_TIMEOUT_MS });
+    if (res && res.status() >= 400) throw new Error(`eminwon 목록 HTTP ${res.status()} 오류 화면`);
+    // 400 화면은 첫 응답(200)이 아니라 페이지가 목록을 채우려고 보내는 자동 요청에서 나온다(실측: 기장·영도) —
+    // 화면 글자로 확인한다.
+    const head = await page.evaluate(() => (document.body ? document.body.innerText.slice(0, 200) : ""));
+    if (/Bad Request/i.test(head)) throw new Error("eminwon 목록 400 Bad Request 오류 화면");
     // 2026-11-03 수정(버그 — 점검 요청으로 발견): 목록은 페이지 로드 1~2초 뒤에 JS가
     // 그린다. 예전엔 0.5초만 기다려 북구 목록을 항상 0건으로 읽었음(로그상 "0건 매칭"이라
     // 공고가 없는 것처럼 보였음). 글 링크가 실제로 나타날 때까지 최대 15초 기다리고,

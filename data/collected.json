@@ -24,7 +24,8 @@
     "applyMethod": null,
     "applyLink": "https://www.bukgu.ulsan.kr/lay1/S1T192C217/sublink.do",
     "recruitStatus": "unknown",
-    "city": "북구"
+    "city": "북구",
+    "outOfScope": "부스 모집 아님(행사 소식·일반 공고)"
   },
   {
     "id": "gh-dwONKmSF5ehpB8Dm",
@@ -51,7 +52,8 @@
     "applyMethod": null,
     "applyLink": "https://www.bukgu.ulsan.kr/lay1/bbs/S1T62C83/A/1/view.do?article_seq=315267&cpage=1&rows=10&condition=&keyword=",
     "recruitStatus": "unknown",
-    "city": "북구"
+    "city": "북구",
+    "outOfScope": "부스 모집 아님(행사 소식·일반 공고)"
   },
   {
     "id": "gh-Ep-10RywbROfuXJ-",
@@ -78,7 +80,8 @@
     "applyMethod": null,
     "applyLink": "https://www.bukgu.ulsan.kr/lay1/bbs/S1T1903C104/A/1/view.do?article_seq=315267&cpage=1&rows=10&condition=&keyword=",
     "recruitStatus": "unknown",
-    "city": "북구"
+    "city": "북구",
+    "outOfScope": "부스 모집 아님(행사 소식·일반 공고)"
   },
   {
     "id": "gh-mgVsGgS8N9K0Dzhb",
@@ -105,7 +108,8 @@
     "applyMethod": null,
     "applyLink": "https://www.bukgu.ulsan.kr/lay1/bbs/S1T62C101/A/1/view.do?article_seq=315267&cpage=1&rows=10&condition=&keyword=",
     "recruitStatus": "unknown",
-    "city": "북구"
+    "city": "북구",
+    "outOfScope": "부스 모집 아님(행사 소식·일반 공고)"
   },
   {
     "id": "gh-RwnvRRYCDchDsZsB",
@@ -132,7 +136,8 @@
     "applyMethod": null,
     "applyLink": "https://www.junggu.ulsan.kr/index.ulsan?menuCd=DOM_000000105009003000",
     "recruitStatus": "unknown",
-    "city": "중구"
+    "city": "중구",
+    "outOfScope": "부스 모집 아님(행사 소식·일반 공고)"
   },
   {
     "id": "gh-rdQl0O14S-wxWN-7",
@@ -159,7 +164,8 @@
     "applyMethod": null,
     "applyLink": "https://www.donggu.ulsan.kr/cop/bbs/selectBoardArticle.do?bbsId=BBSMSTR_000000000322&nttId=212645",
     "recruitStatus": "unknown",
-    "city": "동구"
+    "city": "동구",
+    "outOfScope": "부스 모집 아님(행사 소식·일반 공고)"
   },
   {
     "id": "gh-isgsDqXJTcKI1Mh9",
@@ -186,7 +192,8 @@
     "applyMethod": null,
     "applyLink": "https://www.donggu.ulsan.kr/cop/bbs/selectBoardArticle.do?bbsId=BBSMSTR_000000000322&nttId=212523",
     "recruitStatus": "unknown",
-    "city": "동구"
+    "city": "동구",
+    "outOfScope": "부스 모집 아님(행사 소식·일반 공고)"
   },
   {
     "id": "gh-B5VELzlBiIiOQfnL",
@@ -213,7 +220,8 @@
     "applyMethod": null,
     "applyLink": "https://www.ulsannamgu.go.kr/cop/bbs/selectBoardArticle.do?bbsId=press&nttId=532378",
     "recruitStatus": "unknown",
-    "city": "남구"
+    "city": "남구",
+    "outOfScope": "자원봉사·공연·경연 등 부스 무관 모집"
   },
   {
     "id": "gh-w_1bgCtBIgqKXWui",
@@ -240,7 +248,8 @@
     "applyMethod": null,
     "applyLink": "https://www.ulju.ulsan.kr/bulgogi/contents.do?mId=0200000000",
     "recruitStatus": "unknown",
-    "city": "울주"
+    "city": "울주",
+    "outOfScope": "부스 모집 아님(행사 소식·일반 공고)"
   },
   {
     "id": "gh-DdmAhT173Opb54P6",
@@ -267,7 +276,8 @@
     "applyMethod": null,
     "applyLink": "https://www.ulju.ulsan.kr/bulgogi/contents.do?mId=0203000000",
     "recruitStatus": "unknown",
-    "city": "울주"
+    "city": "울주",
+    "outOfScope": "부스 모집 아님(행사 소식·일반 공고)"
   },
   {
     "id": "gh-7gpAWL0oTfg6aNnT",
@@ -294,7 +304,8 @@
     "applyMethod": null,
     "applyLink": "https://www.ulju.ulsan.kr/tour/tursm/list.do?category=festival&mId=0105000000",
     "recruitStatus": "unknown",
-    "city": "울주"
+    "city": "울주",
+    "outOfScope": "부스 모집 아님(행사 소식·일반 공고)"
   },
   {
     "id": "gh-XteTvuzgLwCu1bnw",
@@ -321,7 +332,8 @@
     "applyMethod": null,
     "applyLink": "https://www.ulju.ulsan.kr/bulgogi/bbs/list.do?ptIdx=328&mId=0205000000",
     "recruitStatus": "unknown",
-    "city": "울주"
+    "city": "울주",
+    "outOfScope": "부스 모집 아님(행사 소식·일반 공고)"
   },
   {
     "id": "gh-atQT_C5mtsH0f-68",
@@ -348,7 +360,8 @@
     "applyMethod": null,
     "applyLink": "https://www.ulju.ulsan.kr/muniroom/bbs/view.do?bIdx=69647&ptIdx=372&mId=0102000000",
     "recruitStatus": "unknown",
-    "city": "울주"
+    "city": "울주",
+    "outOfScope": "부스 모집 아님(행사 소식·일반 공고)"
   },
   {
     "id": "gh-n17blKaPGgIfkukq",
@@ -375,7 +388,8 @@
     "applyMethod": null,
     "applyLink": "https://www.ulju.ulsan.kr/muniroom/bbs/view.do?bIdx=69138&ptIdx=372&mId=0102000000",
     "recruitStatus": "unknown",
-    "city": "울주"
+    "city": "울주",
+    "outOfScope": "부스 모집 아님(행사 소식·일반 공고)"
   },
   {
     "id": "gh-tB3PsudNifrgtNKn",
@@ -402,7 +416,8 @@
     "applyMethod": null,
     "applyLink": "https://www.ulju.ulsan.kr/muniroom/bbs/view.do?bIdx=68927&ptIdx=372&mId=0102000000",
     "recruitStatus": "unknown",
-    "city": "울주"
+    "city": "울주",
+    "outOfScope": "부스 모집 아님(행사 소식·일반 공고)"
   },
   {
     "id": "gh-9kvZw4YkAy60McVT",
@@ -429,7 +444,8 @@
     "applyMethod": null,
     "applyLink": "https://www.ulju.ulsan.kr/muniroom/bbs/view.do?bIdx=67857&ptIdx=372&mId=0102000000",
     "recruitStatus": "unknown",
-    "city": "울주"
+    "city": "울주",
+    "outOfScope": "부스 모집 아님(행사 소식·일반 공고)"
   },
   {
     "id": "gh-DcNs8-OTBP0YaNVH",
@@ -456,7 +472,8 @@
     "applyMethod": null,
     "applyLink": "https://www.ulju.ulsan.kr/ulju/bbs/view.do?bIdx=69507&ptIdx=146&mId=0404020000",
     "recruitStatus": "unknown",
-    "city": "울주"
+    "city": "울주",
+    "outOfScope": "부스 모집 아님(행사 소식·일반 공고)"
   },
   {
     "id": "gh-A6P-aC9JuO1ylj5i",
@@ -483,7 +500,8 @@
     "applyMethod": null,
     "applyLink": "https://www.ulju.ulsan.kr/ulju/bbs/view.do?bIdx=69405&ptIdx=146&mId=0404020000",
     "recruitStatus": "unknown",
-    "city": "울주"
+    "city": "울주",
+    "outOfScope": "부스 모집 아님(행사 소식·일반 공고)"
   },
   {
     "id": "gh-kvpcVUVYYeJ_JRRd",
@@ -510,7 +528,8 @@
     "applyMethod": null,
     "applyLink": "https://www.ulju.ulsan.kr/tursm/list.do?category=festival",
     "recruitStatus": "unknown",
-    "city": "울주"
+    "city": "울주",
+    "outOfScope": "부스 모집 아님(행사 소식·일반 공고)"
   },
   {
     "id": "gh-1R2xtBaxlps1bfvF",
@@ -537,7 +556,8 @@
     "applyMethod": null,
     "applyLink": "https://blog.naver.com/ulju_love/223380655283?fromRss=true",
     "recruitStatus": "unknown",
-    "city": "울주"
+    "city": "울주",
+    "outOfScope": "부스 모집 아님(행사 소식·일반 공고)"
   },
   {
     "id": "gh-QNJ8euzNA0JxZO_D",
@@ -564,7 +584,8 @@
     "applyMethod": null,
     "applyLink": "https://blog.naver.com/ulju_love/223276996165",
     "recruitStatus": "unknown",
-    "city": "울주"
+    "city": "울주",
+    "outOfScope": "자원봉사·공연·경연 등 부스 무관 모집"
   },
   {
     "id": "gh-jr-s8QIDf2fpnORM",
@@ -592,7 +613,8 @@
     "applyLink": "https://blog.naver.com/ulju_love/223276996165?fromRss=true",
     "recruitStatus": "unknown",
     "city": "울주",
-    "duplicateOf": "gh-QNJ8euzNA0JxZO_D"
+    "duplicateOf": "gh-QNJ8euzNA0JxZO_D",
+    "outOfScope": "자원봉사·공연·경연 등 부스 무관 모집"
   },
   {
     "id": "gh-cLDPNRhPno9mJG_V",
@@ -619,7 +641,8 @@
     "applyMethod": null,
     "applyLink": "https://blog.naver.com/ulju_love/223265685893",
     "recruitStatus": "unknown",
-    "city": "울주"
+    "city": "울주",
+    "outOfScope": "부스 모집 아님(행사 소식·일반 공고)"
   },
   {
     "id": "gh-U_Q_WL5_MIU5T4vX",
@@ -646,7 +669,8 @@
     "applyMethod": null,
     "applyLink": "https://blog.naver.com/ulju_love/223238375701",
     "recruitStatus": "unknown",
-    "city": "울주"
+    "city": "울주",
+    "outOfScope": "부스 모집 아님(행사 소식·일반 공고)"
   },
   {
     "id": "gh-aHTOhbarfX7Xd53I",
@@ -678,7 +702,8 @@
     "linkStatus": "ok",
     "linkCheckedAt": "2026-10-21T12:54:34.757Z",
     "linkCheckDetail": null,
-    "city": "울주"
+    "city": "울주",
+    "boothEvidence": true
   },
   {
     "id": "gh-mF7pbYVbuIv-8JGq",
@@ -710,7 +735,8 @@
     "linkStatus": "ok",
     "linkCheckedAt": "2026-10-21T12:54:35.352Z",
     "linkCheckDetail": null,
-    "city": "울주"
+    "city": "울주",
+    "boothEvidence": true
   },
   {
     "id": "gh-9UcPvR8MTEanht62",
@@ -737,7 +763,8 @@
     "applyMethod": null,
     "applyLink": "https://www.ulju.ulsan.kr/beomseo/bbs/view.do?bIdx=69298&ptIdx=217&mId=0401000000",
     "recruitStatus": "unknown",
-    "city": "울주"
+    "city": "울주",
+    "outOfScope": "부스 모집 아님(행사 소식·일반 공고)"
   },
   {
     "id": "gh-7EBof-JHwjqFOOi-",
@@ -764,7 +791,8 @@
     "applyMethod": null,
     "applyLink": "https://www.ulju.ulsan.kr/ulju/bbs/view.do?bIdx=64332&ptIdx=146&mId=0404020000",
     "recruitStatus": "unknown",
-    "city": "울주"
+    "city": "울주",
+    "outOfScope": "부스 모집 아님(행사 소식·일반 공고)"
   },
   {
     "id": "gh-z5lVPDaEW0RelJHH",
@@ -791,7 +819,8 @@
     "applyMethod": null,
     "applyLink": "https://www.ulju.ulsan.kr/ulju/bbs/view.do?bIdx=68877&ptIdx=146&mId=0404020000",
     "recruitStatus": "unknown",
-    "city": "울주"
+    "city": "울주",
+    "outOfScope": "부스 모집 아님(행사 소식·일반 공고)"
   },
   {
     "id": "gh-3IiLhrAS0xGdZdoV",
@@ -818,7 +847,8 @@
     "applyMethod": null,
     "applyLink": "https://www.ulju.ulsan.kr/ulju/bbs/view.do?bIdx=68529&ptIdx=146&mId=0404020000",
     "recruitStatus": "unknown",
-    "city": "울주"
+    "city": "울주",
+    "outOfScope": "부스 모집 아님(행사 소식·일반 공고)"
   },
   {
     "id": "gh-P2NZBsIEgHahe0VO",
@@ -845,7 +875,8 @@
     "applyMethod": null,
     "applyLink": "https://www.ulju.ulsan.kr/ulju/bbs/view.do?bIdx=59439&ptIdx=146&mId=0404020000",
     "recruitStatus": "unknown",
-    "city": "울주"
+    "city": "울주",
+    "outOfScope": "부스 모집 아님(행사 소식·일반 공고)"
   },
   {
     "id": "gh-WchfjP7UOrHsCYyr",
@@ -872,7 +903,8 @@
     "applyMethod": null,
     "applyLink": "https://www.ulju.ulsan.kr/ulju/bbs/view.do?bIdx=49077&ptIdx=146&mId=0404020000",
     "recruitStatus": "unknown",
-    "city": "울주"
+    "city": "울주",
+    "outOfScope": "부스 모집 아님(행사 소식·일반 공고)"
   },
   {
     "id": "gh-mAAPIx0lC2226CZo",
@@ -898,7 +930,8 @@
     "fee": null,
     "applyMethod": null,
     "applyLink": "https://www.ulsan.go.kr/u/rep/bbs/view.do?mId=001004001001000000&bbsId=BBS_0000000000000003&dataId=184273",
-    "recruitStatus": "unknown"
+    "recruitStatus": "unknown",
+    "outOfScope": "부스 모집 아님(행사 소식·일반 공고)"
   },
   {
     "id": "gh-Sx-uez29DNpYwJz_",
@@ -925,7 +958,8 @@
     "applyMethod": null,
     "applyLink": "https://www.ulju.ulsan.kr/muniroom/bbs/view.do?bIdx=69719&ptIdx=372&mId=0102000000",
     "recruitStatus": "unknown",
-    "city": "울주"
+    "city": "울주",
+    "outOfScope": "부스 모집 아님(행사 소식·일반 공고)"
   },
   {
     "id": "gh-jLmI2ebl5WvVea17",
@@ -952,7 +986,8 @@
     "applyMethod": null,
     "applyLink": "https://www.ulju.ulsan.kr/eunyang/bbs/view.do?bIdx=69743&ptIdx=229&mId=0401000000",
     "recruitStatus": "unknown",
-    "city": "울주"
+    "city": "울주",
+    "outOfScope": "부스 모집 아님(행사 소식·일반 공고)"
   },
   {
     "id": "gh-N5STiEqOedxSVZTF",
@@ -979,7 +1014,8 @@
     "applyMethod": null,
     "applyLink": "https://www.ulju.ulsan.kr/ulju/bbs/view.do?bIdx=69682&ptIdx=146&mId=0404020000",
     "recruitStatus": "unknown",
-    "city": "울주"
+    "city": "울주",
+    "outOfScope": "부스 모집 아님(행사 소식·일반 공고)"
   },
   {
     "id": "gh-lfXlPY3-MCPOPb4m",
@@ -992,7 +1028,9 @@
     "organizerType": "official",
     "memo": "자동수집(GitHub Actions, 울산광역시 울주군청). 원문 확인 후 승인 필요 — 모집기간 등 세부정보는 원문에서 직접 확인. [2026-10-22 울산 45건 전수 검증] 원문 링크가 깨져 있어(예: javascript:; — 실제 페이지로 연결되지 않는 스크래핑 결과) 내용을 확인할 수 없음. 분류를 확정하지 못해 미분류 상태로 남김 — 추측하지 않음. [2026-10-22 재검증] 당시 울주군청 통합검색의 \"모집\" 키워드 검색 결과로 잡혔던 이 항목은, 이번에 울주문화재단 공식 홈페이지(onggi.or.kr)를 신규 보드로 등록해 실제로 수집한 \"2026 울산옹기축제 「플리마켓」 모집 공고\"(gh-JxWVD6-sK7H6WGh4)와 동일한 행사를 가리키는 것으로 판단되어, 데이터를 지우지 않고 duplicateOf로만 표시함(홈페이지 공개 목록에서는 대표 항목만 보임). [2026-10-23 링크 복구] 원래 울주군청 통합검색의 \"모집\" 검색결과 목록에서 잡힌 javascript:; 링크는 검색 인덱스가 바뀌어 더 이상 원래 클릭 대상을 추적할 수 없음(실측 확인 — 현재 같은 검색어로 재검색해도 \"옹기축제\"가 나오지 않음). 같은 행사를 가리키는 울주문화재단 공식 \"2026 울산옹기축제\" 개요 페이지(실제 접속 가능, 실측 확인)로 원문 URL을 교체해 더 이상 javascript: 깨진 링크가 아니게 함 — 삭제하지 않고 유효한 URL로 보강.",
     "duplicateOf": "gh-JxWVD6-sK7H6WGh4",
-    "city": "울주"
+    "city": "울주",
+    "boothEvidence": false,
+    "outOfScope": "본문·첨부에서 판매자·부스 운영자 모집 근거를 찾지 못함"
   },
   {
     "id": "gh-HUNXlLnbNj0RRq4D",
@@ -1019,7 +1057,8 @@
     "applyMethod": null,
     "applyLink": "https://www.ulju.ulsan.kr/muniroom/bbs/view.do?bIdx=69791&ptIdx=372&mId=0102000000",
     "recruitStatus": "unknown",
-    "city": "울주"
+    "city": "울주",
+    "outOfScope": "부스 모집 아님(행사 소식·일반 공고)"
   },
   {
     "id": "gh-Jb4ilmHN1UquAODy",
@@ -1046,7 +1085,8 @@
     "applyMethod": null,
     "applyLink": "https://www.ulju.ulsan.kr/muniroom/bbs/view.do?bIdx=69822&ptIdx=372&mId=0102000000",
     "recruitStatus": "unknown",
-    "city": "울주"
+    "city": "울주",
+    "outOfScope": "부스 모집 아님(행사 소식·일반 공고)"
   },
   {
     "id": "gh-382Z6yk_GwEpu3MM",
@@ -1073,7 +1113,8 @@
     "applyMethod": null,
     "applyLink": "https://www.ulju.ulsan.kr/ulju/bbs/view.do?bIdx=69851&ptIdx=146&mId=0404020000",
     "recruitStatus": "unknown",
-    "city": "울주"
+    "city": "울주",
+    "outOfScope": "결과·선정 공고"
   },
   {
     "id": "gh-Hk-K-mgEtk9DF1EC",
@@ -1100,7 +1141,8 @@
     "applyMethod": null,
     "applyLink": "https://www.ulsannamgu.go.kr/cop/bbs/selectBoardArticle.do?bbsId=press&nttId=537287",
     "recruitStatus": "unknown",
-    "city": "남구"
+    "city": "남구",
+    "outOfScope": "부스 모집 아님(행사 소식·일반 공고)"
   },
   {
     "id": "gh-WSkpif3dxS4cORoj",
@@ -1127,7 +1169,8 @@
     "applyMethod": null,
     "applyLink": "https://www.ulju.ulsan.kr/ulju/bbs/view.do?bIdx=69933&ptIdx=146&mId=0404020000",
     "recruitStatus": "unknown",
-    "city": "울주"
+    "city": "울주",
+    "outOfScope": "부스 모집 아님(행사 소식·일반 공고)"
   },
   {
     "id": "gh-qzqsHFbkcZp_j4f0",
@@ -1154,7 +1197,8 @@
     "applyMethod": null,
     "applyLink": "https://www.donggu.ulsan.kr/cop/bbs/selectBoardArticle.do?bbsId=BBSMSTR_000000000322&nttId=212907",
     "recruitStatus": "unknown",
-    "city": "동구"
+    "city": "동구",
+    "outOfScope": "결과·선정 공고"
   },
   {
     "id": "gh-aTQL5HNy43W3lOvB",
@@ -1177,7 +1221,8 @@
     "organizerType": "official",
     "noticeType": "general",
     "recruitStatus": "unknown",
-    "memo": "자동수집(GitHub Actions, 경주시청 — 검증된 공식 URL). 제목상 모집공고가 아니라 일반 축제 소식/결과 안내로 분류됨."
+    "memo": "자동수집(GitHub Actions, 경주시청 — 검증된 공식 URL). 제목상 모집공고가 아니라 일반 축제 소식/결과 안내로 분류됨.",
+    "outOfScope": "부스 모집 아님(행사 소식·일반 공고)"
   },
   {
     "id": "gh-5dDclHqS7kHwlHfL",
@@ -1200,7 +1245,8 @@
     "organizerType": "official",
     "noticeType": "general",
     "recruitStatus": "unknown",
-    "memo": "자동수집(GitHub Actions, 경주시청 — 검증된 공식 URL). 제목상 모집공고가 아니라 일반 축제 소식/결과 안내로 분류됨."
+    "memo": "자동수집(GitHub Actions, 경주시청 — 검증된 공식 URL). 제목상 모집공고가 아니라 일반 축제 소식/결과 안내로 분류됨.",
+    "outOfScope": "결과·선정 공고"
   },
   {
     "id": "gh-kHcsjGgi0rzMWmGe",
@@ -1232,7 +1278,8 @@
     "restrictedRegion": null,
     "linkStatus": "ok",
     "linkCheckedAt": "2026-10-21T11:28:43.261Z",
-    "linkCheckDetail": null
+    "linkCheckDetail": null,
+    "outOfScope": "자원봉사·공연·경연 등 부스 무관 모집"
   },
   {
     "id": "gh-ekD7Bsc5DedJ6fbV",
@@ -1264,7 +1311,8 @@
     "restrictedRegion": null,
     "linkStatus": "ok",
     "linkCheckedAt": "2026-10-21T11:28:43.615Z",
-    "linkCheckDetail": null
+    "linkCheckDetail": null,
+    "outOfScope": "자원봉사·공연·경연 등 부스 무관 모집"
   },
   {
     "id": "gh-rZ0ccZyqoXyxfKUf",
@@ -1296,7 +1344,8 @@
     "restrictedRegion": null,
     "linkStatus": "ok",
     "linkCheckedAt": "2026-10-21T12:21:32.235Z",
-    "linkCheckDetail": null
+    "linkCheckDetail": null,
+    "boothEvidence": true
   },
   {
     "id": "gh-xjaoYUQ0AWNGcs7i",
@@ -1329,7 +1378,8 @@
     "linkStatus": "ok",
     "linkCheckedAt": "2026-10-21T12:21:32.464Z",
     "linkCheckDetail": null,
-    "duplicateOf": "gh-rZ0ccZyqoXyxfKUf"
+    "duplicateOf": "gh-rZ0ccZyqoXyxfKUf",
+    "boothEvidence": true
   },
   {
     "id": "gh-CP_8NhagOWFxK5n8",
@@ -1352,7 +1402,8 @@
     "organizerType": "official",
     "noticeType": "general",
     "recruitStatus": "unknown",
-    "memo": "자동수집(GitHub Actions, 김해시청 — 검증된 공식 URL). 제목상 모집공고가 아니라 일반 축제 소식/결과 안내로 분류됨."
+    "memo": "자동수집(GitHub Actions, 김해시청 — 검증된 공식 URL). 제목상 모집공고가 아니라 일반 축제 소식/결과 안내로 분류됨.",
+    "outOfScope": "부스 모집 아님(행사 소식·일반 공고)"
   },
   {
     "id": "gh-9PB0vyrl8ODDSj7O",
@@ -1375,7 +1426,8 @@
     "organizerType": "official",
     "noticeType": "general",
     "recruitStatus": "unknown",
-    "memo": "자동수집(GitHub Actions, 김해시청 — 검증된 공식 URL). 제목상 모집공고가 아니라 일반 축제 소식/결과 안내로 분류됨."
+    "memo": "자동수집(GitHub Actions, 김해시청 — 검증된 공식 URL). 제목상 모집공고가 아니라 일반 축제 소식/결과 안내로 분류됨.",
+    "outOfScope": "부스 모집 아님(행사 소식·일반 공고)"
   },
   {
     "id": "gh-wLIi8y2QwbO_t0Dc",
@@ -1398,7 +1450,8 @@
     "organizerType": "official",
     "noticeType": "general",
     "recruitStatus": "unknown",
-    "memo": "자동수집(GitHub Actions, 김해시청 — 검증된 공식 URL). 제목상 모집공고가 아니라 일반 축제 소식/결과 안내로 분류됨."
+    "memo": "자동수집(GitHub Actions, 김해시청 — 검증된 공식 URL). 제목상 모집공고가 아니라 일반 축제 소식/결과 안내로 분류됨.",
+    "outOfScope": "부스 모집 아님(행사 소식·일반 공고)"
   },
   {
     "id": "gh-Z3_XOdN_iCse0ua0",
@@ -1421,7 +1474,8 @@
     "organizerType": "official",
     "noticeType": "general",
     "recruitStatus": "unknown",
-    "memo": "자동수집(GitHub Actions, 김해시청 — 검증된 공식 URL). 제목상 모집공고가 아니라 일반 축제 소식/결과 안내로 분류됨."
+    "memo": "자동수집(GitHub Actions, 김해시청 — 검증된 공식 URL). 제목상 모집공고가 아니라 일반 축제 소식/결과 안내로 분류됨.",
+    "outOfScope": "부스 모집 아님(행사 소식·일반 공고)"
   },
   {
     "id": "gh-kq35ZzpFQyKOH6m8",
@@ -1448,7 +1502,8 @@
     "applyMethod": null,
     "applyLink": "https://www.donggu.ulsan.kr/cop/bbs/selectBoardArticle.do?bbsId=BBSMSTR_000000000322&nttId=212909",
     "recruitStatus": "unknown",
-    "city": "동구"
+    "city": "동구",
+    "outOfScope": "부스 모집 아님(행사 소식·일반 공고)"
   },
   {
     "id": "gh-nhvh5V085tlQYLy_",
@@ -1471,7 +1526,8 @@
     "organizerType": "official",
     "noticeType": "general",
     "recruitStatus": "unknown",
-    "memo": "자동수집(GitHub Actions, 김해시청 — 검증된 공식 URL). 제목상 모집공고가 아니라 일반 축제 소식/결과 안내로 분류됨."
+    "memo": "자동수집(GitHub Actions, 김해시청 — 검증된 공식 URL). 제목상 모집공고가 아니라 일반 축제 소식/결과 안내로 분류됨.",
+    "outOfScope": "부스 모집 아님(행사 소식·일반 공고)"
   },
   {
     "id": "gh-0TegaKjuC94jcuJh",
@@ -1495,7 +1551,8 @@
     "organizerType": "official",
     "noticeType": "general",
     "recruitStatus": "unknown",
-    "memo": "자동수집(GitHub Actions, 경상남도 밀양시청 — 검증된 공식 URL). 제목상 모집공고가 아니라 일반 축제 소식/결과 안내로 분류됨."
+    "memo": "자동수집(GitHub Actions, 경상남도 밀양시청 — 검증된 공식 URL). 제목상 모집공고가 아니라 일반 축제 소식/결과 안내로 분류됨.",
+    "outOfScope": "결과·선정 공고"
   },
   {
     "id": "gh-NfSRrBu_uwpDMEJr",
@@ -1519,7 +1576,8 @@
     "organizerType": "official",
     "noticeType": "general",
     "recruitStatus": "unknown",
-    "memo": "자동수집(GitHub Actions, 경상남도 밀양시청 — 검증된 공식 URL). 제목상 모집공고가 아니라 일반 축제 소식/결과 안내로 분류됨."
+    "memo": "자동수집(GitHub Actions, 경상남도 밀양시청 — 검증된 공식 URL). 제목상 모집공고가 아니라 일반 축제 소식/결과 안내로 분류됨.",
+    "outOfScope": "자원봉사·공연·경연 등 부스 무관 모집"
   },
   {
     "id": "gh-6vL3fggL5XAgqQ9u",
@@ -1552,7 +1610,8 @@
     "restrictedRegion": null,
     "linkStatus": "ok",
     "linkCheckedAt": "2026-10-21T11:28:44.060Z",
-    "linkCheckDetail": null
+    "linkCheckDetail": null,
+    "outOfScope": "일반 행사 참가자 모집"
   },
   {
     "id": "gh-h19y9tRBRHb75J2G",
@@ -1580,7 +1639,8 @@
     "venue": "영주국민체육센터",
     "applyMethod": null,
     "eligibilityCategory": "local_only",
-    "restrictedRegion": "영주시"
+    "restrictedRegion": "영주시",
+    "boothEvidence": true
   },
   {
     "id": "gh-Dqgq4U-DnYdoDHAa",
@@ -1604,7 +1664,8 @@
     "organizerType": "official",
     "noticeType": "general",
     "recruitStatus": "unknown",
-    "memo": "자동수집(GitHub Actions, 경상남도 창원특례시청 — 검증된 공식 URL). 제목상 모집공고가 아니라 일반 축제 개최/소식으로 분류됨."
+    "memo": "자동수집(GitHub Actions, 경상남도 창원특례시청 — 검증된 공식 URL). 제목상 모집공고가 아니라 일반 축제 개최/소식으로 분류됨.",
+    "outOfScope": "부스 모집 아님(행사 소식·일반 공고)"
   },
   {
     "id": "gh-TZN0DE5x6S1cE01C",
@@ -1628,7 +1689,8 @@
     "organizerType": "official",
     "noticeType": "general",
     "recruitStatus": "unknown",
-    "memo": "자동수집(GitHub Actions, 경상남도 진주시청 — 검증된 공식 URL). 제목만으로는 모집공고 여부가 불분명하지만 본문에 부스 관련 표현이 있어 사람 확인 필요. [2026-10-22 비공개 공고 전수 재검토] 원문을 직접 확인한 결과, 부스 관련 키워드가 기사 본문이 아니라 게시판 공통 사이드바 메뉴(나눔장터/벼룩시장 등)에서만 매치된 오탐으로 확인됨 — 기사 내용 자체는 부스·셀러 모집과 무관함. \"모집공고 아님\"으로 확정."
+    "memo": "자동수집(GitHub Actions, 경상남도 진주시청 — 검증된 공식 URL). 제목만으로는 모집공고 여부가 불분명하지만 본문에 부스 관련 표현이 있어 사람 확인 필요. [2026-10-22 비공개 공고 전수 재검토] 원문을 직접 확인한 결과, 부스 관련 키워드가 기사 본문이 아니라 게시판 공통 사이드바 메뉴(나눔장터/벼룩시장 등)에서만 매치된 오탐으로 확인됨 — 기사 내용 자체는 부스·셀러 모집과 무관함. \"모집공고 아님\"으로 확정.",
+    "outOfScope": "부스 모집 아님(행사 소식·일반 공고)"
   },
   {
     "id": "gh-S6UDafbgplMzAIs3",
@@ -1655,7 +1717,8 @@
     "organizerType": "official",
     "noticeType": "general",
     "recruitStatus": "unknown",
-    "memo": "자동수집(GitHub Actions, 경상남도 통영시청 — 검증된 공식 URL). 제목상 모집공고가 아니라 일반 축제 개최/소식으로 분류됨."
+    "memo": "자동수집(GitHub Actions, 경상남도 통영시청 — 검증된 공식 URL). 제목상 모집공고가 아니라 일반 축제 개최/소식으로 분류됨.",
+    "outOfScope": "부스 모집 아님(행사 소식·일반 공고)"
   },
   {
     "id": "gh-Twj1I4yRaDOS7I7f",
@@ -1682,7 +1745,8 @@
     "organizerType": "official",
     "noticeType": "general",
     "recruitStatus": "unknown",
-    "memo": "자동수집(GitHub Actions, 경상남도 함양군청 — 검증된 공식 URL). 제목만으로는 모집공고 여부가 불분명하지만 본문에 부스 관련 표현이 있어 사람 확인 필요. [2026-10-22 비공개 공고 전수 재검토] 원문을 직접 확인한 결과, 부스/장터가 주최측·협력기관에 의해 이미 구성되어 있거나 참여업체가 이미 선정된 상태로 소개될 뿐, 외부 셀러를 향한 모집·신청 문구가 없는 행사 프로그램 설명으로 확인됨. \"모집공고 아님\"으로 확정."
+    "memo": "자동수집(GitHub Actions, 경상남도 함양군청 — 검증된 공식 URL). 제목만으로는 모집공고 여부가 불분명하지만 본문에 부스 관련 표현이 있어 사람 확인 필요. [2026-10-22 비공개 공고 전수 재검토] 원문을 직접 확인한 결과, 부스/장터가 주최측·협력기관에 의해 이미 구성되어 있거나 참여업체가 이미 선정된 상태로 소개될 뿐, 외부 셀러를 향한 모집·신청 문구가 없는 행사 프로그램 설명으로 확인됨. \"모집공고 아님\"으로 확정.",
+    "outOfScope": "부스 모집 아님(행사 소식·일반 공고)"
   },
   {
     "id": "gh-IBr3Kwoi94fa_iYm",
@@ -1709,7 +1773,8 @@
     "organizerType": "official",
     "noticeType": "general",
     "recruitStatus": "unknown",
-    "memo": "자동수집(GitHub Actions, 강원특별자치도청 — 검증된 공식 URL). 제목상 모집공고가 아니라 일반 축제 개최/소식으로 분류됨."
+    "memo": "자동수집(GitHub Actions, 강원특별자치도청 — 검증된 공식 URL). 제목상 모집공고가 아니라 일반 축제 개최/소식으로 분류됨.",
+    "outOfScope": "부스 모집 아님(행사 소식·일반 공고)"
   },
   {
     "id": "gh-b6mSQvfrtQ1VZiO5",
@@ -1736,7 +1801,8 @@
     "organizerType": "official",
     "noticeType": "general",
     "recruitStatus": "unknown",
-    "memo": "자동수집(GitHub Actions, 제주특별자치도 서귀포시청 — 검증된 공식 URL). 제목만으로는 모집공고 여부가 불분명하지만 본문에 부스 관련 표현이 있어 사람 확인 필요. [2026-10-22 비공개 공고 전수 재검토] 원문을 직접 확인한 결과, 부스/장터가 주최측·협력기관에 의해 이미 구성되어 있거나 참여업체가 이미 선정된 상태로 소개될 뿐, 외부 셀러를 향한 모집·신청 문구가 없는 행사 프로그램 설명으로 확인됨. \"모집공고 아님\"으로 확정."
+    "memo": "자동수집(GitHub Actions, 제주특별자치도 서귀포시청 — 검증된 공식 URL). 제목만으로는 모집공고 여부가 불분명하지만 본문에 부스 관련 표현이 있어 사람 확인 필요. [2026-10-22 비공개 공고 전수 재검토] 원문을 직접 확인한 결과, 부스/장터가 주최측·협력기관에 의해 이미 구성되어 있거나 참여업체가 이미 선정된 상태로 소개될 뿐, 외부 셀러를 향한 모집·신청 문구가 없는 행사 프로그램 설명으로 확인됨. \"모집공고 아님\"으로 확정.",
+    "outOfScope": "부스 모집 아님(행사 소식·일반 공고)"
   },
   {
     "id": "gh-j5rqd_LzNVAkIbaF",
@@ -1763,7 +1829,8 @@
     "organizerType": "official",
     "noticeType": "general",
     "recruitStatus": "unknown",
-    "memo": "자동수집(GitHub Actions, 인천광역시청 — 검증된 공식 URL). 제목상 모집공고가 아니라 일반 축제 개최/소식으로 분류됨."
+    "memo": "자동수집(GitHub Actions, 인천광역시청 — 검증된 공식 URL). 제목상 모집공고가 아니라 일반 축제 개최/소식으로 분류됨.",
+    "outOfScope": "부스 모집 아님(행사 소식·일반 공고)"
   },
   {
     "id": "gh-C59It29Qsh1c8ghe",
@@ -1790,7 +1857,8 @@
     "organizerType": "official",
     "noticeType": "general",
     "recruitStatus": "unknown",
-    "memo": "자동수집(GitHub Actions, 서울특별시 강남구청 — 검증된 공식 URL). 제목만으로는 모집공고 여부가 불분명하지만 본문에 부스 관련 표현이 있어 사람 확인 필요. [2026-10-22 비공개 공고 전수 재검토] 원문을 직접 확인한 결과, 부스/장터가 주최측·협력기관에 의해 이미 구성되어 있거나 참여업체가 이미 선정된 상태로 소개될 뿐, 외부 셀러를 향한 모집·신청 문구가 없는 행사 프로그램 설명으로 확인됨. \"모집공고 아님\"으로 확정."
+    "memo": "자동수집(GitHub Actions, 서울특별시 강남구청 — 검증된 공식 URL). 제목만으로는 모집공고 여부가 불분명하지만 본문에 부스 관련 표현이 있어 사람 확인 필요. [2026-10-22 비공개 공고 전수 재검토] 원문을 직접 확인한 결과, 부스/장터가 주최측·협력기관에 의해 이미 구성되어 있거나 참여업체가 이미 선정된 상태로 소개될 뿐, 외부 셀러를 향한 모집·신청 문구가 없는 행사 프로그램 설명으로 확인됨. \"모집공고 아님\"으로 확정.",
+    "outOfScope": "부스 모집 아님(행사 소식·일반 공고)"
   },
   {
     "id": "gh-kvEICpD-PXpaBa0A",
@@ -1817,7 +1885,8 @@
     "organizerType": "official",
     "noticeType": "general",
     "recruitStatus": "unknown",
-    "memo": "자동수집(GitHub Actions, 서울특별시 송파구청 — 검증된 공식 URL). 제목만으로는 모집공고 여부가 불분명하지만 본문에 부스 관련 표현이 있어 사람 확인 필요. [2026-10-22 비공개 공고 전수 재검토] 원문을 직접 확인한 결과, 부스/장터가 주최측·협력기관에 의해 이미 구성되어 있거나 참여업체가 이미 선정된 상태로 소개될 뿐, 외부 셀러를 향한 모집·신청 문구가 없는 행사 프로그램 설명으로 확인됨. \"모집공고 아님\"으로 확정."
+    "memo": "자동수집(GitHub Actions, 서울특별시 송파구청 — 검증된 공식 URL). 제목만으로는 모집공고 여부가 불분명하지만 본문에 부스 관련 표현이 있어 사람 확인 필요. [2026-10-22 비공개 공고 전수 재검토] 원문을 직접 확인한 결과, 부스/장터가 주최측·협력기관에 의해 이미 구성되어 있거나 참여업체가 이미 선정된 상태로 소개될 뿐, 외부 셀러를 향한 모집·신청 문구가 없는 행사 프로그램 설명으로 확인됨. \"모집공고 아님\"으로 확정.",
+    "outOfScope": "부스 모집 아님(행사 소식·일반 공고)"
   },
   {
     "id": "gh-YPoFl4yaOD0jQ5g5",
@@ -1844,7 +1913,8 @@
     "organizerType": "official",
     "noticeType": "general",
     "recruitStatus": "unknown",
-    "memo": "자동수집(GitHub Actions, 서울특별시 송파구청 — 검증된 공식 URL). 제목만으로는 모집공고 여부가 불분명하지만 본문에 부스 관련 표현이 있어 사람 확인 필요. [2026-10-22 비공개 공고 전수 재검토] 원문을 직접 확인한 결과, 부스/장터가 주최측·협력기관에 의해 이미 구성되어 있거나 참여업체가 이미 선정된 상태로 소개될 뿐, 외부 셀러를 향한 모집·신청 문구가 없는 행사 프로그램 설명으로 확인됨. \"모집공고 아님\"으로 확정."
+    "memo": "자동수집(GitHub Actions, 서울특별시 송파구청 — 검증된 공식 URL). 제목만으로는 모집공고 여부가 불분명하지만 본문에 부스 관련 표현이 있어 사람 확인 필요. [2026-10-22 비공개 공고 전수 재검토] 원문을 직접 확인한 결과, 부스/장터가 주최측·협력기관에 의해 이미 구성되어 있거나 참여업체가 이미 선정된 상태로 소개될 뿐, 외부 셀러를 향한 모집·신청 문구가 없는 행사 프로그램 설명으로 확인됨. \"모집공고 아님\"으로 확정.",
+    "outOfScope": "부스 모집 아님(행사 소식·일반 공고)"
   },
   {
     "id": "gh-tArpKyA9cmIdTvAB",
@@ -1871,7 +1941,8 @@
     "organizerType": "official",
     "noticeType": "general",
     "recruitStatus": "unknown",
-    "memo": "자동수집(GitHub Actions, 서울특별시 마포구청 — 검증된 공식 URL). 제목상 모집공고가 아니라 일반 축제 개최/소식으로 분류됨."
+    "memo": "자동수집(GitHub Actions, 서울특별시 마포구청 — 검증된 공식 URL). 제목상 모집공고가 아니라 일반 축제 개최/소식으로 분류됨.",
+    "outOfScope": "부스 모집 아님(행사 소식·일반 공고)"
   },
   {
     "id": "gh-UEomZvIecl3T1DwK",
@@ -1898,7 +1969,8 @@
     "organizerType": "official",
     "noticeType": "general",
     "recruitStatus": "unknown",
-    "memo": "자동수집(GitHub Actions, 서울특별시 마포구청 — 검증된 공식 URL). 제목상 모집공고가 아니라 일반 축제 개최/소식으로 분류됨."
+    "memo": "자동수집(GitHub Actions, 서울특별시 마포구청 — 검증된 공식 URL). 제목상 모집공고가 아니라 일반 축제 개최/소식으로 분류됨.",
+    "outOfScope": "부스 모집 아님(행사 소식·일반 공고)"
   },
   {
     "id": "gh-JSs5WDKSSFOYQm9m",
@@ -1925,7 +1997,8 @@
     "organizerType": "official",
     "noticeType": "general",
     "recruitStatus": "unknown",
-    "memo": "자동수집(GitHub Actions, 세종특별자치시청 — 검증된 공식 URL). 제목상 모집공고가 아니라 일반 축제 개최/소식으로 분류됨."
+    "memo": "자동수집(GitHub Actions, 세종특별자치시청 — 검증된 공식 URL). 제목상 모집공고가 아니라 일반 축제 개최/소식으로 분류됨.",
+    "outOfScope": "부스 모집 아님(행사 소식·일반 공고)"
   },
   {
     "id": "gh-IKV9WvKBpoIKINNX",
@@ -1952,7 +2025,8 @@
     "organizerType": "official",
     "noticeType": "general",
     "recruitStatus": "unknown",
-    "memo": "자동수집(GitHub Actions, 세종특별자치시청 — 검증된 공식 URL). 제목상 모집공고가 아니라 일반 축제 개최/소식으로 분류됨."
+    "memo": "자동수집(GitHub Actions, 세종특별자치시청 — 검증된 공식 URL). 제목상 모집공고가 아니라 일반 축제 개최/소식으로 분류됨.",
+    "outOfScope": "부스 모집 아님(행사 소식·일반 공고)"
   },
   {
     "id": "gh-BFCSSLWuasLCS9nW",
@@ -1979,7 +2053,8 @@
     "organizerType": "official",
     "noticeType": "general",
     "recruitStatus": "unknown",
-    "memo": "자동수집(GitHub Actions, 세종특별자치시청 — 검증된 공식 URL). 제목상 부스/셀러 모집이 아니라 일반 참가자·교육프로그램·자원봉사 등 모집으로 분류됨."
+    "memo": "자동수집(GitHub Actions, 세종특별자치시청 — 검증된 공식 URL). 제목상 부스/셀러 모집이 아니라 일반 참가자·교육프로그램·자원봉사 등 모집으로 분류됨.",
+    "outOfScope": "일반 행사 참가자 모집"
   },
   {
     "id": "gh-2-316_gZSoImqOBr",
@@ -2006,7 +2081,8 @@
     "organizerType": "official",
     "noticeType": "general",
     "recruitStatus": "unknown",
-    "memo": "자동수집(GitHub Actions, 세종특별자치시청 — 검증된 공식 URL). 제목만으로는 모집공고 여부가 불분명하지만 본문에 부스 관련 표현이 있어 사람 확인 필요. [2026-10-22 비공개 공고 전수 재검토] 원문을 직접 확인한 결과, 부스/장터가 주최측·협력기관에 의해 이미 구성되어 있거나 참여업체가 이미 선정된 상태로 소개될 뿐, 외부 셀러를 향한 모집·신청 문구가 없는 행사 프로그램 설명으로 확인됨. \"모집공고 아님\"으로 확정."
+    "memo": "자동수집(GitHub Actions, 세종특별자치시청 — 검증된 공식 URL). 제목만으로는 모집공고 여부가 불분명하지만 본문에 부스 관련 표현이 있어 사람 확인 필요. [2026-10-22 비공개 공고 전수 재검토] 원문을 직접 확인한 결과, 부스/장터가 주최측·협력기관에 의해 이미 구성되어 있거나 참여업체가 이미 선정된 상태로 소개될 뿐, 외부 셀러를 향한 모집·신청 문구가 없는 행사 프로그램 설명으로 확인됨. \"모집공고 아님\"으로 확정.",
+    "outOfScope": "부스 모집 아님(행사 소식·일반 공고)"
   },
   {
     "id": "gh-RdQx8FA5GrbYNtuS",
@@ -2033,7 +2109,8 @@
     "organizerType": "official",
     "noticeType": "general",
     "recruitStatus": "unknown",
-    "memo": "자동수집(GitHub Actions, 전라북도 군산시청 — 검증된 공식 URL). 제목상 모집공고가 아니라 일반 축제 개최/소식으로 분류됨."
+    "memo": "자동수집(GitHub Actions, 전라북도 군산시청 — 검증된 공식 URL). 제목상 모집공고가 아니라 일반 축제 개최/소식으로 분류됨.",
+    "outOfScope": "부스 모집 아님(행사 소식·일반 공고)"
   },
   {
     "id": "gh-mIXfPizzt3hCQcL9",
@@ -2060,7 +2137,8 @@
     "organizerType": "official",
     "noticeType": "general",
     "recruitStatus": "unknown",
-    "memo": "자동수집(GitHub Actions, 전라남도 목포시청 — 검증된 공식 URL). 제목상 부스/셀러 모집이 아니라 일반 참가자·교육프로그램·자원봉사 등 모집으로 분류됨."
+    "memo": "자동수집(GitHub Actions, 전라남도 목포시청 — 검증된 공식 URL). 제목상 부스/셀러 모집이 아니라 일반 참가자·교육프로그램·자원봉사 등 모집으로 분류됨.",
+    "outOfScope": "일반 행사 참가자 모집"
   },
   {
     "id": "gh-VqgxIdhg2rK_09W7",
@@ -2087,7 +2165,8 @@
     "organizerType": "official",
     "noticeType": "general",
     "recruitStatus": "unknown",
-    "memo": "자동수집(GitHub Actions, 전라남도 목포시청 — 검증된 공식 URL). 제목상 모집공고가 아니라 일반 축제 개최/소식으로 분류됨."
+    "memo": "자동수집(GitHub Actions, 전라남도 목포시청 — 검증된 공식 URL). 제목상 모집공고가 아니라 일반 축제 개최/소식으로 분류됨.",
+    "outOfScope": "부스 모집 아님(행사 소식·일반 공고)"
   },
   {
     "id": "gh-HZL-e3YBzXpS48uw",
@@ -2114,7 +2193,8 @@
     "organizerType": "official",
     "noticeType": "general",
     "recruitStatus": "unknown",
-    "memo": "자동수집(GitHub Actions, 경상남도 창원특례시청 — 검증된 공식 URL). 제목상 모집공고가 아니라 일반 축제 개최/소식으로 분류됨."
+    "memo": "자동수집(GitHub Actions, 경상남도 창원특례시청 — 검증된 공식 URL). 제목상 모집공고가 아니라 일반 축제 개최/소식으로 분류됨.",
+    "outOfScope": "부스 모집 아님(행사 소식·일반 공고)"
   },
   {
     "id": "gh-F8XMh2E-Fyn2QnAQ",
@@ -2136,7 +2216,8 @@
     "noticeType": "general",
     "recruitStatus": "unknown",
     "memo": "자동수집(GitHub Actions, 울산광역시 울주군청). 제목상 모집공고가 아니라 일반 축제 개최/소식으로 분류됨.",
-    "city": "울주"
+    "city": "울주",
+    "outOfScope": "부스 모집 아님(행사 소식·일반 공고)"
   },
   {
     "id": "gh-eTLXLP0xnWhpAGgR",
@@ -2163,7 +2244,8 @@
     "organizerType": "official",
     "noticeType": "general",
     "recruitStatus": "unknown",
-    "memo": "자동수집(GitHub Actions, 경상남도 창원특례시청 — 검증된 공식 URL). 제목상 모집공고가 아니라 일반 축제 개최/소식으로 분류됨."
+    "memo": "자동수집(GitHub Actions, 경상남도 창원특례시청 — 검증된 공식 URL). 제목상 모집공고가 아니라 일반 축제 개최/소식으로 분류됨.",
+    "outOfScope": "부스 모집 아님(행사 소식·일반 공고)"
   },
   {
     "id": "gh-S8xVpsbp7YkNC52p",
@@ -2190,7 +2272,8 @@
     "organizerType": "official",
     "noticeType": "general",
     "recruitStatus": "unknown",
-    "memo": "자동수집(GitHub Actions, 경상남도 창원특례시청 — 검증된 공식 URL). 제목상 모집공고가 아니라 일반 축제 개최/소식으로 분류됨."
+    "memo": "자동수집(GitHub Actions, 경상남도 창원특례시청 — 검증된 공식 URL). 제목상 모집공고가 아니라 일반 축제 개최/소식으로 분류됨.",
+    "outOfScope": "부스 모집 아님(행사 소식·일반 공고)"
   },
   {
     "id": "gh-k88yeA09YOnRBA1d",
@@ -2217,7 +2300,8 @@
     "organizerType": "official",
     "noticeType": "general",
     "recruitStatus": "unknown",
-    "memo": "자동수집(GitHub Actions, 경상남도 진주시청 — 검증된 공식 URL). 제목만으로는 모집공고 여부가 불분명하지만 본문에 부스 관련 표현이 있어 사람 확인 필요. [2026-10-22 비공개 공고 전수 재검토] 원문을 직접 확인한 결과, 부스 관련 키워드가 기사 본문이 아니라 게시판 공통 사이드바 메뉴(나눔장터/벼룩시장 등)에서만 매치된 오탐으로 확인됨 — 기사 내용 자체는 부스·셀러 모집과 무관함. \"모집공고 아님\"으로 확정."
+    "memo": "자동수집(GitHub Actions, 경상남도 진주시청 — 검증된 공식 URL). 제목만으로는 모집공고 여부가 불분명하지만 본문에 부스 관련 표현이 있어 사람 확인 필요. [2026-10-22 비공개 공고 전수 재검토] 원문을 직접 확인한 결과, 부스 관련 키워드가 기사 본문이 아니라 게시판 공통 사이드바 메뉴(나눔장터/벼룩시장 등)에서만 매치된 오탐으로 확인됨 — 기사 내용 자체는 부스·셀러 모집과 무관함. \"모집공고 아님\"으로 확정.",
+    "outOfScope": "부스 모집 아님(행사 소식·일반 공고)"
   },
   {
     "id": "gh-npSY3Krn6ymAOdhC",
@@ -2244,7 +2328,8 @@
     "organizerType": "official",
     "noticeType": "general",
     "recruitStatus": "unknown",
-    "memo": "자동수집(GitHub Actions, 경상남도 진주시청 — 검증된 공식 URL). 제목만으로는 모집공고 여부가 불분명하지만 본문에 부스 관련 표현이 있어 사람 확인 필요. [2026-10-22 비공개 공고 전수 재검토] 원문을 직접 확인한 결과, 부스 관련 키워드가 기사 본문이 아니라 게시판 공통 사이드바 메뉴(나눔장터/벼룩시장 등)에서만 매치된 오탐으로 확인됨 — 기사 내용 자체는 부스·셀러 모집과 무관함. \"모집공고 아님\"으로 확정."
+    "memo": "자동수집(GitHub Actions, 경상남도 진주시청 — 검증된 공식 URL). 제목만으로는 모집공고 여부가 불분명하지만 본문에 부스 관련 표현이 있어 사람 확인 필요. [2026-10-22 비공개 공고 전수 재검토] 원문을 직접 확인한 결과, 부스 관련 키워드가 기사 본문이 아니라 게시판 공통 사이드바 메뉴(나눔장터/벼룩시장 등)에서만 매치된 오탐으로 확인됨 — 기사 내용 자체는 부스·셀러 모집과 무관함. \"모집공고 아님\"으로 확정.",
+    "outOfScope": "자원봉사·공연·경연 등 부스 무관 모집"
   },
   {
     "id": "gh--aEVCtts4BDhpLUp",
@@ -2271,7 +2356,8 @@
     "organizerType": "official",
     "noticeType": "general",
     "recruitStatus": "unknown",
-    "memo": "자동수집(GitHub Actions, 경상남도 함양군청 — 검증된 공식 URL). 제목상 모집공고가 아니라 일반 축제 개최/소식으로 분류됨."
+    "memo": "자동수집(GitHub Actions, 경상남도 함양군청 — 검증된 공식 URL). 제목상 모집공고가 아니라 일반 축제 개최/소식으로 분류됨.",
+    "outOfScope": "부스 모집 아님(행사 소식·일반 공고)"
   },
   {
     "id": "gh-KsJFRFKyVOJzPUGq",
@@ -2298,7 +2384,8 @@
     "organizerType": "official",
     "noticeType": "general",
     "recruitStatus": "unknown",
-    "memo": "자동수집(GitHub Actions, 경상남도 합천군청 — 검증된 공식 URL). 제목상 모집공고가 아니라 일반 축제 개최/소식으로 분류됨."
+    "memo": "자동수집(GitHub Actions, 경상남도 합천군청 — 검증된 공식 URL). 제목상 모집공고가 아니라 일반 축제 개최/소식으로 분류됨.",
+    "outOfScope": "부스 모집 아님(행사 소식·일반 공고)"
   },
   {
     "id": "gh-QBozjyndccXJZ-6Y",
@@ -2325,7 +2412,8 @@
     "organizerType": "official",
     "noticeType": "general",
     "recruitStatus": "unknown",
-    "memo": "자동수집(GitHub Actions, 강원특별자치도청 — 검증된 공식 URL). 제목상 모집공고가 아니라 일반 축제 개최/소식으로 분류됨."
+    "memo": "자동수집(GitHub Actions, 강원특별자치도청 — 검증된 공식 URL). 제목상 모집공고가 아니라 일반 축제 개최/소식으로 분류됨.",
+    "outOfScope": "부스 모집 아님(행사 소식·일반 공고)"
   },
   {
     "id": "gh-OACniU6M_a9tQck0",
@@ -2352,7 +2440,8 @@
     "organizerType": "official",
     "noticeType": "general",
     "recruitStatus": "unknown",
-    "memo": "자동수집(GitHub Actions, 서울특별시 강남구청 — 검증된 공식 URL). 제목상 모집공고가 아니라 일반 축제 개최/소식으로 분류됨."
+    "memo": "자동수집(GitHub Actions, 서울특별시 강남구청 — 검증된 공식 URL). 제목상 모집공고가 아니라 일반 축제 개최/소식으로 분류됨.",
+    "outOfScope": "부스 모집 아님(행사 소식·일반 공고)"
   },
   {
     "id": "gh-lo6pWTfA82KYQVFP",
@@ -2379,7 +2468,8 @@
     "organizerType": "official",
     "noticeType": "general",
     "recruitStatus": "unknown",
-    "memo": "자동수집(GitHub Actions, 서울특별시 마포구청 — 검증된 공식 URL). 제목만으로는 모집공고 여부가 불분명하지만 본문에 부스 관련 표현이 있어 사람 확인 필요. [2026-10-22 비공개 공고 전수 재검토] 원문을 직접 확인한 결과, 이미 종료된 행사의 결과를 알리는 사후 소식(과거 시제로 이미 운영을 마친 부스를 설명)으로 확인됨 — 신규 모집 요소 없음. \"모집공고 아님\"으로 확정."
+    "memo": "자동수집(GitHub Actions, 서울특별시 마포구청 — 검증된 공식 URL). 제목만으로는 모집공고 여부가 불분명하지만 본문에 부스 관련 표현이 있어 사람 확인 필요. [2026-10-22 비공개 공고 전수 재검토] 원문을 직접 확인한 결과, 이미 종료된 행사의 결과를 알리는 사후 소식(과거 시제로 이미 운영을 마친 부스를 설명)으로 확인됨 — 신규 모집 요소 없음. \"모집공고 아님\"으로 확정.",
+    "outOfScope": "부스 모집 아님(행사 소식·일반 공고)"
   },
   {
     "id": "gh-51WdqNdytrtIM88I",
@@ -2406,7 +2496,8 @@
     "organizerType": "official",
     "noticeType": "general",
     "recruitStatus": "unknown",
-    "memo": "자동수집(GitHub Actions, 경기도 용인특례시청 — 검증된 공식 URL). 제목만으로는 모집공고 여부가 불분명하지만 본문에 부스 관련 표현이 있어 사람 확인 필요. [2026-10-22 비공개 공고 전수 재검토] 원문을 직접 확인한 결과, 이미 종료된 행사의 결과를 알리는 사후 소식(과거 시제로 이미 운영을 마친 부스를 설명)으로 확인됨 — 신규 모집 요소 없음. \"모집공고 아님\"으로 확정."
+    "memo": "자동수집(GitHub Actions, 경기도 용인특례시청 — 검증된 공식 URL). 제목만으로는 모집공고 여부가 불분명하지만 본문에 부스 관련 표현이 있어 사람 확인 필요. [2026-10-22 비공개 공고 전수 재검토] 원문을 직접 확인한 결과, 이미 종료된 행사의 결과를 알리는 사후 소식(과거 시제로 이미 운영을 마친 부스를 설명)으로 확인됨 — 신규 모집 요소 없음. \"모집공고 아님\"으로 확정.",
+    "outOfScope": "부스 모집 아님(행사 소식·일반 공고)"
   },
   {
     "id": "gh-ab1oL1INwDSVaM8V",
@@ -2433,7 +2524,8 @@
     "organizerType": "official",
     "noticeType": "general",
     "recruitStatus": "unknown",
-    "memo": "자동수집(GitHub Actions, 경기도 용인특례시청 — 검증된 공식 URL). 제목상 모집공고가 아니라 일반 축제 개최/소식으로 분류됨."
+    "memo": "자동수집(GitHub Actions, 경기도 용인특례시청 — 검증된 공식 URL). 제목상 모집공고가 아니라 일반 축제 개최/소식으로 분류됨.",
+    "outOfScope": "부스 모집 아님(행사 소식·일반 공고)"
   },
   {
     "id": "gh-hD3rI5g-DroGcK6P",
@@ -2460,7 +2552,8 @@
     "organizerType": "official",
     "noticeType": "general",
     "recruitStatus": "unknown",
-    "memo": "자동수집(GitHub Actions, 세종특별자치시청 — 검증된 공식 URL). 제목상 부스/셀러 모집이 아니라 일반 참가자·교육프로그램·자원봉사 등 모집으로 분류됨."
+    "memo": "자동수집(GitHub Actions, 세종특별자치시청 — 검증된 공식 URL). 제목상 부스/셀러 모집이 아니라 일반 참가자·교육프로그램·자원봉사 등 모집으로 분류됨.",
+    "outOfScope": "부스 모집 아님(행사 소식·일반 공고)"
   },
   {
     "id": "gh-U5ApbbuuIOtK2Qfq",
@@ -2487,7 +2580,8 @@
     "organizerType": "official",
     "noticeType": "general",
     "recruitStatus": "unknown",
-    "memo": "자동수집(GitHub Actions, 전라남도 목포시청 — 검증된 공식 URL). 제목에 '성료/마무리/결과 안내' 등 종료성 표현이 있어 이미 끝난 소식으로 분류됨."
+    "memo": "자동수집(GitHub Actions, 전라남도 목포시청 — 검증된 공식 URL). 제목에 '성료/마무리/결과 안내' 등 종료성 표현이 있어 이미 끝난 소식으로 분류됨.",
+    "outOfScope": "결과·선정 공고"
   },
   {
     "id": "gh-au3cU4vcBlW79p-R",
@@ -2514,7 +2608,8 @@
     "organizerType": "official",
     "noticeType": "general",
     "recruitStatus": "unknown",
-    "memo": "자동수집(GitHub Actions, 전라남도 목포시청 — 검증된 공식 URL). 제목상 모집공고가 아니라 일반 축제 개최/소식으로 분류됨."
+    "memo": "자동수집(GitHub Actions, 전라남도 목포시청 — 검증된 공식 URL). 제목상 모집공고가 아니라 일반 축제 개최/소식으로 분류됨.",
+    "outOfScope": "부스 모집 아님(행사 소식·일반 공고)"
   },
   {
     "id": "gh-YI52-GY6n2ajgdcT",
@@ -2547,7 +2642,8 @@
     "facilities": "포차 운영 부스 (4m × 2m, 높이 2m); 기본 전기 시설 및 조리용 하이라이트 2구 1대; 부스별 전력제공 : 3 kW; 테이블 기본 세팅; 다회용기(다회용기 수거 및 세척 주최측에서 진행); 쇼케이스 냉장고(음료 및 재료 보관용); 음식물 쓰레기통, 분리수거함 및 다회용기 반납을 위한 별도; 공간 마련",
     "applyMethod": "이메일 접수 (hjjoe06@hico.or.kr)",
     "eligibilityCategory": "local_only",
-    "restrictedRegion": "경주시"
+    "restrictedRegion": "경주시",
+    "boothEvidence": true
   },
   {
     "id": "gh-Olfkqr4UAUFDYULq",
@@ -2574,7 +2670,8 @@
     "organizerType": "official",
     "noticeType": "general",
     "recruitStatus": "unknown",
-    "memo": "자동수집(GitHub Actions, 강원특별자치도 춘천시청 — 검증된 공식 URL). 제목만으로는 모집공고 여부가 불분명하지만 본문에 부스 관련 표현이 있어 사람 확인 필요. [2026-10-22 비공개 공고 전수 재검토] 원문을 직접 확인한 결과, 이미 종료된 행사의 결과를 알리는 사후 소식(과거 시제로 이미 운영을 마친 부스를 설명)으로 확인됨 — 신규 모집 요소 없음. \"모집공고 아님\"으로 확정."
+    "memo": "자동수집(GitHub Actions, 강원특별자치도 춘천시청 — 검증된 공식 URL). 제목만으로는 모집공고 여부가 불분명하지만 본문에 부스 관련 표현이 있어 사람 확인 필요. [2026-10-22 비공개 공고 전수 재검토] 원문을 직접 확인한 결과, 이미 종료된 행사의 결과를 알리는 사후 소식(과거 시제로 이미 운영을 마친 부스를 설명)으로 확인됨 — 신규 모집 요소 없음. \"모집공고 아님\"으로 확정.",
+    "outOfScope": "부스 모집 아님(행사 소식·일반 공고)"
   },
   {
     "id": "gh-Au2Wb2aOrLXLGnk6",
@@ -2601,7 +2698,8 @@
     "organizerType": "official",
     "noticeType": "general",
     "recruitStatus": "unknown",
-    "memo": "자동수집(GitHub Actions, 강원특별자치도 춘천시청 — 검증된 공식 URL). 제목상 모집공고가 아니라 일반 축제 개최/소식으로 분류됨."
+    "memo": "자동수집(GitHub Actions, 강원특별자치도 춘천시청 — 검증된 공식 URL). 제목상 모집공고가 아니라 일반 축제 개최/소식으로 분류됨.",
+    "outOfScope": "부스 모집 아님(행사 소식·일반 공고)"
   },
   {
     "id": "gh-P4edlOYi826VEsmb",
@@ -2628,7 +2726,8 @@
     "organizerType": "official",
     "noticeType": "general",
     "recruitStatus": "unknown",
-    "memo": "자동수집(GitHub Actions, 전라남도 함평군청 — 검증된 공식 URL). 제목상 모집공고가 아니라 일반 축제 개최/소식으로 분류됨."
+    "memo": "자동수집(GitHub Actions, 전라남도 함평군청 — 검증된 공식 URL). 제목상 모집공고가 아니라 일반 축제 개최/소식으로 분류됨.",
+    "outOfScope": "부스 모집 아님(행사 소식·일반 공고)"
   },
   {
     "id": "gh-aAOZfDFqL1Qwmc4p",
@@ -2655,7 +2754,8 @@
     "organizerType": "official",
     "noticeType": "general",
     "recruitStatus": "unknown",
-    "memo": "자동수집(GitHub Actions, 강원특별자치도청 — 검증된 공식 URL). 제목상 모집공고가 아니라 일반 축제 개최/소식으로 분류됨."
+    "memo": "자동수집(GitHub Actions, 강원특별자치도청 — 검증된 공식 URL). 제목상 모집공고가 아니라 일반 축제 개최/소식으로 분류됨.",
+    "outOfScope": "부스 모집 아님(행사 소식·일반 공고)"
   },
   {
     "id": "gh-6XDDq2DcX03clK2Q",
@@ -2682,7 +2782,8 @@
     "organizerType": "official",
     "noticeType": "general",
     "recruitStatus": "unknown",
-    "memo": "자동수집(GitHub Actions, 인천광역시청 — 검증된 공식 URL). 제목상 모집공고가 아니라 일반 축제 개최/소식으로 분류됨."
+    "memo": "자동수집(GitHub Actions, 인천광역시청 — 검증된 공식 URL). 제목상 모집공고가 아니라 일반 축제 개최/소식으로 분류됨.",
+    "outOfScope": "부스 모집 아님(행사 소식·일반 공고)"
   },
   {
     "id": "gh-ainwcI0yMyRa4DZp",
@@ -2709,7 +2810,8 @@
     "organizerType": "official",
     "noticeType": "general",
     "recruitStatus": "unknown",
-    "memo": "자동수집(GitHub Actions, 서울특별시 강남구청 — 검증된 공식 URL). 제목만으로는 모집공고 여부가 불분명하지만 본문에 부스 관련 표현이 있어 사람 확인 필요. [2026-10-22 비공개 공고 전수 재검토] 원문을 직접 확인한 결과, 부스/장터가 주최측·협력기관에 의해 이미 구성되어 있거나 참여업체가 이미 선정된 상태로 소개될 뿐, 외부 셀러를 향한 모집·신청 문구가 없는 행사 프로그램 설명으로 확인됨. \"모집공고 아님\"으로 확정."
+    "memo": "자동수집(GitHub Actions, 서울특별시 강남구청 — 검증된 공식 URL). 제목만으로는 모집공고 여부가 불분명하지만 본문에 부스 관련 표현이 있어 사람 확인 필요. [2026-10-22 비공개 공고 전수 재검토] 원문을 직접 확인한 결과, 부스/장터가 주최측·협력기관에 의해 이미 구성되어 있거나 참여업체가 이미 선정된 상태로 소개될 뿐, 외부 셀러를 향한 모집·신청 문구가 없는 행사 프로그램 설명으로 확인됨. \"모집공고 아님\"으로 확정.",
+    "outOfScope": "부스 모집 아님(행사 소식·일반 공고)"
   },
   {
     "id": "gh-5X5Lf35GRuwBuRYl",
@@ -2736,7 +2838,8 @@
     "organizerType": "official",
     "noticeType": "general",
     "recruitStatus": "unknown",
-    "memo": "자동수집(GitHub Actions, 전라남도 목포시청 — 검증된 공식 URL). 제목상 모집공고가 아니라 일반 축제 개최/소식으로 분류됨."
+    "memo": "자동수집(GitHub Actions, 전라남도 목포시청 — 검증된 공식 URL). 제목상 모집공고가 아니라 일반 축제 개최/소식으로 분류됨.",
+    "outOfScope": "부스 모집 아님(행사 소식·일반 공고)"
   },
   {
     "id": "gh-Gb6wEShpe8ZVvVzx",
@@ -2763,7 +2866,8 @@
     "organizerType": "official",
     "noticeType": "general",
     "recruitStatus": "unknown",
-    "memo": "자동수집(GitHub Actions, 전라남도 함평군청 — 검증된 공식 URL). 제목상 모집공고가 아니라 일반 축제 개최/소식으로 분류됨."
+    "memo": "자동수집(GitHub Actions, 전라남도 함평군청 — 검증된 공식 URL). 제목상 모집공고가 아니라 일반 축제 개최/소식으로 분류됨.",
+    "outOfScope": "부스 모집 아님(행사 소식·일반 공고)"
   },
   {
     "id": "gh-ytwXgpDY1Jy19eHz",
@@ -2790,7 +2894,8 @@
     "organizerType": "official",
     "noticeType": "general",
     "recruitStatus": "unknown",
-    "memo": "자동수집(GitHub Actions, 전라남도 함평군청 — 검증된 공식 URL). 제목상 부스/셀러 모집이 아니라 일반 참가자·교육프로그램·자원봉사 등 모집으로 분류됨."
+    "memo": "자동수집(GitHub Actions, 전라남도 함평군청 — 검증된 공식 URL). 제목상 부스/셀러 모집이 아니라 일반 참가자·교육프로그램·자원봉사 등 모집으로 분류됨.",
+    "outOfScope": "일반 행사 참가자 모집"
   },
   {
     "id": "gh-2oF9rBPeqTPPQWxr",
@@ -2817,7 +2922,8 @@
     "organizerType": "official",
     "noticeType": "general",
     "recruitStatus": "unknown",
-    "memo": "자동수집(GitHub Actions, 경상남도 창원특례시청 — 검증된 공식 URL). 제목에 '성료/마무리/결과 안내' 등 종료성 표현이 있어 이미 끝난 소식으로 분류됨."
+    "memo": "자동수집(GitHub Actions, 경상남도 창원특례시청 — 검증된 공식 URL). 제목에 '성료/마무리/결과 안내' 등 종료성 표현이 있어 이미 끝난 소식으로 분류됨.",
+    "outOfScope": "결과·선정 공고"
   },
   {
     "id": "gh-HSXBXiPTF6A2DLYP",
@@ -2844,7 +2950,8 @@
     "organizerType": "official",
     "noticeType": "general",
     "recruitStatus": "unknown",
-    "memo": "자동수집(GitHub Actions, 경상남도 창원특례시청 — 검증된 공식 URL). 제목상 모집공고가 아니라 일반 축제 개최/소식으로 분류됨."
+    "memo": "자동수집(GitHub Actions, 경상남도 창원특례시청 — 검증된 공식 URL). 제목상 모집공고가 아니라 일반 축제 개최/소식으로 분류됨.",
+    "outOfScope": "부스 모집 아님(행사 소식·일반 공고)"
   },
   {
     "id": "gh-_cE60o6nH7eIwIY1",
@@ -2871,7 +2978,8 @@
     "organizerType": "official",
     "noticeType": "general",
     "recruitStatus": "unknown",
-    "memo": "자동수집(GitHub Actions, 경상남도 창원특례시청 — 검증된 공식 URL). 제목상 모집공고가 아니라 일반 축제 개최/소식으로 분류됨."
+    "memo": "자동수집(GitHub Actions, 경상남도 창원특례시청 — 검증된 공식 URL). 제목상 모집공고가 아니라 일반 축제 개최/소식으로 분류됨.",
+    "outOfScope": "부스 모집 아님(행사 소식·일반 공고)"
   },
   {
     "id": "gh-gjMP9enDr8IpQTkw",
@@ -2898,7 +3006,8 @@
     "organizerType": "official",
     "noticeType": "general",
     "recruitStatus": "unknown",
-    "memo": "자동수집(GitHub Actions, 경상남도 통영시청 — 검증된 공식 URL). 제목상 모집공고가 아니라 일반 축제 개최/소식으로 분류됨."
+    "memo": "자동수집(GitHub Actions, 경상남도 통영시청 — 검증된 공식 URL). 제목상 모집공고가 아니라 일반 축제 개최/소식으로 분류됨.",
+    "outOfScope": "부스 모집 아님(행사 소식·일반 공고)"
   },
   {
     "id": "gh-ZRdfheFhsew4Wr7G",
@@ -2925,7 +3034,8 @@
     "organizerType": "official",
     "noticeType": "general",
     "recruitStatus": "unknown",
-    "memo": "자동수집(GitHub Actions, 경상남도 함양군청 — 검증된 공식 URL). 제목만으로는 모집공고 여부가 불분명하지만 본문에 부스 관련 표현이 있어 사람 확인 필요. [2026-10-22 비공개 공고 전수 재검토] 원문을 직접 확인한 결과, 이미 종료된 행사의 결과를 알리는 사후 소식(과거 시제로 이미 운영을 마친 부스를 설명)으로 확인됨 — 신규 모집 요소 없음. \"모집공고 아님\"으로 확정."
+    "memo": "자동수집(GitHub Actions, 경상남도 함양군청 — 검증된 공식 URL). 제목만으로는 모집공고 여부가 불분명하지만 본문에 부스 관련 표현이 있어 사람 확인 필요. [2026-10-22 비공개 공고 전수 재검토] 원문을 직접 확인한 결과, 이미 종료된 행사의 결과를 알리는 사후 소식(과거 시제로 이미 운영을 마친 부스를 설명)으로 확인됨 — 신규 모집 요소 없음. \"모집공고 아님\"으로 확정.",
+    "outOfScope": "부스 모집 아님(행사 소식·일반 공고)"
   },
   {
     "id": "gh-Bo3pHSVfQsYH50JJ",
@@ -2952,7 +3062,8 @@
     "organizerType": "official",
     "noticeType": "general",
     "recruitStatus": "unknown",
-    "memo": "자동수집(GitHub Actions, 제주특별자치도 서귀포시청 — 검증된 공식 URL). 제목상 모집공고가 아니라 일반 축제 개최/소식으로 분류됨."
+    "memo": "자동수집(GitHub Actions, 제주특별자치도 서귀포시청 — 검증된 공식 URL). 제목상 모집공고가 아니라 일반 축제 개최/소식으로 분류됨.",
+    "outOfScope": "부스 모집 아님(행사 소식·일반 공고)"
   },
   {
     "id": "gh-WxdOr9hmW1My8eXK",
@@ -2979,7 +3090,8 @@
     "organizerType": "official",
     "noticeType": "general",
     "recruitStatus": "unknown",
-    "memo": "자동수집(GitHub Actions, 강원특별자치도 춘천시청 — 검증된 공식 URL). 제목상 모집공고가 아니라 일반 축제 개최/소식으로 분류됨."
+    "memo": "자동수집(GitHub Actions, 강원특별자치도 춘천시청 — 검증된 공식 URL). 제목상 모집공고가 아니라 일반 축제 개최/소식으로 분류됨.",
+    "outOfScope": "부스 모집 아님(행사 소식·일반 공고)"
   },
   {
     "id": "gh--mY0N6dZ364Kf4On",
@@ -3006,7 +3118,8 @@
     "organizerType": "official",
     "noticeType": "general",
     "recruitStatus": "unknown",
-    "memo": "자동수집(GitHub Actions, 경상남도 산청군청 — 검증된 공식 URL). 제목상 모집공고가 아니라 일반 축제 개최/소식으로 분류됨."
+    "memo": "자동수집(GitHub Actions, 경상남도 산청군청 — 검증된 공식 URL). 제목상 모집공고가 아니라 일반 축제 개최/소식으로 분류됨.",
+    "outOfScope": "부스 모집 아님(행사 소식·일반 공고)"
   },
   {
     "id": "gh-ykrcJ4cYaHpGfap5",
@@ -3033,7 +3146,8 @@
     "organizerType": "official",
     "noticeType": "general",
     "recruitStatus": "unknown",
-    "memo": "자동수집(GitHub Actions, 경상북도 성주군청 — 검증된 공식 URL). 제목상 부스/셀러 모집이 아니라 일반 참가자·교육프로그램·자원봉사 등 모집으로 분류됨."
+    "memo": "자동수집(GitHub Actions, 경상북도 성주군청 — 검증된 공식 URL). 제목상 부스/셀러 모집이 아니라 일반 참가자·교육프로그램·자원봉사 등 모집으로 분류됨.",
+    "outOfScope": "일자리 모집"
   },
   {
     "id": "gh-Yfe2WdGPJh3UJyps",
@@ -3060,7 +3174,8 @@
     "organizerType": "official",
     "noticeType": "general",
     "recruitStatus": "unknown",
-    "memo": "자동수집(GitHub Actions, 경상북도 칠곡군청 — 검증된 공식 URL). 제목은 일반 참가자·프로그램 모집으로 보이지만 본문에 부스 관련 표현이 있어 사람 확인 필요. [2026-10-22 비공개 공고 전수 재검토] 원문을 직접 확인한 결과, 부스 관련 키워드가 기사 본문이 아니라 게시판 공통 사이드바 메뉴(나눔장터/벼룩시장 등)에서만 매치된 오탐으로 확인됨 — 기사 내용 자체는 부스·셀러 모집과 무관함. \"모집공고 아님\"으로 확정."
+    "memo": "자동수집(GitHub Actions, 경상북도 칠곡군청 — 검증된 공식 URL). 제목은 일반 참가자·프로그램 모집으로 보이지만 본문에 부스 관련 표현이 있어 사람 확인 필요. [2026-10-22 비공개 공고 전수 재검토] 원문을 직접 확인한 결과, 부스 관련 키워드가 기사 본문이 아니라 게시판 공통 사이드바 메뉴(나눔장터/벼룩시장 등)에서만 매치된 오탐으로 확인됨 — 기사 내용 자체는 부스·셀러 모집과 무관함. \"모집공고 아님\"으로 확정.",
+    "outOfScope": "자원봉사·공연·경연 등 부스 무관 모집"
   },
   {
     "id": "gh-_Bcl8ujnkYhEXKVd",
@@ -3087,7 +3202,8 @@
     "organizerType": "official",
     "noticeType": "general",
     "recruitStatus": "unknown",
-    "memo": "자동수집(GitHub Actions, 경상남도 창녕군청 — 검증된 공식 URL). 제목에 '성료/마무리/결과 안내' 등 종료성 표현이 있어 이미 끝난 소식으로 분류됨."
+    "memo": "자동수집(GitHub Actions, 경상남도 창녕군청 — 검증된 공식 URL). 제목에 '성료/마무리/결과 안내' 등 종료성 표현이 있어 이미 끝난 소식으로 분류됨.",
+    "outOfScope": "결과·선정 공고"
   },
   {
     "id": "gh-jW2xt3mnjQSwipkK",
@@ -3114,7 +3230,8 @@
     "organizerType": "official",
     "noticeType": "general",
     "recruitStatus": "unknown",
-    "memo": "자동수집(GitHub Actions, 대구광역시 수성구청 — 검증된 공식 URL). 제목상 부스/셀러 모집이 아니라 일반 참가자·교육프로그램·자원봉사 등 모집으로 분류됨."
+    "memo": "자동수집(GitHub Actions, 대구광역시 수성구청 — 검증된 공식 URL). 제목상 부스/셀러 모집이 아니라 일반 참가자·교육프로그램·자원봉사 등 모집으로 분류됨.",
+    "outOfScope": "일반 행사 참가자 모집"
   },
   {
     "id": "gh-3RZLsp2kI25VmaZ8",
@@ -3141,7 +3258,8 @@
     "organizerType": "official",
     "noticeType": "general",
     "recruitStatus": "unknown",
-    "memo": "자동수집(GitHub Actions, 충청남도 공주시청 — 검증된 공식 URL). 제목상 모집공고가 아니라 일반 축제 개최/소식으로 분류됨."
+    "memo": "자동수집(GitHub Actions, 충청남도 공주시청 — 검증된 공식 URL). 제목상 모집공고가 아니라 일반 축제 개최/소식으로 분류됨.",
+    "outOfScope": "부스 모집 아님(행사 소식·일반 공고)"
   },
   {
     "id": "gh-lmwgnOf67B8GZHxn",
@@ -3168,7 +3286,8 @@
     "organizerType": "official",
     "noticeType": "general",
     "recruitStatus": "unknown",
-    "memo": "자동수집(GitHub Actions, 충청남도 공주시청 — 검증된 공식 URL). 제목상 모집공고가 아니라 일반 축제 개최/소식으로 분류됨."
+    "memo": "자동수집(GitHub Actions, 충청남도 공주시청 — 검증된 공식 URL). 제목상 모집공고가 아니라 일반 축제 개최/소식으로 분류됨.",
+    "outOfScope": "부스 모집 아님(행사 소식·일반 공고)"
   },
   {
     "id": "gh-2rxzf-GnbF1jZu9Y",
@@ -3195,7 +3314,8 @@
     "organizerType": "official",
     "noticeType": "general",
     "recruitStatus": "unknown",
-    "memo": "자동수집(GitHub Actions, 충청남도 공주시청 — 검증된 공식 URL). 제목에 '성료/마무리/결과 안내' 등 종료성 표현이 있어 이미 끝난 소식으로 분류됨."
+    "memo": "자동수집(GitHub Actions, 충청남도 공주시청 — 검증된 공식 URL). 제목에 '성료/마무리/결과 안내' 등 종료성 표현이 있어 이미 끝난 소식으로 분류됨.",
+    "outOfScope": "결과·선정 공고"
   },
   {
     "id": "gh-mmo5LUcVErwop2YI",
@@ -3228,7 +3348,8 @@
     "organizerType": "official",
     "noticeType": "general",
     "recruitStatus": "unknown",
-    "memo": "자동수집(GitHub Actions, 강원특별자치도청 — 검증된 공식 URL). 제목상 모집공고가 아니라 일반 축제 개최/소식으로 분류됨."
+    "memo": "자동수집(GitHub Actions, 강원특별자치도청 — 검증된 공식 URL). 제목상 모집공고가 아니라 일반 축제 개최/소식으로 분류됨.",
+    "outOfScope": "부스 모집 아님(행사 소식·일반 공고)"
   },
   {
     "id": "gh-wUkAwSkMNGPwQqQI",
@@ -3261,7 +3382,8 @@
     "organizerType": "official",
     "noticeType": "general",
     "recruitStatus": "unknown",
-    "memo": "자동수집(GitHub Actions, 강원특별자치도청 — 검증된 공식 URL). 제목상 모집공고가 아니라 일반 축제 개최/소식으로 분류됨."
+    "memo": "자동수집(GitHub Actions, 강원특별자치도청 — 검증된 공식 URL). 제목상 모집공고가 아니라 일반 축제 개최/소식으로 분류됨.",
+    "outOfScope": "부스 모집 아님(행사 소식·일반 공고)"
   },
   {
     "id": "gh-rFGJJqs5EQRXy-Fj",
@@ -3294,7 +3416,8 @@
     "organizerType": "official",
     "noticeType": "general",
     "recruitStatus": "unknown",
-    "memo": "자동수집(GitHub Actions, 인천광역시청 — 검증된 공식 URL). 제목만으로는 모집공고 여부가 불분명하지만 본문에 부스 관련 표현이 있어 사람 확인 필요. [2026-10-22 비공개 공고 전수 재검토] 원문을 직접 확인한 결과, 부스/장터가 주최측·협력기관에 의해 이미 구성되어 있거나 참여업체가 이미 선정된 상태로 소개될 뿐, 외부 셀러를 향한 모집·신청 문구가 없는 행사 프로그램 설명으로 확인됨. \"모집공고 아님\"으로 확정."
+    "memo": "자동수집(GitHub Actions, 인천광역시청 — 검증된 공식 URL). 제목만으로는 모집공고 여부가 불분명하지만 본문에 부스 관련 표현이 있어 사람 확인 필요. [2026-10-22 비공개 공고 전수 재검토] 원문을 직접 확인한 결과, 부스/장터가 주최측·협력기관에 의해 이미 구성되어 있거나 참여업체가 이미 선정된 상태로 소개될 뿐, 외부 셀러를 향한 모집·신청 문구가 없는 행사 프로그램 설명으로 확인됨. \"모집공고 아님\"으로 확정.",
+    "outOfScope": "부스 모집 아님(행사 소식·일반 공고)"
   },
   {
     "id": "gh-3wlPSG2rb7QgpzgJ",
@@ -3327,7 +3450,8 @@
     "organizerType": "official",
     "noticeType": "general",
     "recruitStatus": "unknown",
-    "memo": "자동수집(GitHub Actions, 서울특별시 강남구청 — 검증된 공식 URL). 제목만으로는 모집공고 여부가 불분명하지만 본문에 부스 관련 표현이 있어 사람 확인 필요. [2026-10-22 비공개 공고 전수 재검토] 원문을 직접 확인한 결과, 부스/장터가 주최측·협력기관에 의해 이미 구성되어 있거나 참여업체가 이미 선정된 상태로 소개될 뿐, 외부 셀러를 향한 모집·신청 문구가 없는 행사 프로그램 설명으로 확인됨. \"모집공고 아님\"으로 확정."
+    "memo": "자동수집(GitHub Actions, 서울특별시 강남구청 — 검증된 공식 URL). 제목만으로는 모집공고 여부가 불분명하지만 본문에 부스 관련 표현이 있어 사람 확인 필요. [2026-10-22 비공개 공고 전수 재검토] 원문을 직접 확인한 결과, 부스/장터가 주최측·협력기관에 의해 이미 구성되어 있거나 참여업체가 이미 선정된 상태로 소개될 뿐, 외부 셀러를 향한 모집·신청 문구가 없는 행사 프로그램 설명으로 확인됨. \"모집공고 아님\"으로 확정.",
+    "outOfScope": "부스 모집 아님(행사 소식·일반 공고)"
   },
   {
     "id": "gh-OTb0hz6I4DXo_tb7",
@@ -3360,7 +3484,8 @@
     "organizerType": "official",
     "noticeType": "general",
     "recruitStatus": "unknown",
-    "memo": "자동수집(GitHub Actions, 서울특별시 강남구청 — 검증된 공식 URL). 제목만으로는 모집공고 여부가 불분명하지만 본문에 부스 관련 표현이 있어 사람 확인 필요. [2026-10-22 비공개 공고 전수 재검토] 원문을 직접 확인한 결과, 부스/장터가 주최측·협력기관에 의해 이미 구성되어 있거나 참여업체가 이미 선정된 상태로 소개될 뿐, 외부 셀러를 향한 모집·신청 문구가 없는 행사 프로그램 설명으로 확인됨. \"모집공고 아님\"으로 확정."
+    "memo": "자동수집(GitHub Actions, 서울특별시 강남구청 — 검증된 공식 URL). 제목만으로는 모집공고 여부가 불분명하지만 본문에 부스 관련 표현이 있어 사람 확인 필요. [2026-10-22 비공개 공고 전수 재검토] 원문을 직접 확인한 결과, 부스/장터가 주최측·협력기관에 의해 이미 구성되어 있거나 참여업체가 이미 선정된 상태로 소개될 뿐, 외부 셀러를 향한 모집·신청 문구가 없는 행사 프로그램 설명으로 확인됨. \"모집공고 아님\"으로 확정.",
+    "outOfScope": "부스 모집 아님(행사 소식·일반 공고)"
   },
   {
     "id": "gh-xVV0simOMXIqcc2G",
@@ -3393,7 +3518,8 @@
     "organizerType": "official",
     "noticeType": "general",
     "recruitStatus": "unknown",
-    "memo": "자동수집(GitHub Actions, 강원특별자치도 춘천시청 — 검증된 공식 URL). 제목만으로는 모집공고 여부가 불분명하지만 본문에 부스 관련 표현이 있어 사람 확인 필요. [2026-10-22 비공개 공고 전수 재검토] 원문을 직접 확인한 결과, 부스/장터가 주최측·협력기관에 의해 이미 구성되어 있거나 참여업체가 이미 선정된 상태로 소개될 뿐, 외부 셀러를 향한 모집·신청 문구가 없는 행사 프로그램 설명으로 확인됨. \"모집공고 아님\"으로 확정."
+    "memo": "자동수집(GitHub Actions, 강원특별자치도 춘천시청 — 검증된 공식 URL). 제목만으로는 모집공고 여부가 불분명하지만 본문에 부스 관련 표현이 있어 사람 확인 필요. [2026-10-22 비공개 공고 전수 재검토] 원문을 직접 확인한 결과, 부스/장터가 주최측·협력기관에 의해 이미 구성되어 있거나 참여업체가 이미 선정된 상태로 소개될 뿐, 외부 셀러를 향한 모집·신청 문구가 없는 행사 프로그램 설명으로 확인됨. \"모집공고 아님\"으로 확정.",
+    "outOfScope": "자원봉사·공연·경연 등 부스 무관 모집"
   },
   {
     "id": "gh-WFicQFDZzXJz2FkL",
@@ -3426,7 +3552,8 @@
     "organizerType": "official",
     "noticeType": "recruit",
     "recruitStatus": "unknown",
-    "memo": "자동수집(GitHub Actions, 세종특별자치시청 — 검증된 공식 URL). 제목에 판매부스/체험부스/프리마켓/셀러 등 부스 모집 키워드가 명확히 포함됨 — 우선 검토 대상. 모집기간을 확인하지 못함 — 원문을 직접 확인하세요. [2026-10-22 추출 로직 보강 후 재확인] 모집기간이 원문에 \"모집 마감 시까지\"로만 적혀 있어 마감일은 확인 필요로 유지(시작일 2026-10-21만 확인됨). 장소·참가비·모집대상·모집규모는 원문에서 확인해 반영."
+    "memo": "자동수집(GitHub Actions, 세종특별자치시청 — 검증된 공식 URL). 제목에 판매부스/체험부스/프리마켓/셀러 등 부스 모집 키워드가 명확히 포함됨 — 우선 검토 대상. 모집기간을 확인하지 못함 — 원문을 직접 확인하세요. [2026-10-22 추출 로직 보강 후 재확인] 모집기간이 원문에 \"모집 마감 시까지\"로만 적혀 있어 마감일은 확인 필요로 유지(시작일 2026-10-21만 확인됨). 장소·참가비·모집대상·모집규모는 원문에서 확인해 반영.",
+    "boothEvidence": true
   },
   {
     "id": "gh-Q5ErfIHJvrZ_-nBJ",
@@ -3459,7 +3586,8 @@
     "organizerType": "official",
     "noticeType": "general",
     "recruitStatus": "unknown",
-    "memo": "자동수집(GitHub Actions, 충청남도 보령시청 — 검증된 공식 URL). 제목상 부스/셀러 모집이 아니라 일반 참가자·교육프로그램·자원봉사 등 모집으로 분류됨."
+    "memo": "자동수집(GitHub Actions, 충청남도 보령시청 — 검증된 공식 URL). 제목상 부스/셀러 모집이 아니라 일반 참가자·교육프로그램·자원봉사 등 모집으로 분류됨.",
+    "outOfScope": "일반 행사 참가자 모집"
   },
   {
     "id": "gh-e1TXW4UKu3OBQdNu",
@@ -3493,7 +3621,8 @@
     "noticeType": "general",
     "recruitStatus": "unknown",
     "memo": "자동수집(GitHub Actions, 충청남도 보령시청 — 검증된 공식 URL). 제목상 부스/셀러 모집이 아니라 일반 참가자·교육프로그램·자원봉사 등 모집으로 분류됨.",
-    "duplicateOf": "gh-Q5ErfIHJvrZ_-nBJ"
+    "duplicateOf": "gh-Q5ErfIHJvrZ_-nBJ",
+    "outOfScope": "일반 행사 참가자 모집"
   },
   {
     "id": "gh-N1NLn4Qv6oLPorSi",
@@ -3527,7 +3656,8 @@
     "noticeType": "general",
     "recruitStatus": "unknown",
     "memo": "자동수집(GitHub Actions, 충청남도 보령시청 — 검증된 공식 URL). 제목상 부스/셀러 모집이 아니라 일반 참가자·교육프로그램·자원봉사 등 모집으로 분류됨.",
-    "duplicateOf": "gh-Q5ErfIHJvrZ_-nBJ"
+    "duplicateOf": "gh-Q5ErfIHJvrZ_-nBJ",
+    "outOfScope": "일반 행사 참가자 모집"
   },
   {
     "id": "gh-Swi-1NvGuzYuPWYB",
@@ -3561,7 +3691,8 @@
     "noticeType": "general",
     "recruitStatus": "unknown",
     "memo": "자동수집(GitHub Actions, 충청남도 보령시청 — 검증된 공식 URL). 제목상 부스/셀러 모집이 아니라 일반 참가자·교육프로그램·자원봉사 등 모집으로 분류됨.",
-    "duplicateOf": "gh-Q5ErfIHJvrZ_-nBJ"
+    "duplicateOf": "gh-Q5ErfIHJvrZ_-nBJ",
+    "outOfScope": "일반 행사 참가자 모집"
   },
   {
     "id": "gh-7kkvyheEV95pusWp",
@@ -3595,7 +3726,8 @@
     "noticeType": "general",
     "recruitStatus": "unknown",
     "memo": "자동수집(GitHub Actions, 충청남도 보령시청 — 검증된 공식 URL). 제목상 부스/셀러 모집이 아니라 일반 참가자·교육프로그램·자원봉사 등 모집으로 분류됨.",
-    "duplicateOf": "gh-Q5ErfIHJvrZ_-nBJ"
+    "duplicateOf": "gh-Q5ErfIHJvrZ_-nBJ",
+    "outOfScope": "일반 행사 참가자 모집"
   },
   {
     "id": "gh-8NHBUsBWrGKARRRH",
@@ -3630,7 +3762,8 @@
     "noticeType": "general",
     "recruitStatus": "unknown",
     "memo": "자동수집(GitHub Actions, 충청남도 보령시청 — 검증된 공식 URL). 제목상 부스/셀러 모집이 아니라 일반 참가자·교육프로그램·자원봉사 등 모집으로 분류됨.",
-    "duplicateOf": "gh-Q5ErfIHJvrZ_-nBJ"
+    "duplicateOf": "gh-Q5ErfIHJvrZ_-nBJ",
+    "outOfScope": "일반 행사 참가자 모집"
   },
   {
     "id": "gh-ccFGFbahqSSMZSVw",
@@ -3663,7 +3796,8 @@
     "organizerType": "official",
     "noticeType": "general",
     "recruitStatus": "unknown",
-    "memo": "자동수집(GitHub Actions, 전라북도 군산시청 — 검증된 공식 URL). 제목상 부스/셀러 모집이 아니라 일반 참가자·교육프로그램·자원봉사 등 모집으로 분류됨."
+    "memo": "자동수집(GitHub Actions, 전라북도 군산시청 — 검증된 공식 URL). 제목상 부스/셀러 모집이 아니라 일반 참가자·교육프로그램·자원봉사 등 모집으로 분류됨.",
+    "outOfScope": "부스 모집 아님(행사 소식·일반 공고)"
   },
   {
     "id": "gh-6uG9_KXvgGk9F6p5",
@@ -3696,7 +3830,8 @@
     "organizerType": "official",
     "noticeType": "general",
     "recruitStatus": "unknown",
-    "memo": "자동수집(GitHub Actions, 전라남도 목포시청 — 검증된 공식 URL). 제목상 모집공고가 아니라 일반 축제 개최/소식으로 분류됨."
+    "memo": "자동수집(GitHub Actions, 전라남도 목포시청 — 검증된 공식 URL). 제목상 모집공고가 아니라 일반 축제 개최/소식으로 분류됨.",
+    "outOfScope": "부스 모집 아님(행사 소식·일반 공고)"
   },
   {
     "id": "gh-6XIhtSACaclAAajM",
@@ -3729,7 +3864,8 @@
     "organizerType": "official",
     "noticeType": "general",
     "recruitStatus": "unknown",
-    "memo": "자동수집(GitHub Actions, 경상남도 남해군청 — 검증된 공식 URL). 제목상 부스/셀러 모집이 아니라 일반 참가자·교육프로그램·자원봉사 등 모집으로 분류됨."
+    "memo": "자동수집(GitHub Actions, 경상남도 남해군청 — 검증된 공식 URL). 제목상 부스/셀러 모집이 아니라 일반 참가자·교육프로그램·자원봉사 등 모집으로 분류됨.",
+    "outOfScope": "일반 행사 참가자 모집"
   },
   {
     "id": "gh-c0nPnAQQ31vA9Saf",
@@ -3762,7 +3898,8 @@
     "organizerType": "official",
     "noticeType": "general",
     "recruitStatus": "unknown",
-    "memo": "자동수집(GitHub Actions, 서울특별시 강남구청 — 검증된 공식 URL). 제목상 모집공고가 아니라 일반 축제 개최/소식으로 분류됨."
+    "memo": "자동수집(GitHub Actions, 서울특별시 강남구청 — 검증된 공식 URL). 제목상 모집공고가 아니라 일반 축제 개최/소식으로 분류됨.",
+    "outOfScope": "부스 모집 아님(행사 소식·일반 공고)"
   },
   {
     "id": "gh-d1THc565YFyC8xyQ",
@@ -3795,7 +3932,8 @@
     "organizerType": "official",
     "noticeType": "general",
     "recruitStatus": "unknown",
-    "memo": "자동수집(GitHub Actions, 경기도 화성특례시청 — 검증된 공식 URL). 제목만으로는 모집공고 여부가 불분명하지만 본문에 부스 관련 표현이 있어 사람 확인 필요. [2026-10-22 비공개 공고 전수 재검토] 원문을 직접 확인한 결과, 부스/장터가 주최측·협력기관에 의해 이미 구성되어 있거나 참여업체가 이미 선정된 상태로 소개될 뿐, 외부 셀러를 향한 모집·신청 문구가 없는 행사 프로그램 설명으로 확인됨. \"모집공고 아님\"으로 확정."
+    "memo": "자동수집(GitHub Actions, 경기도 화성특례시청 — 검증된 공식 URL). 제목만으로는 모집공고 여부가 불분명하지만 본문에 부스 관련 표현이 있어 사람 확인 필요. [2026-10-22 비공개 공고 전수 재검토] 원문을 직접 확인한 결과, 부스/장터가 주최측·협력기관에 의해 이미 구성되어 있거나 참여업체가 이미 선정된 상태로 소개될 뿐, 외부 셀러를 향한 모집·신청 문구가 없는 행사 프로그램 설명으로 확인됨. \"모집공고 아님\"으로 확정.",
+    "outOfScope": "부스 모집 아님(행사 소식·일반 공고)"
   },
   {
     "id": "gh-VOwj_874iz8KRRTJ",
@@ -3828,7 +3966,8 @@
     "organizerType": "official",
     "noticeType": "general",
     "recruitStatus": "unknown",
-    "memo": "자동수집(GitHub Actions, 세종특별자치시청 — 검증된 공식 URL). 제목상 부스/셀러 모집이 아니라 일반 참가자·교육프로그램·자원봉사 등 모집으로 분류됨."
+    "memo": "자동수집(GitHub Actions, 세종특별자치시청 — 검증된 공식 URL). 제목상 부스/셀러 모집이 아니라 일반 참가자·교육프로그램·자원봉사 등 모집으로 분류됨.",
+    "outOfScope": "일반 행사 참가자 모집"
   },
   {
     "id": "gh-u2D_9i4AQKgLYkao",
@@ -3860,7 +3999,8 @@
     "noticeType": "general",
     "recruitStatus": "unknown",
     "memo": "자동수집(GitHub Actions, 울산광역시 울주군청). 제목상 모집공고가 아니라 일반 축제 개최/소식으로 분류됨.",
-    "city": "울주"
+    "city": "울주",
+    "outOfScope": "부스 모집 아님(행사 소식·일반 공고)"
   },
   {
     "id": "gh-L5qc2Iq0uG1WUp2r",
@@ -3893,7 +4033,8 @@
     "organizerType": "official",
     "noticeType": "general",
     "recruitStatus": "unknown",
-    "memo": "자동수집(GitHub Actions, 경상남도 창원특례시청 — 검증된 공식 URL). 제목상 모집공고가 아니라 일반 축제 개최/소식으로 분류됨."
+    "memo": "자동수집(GitHub Actions, 경상남도 창원특례시청 — 검증된 공식 URL). 제목상 모집공고가 아니라 일반 축제 개최/소식으로 분류됨.",
+    "outOfScope": "일자리 모집"
   },
   {
     "id": "gh-IkQ2RJIo40ESeOmV",
@@ -3926,7 +4067,8 @@
     "organizerType": "official",
     "noticeType": "general",
     "recruitStatus": "unknown",
-    "memo": "자동수집(GitHub Actions, 경상남도 진주시청 — 검증된 공식 URL). 제목만으로는 모집공고 여부가 불분명하지만 본문에 부스 관련 표현이 있어 사람 확인 필요. [2026-10-22 신규 수집 검증] 원문을 직접 확인한 결과, 부스 키워드(나눔장터)가 게시판 공통 메뉴에서만 매치된 오탐으로 확인됨. \"모집공고 아님\"으로 확정."
+    "memo": "자동수집(GitHub Actions, 경상남도 진주시청 — 검증된 공식 URL). 제목만으로는 모집공고 여부가 불분명하지만 본문에 부스 관련 표현이 있어 사람 확인 필요. [2026-10-22 신규 수집 검증] 원문을 직접 확인한 결과, 부스 키워드(나눔장터)가 게시판 공통 메뉴에서만 매치된 오탐으로 확인됨. \"모집공고 아님\"으로 확정.",
+    "outOfScope": "부스 모집 아님(행사 소식·일반 공고)"
   },
   {
     "id": "gh-Vd-4WAtL5Xp1Te9P",
@@ -3959,7 +4101,8 @@
     "organizerType": "official",
     "noticeType": "general",
     "recruitStatus": "unknown",
-    "memo": "자동수집(GitHub Actions, 경상남도 진주시청 — 검증된 공식 URL). 제목만으로는 모집공고 여부가 불분명하지만 본문에 부스 관련 표현이 있어 사람 확인 필요. [2026-10-22 신규 수집 검증] 원문을 직접 확인한 결과, 부스 키워드(나눔장터)가 게시판 공통 메뉴에서만 매치된 오탐으로 확인됨. \"모집공고 아님\"으로 확정."
+    "memo": "자동수집(GitHub Actions, 경상남도 진주시청 — 검증된 공식 URL). 제목만으로는 모집공고 여부가 불분명하지만 본문에 부스 관련 표현이 있어 사람 확인 필요. [2026-10-22 신규 수집 검증] 원문을 직접 확인한 결과, 부스 키워드(나눔장터)가 게시판 공통 메뉴에서만 매치된 오탐으로 확인됨. \"모집공고 아님\"으로 확정.",
+    "outOfScope": "부스 모집 아님(행사 소식·일반 공고)"
   },
   {
     "id": "gh-dsMpTAQiOXeuJHxZ",
@@ -3992,7 +4135,8 @@
     "organizerType": "official",
     "noticeType": "general",
     "recruitStatus": "unknown",
-    "memo": "자동수집(GitHub Actions, 제주특별자치도 서귀포시청 — 검증된 공식 URL). 제목만으로는 모집공고 여부가 불분명하지만 본문에 부스 관련 표현이 있어 사람 확인 필요. [2026-10-22 신규 수집 검증] 원문을 직접 확인한 결과, \"진로·직업 체험부스\"는 주최측이 이미 구성(55개)한 청소년 직업체험 프로그램으로, 외부 셀러·업체를 향한 모집·신청 문구가 없음을 확인함. \"모집공고 아님\"으로 확정."
+    "memo": "자동수집(GitHub Actions, 제주특별자치도 서귀포시청 — 검증된 공식 URL). 제목만으로는 모집공고 여부가 불분명하지만 본문에 부스 관련 표현이 있어 사람 확인 필요. [2026-10-22 신규 수집 검증] 원문을 직접 확인한 결과, \"진로·직업 체험부스\"는 주최측이 이미 구성(55개)한 청소년 직업체험 프로그램으로, 외부 셀러·업체를 향한 모집·신청 문구가 없음을 확인함. \"모집공고 아님\"으로 확정.",
+    "outOfScope": "부스 모집 아님(행사 소식·일반 공고)"
   },
   {
     "id": "gh-3CfmHBQyGCkqg-Le",
@@ -4025,7 +4169,8 @@
     "organizerType": "official",
     "noticeType": "general",
     "recruitStatus": "unknown",
-    "memo": "자동수집(GitHub Actions, 제주특별자치도 서귀포시청 — 검증된 공식 URL). 제목상 모집공고가 아니라 일반 축제 개최/소식으로 분류됨."
+    "memo": "자동수집(GitHub Actions, 제주특별자치도 서귀포시청 — 검증된 공식 URL). 제목상 모집공고가 아니라 일반 축제 개최/소식으로 분류됨.",
+    "outOfScope": "자원봉사·공연·경연 등 부스 무관 모집"
   },
   {
     "id": "gh-BLI23j9q4MXOvmKL",
@@ -4058,7 +4203,8 @@
     "organizerType": "official",
     "noticeType": "general",
     "recruitStatus": "unknown",
-    "memo": "자동수집(GitHub Actions, 경상남도 거제시청 — 검증된 공식 URL). 제목상 모집공고가 아니라 일반 축제 개최/소식으로 분류됨."
+    "memo": "자동수집(GitHub Actions, 경상남도 거제시청 — 검증된 공식 URL). 제목상 모집공고가 아니라 일반 축제 개최/소식으로 분류됨.",
+    "outOfScope": "부스 모집 아님(행사 소식·일반 공고)"
   },
   {
     "id": "gh-NjUcffM9aqMIXG2X",
@@ -4091,7 +4237,8 @@
     "organizerType": "official",
     "noticeType": "general",
     "recruitStatus": "unknown",
-    "memo": "자동수집(GitHub Actions, 경상남도 산청군청 — 검증된 공식 URL). 제목상 부스/셀러 모집이 아니라 일반 참가자·교육프로그램·자원봉사 등 모집으로 분류됨."
+    "memo": "자동수집(GitHub Actions, 경상남도 산청군청 — 검증된 공식 URL). 제목상 부스/셀러 모집이 아니라 일반 참가자·교육프로그램·자원봉사 등 모집으로 분류됨.",
+    "outOfScope": "일반 행사 참가자 모집"
   },
   {
     "id": "gh-SEIShWhZxR2FQ31e",
@@ -4124,7 +4271,8 @@
     "organizerType": "official",
     "noticeType": "general",
     "recruitStatus": "unknown",
-    "memo": "자동수집(GitHub Actions, 울주문화재단 — 검증된 공식 URL). 제목상 부스/셀러 모집이 아니라 일반 참가자·교육프로그램·자원봉사 등 모집으로 분류됨."
+    "memo": "자동수집(GitHub Actions, 울주문화재단 — 검증된 공식 URL). 제목상 부스/셀러 모집이 아니라 일반 참가자·교육프로그램·자원봉사 등 모집으로 분류됨.",
+    "outOfScope": "자원봉사·공연·경연 등 부스 무관 모집"
   },
   {
     "id": "gh-_d4d70RTOk1_BntW",
@@ -4157,7 +4305,8 @@
     "organizerType": "official",
     "noticeType": "general",
     "recruitStatus": "unknown",
-    "memo": "자동수집(GitHub Actions, 울주문화재단 — 검증된 공식 URL). 제목상 모집공고가 아니라 일반 축제 개최/소식으로 분류됨."
+    "memo": "자동수집(GitHub Actions, 울주문화재단 — 검증된 공식 URL). 제목상 모집공고가 아니라 일반 축제 개최/소식으로 분류됨.",
+    "outOfScope": "결과·선정 공고"
   },
   {
     "id": "gh-L4xPByLoePCXmhM2",
@@ -4190,7 +4339,8 @@
     "organizerType": "official",
     "noticeType": "general",
     "recruitStatus": "unknown",
-    "memo": "자동수집(GitHub Actions, 울주문화재단 — 검증된 공식 URL). 제목상 모집공고가 아니라 일반 축제 개최/소식으로 분류됨."
+    "memo": "자동수집(GitHub Actions, 울주문화재단 — 검증된 공식 URL). 제목상 모집공고가 아니라 일반 축제 개최/소식으로 분류됨.",
+    "outOfScope": "부스 모집 아님(행사 소식·일반 공고)"
   },
   {
     "id": "gh-mBkJLx98g8dVMh11",
@@ -4223,7 +4373,8 @@
     "organizerType": "official",
     "noticeType": "general",
     "recruitStatus": "unknown",
-    "memo": "자동수집(GitHub Actions, 울주문화재단 — 검증된 공식 URL). 제목상 모집공고가 아니라 일반 축제 개최/소식으로 분류됨."
+    "memo": "자동수집(GitHub Actions, 울주문화재단 — 검증된 공식 URL). 제목상 모집공고가 아니라 일반 축제 개최/소식으로 분류됨.",
+    "outOfScope": "부스 모집 아님(행사 소식·일반 공고)"
   },
   {
     "id": "gh-kUyjmQJTelQH935x",
@@ -4256,7 +4407,8 @@
     "organizerType": "official",
     "noticeType": "general",
     "recruitStatus": "unknown",
-    "memo": "자동수집(GitHub Actions, 울주문화재단 — 검증된 공식 URL). 제목상 부스/셀러 모집이 아니라 일반 참가자·교육프로그램·자원봉사 등 모집으로 분류됨."
+    "memo": "자동수집(GitHub Actions, 울주문화재단 — 검증된 공식 URL). 제목상 부스/셀러 모집이 아니라 일반 참가자·교육프로그램·자원봉사 등 모집으로 분류됨.",
+    "outOfScope": "일반 행사 참가자 모집"
   },
   {
     "id": "gh-G8BxCmF0EyRoWoLO",
@@ -4289,7 +4441,8 @@
     "organizerType": "official",
     "noticeType": "general",
     "recruitStatus": "unknown",
-    "memo": "자동수집(GitHub Actions, 울주문화재단 — 검증된 공식 URL). 제목상 모집공고가 아니라 일반 축제 개최/소식으로 분류됨."
+    "memo": "자동수집(GitHub Actions, 울주문화재단 — 검증된 공식 URL). 제목상 모집공고가 아니라 일반 축제 개최/소식으로 분류됨.",
+    "outOfScope": "결과·선정 공고"
   },
   {
     "id": "gh-oj4CQ05xCtlumYm3",
@@ -4322,7 +4475,8 @@
     "organizerType": "official",
     "noticeType": "general",
     "recruitStatus": "unknown",
-    "memo": "자동수집(GitHub Actions, 울주문화재단 — 검증된 공식 URL). 제목상 부스/셀러 모집이 아니라 일반 참가자·교육프로그램·자원봉사 등 모집으로 분류됨."
+    "memo": "자동수집(GitHub Actions, 울주문화재단 — 검증된 공식 URL). 제목상 부스/셀러 모집이 아니라 일반 참가자·교육프로그램·자원봉사 등 모집으로 분류됨.",
+    "outOfScope": "일반 행사 참가자 모집"
   },
   {
     "id": "gh-6bTvdC_C2GOxUgsv",
@@ -4355,7 +4509,8 @@
     "organizerType": "official",
     "noticeType": "general",
     "recruitStatus": "unknown",
-    "memo": "자동수집(GitHub Actions, 울주문화재단 — 검증된 공식 URL). 제목은 일반 참가자·프로그램 모집으로 보이지만 본문에 부스 관련 표현이 있어 사람 확인 필요. [2026-10-22 재검증] 원문을 직접 확인한 결과, 부스 키워드(플리마켓/푸드트럭)는 이 공고 자체의 내용이 아니라 페이지 하단 \"다음글/이전글\"에 노출된 인접 게시물 제목에서만 매치된 오탐으로 확인됨(같은 게시판 템플릿 공통 문제). \"모집공고 아님\"으로 확정."
+    "memo": "자동수집(GitHub Actions, 울주문화재단 — 검증된 공식 URL). 제목은 일반 참가자·프로그램 모집으로 보이지만 본문에 부스 관련 표현이 있어 사람 확인 필요. [2026-10-22 재검증] 원문을 직접 확인한 결과, 부스 키워드(플리마켓/푸드트럭)는 이 공고 자체의 내용이 아니라 페이지 하단 \"다음글/이전글\"에 노출된 인접 게시물 제목에서만 매치된 오탐으로 확인됨(같은 게시판 템플릿 공통 문제). \"모집공고 아님\"으로 확정.",
+    "outOfScope": "자원봉사·공연·경연 등 부스 무관 모집"
   },
   {
     "id": "gh-SDROkW6pTLssJvIs",
@@ -4388,7 +4543,8 @@
     "organizerType": "official",
     "noticeType": "general",
     "recruitStatus": "unknown",
-    "memo": "자동수집(GitHub Actions, 울주문화재단 — 검증된 공식 URL). 제목에 '성료/마무리/결과 안내' 등 종료성 표현이 있어 이미 끝난 소식으로 분류됨."
+    "memo": "자동수집(GitHub Actions, 울주문화재단 — 검증된 공식 URL). 제목에 '성료/마무리/결과 안내' 등 종료성 표현이 있어 이미 끝난 소식으로 분류됨.",
+    "outOfScope": "결과·선정 공고"
   },
   {
     "id": "gh-3lYEr8iK4W_62F0z",
@@ -4421,7 +4577,8 @@
     "organizerType": "official",
     "noticeType": "general",
     "recruitStatus": "unknown",
-    "memo": "자동수집(GitHub Actions, 울주문화재단 — 검증된 공식 URL). 제목만으로는 모집공고 여부가 불분명하지만 본문에 부스 관련 표현이 있어 사람 확인 필요. [2026-10-22 재검증] 원문을 직접 확인한 결과, 부스 키워드(플리마켓/푸드트럭)는 이 공고 자체의 내용이 아니라 페이지 하단 \"다음글/이전글\"에 노출된 인접 게시물 제목에서만 매치된 오탐으로 확인됨(같은 게시판 템플릿 공통 문제). \"모집공고 아님\"으로 확정."
+    "memo": "자동수집(GitHub Actions, 울주문화재단 — 검증된 공식 URL). 제목만으로는 모집공고 여부가 불분명하지만 본문에 부스 관련 표현이 있어 사람 확인 필요. [2026-10-22 재검증] 원문을 직접 확인한 결과, 부스 키워드(플리마켓/푸드트럭)는 이 공고 자체의 내용이 아니라 페이지 하단 \"다음글/이전글\"에 노출된 인접 게시물 제목에서만 매치된 오탐으로 확인됨(같은 게시판 템플릿 공통 문제). \"모집공고 아님\"으로 확정.",
+    "outOfScope": "자원봉사·공연·경연 등 부스 무관 모집"
   },
   {
     "id": "gh-V8Js6flH3mNPiPbw",
@@ -4454,7 +4611,8 @@
     "organizerType": "official",
     "noticeType": "recruit",
     "recruitStatus": "closed",
-    "memo": "자동수집(GitHub Actions, 울주문화재단 — 검증된 공식 URL). 제목에 판매부스/체험부스/프리마켓/셀러 등 부스 모집 키워드가 명확히 포함됨 — 우선 검토 대상. 모집기간을 확인하지 못함 — 원문을 직접 확인하세요. [2026-10-22 HWP 자동 추출 검증(5건 교차검증 중 1건)] 첨부파일(.hwp)을 실제로 다운로드·분석해 모집기간·참가비·신청방법을 자동 추출함(추측 아님). 행사기간은 같은 공식 홈페이지 축제개요 페이지에서 사람이 확인해 보강."
+    "memo": "자동수집(GitHub Actions, 울주문화재단 — 검증된 공식 URL). 제목에 판매부스/체험부스/프리마켓/셀러 등 부스 모집 키워드가 명확히 포함됨 — 우선 검토 대상. 모집기간을 확인하지 못함 — 원문을 직접 확인하세요. [2026-10-22 HWP 자동 추출 검증(5건 교차검증 중 1건)] 첨부파일(.hwp)을 실제로 다운로드·분석해 모집기간·참가비·신청방법을 자동 추출함(추측 아님). 행사기간은 같은 공식 홈페이지 축제개요 페이지에서 사람이 확인해 보강.",
+    "boothEvidence": true
   },
   {
     "id": "gh-JxWVD6-sK7H6WGh4",
@@ -4487,7 +4645,8 @@
     "organizerType": "official",
     "noticeType": "recruit",
     "recruitStatus": "closed",
-    "memo": "자동수집(GitHub Actions, 울주문화재단 — 검증된 공식 URL). 제목에 판매부스/체험부스/프리마켓/셀러 등 부스 모집 키워드가 명확히 포함됨 — 우선 검토 대상. 모집기간을 확인하지 못함 — 원문을 직접 확인하세요. [2026-10-22 사람 검증 후 보강] 모집기간은 공식 첨부파일이 구형 .hwp(바이너리)라 자동 추출이 불가능해 \"확인 필요\"로 남김(추측하지 않음). 행사기간(festivalStart/End)과 장소는 같은 울주문화재단 공식 홈페이지의 \"2026 울산옹기축제 축제개요\" 페이지(https://www.onggi.or.kr/ko/sub21.php)에서 사람이 직접 확인해 보강 — 행사가 이미 종료(2026.5.1~5.3)되었으므로 모집 역시 끝난 것으로 \"마감\" 판정됨. [2026-10-22 HWP 자동 추출 재검증] 첨부파일(.hwp)을 실제로 다운로드·분석해 모집기간·참가자격·참가비를 자동 추출함 — CFBF+HWP5 레코드 파서를 새로 구현해 검증(추측 아님)."
+    "memo": "자동수집(GitHub Actions, 울주문화재단 — 검증된 공식 URL). 제목에 판매부스/체험부스/프리마켓/셀러 등 부스 모집 키워드가 명확히 포함됨 — 우선 검토 대상. 모집기간을 확인하지 못함 — 원문을 직접 확인하세요. [2026-10-22 사람 검증 후 보강] 모집기간은 공식 첨부파일이 구형 .hwp(바이너리)라 자동 추출이 불가능해 \"확인 필요\"로 남김(추측하지 않음). 행사기간(festivalStart/End)과 장소는 같은 울주문화재단 공식 홈페이지의 \"2026 울산옹기축제 축제개요\" 페이지(https://www.onggi.or.kr/ko/sub21.php)에서 사람이 직접 확인해 보강 — 행사가 이미 종료(2026.5.1~5.3)되었으므로 모집 역시 끝난 것으로 \"마감\" 판정됨. [2026-10-22 HWP 자동 추출 재검증] 첨부파일(.hwp)을 실제로 다운로드·분석해 모집기간·참가자격·참가비를 자동 추출함 — CFBF+HWP5 레코드 파서를 새로 구현해 검증(추측 아님).",
+    "boothEvidence": true
   },
   {
     "id": "gh-jJww4KsqRKxJkcrB",
@@ -4520,7 +4679,8 @@
     "organizerType": "official",
     "noticeType": "general",
     "recruitStatus": "unknown",
-    "memo": "자동수집(GitHub Actions, 울주문화재단 — 검증된 공식 URL). 제목은 일반 참가자·프로그램 모집으로 보이지만 본문에 부스 관련 표현이 있어 사람 확인 필요. [2026-10-22 재검증] 원문을 직접 확인한 결과, 부스 키워드(플리마켓/푸드트럭)는 이 공고 자체의 내용이 아니라 페이지 하단 \"다음글/이전글\"에 노출된 인접 게시물 제목에서만 매치된 오탐으로 확인됨(같은 게시판 템플릿 공통 문제). \"모집공고 아님\"으로 확정."
+    "memo": "자동수집(GitHub Actions, 울주문화재단 — 검증된 공식 URL). 제목은 일반 참가자·프로그램 모집으로 보이지만 본문에 부스 관련 표현이 있어 사람 확인 필요. [2026-10-22 재검증] 원문을 직접 확인한 결과, 부스 키워드(플리마켓/푸드트럭)는 이 공고 자체의 내용이 아니라 페이지 하단 \"다음글/이전글\"에 노출된 인접 게시물 제목에서만 매치된 오탐으로 확인됨(같은 게시판 템플릿 공통 문제). \"모집공고 아님\"으로 확정.",
+    "outOfScope": "부스 모집 아님(행사 소식·일반 공고)"
   },
   {
     "id": "gh-O9COb7LEYoFlBmX8",
@@ -4553,7 +4713,8 @@
     "organizerType": "official",
     "noticeType": "general",
     "recruitStatus": "unknown",
-    "memo": "자동수집(GitHub Actions, 울주문화재단 — 검증된 공식 URL). 제목은 일반 참가자·프로그램 모집으로 보이지만 본문에 부스 관련 표현이 있어 사람 확인 필요. [2026-10-22 재검증] 원문을 직접 확인한 결과, 부스 키워드(플리마켓/푸드트럭)는 이 공고 자체의 내용이 아니라 페이지 하단 \"다음글/이전글\"에 노출된 인접 게시물 제목에서만 매치된 오탐으로 확인됨(같은 게시판 템플릿 공통 문제). \"모집공고 아님\"으로 확정."
+    "memo": "자동수집(GitHub Actions, 울주문화재단 — 검증된 공식 URL). 제목은 일반 참가자·프로그램 모집으로 보이지만 본문에 부스 관련 표현이 있어 사람 확인 필요. [2026-10-22 재검증] 원문을 직접 확인한 결과, 부스 키워드(플리마켓/푸드트럭)는 이 공고 자체의 내용이 아니라 페이지 하단 \"다음글/이전글\"에 노출된 인접 게시물 제목에서만 매치된 오탐으로 확인됨(같은 게시판 템플릿 공통 문제). \"모집공고 아님\"으로 확정.",
+    "outOfScope": "자원봉사·공연·경연 등 부스 무관 모집"
   },
   {
     "id": "gh-bU2xiXM2sBa52F5j",
@@ -4586,7 +4747,8 @@
     "noticeType": "recruit",
     "recruitStatus": "unknown",
     "memo": "자동수집(GitHub Actions, 울산광역시 울주군청). 제목에 판매부스/체험부스/프리마켓/셀러 등 부스 모집 키워드가 명확히 포함됨 — 우선 검토 대상. 모집기간을 확인하지 못함 — 원문을 직접 확인하세요. 참가자격 근거: \"울산광역시 거주\" (제한 지역: 울산광역시).",
-    "city": "울주"
+    "city": "울주",
+    "boothEvidence": true
   },
   {
     "id": "gh-I1f10QwVqk6ZQUhp",
@@ -4620,7 +4782,8 @@
     "organizerType": "official",
     "noticeType": "general",
     "recruitStatus": "unknown",
-    "memo": "자동수집(GitHub Actions, 경상남도 창원특례시청 — 검증된 공식 URL). 제목상 모집공고가 아니라 일반 축제 개최/소식으로 분류됨."
+    "memo": "자동수집(GitHub Actions, 경상남도 창원특례시청 — 검증된 공식 URL). 제목상 모집공고가 아니라 일반 축제 개최/소식으로 분류됨.",
+    "outOfScope": "부스 모집 아님(행사 소식·일반 공고)"
   },
   {
     "id": "gh-UDiB43UgB4PaaADv",
@@ -4654,7 +4817,8 @@
     "organizerType": "official",
     "noticeType": "general",
     "recruitStatus": "unknown",
-    "memo": "자동수집(GitHub Actions, 세종특별자치시청 — 검증된 공식 URL). 제목상 부스/셀러 모집이 아니라 일반 참가자·교육프로그램·자원봉사 등 모집으로 분류됨."
+    "memo": "자동수집(GitHub Actions, 세종특별자치시청 — 검증된 공식 URL). 제목상 부스/셀러 모집이 아니라 일반 참가자·교육프로그램·자원봉사 등 모집으로 분류됨.",
+    "outOfScope": "일반 행사 참가자 모집"
   },
   {
     "id": "gh-0a1X4oX6OkGB5fJ-",
@@ -4688,7 +4852,8 @@
     "organizerType": "official",
     "noticeType": "general",
     "recruitStatus": "unknown",
-    "memo": "자동수집(GitHub Actions, 세종특별자치시청 — 검증된 공식 URL). 제목상 부스/셀러 모집이 아니라 일반 참가자·교육프로그램·자원봉사 등 모집으로 분류됨."
+    "memo": "자동수집(GitHub Actions, 세종특별자치시청 — 검증된 공식 URL). 제목상 부스/셀러 모집이 아니라 일반 참가자·교육프로그램·자원봉사 등 모집으로 분류됨.",
+    "outOfScope": "일반 행사 참가자 모집"
   },
   {
     "id": "gh-VqNvts-Ur62SX_9G",
@@ -4722,7 +4887,8 @@
     "organizerType": "official",
     "noticeType": "general",
     "recruitStatus": "unknown",
-    "memo": "자동수집(GitHub Actions, 전라남도 목포시청 — 검증된 공식 URL). 제목상 모집공고가 아니라 일반 축제 개최/소식으로 분류됨."
+    "memo": "자동수집(GitHub Actions, 전라남도 목포시청 — 검증된 공식 URL). 제목상 모집공고가 아니라 일반 축제 개최/소식으로 분류됨.",
+    "outOfScope": "부스 모집 아님(행사 소식·일반 공고)"
   },
   {
     "id": "gh-1MH-PSGbGZoxgDd6",
@@ -4756,7 +4922,8 @@
     "organizerType": "official",
     "noticeType": "general",
     "recruitStatus": "unknown",
-    "memo": "자동수집(GitHub Actions, 전라북도 군산시청 — 검증된 공식 URL). 제목상 부스/셀러 모집이 아니라 일반 참가자·교육프로그램·자원봉사 등 모집으로 분류됨."
+    "memo": "자동수집(GitHub Actions, 전라북도 군산시청 — 검증된 공식 URL). 제목상 부스/셀러 모집이 아니라 일반 참가자·교육프로그램·자원봉사 등 모집으로 분류됨.",
+    "outOfScope": "일반 행사 참가자 모집"
   },
   {
     "id": "gh-yCo9mE5tRfsPX-cX",
@@ -4790,7 +4957,8 @@
     "organizerType": "official",
     "noticeType": "general",
     "recruitStatus": "unknown",
-    "memo": "자동수집(GitHub Actions, 울산광역시 울주군청). 제목상 모집공고가 아니라 일반 축제 개최/소식으로 분류됨."
+    "memo": "자동수집(GitHub Actions, 울산광역시 울주군청). 제목상 모집공고가 아니라 일반 축제 개최/소식으로 분류됨.",
+    "outOfScope": "부스 모집 아님(행사 소식·일반 공고)"
   },
   {
     "id": "gh-HEHKoDBISSGkMN_z",
@@ -4824,7 +4992,8 @@
     "organizerType": "official",
     "noticeType": "general",
     "recruitStatus": "unknown",
-    "memo": "자동수집(GitHub Actions, 울산광역시 울주군청). 제목상 모집공고가 아니라 일반 축제 개최/소식으로 분류됨."
+    "memo": "자동수집(GitHub Actions, 울산광역시 울주군청). 제목상 모집공고가 아니라 일반 축제 개최/소식으로 분류됨.",
+    "outOfScope": "부스 모집 아님(행사 소식·일반 공고)"
   },
   {
     "id": "gh-WALAOi-TwVhac69K",
@@ -4858,7 +5027,8 @@
     "organizerType": "official",
     "noticeType": "general",
     "recruitStatus": "unknown",
-    "memo": "자동수집(GitHub Actions, 울산광역시 울주군청). 제목상 모집공고가 아니라 일반 축제 개최/소식으로 분류됨."
+    "memo": "자동수집(GitHub Actions, 울산광역시 울주군청). 제목상 모집공고가 아니라 일반 축제 개최/소식으로 분류됨.",
+    "outOfScope": "부스 모집 아님(행사 소식·일반 공고)"
   },
   {
     "id": "gh-GhIsESGFzQnI1g5z",
@@ -4892,7 +5062,8 @@
     "organizerType": "official",
     "noticeType": "general",
     "recruitStatus": "unknown",
-    "memo": "자동수집(GitHub Actions, 울산광역시 울주군청). 제목상 모집공고가 아니라 일반 축제 개최/소식으로 분류됨."
+    "memo": "자동수집(GitHub Actions, 울산광역시 울주군청). 제목상 모집공고가 아니라 일반 축제 개최/소식으로 분류됨.",
+    "outOfScope": "부스 모집 아님(행사 소식·일반 공고)"
   },
   {
     "id": "gh-tqwtNwt9LyOc-kMG",
@@ -4926,7 +5097,8 @@
     "organizerType": "official",
     "noticeType": "recruit",
     "recruitStatus": "closed",
-    "memo": "자동수집(GitHub Actions, 울산쇠부리축제추진위원회 — 검증된 공식 URL). 제목에 판매부스/체험부스/프리마켓/셀러 등 부스 모집 키워드가 명확히 포함됨 — 우선 검토 대상. 모집기간을 확인하지 못함 — 원문을 직접 확인하세요. [2026-11-03 원문 포스터 이미지 직접 확인] 접수 09.03~10.07 — 마감."
+    "memo": "자동수집(GitHub Actions, 울산쇠부리축제추진위원회 — 검증된 공식 URL). 제목에 판매부스/체험부스/프리마켓/셀러 등 부스 모집 키워드가 명확히 포함됨 — 우선 검토 대상. 모집기간을 확인하지 못함 — 원문을 직접 확인하세요. [2026-11-03 원문 포스터 이미지 직접 확인] 접수 09.03~10.07 — 마감.",
+    "boothEvidence": true
   },
   {
     "id": "gh-iYjJrP6DloJESsKm",
@@ -4961,7 +5133,8 @@
     "noticeType": "general",
     "recruitStatus": "unknown",
     "memo": "자동수집(GitHub Actions, 울산쇠부리축제추진위원회 — 검증된 공식 URL). 제목만으로는 모집공고 여부가 불분명하지만 본문에 부스 관련 표현이 있어 사람 확인 필요. [제목상 결과·선정 공고(으)로 재분류]",
-    "titleRefined": "제목상 결과·선정 공고(으)로 재분류"
+    "titleRefined": "제목상 결과·선정 공고(으)로 재분류",
+    "outOfScope": "결과·선정 공고"
   },
   {
     "id": "gh-AWcRxuqhjJpaGxtc",
@@ -4996,7 +5169,8 @@
     "noticeType": "general",
     "recruitStatus": "unknown",
     "memo": "자동수집(GitHub Actions, 울산쇠부리축제추진위원회 — 검증된 공식 URL). 제목만으로는 모집공고 여부가 불분명하지만 본문에 부스 관련 표현이 있어 사람 확인 필요. [제목상 행사 소식(으)로 재분류]",
-    "titleRefined": "제목상 행사 소식(으)로 재분류"
+    "titleRefined": "제목상 행사 소식(으)로 재분류",
+    "outOfScope": "부스 모집 아님(행사 소식·일반 공고)"
   },
   {
     "id": "gh-txLPN3kGT1eMUUCL",
@@ -5031,7 +5205,8 @@
     "noticeType": "general",
     "recruitStatus": "unknown",
     "memo": "자동수집(GitHub Actions, 울산쇠부리축제추진위원회 — 검증된 공식 URL). 제목만으로는 모집공고 여부가 불분명하지만 본문에 부스 관련 표현이 있어 사람 확인 필요. [제목상 행사 소식(으)로 재분류]",
-    "titleRefined": "제목상 행사 소식(으)로 재분류"
+    "titleRefined": "제목상 행사 소식(으)로 재분류",
+    "outOfScope": "부스 모집 아님(행사 소식·일반 공고)"
   },
   {
     "id": "gh-3Kq2KlpEhJjoZTm9",
@@ -5065,7 +5240,8 @@
     "organizerType": "official",
     "noticeType": "general",
     "recruitStatus": "unknown",
-    "memo": "자동수집(GitHub Actions, 울산쇠부리축제추진위원회 — 검증된 공식 URL). 제목에 '성료/마무리/결과 안내' 등 종료성 표현이 있어 이미 끝난 소식으로 분류됨."
+    "memo": "자동수집(GitHub Actions, 울산쇠부리축제추진위원회 — 검증된 공식 URL). 제목에 '성료/마무리/결과 안내' 등 종료성 표현이 있어 이미 끝난 소식으로 분류됨.",
+    "outOfScope": "결과·선정 공고"
   },
   {
     "id": "gh-ur8A7SE07HqaGxGm",
@@ -5099,7 +5275,8 @@
     "organizerType": "official",
     "noticeType": "general",
     "recruitStatus": "unknown",
-    "memo": "자동수집(GitHub Actions, 울산쇠부리축제추진위원회 — 검증된 공식 URL). 제목에 '성료/마무리/결과 안내' 등 종료성 표현이 있어 이미 끝난 소식으로 분류됨."
+    "memo": "자동수집(GitHub Actions, 울산쇠부리축제추진위원회 — 검증된 공식 URL). 제목에 '성료/마무리/결과 안내' 등 종료성 표현이 있어 이미 끝난 소식으로 분류됨.",
+    "outOfScope": "결과·선정 공고"
   },
   {
     "id": "gh-SzJ1u__cGa8rnLAH",
@@ -5134,7 +5311,8 @@
     "noticeType": "general",
     "recruitStatus": "unknown",
     "memo": "자동수집(GitHub Actions, 울산쇠부리축제추진위원회 — 검증된 공식 URL). 제목은 일반 참가자·프로그램 모집으로 보이지만 본문에 부스 관련 표현이 있어 사람 확인 필요. [제목상 인력·용역·공연 모집(으)로 재분류]",
-    "titleRefined": "제목상 인력·용역·공연 모집(으)로 재분류"
+    "titleRefined": "제목상 인력·용역·공연 모집(으)로 재분류",
+    "outOfScope": "자원봉사·공연·경연 등 부스 무관 모집"
   },
   {
     "id": "gh-DF1NecU3C_pmqsgI",
@@ -5168,7 +5346,8 @@
     "organizerType": "official",
     "noticeType": "general",
     "recruitStatus": "unknown",
-    "memo": "자동수집(GitHub Actions, 울산쇠부리축제추진위원회 — 검증된 공식 URL). 제목에 '성료/마무리/결과 안내' 등 종료성 표현이 있어 이미 끝난 소식으로 분류됨."
+    "memo": "자동수집(GitHub Actions, 울산쇠부리축제추진위원회 — 검증된 공식 URL). 제목에 '성료/마무리/결과 안내' 등 종료성 표현이 있어 이미 끝난 소식으로 분류됨.",
+    "outOfScope": "결과·선정 공고"
   },
   {
     "id": "gh-xCr-_q51X4IqHoDl",
@@ -5203,7 +5382,8 @@
     "noticeType": "general",
     "recruitStatus": "unknown",
     "memo": "자동수집(GitHub Actions, 울산쇠부리축제추진위원회 — 검증된 공식 URL). 제목은 일반 참가자·프로그램 모집으로 보이지만 본문에 부스 관련 표현이 있어 사람 확인 필요. [제목상 인력·용역·공연 모집(으)로 재분류]",
-    "titleRefined": "제목상 인력·용역·공연 모집(으)로 재분류"
+    "titleRefined": "제목상 인력·용역·공연 모집(으)로 재분류",
+    "outOfScope": "자원봉사·공연·경연 등 부스 무관 모집"
   },
   {
     "id": "gh-WOVs2bXOfgVTBH7n",
@@ -5237,7 +5417,8 @@
     "organizerType": "official",
     "noticeType": "general",
     "recruitStatus": "unknown",
-    "memo": "자동수집(GitHub Actions, 울산쇠부리축제추진위원회 — 검증된 공식 URL). 제목에 '성료/마무리/결과 안내' 등 종료성 표현이 있어 이미 끝난 소식으로 분류됨."
+    "memo": "자동수집(GitHub Actions, 울산쇠부리축제추진위원회 — 검증된 공식 URL). 제목에 '성료/마무리/결과 안내' 등 종료성 표현이 있어 이미 끝난 소식으로 분류됨.",
+    "outOfScope": "결과·선정 공고"
   },
   {
     "id": "gh-UrmXI9RrO8IiEXg4",
@@ -5271,7 +5452,8 @@
     "organizerType": "official",
     "noticeType": "general",
     "recruitStatus": "unknown",
-    "memo": "자동수집(GitHub Actions, 울산쇠부리축제추진위원회 — 검증된 공식 URL). 제목에 '성료/마무리/결과 안내' 등 종료성 표현이 있어 이미 끝난 소식으로 분류됨."
+    "memo": "자동수집(GitHub Actions, 울산쇠부리축제추진위원회 — 검증된 공식 URL). 제목에 '성료/마무리/결과 안내' 등 종료성 표현이 있어 이미 끝난 소식으로 분류됨.",
+    "outOfScope": "결과·선정 공고"
   },
   {
     "id": "gh-NJTNP-QZYHC32JTp",
@@ -5306,7 +5488,8 @@
     "noticeType": "general",
     "recruitStatus": "unknown",
     "memo": "자동수집(GitHub Actions, 울산쇠부리축제추진위원회 — 검증된 공식 URL). 제목은 일반 참가자·프로그램 모집으로 보이지만 본문에 부스 관련 표현이 있어 사람 확인 필요. [제목상 인력·용역·공연 모집(으)로 재분류]",
-    "titleRefined": "제목상 인력·용역·공연 모집(으)로 재분류"
+    "titleRefined": "제목상 인력·용역·공연 모집(으)로 재분류",
+    "outOfScope": "자원봉사·공연·경연 등 부스 무관 모집"
   },
   {
     "id": "gh-Vi9XiZlzBynwlNP4",
@@ -5340,7 +5523,8 @@
     "organizerType": "official",
     "noticeType": "general",
     "recruitStatus": "unknown",
-    "memo": "자동수집(GitHub Actions, 울산쇠부리축제추진위원회 — 검증된 공식 URL). 제목에 '성료/마무리/결과 안내' 등 종료성 표현이 있어 이미 끝난 소식으로 분류됨."
+    "memo": "자동수집(GitHub Actions, 울산쇠부리축제추진위원회 — 검증된 공식 URL). 제목에 '성료/마무리/결과 안내' 등 종료성 표현이 있어 이미 끝난 소식으로 분류됨.",
+    "outOfScope": "결과·선정 공고"
   },
   {
     "id": "gh-2huz19fqn4tIrK_l",
@@ -5374,7 +5558,8 @@
     "status": "approved",
     "noticeType": "recruit",
     "recruitStatus": "open",
-    "memo": "[2026-11-03 수동 확인] 울산문화관광재단 공지사항(공고 제2026-252호) 첨부 PDF 원문 확인. 운영: 매주 금·토 18~22시(크리스마스 주간 수~토). 결과발표 11.12. 문의 052-716-5007."
+    "memo": "[2026-11-03 수동 확인] 울산문화관광재단 공지사항(공고 제2026-252호) 첨부 PDF 원문 확인. 운영: 매주 금·토 18~22시(크리스마스 주간 수~토). 결과발표 11.12. 문의 052-716-5007.",
+    "boothEvidence": false
   },
   {
     "id": "gh-xXZo7rXuSux8ZG8Q",
@@ -5408,7 +5593,8 @@
     "status": "pending",
     "noticeType": "recruit",
     "recruitStatus": "closed",
-    "memo": "[2026-11-03 수동 확인] 울산문화관광재단 공지 — 재단 게시판 상태값 '종료'. 공고 본문은 이미지라 세부 기간은 자동 추출하지 않음(원문 확인 필요)."
+    "memo": "[2026-11-03 수동 확인] 울산문화관광재단 공지 — 재단 게시판 상태값 '종료'. 공고 본문은 이미지라 세부 기간은 자동 추출하지 않음(원문 확인 필요).",
+    "boothEvidence": false
   },
   {
     "id": "gh-eO9OY2_ESUWwDLvx",
@@ -5442,7 +5628,8 @@
     "organizerType": "official",
     "noticeType": "general",
     "recruitStatus": "unknown",
-    "memo": "자동수집(GitHub Actions, 울산광역시 울주군청). 제목상 모집공고가 아니라 일반 축제 개최/소식으로 분류됨."
+    "memo": "자동수집(GitHub Actions, 울산광역시 울주군청). 제목상 모집공고가 아니라 일반 축제 개최/소식으로 분류됨.",
+    "outOfScope": "부스 모집 아님(행사 소식·일반 공고)"
   },
   {
     "id": "gh-2z8TFy_Sz8r99b_b",
@@ -5476,7 +5663,8 @@
     "organizerType": "official",
     "noticeType": "general",
     "recruitStatus": "unknown",
-    "memo": "자동수집(GitHub Actions, 울산문화관광재단 — 검증된 공식 URL). 제목상 부스/셀러 모집이 아니라 일반 참가자·교육프로그램·자원봉사 등 모집으로 분류됨."
+    "memo": "자동수집(GitHub Actions, 울산문화관광재단 — 검증된 공식 URL). 제목상 부스/셀러 모집이 아니라 일반 참가자·교육프로그램·자원봉사 등 모집으로 분류됨.",
+    "outOfScope": "일반 행사 참가자 모집"
   },
   {
     "id": "gh-sl1DrfRXrouWNRgr",
@@ -5511,7 +5699,8 @@
     "noticeType": "general",
     "recruitStatus": "unknown",
     "memo": "자동수집(GitHub Actions, 울산광역시 북구청). 제목만으로는 모집공고 여부가 불분명하지만 본문에 부스 관련 표현이 있어 사람 확인 필요. [제목상 행사 소식(으)로 재분류]",
-    "titleRefined": "제목상 행사 소식(으)로 재분류"
+    "titleRefined": "제목상 행사 소식(으)로 재분류",
+    "outOfScope": "부스 모집 아님(행사 소식·일반 공고)"
   },
   {
     "id": "gh-VINvrkPD7WXAOe33",
@@ -5546,7 +5735,8 @@
     "noticeType": "general",
     "recruitStatus": "unknown",
     "memo": "자동수집(GitHub Actions, 울산광역시 북구청). 제목만으로는 모집공고 여부가 불분명하지만 본문에 부스 관련 표현이 있어 사람 확인 필요. [제목상 행사 소식(으)로 재분류]",
-    "titleRefined": "제목상 행사 소식(으)로 재분류"
+    "titleRefined": "제목상 행사 소식(으)로 재분류",
+    "outOfScope": "부스 모집 아님(행사 소식·일반 공고)"
   },
   {
     "id": "gh-sSa_zNPS53Ve2cV8",
@@ -5580,7 +5770,8 @@
     "organizerType": "official",
     "noticeType": "general",
     "recruitStatus": "unknown",
-    "memo": "자동수집(GitHub Actions, 울산광역시 중구청). 제목상 모집공고가 아니라 일반 축제 개최/소식으로 분류됨."
+    "memo": "자동수집(GitHub Actions, 울산광역시 중구청). 제목상 모집공고가 아니라 일반 축제 개최/소식으로 분류됨.",
+    "outOfScope": "자원봉사·공연·경연 등 부스 무관 모집"
   },
   {
     "id": "gh-vhhKVKAWDD-JznEQ",
@@ -5614,7 +5805,8 @@
     "organizerType": "official",
     "noticeType": "recruit",
     "recruitStatus": "closed",
-    "memo": "[2026-11-03 사람 확인] 울산쇠부리축제 추진위원회 공고 2026-008 — 공고문 이미지 원문에서 모집기간(2026.2.10~3.6 18:00)·행사기간(2026.5.8~5.10)을 직접 확인해 입력. 쇠부리 사이트는 GitHub Actions에서 HTTP 403(수집 불가)이라 로컬 수집분을 반영함."
+    "memo": "[2026-11-03 사람 확인] 울산쇠부리축제 추진위원회 공고 2026-008 — 공고문 이미지 원문에서 모집기간(2026.2.10~3.6 18:00)·행사기간(2026.5.8~5.10)을 직접 확인해 입력. 쇠부리 사이트는 GitHub Actions에서 HTTP 403(수집 불가)이라 로컬 수집분을 반영함.",
+    "boothEvidence": true
   },
   {
     "id": "gh-d6Whyxnic-tmnpce",
@@ -5648,7 +5840,8 @@
     "organizerType": "official",
     "noticeType": "recruit",
     "recruitStatus": "closed",
-    "memo": "[2026-11-03 사람 확인] 울산쇠부리축제 추진위원회 공고 2026-006 — 공고문 이미지 원문에서 모집기간(2026.2.10~3.6 18:00)·행사기간(2026.5.8~5.10)을 직접 확인해 입력. 쇠부리 사이트는 GitHub Actions에서 HTTP 403(수집 불가)이라 로컬 수집분을 반영함."
+    "memo": "[2026-11-03 사람 확인] 울산쇠부리축제 추진위원회 공고 2026-006 — 공고문 이미지 원문에서 모집기간(2026.2.10~3.6 18:00)·행사기간(2026.5.8~5.10)을 직접 확인해 입력. 쇠부리 사이트는 GitHub Actions에서 HTTP 403(수집 불가)이라 로컬 수집분을 반영함.",
+    "boothEvidence": true
   },
   {
     "id": "gh-hZFUHEvMpJdCmkXD",
@@ -5683,7 +5876,8 @@
     "noticeType": "general",
     "recruitStatus": "unknown",
     "memo": "자동수집(GitHub Actions, 울산광역시 중구청). 제목만으로는 모집공고 여부가 불분명하지만 본문에 부스 관련 표현이 있어 사람 확인 필요. [제목상 행사 소식(으)로 재분류]",
-    "titleRefined": "제목상 행사 소식(으)로 재분류"
+    "titleRefined": "제목상 행사 소식(으)로 재분류",
+    "outOfScope": "부스 모집 아님(행사 소식·일반 공고)"
   },
   {
     "id": "gh-pIGZ4RQB3xfwCBZH",
@@ -5717,7 +5911,8 @@
     "organizerType": "official",
     "noticeType": "recruit",
     "recruitStatus": "closed",
-    "memo": "로컬 수집(2026-11-08, 태화강마두희축제추진위원회 — 검증된 공식 URL; GitHub Actions 접속이 HTTP 403으로 차단돼 이 PC에서 수집함). 제목에 판매부스/체험부스/프리마켓/셀러 등 부스 모집 키워드가 명확히 포함됨 — 우선 검토 대상. 모집기간(2026-05-28~2026-06-09) 확인됨. 첨부 PDF·HWPX·HWP 공고문에서 세부정보를 추가로 확인함."
+    "memo": "로컬 수집(2026-11-08, 태화강마두희축제추진위원회 — 검증된 공식 URL; GitHub Actions 접속이 HTTP 403으로 차단돼 이 PC에서 수집함). 제목에 판매부스/체험부스/프리마켓/셀러 등 부스 모집 키워드가 명확히 포함됨 — 우선 검토 대상. 모집기간(2026-05-28~2026-06-09) 확인됨. 첨부 PDF·HWPX·HWP 공고문에서 세부정보를 추가로 확인함.",
+    "boothEvidence": true
   },
   {
     "id": "gh-bQrMg3_-9jyf1UOn",
@@ -5752,7 +5947,8 @@
     "noticeType": "general",
     "recruitStatus": "unknown",
     "memo": "로컬 수집(2026-11-08, 태화강마두희축제추진위원회 — 검증된 공식 URL; GitHub Actions 접속이 HTTP 403으로 차단돼 이 PC에서 수집함). 제목만으로는 모집공고 여부가 불분명하지만 본문에 부스 관련 표현이 있어 사람 확인 필요. [제목상 결과·선정 공고(으)로 재분류]",
-    "titleRefined": "제목상 결과·선정 공고(으)로 재분류"
+    "titleRefined": "제목상 결과·선정 공고(으)로 재분류",
+    "outOfScope": "결과·선정 공고"
   },
   {
     "id": "gh-bfIARwPZ50CxNTqf",
@@ -5787,7 +5983,8 @@
     "noticeType": "general",
     "recruitStatus": "unknown",
     "memo": "로컬 수집(2026-11-08, 태화강마두희축제추진위원회 — 검증된 공식 URL; GitHub Actions 접속이 HTTP 403으로 차단돼 이 PC에서 수집함). 제목만으로는 모집공고 여부가 불분명하지만 본문에 부스 관련 표현이 있어 사람 확인 필요. [제목상 결과·선정 공고(으)로 재분류]",
-    "titleRefined": "제목상 결과·선정 공고(으)로 재분류"
+    "titleRefined": "제목상 결과·선정 공고(으)로 재분류",
+    "outOfScope": "결과·선정 공고"
   },
   {
     "id": "gh-vPtqqV9sddwBZ4X1",
@@ -5822,7 +6019,8 @@
     "noticeType": "general",
     "recruitStatus": "unknown",
     "memo": "로컬 수집(2026-11-08, 태화강마두희축제추진위원회 — 검증된 공식 URL; GitHub Actions 접속이 HTTP 403으로 차단돼 이 PC에서 수집함). 제목은 일반 참가자·프로그램 모집으로 보이지만 본문에 부스 관련 표현이 있어 사람 확인 필요. [제목상 인력·용역·공연 모집(으)로 재분류]",
-    "titleRefined": "제목상 인력·용역·공연 모집(으)로 재분류"
+    "titleRefined": "제목상 인력·용역·공연 모집(으)로 재분류",
+    "outOfScope": "자원봉사·공연·경연 등 부스 무관 모집"
   },
   {
     "id": "gh-1iqsxD1rofCsZkVn",
@@ -5856,7 +6054,9 @@
     "organizerType": "official",
     "noticeType": "review",
     "recruitStatus": "unknown",
-    "memo": "로컬 수집(2026-11-08, 태화강마두희축제추진위원회 — 검증된 공식 URL; GitHub Actions 접속이 HTTP 403으로 차단돼 이 PC에서 수집함). 제목은 일반 참가자·프로그램 모집으로 보이지만 본문에 부스 관련 표현이 있어 사람 확인 필요."
+    "memo": "로컬 수집(2026-11-08, 태화강마두희축제추진위원회 — 검증된 공식 URL; GitHub Actions 접속이 HTTP 403으로 차단돼 이 PC에서 수집함). 제목은 일반 참가자·프로그램 모집으로 보이지만 본문에 부스 관련 표현이 있어 사람 확인 필요.",
+    "boothEvidence": false,
+    "outOfScope": "본문·첨부에서 판매자·부스 운영자 모집 근거를 찾지 못함"
   },
   {
     "id": "gh-C-jtxChdte6miqzs",
@@ -5890,7 +6090,9 @@
     "organizerType": "official",
     "noticeType": "recruit",
     "recruitStatus": "closed",
-    "memo": "로컬 수집(2026-11-08, 태화강마두희축제추진위원회 — 검증된 공식 URL; GitHub Actions 접속이 HTTP 403으로 차단돼 이 PC에서 수집함). 제목에 판매부스/체험부스/프리마켓/셀러 등 부스 모집 키워드가 명확히 포함됨 — 우선 검토 대상. 모집기간(2026-04-29~2026-05-15) 확인됨. 첨부 PDF·HWPX·HWP 공고문에서 세부정보를 추가로 확인함. [2026-11-08 확인] 셀러(판매자) 모집이 아니라 플리마켓 운영 총괄(관리자) 모집이라 자동 승인하지 않고 검토 대기로 둠(원문: \"참가 셀러는 사무국에서 모집 후 운영자에게 전달\")."
+    "memo": "로컬 수집(2026-11-08, 태화강마두희축제추진위원회 — 검증된 공식 URL; GitHub Actions 접속이 HTTP 403으로 차단돼 이 PC에서 수집함). 제목에 판매부스/체험부스/프리마켓/셀러 등 부스 모집 키워드가 명확히 포함됨 — 우선 검토 대상. 모집기간(2026-04-29~2026-05-15) 확인됨. 첨부 PDF·HWPX·HWP 공고문에서 세부정보를 추가로 확인함. [2026-11-08 확인] 셀러(판매자) 모집이 아니라 플리마켓 운영 총괄(관리자) 모집이라 자동 승인하지 않고 검토 대기로 둠(원문: \"참가 셀러는 사무국에서 모집 후 운영자에게 전달\").",
+    "boothEvidence": true,
+    "outOfScope": "행사 운영 인력·용역 모집"
   },
   {
     "id": "gh-KoB1S5IUbFJSYvPl",
@@ -5925,7 +6127,8 @@
     "noticeType": "general",
     "recruitStatus": "unknown",
     "memo": "로컬 수집(2026-11-08, 태화강마두희축제추진위원회 — 검증된 공식 URL; GitHub Actions 접속이 HTTP 403으로 차단돼 이 PC에서 수집함). 제목만으로는 모집공고 여부가 불분명하지만 본문에 부스 관련 표현이 있어 사람 확인 필요. [제목상 인력·용역·공연 모집(으)로 재분류]",
-    "titleRefined": "제목상 인력·용역·공연 모집(으)로 재분류"
+    "titleRefined": "제목상 인력·용역·공연 모집(으)로 재분류",
+    "outOfScope": "일자리 모집"
   },
   {
     "id": "gh-wKu1vMpk_sbpZKNe",
@@ -5959,7 +6162,8 @@
     "organizerType": "official",
     "noticeType": "general",
     "recruitStatus": "unknown",
-    "memo": "로컬 수집(2026-11-08, 태화강마두희축제추진위원회 — 검증된 공식 URL; GitHub Actions 접속이 HTTP 403으로 차단돼 이 PC에서 수집함). 제목상 모집공고가 아니라 일반 축제 개최/소식으로 분류됨."
+    "memo": "로컬 수집(2026-11-08, 태화강마두희축제추진위원회 — 검증된 공식 URL; GitHub Actions 접속이 HTTP 403으로 차단돼 이 PC에서 수집함). 제목상 모집공고가 아니라 일반 축제 개최/소식으로 분류됨.",
+    "outOfScope": "부스 모집 아님(행사 소식·일반 공고)"
   },
   {
     "id": "gh-9nH3WJyagUqIYNdy",
@@ -5993,7 +6197,8 @@
     "organizerType": "official",
     "noticeType": "general",
     "recruitStatus": "unknown",
-    "memo": "로컬 수집(2026-11-08, 태화강마두희축제추진위원회 — 검증된 공식 URL; GitHub Actions 접속이 HTTP 403으로 차단돼 이 PC에서 수집함). 제목상 부스/셀러 모집이 아니라 일반 참가자·교육프로그램·자원봉사 등 모집으로 분류됨."
+    "memo": "로컬 수집(2026-11-08, 태화강마두희축제추진위원회 — 검증된 공식 URL; GitHub Actions 접속이 HTTP 403으로 차단돼 이 PC에서 수집함). 제목상 부스/셀러 모집이 아니라 일반 참가자·교육프로그램·자원봉사 등 모집으로 분류됨.",
+    "outOfScope": "일반 행사 참가자 모집"
   },
   {
     "id": "gh-wqjfuhn1tNa9fINV",
@@ -6027,7 +6232,8 @@
     "organizerType": "official",
     "noticeType": "general",
     "recruitStatus": "unknown",
-    "memo": "로컬 수집(2026-11-08, 태화강마두희축제추진위원회 — 검증된 공식 URL; GitHub Actions 접속이 HTTP 403으로 차단돼 이 PC에서 수집함). 제목상 부스/셀러 모집이 아니라 일반 참가자·교육프로그램·자원봉사 등 모집으로 분류됨."
+    "memo": "로컬 수집(2026-11-08, 태화강마두희축제추진위원회 — 검증된 공식 URL; GitHub Actions 접속이 HTTP 403으로 차단돼 이 PC에서 수집함). 제목상 부스/셀러 모집이 아니라 일반 참가자·교육프로그램·자원봉사 등 모집으로 분류됨.",
+    "outOfScope": "일반 행사 참가자 모집"
   },
   {
     "id": "gh-4xBZaSEPAW8U_9Va",
@@ -6061,7 +6267,8 @@
     "organizerType": "official",
     "noticeType": "general",
     "recruitStatus": "unknown",
-    "memo": "로컬 수집(2026-11-08, 태화강마두희축제추진위원회 — 검증된 공식 URL; GitHub Actions 접속이 HTTP 403으로 차단돼 이 PC에서 수집함). 제목상 부스/셀러 모집이 아니라 일반 참가자·교육프로그램·자원봉사 등 모집으로 분류됨."
+    "memo": "로컬 수집(2026-11-08, 태화강마두희축제추진위원회 — 검증된 공식 URL; GitHub Actions 접속이 HTTP 403으로 차단돼 이 PC에서 수집함). 제목상 부스/셀러 모집이 아니라 일반 참가자·교육프로그램·자원봉사 등 모집으로 분류됨.",
+    "outOfScope": "행사 운영 인력·용역 모집"
   },
   {
     "id": "gh-qIFKBRdxWICEkuwV",
@@ -6096,7 +6303,8 @@
     "noticeType": "general",
     "recruitStatus": "unknown",
     "memo": "로컬 수집(2026-11-08, 태화강마두희축제추진위원회 — 검증된 공식 URL; GitHub Actions 접속이 HTTP 403으로 차단돼 이 PC에서 수집함). 제목은 일반 참가자·프로그램 모집으로 보이지만 본문에 부스 관련 표현이 있어 사람 확인 필요. [제목상 인력·용역·공연 모집(으)로 재분류]",
-    "titleRefined": "제목상 인력·용역·공연 모집(으)로 재분류"
+    "titleRefined": "제목상 인력·용역·공연 모집(으)로 재분류",
+    "outOfScope": "자원봉사·공연·경연 등 부스 무관 모집"
   },
   {
     "id": "gh-2Itm6JCeSV-pyTkF",
@@ -6130,7 +6338,8 @@
     "organizerType": "official",
     "noticeType": "recruit",
     "recruitStatus": "closed",
-    "memo": "로컬 수집(2026-11-08, 태화강마두희축제추진위원회 — 검증된 공식 URL; GitHub Actions 접속이 HTTP 403으로 차단돼 이 PC에서 수집함). 제목에 판매부스/체험부스/프리마켓/셀러 등 부스 모집 키워드가 명확히 포함됨 — 우선 검토 대상. 모집기간(2026-04-21~2026-05-08) 확인됨. 첨부 PDF·HWPX·HWP 공고문에서 세부정보를 추가로 확인함."
+    "memo": "로컬 수집(2026-11-08, 태화강마두희축제추진위원회 — 검증된 공식 URL; GitHub Actions 접속이 HTTP 403으로 차단돼 이 PC에서 수집함). 제목에 판매부스/체험부스/프리마켓/셀러 등 부스 모집 키워드가 명확히 포함됨 — 우선 검토 대상. 모집기간(2026-04-21~2026-05-08) 확인됨. 첨부 PDF·HWPX·HWP 공고문에서 세부정보를 추가로 확인함.",
+    "boothEvidence": true
   },
   {
     "id": "gh-ul6KderdetT82hHZ",
@@ -6165,7 +6374,8 @@
     "noticeType": "general",
     "recruitStatus": "unknown",
     "memo": "로컬 수집(2026-11-08, 태화강마두희축제추진위원회 — 검증된 공식 URL; GitHub Actions 접속이 HTTP 403으로 차단돼 이 PC에서 수집함). 제목은 일반 참가자·프로그램 모집으로 보이지만 본문에 부스 관련 표현이 있어 사람 확인 필요. [제목상 인력·용역·공연 모집(으)로 재분류]",
-    "titleRefined": "제목상 인력·용역·공연 모집(으)로 재분류"
+    "titleRefined": "제목상 인력·용역·공연 모집(으)로 재분류",
+    "outOfScope": "자원봉사·공연·경연 등 부스 무관 모집"
   },
   {
     "id": "gh-sgCcWy_08KX1XYPf",
@@ -6199,7 +6409,8 @@
     "organizerType": "official",
     "noticeType": "general",
     "recruitStatus": "unknown",
-    "memo": "로컬 수집(2026-11-08, 태화강마두희축제추진위원회 — 검증된 공식 URL; GitHub Actions 접속이 HTTP 403으로 차단돼 이 PC에서 수집함). 제목상 부스/셀러 모집이 아니라 일반 참가자·교육프로그램·자원봉사 등 모집으로 분류됨."
+    "memo": "로컬 수집(2026-11-08, 태화강마두희축제추진위원회 — 검증된 공식 URL; GitHub Actions 접속이 HTTP 403으로 차단돼 이 PC에서 수집함). 제목상 부스/셀러 모집이 아니라 일반 참가자·교육프로그램·자원봉사 등 모집으로 분류됨.",
+    "outOfScope": "행사 운영 인력·용역 모집"
   },
   {
     "id": "gh-ED8lvD_A-1aM0o9V",
@@ -6233,7 +6444,8 @@
     "organizerType": "official",
     "noticeType": "general",
     "recruitStatus": "unknown",
-    "memo": "로컬 수집(2026-11-08, 태화강마두희축제추진위원회 — 검증된 공식 URL; GitHub Actions 접속이 HTTP 403으로 차단돼 이 PC에서 수집함). 제목상 부스/셀러 모집이 아니라 일반 참가자·교육프로그램·자원봉사 등 모집으로 분류됨."
+    "memo": "로컬 수집(2026-11-08, 태화강마두희축제추진위원회 — 검증된 공식 URL; GitHub Actions 접속이 HTTP 403으로 차단돼 이 PC에서 수집함). 제목상 부스/셀러 모집이 아니라 일반 참가자·교육프로그램·자원봉사 등 모집으로 분류됨.",
+    "outOfScope": "자원봉사·공연·경연 등 부스 무관 모집"
   },
   {
     "id": "gh-1OQ4aY7WZgTMyWPZ",
@@ -6267,7 +6479,8 @@
     "organizerType": "official",
     "noticeType": "general",
     "recruitStatus": "unknown",
-    "memo": "로컬 수집(2026-11-08, 태화강마두희축제추진위원회 — 검증된 공식 URL; GitHub Actions 접속이 HTTP 403으로 차단돼 이 PC에서 수집함). 제목상 부스/셀러 모집이 아니라 일반 참가자·교육프로그램·자원봉사 등 모집으로 분류됨."
+    "memo": "로컬 수집(2026-11-08, 태화강마두희축제추진위원회 — 검증된 공식 URL; GitHub Actions 접속이 HTTP 403으로 차단돼 이 PC에서 수집함). 제목상 부스/셀러 모집이 아니라 일반 참가자·교육프로그램·자원봉사 등 모집으로 분류됨.",
+    "outOfScope": "부스 모집 아님(행사 소식·일반 공고)"
   },
   {
     "id": "gh-9nSw_zJROTZdgPPX",
@@ -6301,7 +6514,8 @@
     "organizerType": "official",
     "noticeType": "general",
     "recruitStatus": "unknown",
-    "memo": "로컬 수집(2026-11-08, 태화강마두희축제추진위원회 — 검증된 공식 URL; GitHub Actions 접속이 HTTP 403으로 차단돼 이 PC에서 수집함). 제목상 부스/셀러 모집이 아니라 일반 참가자·교육프로그램·자원봉사 등 모집으로 분류됨."
+    "memo": "로컬 수집(2026-11-08, 태화강마두희축제추진위원회 — 검증된 공식 URL; GitHub Actions 접속이 HTTP 403으로 차단돼 이 PC에서 수집함). 제목상 부스/셀러 모집이 아니라 일반 참가자·교육프로그램·자원봉사 등 모집으로 분류됨.",
+    "outOfScope": "부스 모집 아님(행사 소식·일반 공고)"
   },
   {
     "id": "gh-SzBN7OQ3HMY0kUp9",
@@ -6335,7 +6549,8 @@
     "organizerType": "official",
     "noticeType": "general",
     "recruitStatus": "unknown",
-    "memo": "로컬 수집(2026-11-08, 태화강마두희축제추진위원회 — 검증된 공식 URL; GitHub Actions 접속이 HTTP 403으로 차단돼 이 PC에서 수집함). 제목상 부스/셀러 모집이 아니라 일반 참가자·교육프로그램·자원봉사 등 모집으로 분류됨."
+    "memo": "로컬 수집(2026-11-08, 태화강마두희축제추진위원회 — 검증된 공식 URL; GitHub Actions 접속이 HTTP 403으로 차단돼 이 PC에서 수집함). 제목상 부스/셀러 모집이 아니라 일반 참가자·교육프로그램·자원봉사 등 모집으로 분류됨.",
+    "outOfScope": "부스 모집 아님(행사 소식·일반 공고)"
   },
   {
     "id": "gh--tAvUOw3Vg_GkEIM",
@@ -6369,7 +6584,8 @@
     "organizerType": "official",
     "noticeType": "general",
     "recruitStatus": "unknown",
-    "memo": "로컬 수집(2026-11-08, 태화강마두희축제추진위원회 — 검증된 공식 URL; GitHub Actions 접속이 HTTP 403으로 차단돼 이 PC에서 수집함). 제목상 모집공고가 아니라 일반 축제 개최/소식으로 분류됨."
+    "memo": "로컬 수집(2026-11-08, 태화강마두희축제추진위원회 — 검증된 공식 URL; GitHub Actions 접속이 HTTP 403으로 차단돼 이 PC에서 수집함). 제목상 모집공고가 아니라 일반 축제 개최/소식으로 분류됨.",
+    "outOfScope": "부스 모집 아님(행사 소식·일반 공고)"
   },
   {
     "id": "gh-fivwg5uik90ZjDna",
@@ -6403,7 +6619,8 @@
     "organizerType": "official",
     "noticeType": "general",
     "recruitStatus": "unknown",
-    "memo": "로컬 수집(2026-11-08, 태화강마두희축제추진위원회 — 검증된 공식 URL; GitHub Actions 접속이 HTTP 403으로 차단돼 이 PC에서 수집함). 제목상 모집공고가 아니라 일반 축제 개최/소식으로 분류됨."
+    "memo": "로컬 수집(2026-11-08, 태화강마두희축제추진위원회 — 검증된 공식 URL; GitHub Actions 접속이 HTTP 403으로 차단돼 이 PC에서 수집함). 제목상 모집공고가 아니라 일반 축제 개최/소식으로 분류됨.",
+    "outOfScope": "일자리 모집"
   },
   {
     "id": "gh-ay9Uk-RibJG_ol1j",
@@ -6437,7 +6654,8 @@
     "organizerType": "official",
     "noticeType": "general",
     "recruitStatus": "unknown",
-    "memo": "로컬 수집(2026-11-08, 태화강마두희축제추진위원회 — 검증된 공식 URL; GitHub Actions 접속이 HTTP 403으로 차단돼 이 PC에서 수집함). 제목상 모집공고가 아니라 일반 축제 개최/소식으로 분류됨."
+    "memo": "로컬 수집(2026-11-08, 태화강마두희축제추진위원회 — 검증된 공식 URL; GitHub Actions 접속이 HTTP 403으로 차단돼 이 PC에서 수집함). 제목상 모집공고가 아니라 일반 축제 개최/소식으로 분류됨.",
+    "outOfScope": "일자리 모집"
   },
   {
     "id": "gh-Ih0hvtBpRoBF3ZiF",
@@ -6471,7 +6689,8 @@
     "organizerType": "official",
     "noticeType": "general",
     "recruitStatus": "unknown",
-    "memo": "로컬 수집(2026-11-08, 태화강마두희축제추진위원회 — 검증된 공식 URL; GitHub Actions 접속이 HTTP 403으로 차단돼 이 PC에서 수집함). 제목상 부스/셀러 모집이 아니라 일반 참가자·교육프로그램·자원봉사 등 모집으로 분류됨."
+    "memo": "로컬 수집(2026-11-08, 태화강마두희축제추진위원회 — 검증된 공식 URL; GitHub Actions 접속이 HTTP 403으로 차단돼 이 PC에서 수집함). 제목상 부스/셀러 모집이 아니라 일반 참가자·교육프로그램·자원봉사 등 모집으로 분류됨.",
+    "outOfScope": "일자리 모집"
   },
   {
     "id": "gh-qBH116fsjGEj7QyI",
@@ -6505,7 +6724,8 @@
     "organizerType": "official",
     "noticeType": "general",
     "recruitStatus": "unknown",
-    "memo": "로컬 수집(2026-11-08, 태화강마두희축제추진위원회 — 검증된 공식 URL; GitHub Actions 접속이 HTTP 403으로 차단돼 이 PC에서 수집함). 제목상 모집공고가 아니라 일반 축제 개최/소식으로 분류됨."
+    "memo": "로컬 수집(2026-11-08, 태화강마두희축제추진위원회 — 검증된 공식 URL; GitHub Actions 접속이 HTTP 403으로 차단돼 이 PC에서 수집함). 제목상 모집공고가 아니라 일반 축제 개최/소식으로 분류됨.",
+    "outOfScope": "일자리 모집"
   },
   {
     "id": "gh-Dt0EZ36xlpnyid8W",
@@ -6540,7 +6760,8 @@
     "noticeType": "general",
     "recruitStatus": "unknown",
     "memo": "로컬 수집(2026-11-08, 태화강마두희축제추진위원회 — 검증된 공식 URL; GitHub Actions 접속이 HTTP 403으로 차단돼 이 PC에서 수집함). 제목은 일반 참가자·프로그램 모집으로 보이지만 본문에 부스 관련 표현이 있어 사람 확인 필요. [제목상 인력·용역·공연 모집(으)로 재분류]",
-    "titleRefined": "제목상 인력·용역·공연 모집(으)로 재분류"
+    "titleRefined": "제목상 인력·용역·공연 모집(으)로 재분류",
+    "outOfScope": "일자리 모집"
   },
   {
     "id": "gh-frznky1C7B188TWH",
@@ -6574,7 +6795,8 @@
     "organizerType": "official",
     "noticeType": "general",
     "recruitStatus": "unknown",
-    "memo": "로컬 수집(2026-11-08, 태화강마두희축제추진위원회 — 검증된 공식 URL; GitHub Actions 접속이 HTTP 403으로 차단돼 이 PC에서 수집함). 제목에 '성료/마무리/결과 안내' 등 종료성 표현이 있어 이미 끝난 소식으로 분류됨."
+    "memo": "로컬 수집(2026-11-08, 태화강마두희축제추진위원회 — 검증된 공식 URL; GitHub Actions 접속이 HTTP 403으로 차단돼 이 PC에서 수집함). 제목에 '성료/마무리/결과 안내' 등 종료성 표현이 있어 이미 끝난 소식으로 분류됨.",
+    "outOfScope": "결과·선정 공고"
   },
   {
     "id": "gh-fcOnvxITc9cv3d_y",
@@ -6608,7 +6830,8 @@
     "organizerType": "official",
     "noticeType": "general",
     "recruitStatus": "unknown",
-    "memo": "로컬 수집(2026-11-08, 태화강마두희축제추진위원회 — 검증된 공식 URL; GitHub Actions 접속이 HTTP 403으로 차단돼 이 PC에서 수집함). 제목에 '성료/마무리/결과 안내' 등 종료성 표현이 있어 이미 끝난 소식으로 분류됨."
+    "memo": "로컬 수집(2026-11-08, 태화강마두희축제추진위원회 — 검증된 공식 URL; GitHub Actions 접속이 HTTP 403으로 차단돼 이 PC에서 수집함). 제목에 '성료/마무리/결과 안내' 등 종료성 표현이 있어 이미 끝난 소식으로 분류됨.",
+    "outOfScope": "결과·선정 공고"
   },
   {
     "id": "gh-KytcqBD2HBTff6rQ",
@@ -6643,7 +6866,8 @@
     "organizerType": "official",
     "noticeType": "general",
     "recruitStatus": "unknown",
-    "memo": "자동수집(GitHub Actions, 고래문화재단 — 검증된 공식 URL). 제목상 모집공고가 아니라 일반 축제 개최/소식으로 분류됨."
+    "memo": "자동수집(GitHub Actions, 고래문화재단 — 검증된 공식 URL). 제목상 모집공고가 아니라 일반 축제 개최/소식으로 분류됨.",
+    "outOfScope": "자원봉사·공연·경연 등 부스 무관 모집"
   },
   {
     "id": "gh-ts2oYYYjEEVFuO9R",
@@ -6678,7 +6902,8 @@
     "organizerType": "official",
     "noticeType": "general",
     "recruitStatus": "unknown",
-    "memo": "자동수집(GitHub Actions, 고래문화재단 — 검증된 공식 URL). 제목에 '성료/마무리/결과 안내' 등 종료성 표현이 있어 이미 끝난 소식으로 분류됨."
+    "memo": "자동수집(GitHub Actions, 고래문화재단 — 검증된 공식 URL). 제목에 '성료/마무리/결과 안내' 등 종료성 표현이 있어 이미 끝난 소식으로 분류됨.",
+    "outOfScope": "결과·선정 공고"
   },
   {
     "id": "gh-1zuO6-16HXsncUY8",
@@ -6713,7 +6938,8 @@
     "organizerType": "official",
     "noticeType": "general",
     "recruitStatus": "unknown",
-    "memo": "자동수집(GitHub Actions, 고래문화재단 — 검증된 공식 URL). 제목에 '성료/마무리/결과 안내' 등 종료성 표현이 있어 이미 끝난 소식으로 분류됨."
+    "memo": "자동수집(GitHub Actions, 고래문화재단 — 검증된 공식 URL). 제목에 '성료/마무리/결과 안내' 등 종료성 표현이 있어 이미 끝난 소식으로 분류됨.",
+    "outOfScope": "결과·선정 공고"
   },
   {
     "id": "gh-33mdWSy6I1zUNYRR",
@@ -6748,7 +6974,8 @@
     "organizerType": "official",
     "noticeType": "general",
     "recruitStatus": "unknown",
-    "memo": "자동수집(GitHub Actions, 고래문화재단 — 검증된 공식 URL). 제목에 '성료/마무리/결과 안내' 등 종료성 표현이 있어 이미 끝난 소식으로 분류됨."
+    "memo": "자동수집(GitHub Actions, 고래문화재단 — 검증된 공식 URL). 제목에 '성료/마무리/결과 안내' 등 종료성 표현이 있어 이미 끝난 소식으로 분류됨.",
+    "outOfScope": "결과·선정 공고"
   },
   {
     "id": "gh-j2EmIOayP3gaGuaV",
@@ -6783,7 +7010,8 @@
     "organizerType": "official",
     "noticeType": "general",
     "recruitStatus": "unknown",
-    "memo": "자동수집(GitHub Actions, 고래문화재단 — 검증된 공식 URL). 제목에 '성료/마무리/결과 안내' 등 종료성 표현이 있어 이미 끝난 소식으로 분류됨."
+    "memo": "자동수집(GitHub Actions, 고래문화재단 — 검증된 공식 URL). 제목에 '성료/마무리/결과 안내' 등 종료성 표현이 있어 이미 끝난 소식으로 분류됨.",
+    "outOfScope": "결과·선정 공고"
   },
   {
     "id": "gh-6c7aiBkZPgBdklFI",
@@ -6818,7 +7046,8 @@
     "organizerType": "official",
     "noticeType": "general",
     "recruitStatus": "unknown",
-    "memo": "자동수집(GitHub Actions, 고래문화재단 — 검증된 공식 URL). 제목상 모집공고가 아니라 일반 축제 개최/소식으로 분류됨."
+    "memo": "자동수집(GitHub Actions, 고래문화재단 — 검증된 공식 URL). 제목상 모집공고가 아니라 일반 축제 개최/소식으로 분류됨.",
+    "outOfScope": "자원봉사·공연·경연 등 부스 무관 모집"
   },
   {
     "id": "gh-wQHbb9Vv1QpmukYL",
@@ -6853,7 +7082,8 @@
     "organizerType": "official",
     "noticeType": "general",
     "recruitStatus": "unknown",
-    "memo": "자동수집(GitHub Actions, 고래문화재단 — 검증된 공식 URL). 제목에 '성료/마무리/결과 안내' 등 종료성 표현이 있어 이미 끝난 소식으로 분류됨."
+    "memo": "자동수집(GitHub Actions, 고래문화재단 — 검증된 공식 URL). 제목에 '성료/마무리/결과 안내' 등 종료성 표현이 있어 이미 끝난 소식으로 분류됨.",
+    "outOfScope": "결과·선정 공고"
   },
   {
     "id": "gh-QzU7Ax6T8IGFgG1N",
@@ -6888,7 +7118,8 @@
     "organizerType": "official",
     "noticeType": "review",
     "recruitStatus": "unknown",
-    "memo": "자동수집(GitHub Actions, 고래문화재단 — 검증된 공식 URL). 제목은 일반 모집으로 보이지만 첨부 공고문에 부스 관련 표현이 있어 사람 확인 필요."
+    "memo": "자동수집(GitHub Actions, 고래문화재단 — 검증된 공식 URL). 제목은 일반 모집으로 보이지만 첨부 공고문에 부스 관련 표현이 있어 사람 확인 필요.",
+    "boothEvidence": true
   },
   {
     "id": "gh-rqWz2yltnm_L6QjT",
@@ -6923,7 +7154,8 @@
     "organizerType": "official",
     "noticeType": "recruit",
     "recruitStatus": "closed",
-    "memo": "자동수집(GitHub Actions, 고래문화재단 — 검증된 공식 URL). 제목에 판매부스/체험부스/프리마켓/셀러 등 부스 모집 키워드가 명확히 포함됨 — 우선 검토 대상. 모집기간(2026-09-02~2026-09-21) 확인됨. 첨부 PDF·HWPX·HWP 공고문에서 세부정보를 추가로 확인함."
+    "memo": "자동수집(GitHub Actions, 고래문화재단 — 검증된 공식 URL). 제목에 판매부스/체험부스/프리마켓/셀러 등 부스 모집 키워드가 명확히 포함됨 — 우선 검토 대상. 모집기간(2026-09-02~2026-09-21) 확인됨. 첨부 PDF·HWPX·HWP 공고문에서 세부정보를 추가로 확인함.",
+    "boothEvidence": true
   },
   {
     "id": "gh-BxaBJ2uS27I73M0L",
@@ -6958,7 +7190,8 @@
     "organizerType": "official",
     "noticeType": "general",
     "recruitStatus": "unknown",
-    "memo": "자동수집(GitHub Actions, 고래문화재단 — 검증된 공식 URL). 제목상 부스/셀러 모집이 아니라 일반 참가자·교육프로그램·자원봉사 등 모집으로 분류됨."
+    "memo": "자동수집(GitHub Actions, 고래문화재단 — 검증된 공식 URL). 제목상 부스/셀러 모집이 아니라 일반 참가자·교육프로그램·자원봉사 등 모집으로 분류됨.",
+    "outOfScope": "자원봉사·공연·경연 등 부스 무관 모집"
   },
   {
     "id": "gh-BuMg4AA5q2xlWQ7d",
@@ -6993,7 +7226,8 @@
     "organizerType": "official",
     "noticeType": "recruit",
     "recruitStatus": "closed",
-    "memo": "자동수집(GitHub Actions, 고래문화재단 — 검증된 공식 URL). 제목에 판매부스/체험부스/프리마켓/셀러 등 부스 모집 키워드가 명확히 포함됨 — 우선 검토 대상. 모집기간(2026-09-02~2026-09-21) 확인됨. 참가자격 근거: \"울산광역시 거주자\" (제한 지역: 울산광역시). 첨부 PDF·HWPX·HWP 공고문에서 세부정보를 추가로 확인함."
+    "memo": "자동수집(GitHub Actions, 고래문화재단 — 검증된 공식 URL). 제목에 판매부스/체험부스/프리마켓/셀러 등 부스 모집 키워드가 명확히 포함됨 — 우선 검토 대상. 모집기간(2026-09-02~2026-09-21) 확인됨. 참가자격 근거: \"울산광역시 거주자\" (제한 지역: 울산광역시). 첨부 PDF·HWPX·HWP 공고문에서 세부정보를 추가로 확인함.",
+    "boothEvidence": true
   },
   {
     "id": "gh-D6Y1ZU_9vebfzWaj",
@@ -7028,7 +7262,8 @@
     "organizerType": "official",
     "noticeType": "recruit",
     "recruitStatus": "closed",
-    "memo": "자동수집(GitHub Actions, 고래문화재단 — 검증된 공식 URL). 제목에 판매부스/체험부스/프리마켓/셀러 등 부스 모집 키워드가 명확히 포함됨 — 우선 검토 대상. 모집기간(2026-09-01~2026-09-18) 확인됨. 첨부 PDF·HWPX·HWP 공고문에서 세부정보를 추가로 확인함."
+    "memo": "자동수집(GitHub Actions, 고래문화재단 — 검증된 공식 URL). 제목에 판매부스/체험부스/프리마켓/셀러 등 부스 모집 키워드가 명확히 포함됨 — 우선 검토 대상. 모집기간(2026-09-01~2026-09-18) 확인됨. 첨부 PDF·HWPX·HWP 공고문에서 세부정보를 추가로 확인함.",
+    "boothEvidence": true
   },
   {
     "id": "gh-D0xVVKx9-uusybHv",
@@ -7063,7 +7298,8 @@
     "organizerType": "official",
     "noticeType": "review",
     "recruitStatus": "unknown",
-    "memo": "자동수집(GitHub Actions, 고래문화재단 — 검증된 공식 URL). 제목은 일반 모집으로 보이지만 첨부 공고문에 부스 관련 표현이 있어 사람 확인 필요."
+    "memo": "자동수집(GitHub Actions, 고래문화재단 — 검증된 공식 URL). 제목은 일반 모집으로 보이지만 첨부 공고문에 부스 관련 표현이 있어 사람 확인 필요.",
+    "boothEvidence": true
   },
   {
     "id": "gh-lby2b6dJACq7BLtS",
@@ -7098,7 +7334,8 @@
     "organizerType": "official",
     "noticeType": "general",
     "recruitStatus": "unknown",
-    "memo": "자동수집(GitHub Actions, 고래문화재단 — 검증된 공식 URL). 제목상 부스/셀러 모집이 아니라 일반 참가자·교육프로그램·자원봉사 등 모집으로 분류됨."
+    "memo": "자동수집(GitHub Actions, 고래문화재단 — 검증된 공식 URL). 제목상 부스/셀러 모집이 아니라 일반 참가자·교육프로그램·자원봉사 등 모집으로 분류됨.",
+    "outOfScope": "부스 모집 아님(행사 소식·일반 공고)"
   },
   {
     "id": "gh-WyzIBBVDXK3-_8Dg",
@@ -7133,7 +7370,8 @@
     "organizerType": "official",
     "noticeType": "general",
     "recruitStatus": "unknown",
-    "memo": "자동수집(GitHub Actions, 고래문화재단 — 검증된 공식 URL). 제목상 부스/셀러 모집이 아니라 일반 참가자·교육프로그램·자원봉사 등 모집으로 분류됨."
+    "memo": "자동수집(GitHub Actions, 고래문화재단 — 검증된 공식 URL). 제목상 부스/셀러 모집이 아니라 일반 참가자·교육프로그램·자원봉사 등 모집으로 분류됨.",
+    "outOfScope": "자원봉사·공연·경연 등 부스 무관 모집"
   },
   {
     "id": "gh-3uffvVIBYIGM20Uv",
@@ -7168,7 +7406,8 @@
     "organizerType": "official",
     "noticeType": "general",
     "recruitStatus": "unknown",
-    "memo": "자동수집(GitHub Actions, 고래문화재단 — 검증된 공식 URL). 제목상 부스/셀러 모집이 아니라 일반 참가자·교육프로그램·자원봉사 등 모집으로 분류됨."
+    "memo": "자동수집(GitHub Actions, 고래문화재단 — 검증된 공식 URL). 제목상 부스/셀러 모집이 아니라 일반 참가자·교육프로그램·자원봉사 등 모집으로 분류됨.",
+    "outOfScope": "자원봉사·공연·경연 등 부스 무관 모집"
   },
   {
     "id": "gh-8kgUK5Dko_uGdiG8",
@@ -7203,7 +7442,8 @@
     "organizerType": "official",
     "noticeType": "general",
     "recruitStatus": "unknown",
-    "memo": "자동수집(GitHub Actions, 고래문화재단 — 검증된 공식 URL). 제목상 부스/셀러 모집이 아니라 일반 참가자·교육프로그램·자원봉사 등 모집으로 분류됨."
+    "memo": "자동수집(GitHub Actions, 고래문화재단 — 검증된 공식 URL). 제목상 부스/셀러 모집이 아니라 일반 참가자·교육프로그램·자원봉사 등 모집으로 분류됨.",
+    "outOfScope": "자원봉사·공연·경연 등 부스 무관 모집"
   },
   {
     "id": "gh-H42CYcRXaUUH_r0t",
@@ -7238,7 +7478,8 @@
     "organizerType": "official",
     "noticeType": "general",
     "recruitStatus": "unknown",
-    "memo": "자동수집(GitHub Actions, 고래문화재단 — 검증된 공식 URL). 제목상 부스/셀러 모집이 아니라 일반 참가자·교육프로그램·자원봉사 등 모집으로 분류됨."
+    "memo": "자동수집(GitHub Actions, 고래문화재단 — 검증된 공식 URL). 제목상 부스/셀러 모집이 아니라 일반 참가자·교육프로그램·자원봉사 등 모집으로 분류됨.",
+    "outOfScope": "부스 모집 아님(행사 소식·일반 공고)"
   },
   {
     "id": "gh-jYJuRXv6ETGBOwDI",
@@ -7273,7 +7514,8 @@
     "organizerType": "official",
     "noticeType": "general",
     "recruitStatus": "unknown",
-    "memo": "자동수집(GitHub Actions, 고래문화재단 — 검증된 공식 URL). 제목상 부스/셀러 모집이 아니라 일반 참가자·교육프로그램·자원봉사 등 모집으로 분류됨."
+    "memo": "자동수집(GitHub Actions, 고래문화재단 — 검증된 공식 URL). 제목상 부스/셀러 모집이 아니라 일반 참가자·교육프로그램·자원봉사 등 모집으로 분류됨.",
+    "outOfScope": "자원봉사·공연·경연 등 부스 무관 모집"
   },
   {
     "id": "gh-yyeDWb6U0juDEWo8",
@@ -7308,7 +7550,8 @@
     "organizerType": "official",
     "noticeType": "general",
     "recruitStatus": "unknown",
-    "memo": "자동수집(GitHub Actions, 고래문화재단 — 검증된 공식 URL). 제목상 부스/셀러 모집이 아니라 일반 참가자·교육프로그램·자원봉사 등 모집으로 분류됨."
+    "memo": "자동수집(GitHub Actions, 고래문화재단 — 검증된 공식 URL). 제목상 부스/셀러 모집이 아니라 일반 참가자·교육프로그램·자원봉사 등 모집으로 분류됨.",
+    "outOfScope": "자원봉사·공연·경연 등 부스 무관 모집"
   },
   {
     "id": "gh-SHgwy80_EIdWF0ek",
@@ -7343,7 +7586,8 @@
     "organizerType": "official",
     "noticeType": "general",
     "recruitStatus": "unknown",
-    "memo": "자동수집(GitHub Actions, 고래문화재단 — 검증된 공식 URL). 제목에 '성료/마무리/결과 안내' 등 종료성 표현이 있어 이미 끝난 소식으로 분류됨."
+    "memo": "자동수집(GitHub Actions, 고래문화재단 — 검증된 공식 URL). 제목에 '성료/마무리/결과 안내' 등 종료성 표현이 있어 이미 끝난 소식으로 분류됨.",
+    "outOfScope": "결과·선정 공고"
   },
   {
     "id": "gh-tnAhRN72zO-dbNoo",
@@ -7378,7 +7622,8 @@
     "organizerType": "official",
     "noticeType": "general",
     "recruitStatus": "unknown",
-    "memo": "자동수집(GitHub Actions, 고래문화재단 — 검증된 공식 URL). 제목상 모집공고가 아니라 일반 축제 개최/소식으로 분류됨."
+    "memo": "자동수집(GitHub Actions, 고래문화재단 — 검증된 공식 URL). 제목상 모집공고가 아니라 일반 축제 개최/소식으로 분류됨.",
+    "outOfScope": "부스 모집 아님(행사 소식·일반 공고)"
   },
   {
     "id": "gh-3daS-6UEmjjrMJtI",
@@ -7413,7 +7658,8 @@
     "organizerType": "official",
     "noticeType": "general",
     "recruitStatus": "unknown",
-    "memo": "자동수집(GitHub Actions, 고래문화재단 — 검증된 공식 URL). 제목에 '성료/마무리/결과 안내' 등 종료성 표현이 있어 이미 끝난 소식으로 분류됨."
+    "memo": "자동수집(GitHub Actions, 고래문화재단 — 검증된 공식 URL). 제목에 '성료/마무리/결과 안내' 등 종료성 표현이 있어 이미 끝난 소식으로 분류됨.",
+    "outOfScope": "결과·선정 공고"
   },
   {
     "id": "gh-m4M9g6ICxWcMVWAe",
@@ -7448,7 +7694,8 @@
     "organizerType": "official",
     "noticeType": "general",
     "recruitStatus": "unknown",
-    "memo": "자동수집(GitHub Actions, 고래문화재단 — 검증된 공식 URL). 제목상 모집공고가 아니라 일반 축제 개최/소식으로 분류됨."
+    "memo": "자동수집(GitHub Actions, 고래문화재단 — 검증된 공식 URL). 제목상 모집공고가 아니라 일반 축제 개최/소식으로 분류됨.",
+    "outOfScope": "부스 모집 아님(행사 소식·일반 공고)"
   },
   {
     "id": "gh-9KazLrAPOdh23goW",
@@ -7483,7 +7730,8 @@
     "organizerType": "official",
     "noticeType": "general",
     "recruitStatus": "unknown",
-    "memo": "자동수집(GitHub Actions, 고래문화재단 — 검증된 공식 URL). 제목에 '성료/마무리/결과 안내' 등 종료성 표현이 있어 이미 끝난 소식으로 분류됨."
+    "memo": "자동수집(GitHub Actions, 고래문화재단 — 검증된 공식 URL). 제목에 '성료/마무리/결과 안내' 등 종료성 표현이 있어 이미 끝난 소식으로 분류됨.",
+    "outOfScope": "결과·선정 공고"
   },
   {
     "id": "gh-QtpqhDleEAP8ZPqb",
@@ -7518,7 +7766,8 @@
     "organizerType": "official",
     "noticeType": "general",
     "recruitStatus": "unknown",
-    "memo": "자동수집(GitHub Actions, 고래문화재단 — 검증된 공식 URL). 제목상 모집공고가 아니라 일반 축제 개최/소식으로 분류됨."
+    "memo": "자동수집(GitHub Actions, 고래문화재단 — 검증된 공식 URL). 제목상 모집공고가 아니라 일반 축제 개최/소식으로 분류됨.",
+    "outOfScope": "결과·선정 공고"
   },
   {
     "id": "gh-6WXWag8NV3QriCFb",
@@ -7553,7 +7802,8 @@
     "organizerType": "official",
     "noticeType": "general",
     "recruitStatus": "unknown",
-    "memo": "자동수집(GitHub Actions, 고래문화재단 — 검증된 공식 URL). 제목상 부스/셀러 모집이 아니라 일반 참가자·교육프로그램·자원봉사 등 모집으로 분류됨."
+    "memo": "자동수집(GitHub Actions, 고래문화재단 — 검증된 공식 URL). 제목상 부스/셀러 모집이 아니라 일반 참가자·교육프로그램·자원봉사 등 모집으로 분류됨.",
+    "outOfScope": "자원봉사·공연·경연 등 부스 무관 모집"
   },
   {
     "id": "gh-6pYUa26CK7zoVb9X",
@@ -7588,7 +7838,8 @@
     "organizerType": "official",
     "noticeType": "general",
     "recruitStatus": "unknown",
-    "memo": "자동수집(GitHub Actions, 고래문화재단 — 검증된 공식 URL). 제목상 부스/셀러 모집이 아니라 일반 참가자·교육프로그램·자원봉사 등 모집으로 분류됨."
+    "memo": "자동수집(GitHub Actions, 고래문화재단 — 검증된 공식 URL). 제목상 부스/셀러 모집이 아니라 일반 참가자·교육프로그램·자원봉사 등 모집으로 분류됨.",
+    "outOfScope": "자원봉사·공연·경연 등 부스 무관 모집"
   },
   {
     "id": "gh-UZBrJODKf0I4l7b2",
@@ -7623,7 +7874,8 @@
     "organizerType": "official",
     "noticeType": "recruit",
     "recruitStatus": "closed",
-    "memo": "자동수집(GitHub Actions, 고래문화재단 — 검증된 공식 URL). 제목에 판매부스/체험부스/프리마켓/셀러 등 부스 모집 키워드가 명확히 포함됨 — 우선 검토 대상. 모집기간(2025-09-08~2025-09-13) 확인됨. 참가자격 근거: \"울산광역시 거주자\" (제한 지역: 울산광역시). 첨부 PDF·HWPX·HWP 공고문에서 세부정보를 추가로 확인함."
+    "memo": "자동수집(GitHub Actions, 고래문화재단 — 검증된 공식 URL). 제목에 판매부스/체험부스/프리마켓/셀러 등 부스 모집 키워드가 명확히 포함됨 — 우선 검토 대상. 모집기간(2025-09-08~2025-09-13) 확인됨. 참가자격 근거: \"울산광역시 거주자\" (제한 지역: 울산광역시). 첨부 PDF·HWPX·HWP 공고문에서 세부정보를 추가로 확인함.",
+    "boothEvidence": true
   },
   {
     "id": "gh-KD38dpEFqPuYEOwE",
@@ -7658,7 +7910,8 @@
     "organizerType": "official",
     "noticeType": "general",
     "recruitStatus": "unknown",
-    "memo": "자동수집(GitHub Actions, 고래문화재단 — 검증된 공식 URL). 제목에 '성료/마무리/결과 안내' 등 종료성 표현이 있어 이미 끝난 소식으로 분류됨."
+    "memo": "자동수집(GitHub Actions, 고래문화재단 — 검증된 공식 URL). 제목에 '성료/마무리/결과 안내' 등 종료성 표현이 있어 이미 끝난 소식으로 분류됨.",
+    "outOfScope": "결과·선정 공고"
   },
   {
     "id": "gh-3d7T5PpEHsCP7YW_",
@@ -7693,7 +7946,8 @@
     "organizerType": "official",
     "noticeType": "general",
     "recruitStatus": "unknown",
-    "memo": "자동수집(GitHub Actions, 고래문화재단 — 검증된 공식 URL). 제목에 '성료/마무리/결과 안내' 등 종료성 표현이 있어 이미 끝난 소식으로 분류됨."
+    "memo": "자동수집(GitHub Actions, 고래문화재단 — 검증된 공식 URL). 제목에 '성료/마무리/결과 안내' 등 종료성 표현이 있어 이미 끝난 소식으로 분류됨.",
+    "outOfScope": "결과·선정 공고"
   },
   {
     "id": "gh-gJ3ebk6-PTO97O3C",
@@ -7728,7 +7982,8 @@
     "organizerType": "official",
     "noticeType": "general",
     "recruitStatus": "unknown",
-    "memo": "자동수집(GitHub Actions, 고래문화재단 — 검증된 공식 URL). 제목에 '성료/마무리/결과 안내' 등 종료성 표현이 있어 이미 끝난 소식으로 분류됨."
+    "memo": "자동수집(GitHub Actions, 고래문화재단 — 검증된 공식 URL). 제목에 '성료/마무리/결과 안내' 등 종료성 표현이 있어 이미 끝난 소식으로 분류됨.",
+    "outOfScope": "결과·선정 공고"
   },
   {
     "id": "gh-DVgjiye-xuthqLpQ",
@@ -7763,7 +8018,8 @@
     "organizerType": "official",
     "noticeType": "general",
     "recruitStatus": "unknown",
-    "memo": "자동수집(GitHub Actions, 고래문화재단 — 검증된 공식 URL). 제목상 부스/셀러 모집이 아니라 일반 참가자·교육프로그램·자원봉사 등 모집으로 분류됨."
+    "memo": "자동수집(GitHub Actions, 고래문화재단 — 검증된 공식 URL). 제목상 부스/셀러 모집이 아니라 일반 참가자·교육프로그램·자원봉사 등 모집으로 분류됨.",
+    "outOfScope": "자원봉사·공연·경연 등 부스 무관 모집"
   },
   {
     "id": "gh-zcEn66Oje1tHGw4P",
@@ -7798,7 +8054,8 @@
     "organizerType": "official",
     "noticeType": "recruit",
     "recruitStatus": "closed",
-    "memo": "자동수집(GitHub Actions, 고래문화재단 — 검증된 공식 URL). 제목에 판매부스/체험부스/프리마켓/셀러 등 부스 모집 키워드가 명확히 포함됨 — 우선 검토 대상. 모집기간(2025-08-29~2025-09-04) 확인됨. 첨부 PDF·HWPX·HWP 공고문에서 세부정보를 추가로 확인함."
+    "memo": "자동수집(GitHub Actions, 고래문화재단 — 검증된 공식 URL). 제목에 판매부스/체험부스/프리마켓/셀러 등 부스 모집 키워드가 명확히 포함됨 — 우선 검토 대상. 모집기간(2025-08-29~2025-09-04) 확인됨. 첨부 PDF·HWPX·HWP 공고문에서 세부정보를 추가로 확인함.",
+    "boothEvidence": true
   },
   {
     "id": "gh-A_1uEUbipEBX_Jo9",
@@ -7833,7 +8090,8 @@
     "organizerType": "official",
     "noticeType": "general",
     "recruitStatus": "unknown",
-    "memo": "자동수집(GitHub Actions, 고래문화재단 — 검증된 공식 URL). 제목상 부스/셀러 모집이 아니라 일반 참가자·교육프로그램·자원봉사 등 모집으로 분류됨."
+    "memo": "자동수집(GitHub Actions, 고래문화재단 — 검증된 공식 URL). 제목상 부스/셀러 모집이 아니라 일반 참가자·교육프로그램·자원봉사 등 모집으로 분류됨.",
+    "outOfScope": "부스 모집 아님(행사 소식·일반 공고)"
   },
   {
     "id": "gh-F0hE4QrSsDZd1zy9",
@@ -7868,7 +8126,8 @@
     "organizerType": "official",
     "noticeType": "general",
     "recruitStatus": "unknown",
-    "memo": "자동수집(GitHub Actions, 고래문화재단 — 검증된 공식 URL). 제목상 부스/셀러 모집이 아니라 일반 참가자·교육프로그램·자원봉사 등 모집으로 분류됨."
+    "memo": "자동수집(GitHub Actions, 고래문화재단 — 검증된 공식 URL). 제목상 부스/셀러 모집이 아니라 일반 참가자·교육프로그램·자원봉사 등 모집으로 분류됨.",
+    "outOfScope": "자원봉사·공연·경연 등 부스 무관 모집"
   },
   {
     "id": "gh-XEMSNxUZvTwFfqRD",
@@ -7903,7 +8162,8 @@
     "organizerType": "official",
     "noticeType": "general",
     "recruitStatus": "unknown",
-    "memo": "자동수집(GitHub Actions, 고래문화재단 — 검증된 공식 URL). 제목상 부스/셀러 모집이 아니라 일반 참가자·교육프로그램·자원봉사 등 모집으로 분류됨."
+    "memo": "자동수집(GitHub Actions, 고래문화재단 — 검증된 공식 URL). 제목상 부스/셀러 모집이 아니라 일반 참가자·교육프로그램·자원봉사 등 모집으로 분류됨.",
+    "outOfScope": "자원봉사·공연·경연 등 부스 무관 모집"
   },
   {
     "id": "gh-bcIV2SHAIeK20HZv",
@@ -7938,7 +8198,8 @@
     "organizerType": "official",
     "noticeType": "general",
     "recruitStatus": "unknown",
-    "memo": "자동수집(GitHub Actions, 고래문화재단 — 검증된 공식 URL). 제목상 부스/셀러 모집이 아니라 일반 참가자·교육프로그램·자원봉사 등 모집으로 분류됨."
+    "memo": "자동수집(GitHub Actions, 고래문화재단 — 검증된 공식 URL). 제목상 부스/셀러 모집이 아니라 일반 참가자·교육프로그램·자원봉사 등 모집으로 분류됨.",
+    "outOfScope": "자원봉사·공연·경연 등 부스 무관 모집"
   },
   {
     "id": "gh--5vfmX7l3RY6hmzQ",
@@ -7973,7 +8234,8 @@
     "organizerType": "official",
     "noticeType": "general",
     "recruitStatus": "unknown",
-    "memo": "자동수집(GitHub Actions, 고래문화재단 — 검증된 공식 URL). 제목상 부스/셀러 모집이 아니라 일반 참가자·교육프로그램·자원봉사 등 모집으로 분류됨."
+    "memo": "자동수집(GitHub Actions, 고래문화재단 — 검증된 공식 URL). 제목상 부스/셀러 모집이 아니라 일반 참가자·교육프로그램·자원봉사 등 모집으로 분류됨.",
+    "outOfScope": "자원봉사·공연·경연 등 부스 무관 모집"
   },
   {
     "id": "gh-fp3DRSzINY7vcKFb",
@@ -8009,7 +8271,8 @@
     "noticeType": "general",
     "recruitStatus": "closed",
     "memo": "자동수집(GitHub Actions, 고래문화재단 — 검증된 공식 URL). 제목은 일반 모집으로 보이지만 첨부 공고문에 부스 관련 표현이 있어 사람 확인 필요. [제목상 인력·용역·공연 모집(으)로 재분류]",
-    "titleRefined": "제목상 인력·용역·공연 모집(으)로 재분류"
+    "titleRefined": "제목상 인력·용역·공연 모집(으)로 재분류",
+    "outOfScope": "자원봉사·공연·경연 등 부스 무관 모집"
   },
   {
     "id": "gh-RA-GdvQiJ0CWLmMi",
@@ -8188,7 +8451,8 @@
     "organizerType": "official",
     "noticeType": "general",
     "recruitStatus": "unknown",
-    "memo": "자동수집(GitHub Actions, 울산광역시청). 제목상 부스/셀러 모집이 아니라 일반 참가자·교육프로그램·자원봉사 등 모집으로 분류됨."
+    "memo": "자동수집(GitHub Actions, 울산광역시청). 제목상 부스/셀러 모집이 아니라 일반 참가자·교육프로그램·자원봉사 등 모집으로 분류됨.",
+    "outOfScope": "자원봉사·공연·경연 등 부스 무관 모집"
   },
   {
     "id": "gh-MLWJKizY5upsCOEx",
@@ -8222,7 +8486,8 @@
     "organizerType": "official",
     "noticeType": "general",
     "recruitStatus": "unknown",
-    "memo": "자동수집(GitHub Actions, 울산광역시청). 제목상 부스/셀러 모집이 아니라 일반 참가자·교육프로그램·자원봉사 등 모집으로 분류됨."
+    "memo": "자동수집(GitHub Actions, 울산광역시청). 제목상 부스/셀러 모집이 아니라 일반 참가자·교육프로그램·자원봉사 등 모집으로 분류됨.",
+    "outOfScope": "자원봉사·공연·경연 등 부스 무관 모집"
   },
   {
     "id": "gh-B8I0y_GyYZVGh_Lv",
@@ -8256,7 +8521,8 @@
     "organizerType": "official",
     "noticeType": "general",
     "recruitStatus": "unknown",
-    "memo": "자동수집(GitHub Actions, 울산광역시청). 제목에 '성료/마무리/결과 안내' 등 종료성 표현이 있어 이미 끝난 소식으로 분류됨."
+    "memo": "자동수집(GitHub Actions, 울산광역시청). 제목에 '성료/마무리/결과 안내' 등 종료성 표현이 있어 이미 끝난 소식으로 분류됨.",
+    "outOfScope": "결과·선정 공고"
   },
   {
     "id": "gh-Gsk7Hkw4q7l1IIoS",
@@ -8290,7 +8556,8 @@
     "organizerType": "official",
     "noticeType": "general",
     "recruitStatus": "unknown",
-    "memo": "자동수집(GitHub Actions, 울산광역시청). 제목에 '성료/마무리/결과 안내' 등 종료성 표현이 있어 이미 끝난 소식으로 분류됨."
+    "memo": "자동수집(GitHub Actions, 울산광역시청). 제목에 '성료/마무리/결과 안내' 등 종료성 표현이 있어 이미 끝난 소식으로 분류됨.",
+    "outOfScope": "결과·선정 공고"
   },
   {
     "id": "gh-XZquK1lrEe4EtQN7",
@@ -8324,7 +8591,8 @@
     "organizerType": "official",
     "noticeType": "general",
     "recruitStatus": "unknown",
-    "memo": "자동수집(GitHub Actions, 울산광역시청). 제목상 부스/셀러 모집이 아니라 일반 참가자·교육프로그램·자원봉사 등 모집으로 분류됨."
+    "memo": "자동수집(GitHub Actions, 울산광역시청). 제목상 부스/셀러 모집이 아니라 일반 참가자·교육프로그램·자원봉사 등 모집으로 분류됨.",
+    "outOfScope": "자원봉사·공연·경연 등 부스 무관 모집"
   },
   {
     "id": "gh-awx36KEGQ3Pi6D1J",
@@ -8360,7 +8628,8 @@
     "organizerType": "official",
     "noticeType": "recruit",
     "recruitStatus": "closed",
-    "memo": "자동수집(울산대공원 장미축제 준비사무국 공식 홈페이지에 게시된 공고문 파일을 직접 분석). 제목에 판매부스/체험부스/프리마켓/셀러 등 부스 모집 키워드가 명확히 포함됨 — 우선 검토 대상. 신규 수집처라 관리자 승인 전까지 검토 대기. 참가자격 근거: \"3. 참가자격 ○ 울산광역시에 주민등록을 두고 거주하는 내․외국인으로서 차량 구조변경승\" (제한 지역: 울산광역시). 공고문 파일: http://www.ulsanrosefestival.com/images/pop/2026%20%EC%A0%9C18%ED%9A%8C%20%EC%9A%B8%EC%82%B0%EB%8C%80%EA%B3%B5%EC%9B%90%20%EC%9E%A5%EB%AF%B8%EC%B6%95%EC%A0%9C%20%ED%91%B8%EB%93%9C%ED%8A%B8%EB%9F%AD%20%EC%8B%A0%EC%B2%AD%EC%84%9C.hwp"
+    "memo": "자동수집(울산대공원 장미축제 준비사무국 공식 홈페이지에 게시된 공고문 파일을 직접 분석). 제목에 판매부스/체험부스/프리마켓/셀러 등 부스 모집 키워드가 명확히 포함됨 — 우선 검토 대상. 신규 수집처라 관리자 승인 전까지 검토 대기. 참가자격 근거: \"3. 참가자격 ○ 울산광역시에 주민등록을 두고 거주하는 내․외국인으로서 차량 구조변경승\" (제한 지역: 울산광역시). 공고문 파일: http://www.ulsanrosefestival.com/images/pop/2026%20%EC%A0%9C18%ED%9A%8C%20%EC%9A%B8%EC%82%B0%EB%8C%80%EA%B3%B5%EC%9B%90%20%EC%9E%A5%EB%AF%B8%EC%B6%95%EC%A0%9C%20%ED%91%B8%EB%93%9C%ED%8A%B8%EB%9F%AD%20%EC%8B%A0%EC%B2%AD%EC%84%9C.hwp",
+    "boothEvidence": false
   },
   {
     "id": "gh-3j8wCqDw5Gs9Bwz5",
@@ -8394,7 +8663,9 @@
     "organizerType": "official",
     "noticeType": "review",
     "recruitStatus": "unknown",
-    "memo": "자동수집(GitHub Actions, 울산광역시 중구청). 제목만으로는 모집공고 여부가 불분명하지만 본문에 부스 관련 표현이 있어 사람 확인 필요. 모집기간을 확인하지 못함 — 원문을 직접 확인하세요."
+    "memo": "자동수집(GitHub Actions, 울산광역시 중구청). 제목만으로는 모집공고 여부가 불분명하지만 본문에 부스 관련 표현이 있어 사람 확인 필요. 모집기간을 확인하지 못함 — 원문을 직접 확인하세요.",
+    "boothEvidence": false,
+    "outOfScope": "본문·첨부에서 판매자·부스 운영자 모집 근거를 찾지 못함"
   },
   {
     "id": "gh-9-B6wIy0EmBNCpv0",
@@ -8429,7 +8700,9 @@
     "noticeType": "review",
     "recruitStatus": "unknown",
     "memo": "자동수집(GitHub Actions, 울산광역시 중구청). 제목만으로는 모집공고 여부가 불분명하지만 본문에 부스 관련 표현이 있어 사람 확인 필요. 모집기간을 확인하지 못함 — 원문을 직접 확인하세요.",
-    "duplicateOf": "gh-3j8wCqDw5Gs9Bwz5"
+    "duplicateOf": "gh-3j8wCqDw5Gs9Bwz5",
+    "boothEvidence": false,
+    "outOfScope": "본문·첨부에서 판매자·부스 운영자 모집 근거를 찾지 못함"
   },
   {
     "id": "gh-syRwxW2iQMRRRzlV",
@@ -8464,7 +8737,9 @@
     "noticeType": "review",
     "recruitStatus": "unknown",
     "memo": "자동수집(GitHub Actions, 울산광역시 중구청). 제목만으로는 모집공고 여부가 불분명하지만 본문에 부스 관련 표현이 있어 사람 확인 필요. 모집기간을 확인하지 못함 — 원문을 직접 확인하세요.",
-    "duplicateOf": "gh-3j8wCqDw5Gs9Bwz5"
+    "duplicateOf": "gh-3j8wCqDw5Gs9Bwz5",
+    "boothEvidence": false,
+    "outOfScope": "본문·첨부에서 판매자·부스 운영자 모집 근거를 찾지 못함"
   },
   {
     "id": "gh-1I5WogRc8zx8yeF9",
@@ -8499,7 +8774,8 @@
     "noticeType": "general",
     "recruitStatus": "unknown",
     "memo": "자동수집(GitHub Actions, 울산광역시 중구청). 제목만으로는 모집공고 여부가 불분명하지만 본문에 부스 관련 표현이 있어 사람 확인 필요. 모집기간을 확인하지 못함 — 원문을 직접 확인하세요. [제목상 행사 소식(으)로 재분류]",
-    "titleRefined": "제목상 행사 소식(으)로 재분류"
+    "titleRefined": "제목상 행사 소식(으)로 재분류",
+    "outOfScope": "부스 모집 아님(행사 소식·일반 공고)"
   },
   {
     "id": "gh-5Eeo-ZfdoCNwZF5z",
@@ -8535,7 +8811,8 @@
     "recruitStatus": "unknown",
     "memo": "자동수집(GitHub Actions, 울산광역시 중구청). 제목만으로는 모집공고 여부가 불분명하지만 본문에 부스 관련 표현이 있어 사람 확인 필요. 모집기간을 확인하지 못함 — 원문을 직접 확인하세요. [제목상 행사 소식(으)로 재분류]",
     "duplicateOf": "gh-1I5WogRc8zx8yeF9",
-    "titleRefined": "제목상 행사 소식(으)로 재분류"
+    "titleRefined": "제목상 행사 소식(으)로 재분류",
+    "outOfScope": "부스 모집 아님(행사 소식·일반 공고)"
   },
   {
     "id": "gh-4Maq6P1gxKFSY5SU",
@@ -8571,7 +8848,8 @@
     "recruitStatus": "unknown",
     "memo": "자동수집(GitHub Actions, 울산광역시 중구청). 제목만으로는 모집공고 여부가 불분명하지만 본문에 부스 관련 표현이 있어 사람 확인 필요. 모집기간을 확인하지 못함 — 원문을 직접 확인하세요. [제목상 행사 소식(으)로 재분류]",
     "duplicateOf": "gh-1I5WogRc8zx8yeF9",
-    "titleRefined": "제목상 행사 소식(으)로 재분류"
+    "titleRefined": "제목상 행사 소식(으)로 재분류",
+    "outOfScope": "부스 모집 아님(행사 소식·일반 공고)"
   },
   {
     "id": "gh-vo7O0GbPxJjTygjr",
@@ -8607,7 +8885,8 @@
     "recruitStatus": "unknown",
     "memo": "자동수집(GitHub Actions, 울산광역시 중구청). 제목만으로는 모집공고 여부가 불분명하지만 본문에 부스 관련 표현이 있어 사람 확인 필요. 모집기간을 확인하지 못함 — 원문을 직접 확인하세요. [제목상 행사 소식(으)로 재분류]",
     "duplicateOf": "gh-1I5WogRc8zx8yeF9",
-    "titleRefined": "제목상 행사 소식(으)로 재분류"
+    "titleRefined": "제목상 행사 소식(으)로 재분류",
+    "outOfScope": "부스 모집 아님(행사 소식·일반 공고)"
   },
   {
     "id": "gh-E_ss4ohFzixf_wxf",
@@ -8641,7 +8920,8 @@
     "organizerType": "official",
     "noticeType": "general",
     "recruitStatus": "unknown",
-    "memo": "자동수집(GitHub Actions, 울산광역시 중구청 — 헤드리스 브라우저로 목록 발견). 제목상 부스/셀러 모집이 아니라 일반 참가자·교육프로그램·자원봉사 등 모집으로 분류됨."
+    "memo": "자동수집(GitHub Actions, 울산광역시 중구청 — 헤드리스 브라우저로 목록 발견). 제목상 부스/셀러 모집이 아니라 일반 참가자·교육프로그램·자원봉사 등 모집으로 분류됨.",
+    "outOfScope": "행사 운영 인력·용역 모집"
   },
   {
     "id": "gh-ps7OffVc1Xj7dRht",
@@ -8676,7 +8956,8 @@
     "noticeType": "general",
     "recruitStatus": "unknown",
     "memo": "자동수집(GitHub Actions, 울산쇠부리축제추진위원회 — 검증된 공식 URL). 제목은 일반 참가자·프로그램 모집으로 보이지만 본문에 부스 관련 표현이 있어 사람 확인 필요. 모집기간을 확인하지 못함 — 원문을 직접 확인하세요. 첨부 PDF·HWPX·HWP 공고문에서 세부정보를 추가로 확인함. [제목상 인력·용역·공연 모집(으)로 재분류]",
-    "titleRefined": "제목상 인력·용역·공연 모집(으)로 재분류"
+    "titleRefined": "제목상 인력·용역·공연 모집(으)로 재분류",
+    "outOfScope": "자원봉사·공연·경연 등 부스 무관 모집"
   },
   {
     "id": "gh-NSMbXZtVQOZQG8_8",
@@ -8710,7 +8991,8 @@
     "organizerType": "official",
     "noticeType": "general",
     "recruitStatus": "unknown",
-    "memo": "자동수집(GitHub Actions, 울산쇠부리축제추진위원회 — 검증된 공식 URL). 제목에 '성료/마무리/결과 안내' 등 종료성 표현이 있어 이미 끝난 소식으로 분류됨."
+    "memo": "자동수집(GitHub Actions, 울산쇠부리축제추진위원회 — 검증된 공식 URL). 제목에 '성료/마무리/결과 안내' 등 종료성 표현이 있어 이미 끝난 소식으로 분류됨.",
+    "outOfScope": "결과·선정 공고"
   },
   {
     "id": "gh-ge-v9GCHhgKpH0j1",
@@ -8745,7 +9027,8 @@
     "noticeType": "general",
     "recruitStatus": "unknown",
     "memo": "자동수집(GitHub Actions, 울산쇠부리축제추진위원회 — 검증된 공식 URL). 제목만으로는 모집공고 여부가 불분명하지만 본문에 부스 관련 표현이 있어 사람 확인 필요. 모집기간을 확인하지 못함 — 원문을 직접 확인하세요. [제목상 결과·선정 공고(으)로 재분류]",
-    "titleRefined": "제목상 결과·선정 공고(으)로 재분류"
+    "titleRefined": "제목상 결과·선정 공고(으)로 재분류",
+    "outOfScope": "행사 운영 인력·용역 모집"
   },
   {
     "id": "gh-DAFVs6dgK6ODlcQm",
@@ -8780,7 +9063,8 @@
     "noticeType": "general",
     "recruitStatus": "unknown",
     "memo": "자동수집(GitHub Actions, 울산쇠부리축제추진위원회 — 검증된 공식 URL). 제목은 일반 참가자·프로그램 모집으로 보이지만 본문에 부스 관련 표현이 있어 사람 확인 필요. 모집기간을 확인하지 못함 — 원문을 직접 확인하세요. 첨부 PDF·HWPX·HWP 공고문에서 세부정보를 추가로 확인함. [제목상 인력·용역·공연 모집(으)로 재분류]",
-    "titleRefined": "제목상 인력·용역·공연 모집(으)로 재분류"
+    "titleRefined": "제목상 인력·용역·공연 모집(으)로 재분류",
+    "outOfScope": "행사 운영 인력·용역 모집"
   },
   {
     "id": "gh-BD6pN1Y27Lf5w7-H",
@@ -8815,7 +9099,8 @@
     "noticeType": "general",
     "recruitStatus": "unknown",
     "memo": "자동수집(GitHub Actions, 울산쇠부리축제추진위원회 — 검증된 공식 URL). 제목만으로는 모집공고 여부가 불분명하지만 본문에 부스 관련 표현이 있어 사람 확인 필요. 모집기간을 확인하지 못함 — 원문을 직접 확인하세요. 첨부 PDF·HWPX·HWP 공고문에서 세부정보를 추가로 확인함. [제목상 인력·용역·공연 모집(으)로 재분류]",
-    "titleRefined": "제목상 인력·용역·공연 모집(으)로 재분류"
+    "titleRefined": "제목상 인력·용역·공연 모집(으)로 재분류",
+    "outOfScope": "행사 운영 인력·용역 모집"
   },
   {
     "id": "gh-EYDvlQHca-1Utsj9",
@@ -8850,7 +9135,8 @@
     "noticeType": "general",
     "recruitStatus": "unknown",
     "memo": "자동수집(GitHub Actions, 울산쇠부리축제추진위원회 — 검증된 공식 URL). 제목만으로는 모집공고 여부가 불분명하지만 본문에 부스 관련 표현이 있어 사람 확인 필요. 모집기간을 확인하지 못함 — 원문을 직접 확인하세요. 첨부 PDF·HWPX·HWP 공고문에서 세부정보를 추가로 확인함. [제목상 인력·용역·공연 모집(으)로 재분류]",
-    "titleRefined": "제목상 인력·용역·공연 모집(으)로 재분류"
+    "titleRefined": "제목상 인력·용역·공연 모집(으)로 재분류",
+    "outOfScope": "자원봉사·공연·경연 등 부스 무관 모집"
   },
   {
     "id": "gh-R-BQuKH4b9QD3DCn",
@@ -8884,7 +9170,8 @@
     "organizerType": "official",
     "noticeType": "general",
     "recruitStatus": "unknown",
-    "memo": "자동수집(GitHub Actions, 울산쇠부리축제추진위원회 — 검증된 공식 URL). 제목에 '성료/마무리/결과 안내' 등 종료성 표현이 있어 이미 끝난 소식으로 분류됨."
+    "memo": "자동수집(GitHub Actions, 울산쇠부리축제추진위원회 — 검증된 공식 URL). 제목에 '성료/마무리/결과 안내' 등 종료성 표현이 있어 이미 끝난 소식으로 분류됨.",
+    "outOfScope": "일자리 모집"
   },
   {
     "id": "gh-Ftm0Bf1Zb9oquj1Q",
@@ -8919,7 +9206,8 @@
     "noticeType": "general",
     "recruitStatus": "unknown",
     "memo": "자동수집(GitHub Actions, 울산쇠부리축제추진위원회 — 검증된 공식 URL). 제목만으로는 모집공고 여부가 불분명하지만 본문에 부스 관련 표현이 있어 사람 확인 필요. 모집기간을 확인하지 못함 — 원문을 직접 확인하세요. [제목상 인력·용역·공연 모집(으)로 재분류]",
-    "titleRefined": "제목상 인력·용역·공연 모집(으)로 재분류"
+    "titleRefined": "제목상 인력·용역·공연 모집(으)로 재분류",
+    "outOfScope": "일자리 모집"
   },
   {
     "id": "gh-2v4KxITZ802ef6KD",
@@ -8953,7 +9241,8 @@
     "organizerType": "official",
     "noticeType": "general",
     "recruitStatus": "unknown",
-    "memo": "자동수집(GitHub Actions, 울산쇠부리축제추진위원회 — 검증된 공식 URL). 제목에 '성료/마무리/결과 안내' 등 종료성 표현이 있어 이미 끝난 소식으로 분류됨."
+    "memo": "자동수집(GitHub Actions, 울산쇠부리축제추진위원회 — 검증된 공식 URL). 제목에 '성료/마무리/결과 안내' 등 종료성 표현이 있어 이미 끝난 소식으로 분류됨.",
+    "outOfScope": "일자리 모집"
   },
   {
     "id": "gh-x4DngNgwEKEMfckq",
@@ -8988,7 +9277,8 @@
     "noticeType": "general",
     "recruitStatus": "closed",
     "memo": "자동수집(GitHub Actions, 울산쇠부리축제추진위원회 — 검증된 공식 URL). 제목만으로는 모집공고 여부가 불분명하지만 본문에 부스 관련 표현이 있어 사람 확인 필요. 모집기간을 확인하지 못함 — 원문을 직접 확인하세요. 첨부 PDF·HWPX·HWP 공고문에서 세부정보를 추가로 확인함. [제목상 인력·용역·공연 모집(으)로 재분류]",
-    "titleRefined": "제목상 인력·용역·공연 모집(으)로 재분류"
+    "titleRefined": "제목상 인력·용역·공연 모집(으)로 재분류",
+    "outOfScope": "일자리 모집"
   },
   {
     "id": "gh-1zFw1utCwiHMlFsp",
@@ -9023,7 +9313,8 @@
     "noticeType": "general",
     "recruitStatus": "unknown",
     "memo": "자동수집(GitHub Actions, 울산쇠부리축제추진위원회 — 검증된 공식 URL). 제목만으로는 모집공고 여부가 불분명하지만 본문에 부스 관련 표현이 있어 사람 확인 필요. 모집기간을 확인하지 못함 — 원문을 직접 확인하세요. [제목상 행사 소식(으)로 재분류]",
-    "titleRefined": "제목상 행사 소식(으)로 재분류"
+    "titleRefined": "제목상 행사 소식(으)로 재분류",
+    "outOfScope": "부스 모집 아님(행사 소식·일반 공고)"
   },
   {
     "id": "gh-q_haq8bC73W2YM7w",
@@ -9058,7 +9349,8 @@
     "noticeType": "general",
     "recruitStatus": "unknown",
     "memo": "자동수집(GitHub Actions, 울산쇠부리축제추진위원회 — 검증된 공식 URL). 제목만으로는 모집공고 여부가 불분명하지만 본문에 부스 관련 표현이 있어 사람 확인 필요. 모집기간을 확인하지 못함 — 원문을 직접 확인하세요. [제목상 행사 소식(으)로 재분류]",
-    "titleRefined": "제목상 행사 소식(으)로 재분류"
+    "titleRefined": "제목상 행사 소식(으)로 재분류",
+    "outOfScope": "부스 모집 아님(행사 소식·일반 공고)"
   },
   {
     "id": "gh-H4fDNRqCKVC_MHdP",
@@ -9092,7 +9384,8 @@
     "organizerType": "official",
     "noticeType": "general",
     "recruitStatus": "unknown",
-    "memo": "자동수집(GitHub Actions, 울산쇠부리축제추진위원회 — 검증된 공식 URL). 제목에 '성료/마무리/결과 안내' 등 종료성 표현이 있어 이미 끝난 소식으로 분류됨."
+    "memo": "자동수집(GitHub Actions, 울산쇠부리축제추진위원회 — 검증된 공식 URL). 제목에 '성료/마무리/결과 안내' 등 종료성 표현이 있어 이미 끝난 소식으로 분류됨.",
+    "outOfScope": "결과·선정 공고"
   },
   {
     "id": "gh-9MjizmFQ3c0ISp_I",
@@ -9126,7 +9419,8 @@
     "organizerType": "official",
     "noticeType": "general",
     "recruitStatus": "unknown",
-    "memo": "자동수집(GitHub Actions, 울산쇠부리축제추진위원회 — 검증된 공식 URL). 제목에 '성료/마무리/결과 안내' 등 종료성 표현이 있어 이미 끝난 소식으로 분류됨."
+    "memo": "자동수집(GitHub Actions, 울산쇠부리축제추진위원회 — 검증된 공식 URL). 제목에 '성료/마무리/결과 안내' 등 종료성 표현이 있어 이미 끝난 소식으로 분류됨.",
+    "outOfScope": "결과·선정 공고"
   },
   {
     "id": "gh-WnUS9LhzNqst0Wyr",
@@ -9161,7 +9455,8 @@
     "noticeType": "general",
     "recruitStatus": "unknown",
     "memo": "자동수집(GitHub Actions, 울산쇠부리축제추진위원회 — 검증된 공식 URL). 제목은 일반 참가자·프로그램 모집으로 보이지만 본문에 부스 관련 표현이 있어 사람 확인 필요. 모집기간을 확인하지 못함 — 원문을 직접 확인하세요. [제목상 인력·용역·공연 모집(으)로 재분류]",
-    "titleRefined": "제목상 인력·용역·공연 모집(으)로 재분류"
+    "titleRefined": "제목상 인력·용역·공연 모집(으)로 재분류",
+    "outOfScope": "자원봉사·공연·경연 등 부스 무관 모집"
   },
   {
     "id": "gh-3YpoTJXFoUGliMSy",
@@ -9197,7 +9492,8 @@
     "organizerType": "official",
     "noticeType": "general",
     "recruitStatus": "unknown",
-    "memo": "자동수집(울산연극협회 공식 홈페이지에 게시된 공고문 파일을 직접 분석). 제목에 '성료/마무리/결과 안내' 등 종료성 표현이 있어 이미 끝난 소식으로 분류됨. 신규 수집처라 관리자 승인 전까지 검토 대기. 공고문 파일: http://www.ulsantheatre.or.kr/nc_board/download.php?table=LimBo&bid=1635&num=1 (원문 게시글: http://www.ulsantheatre.or.kr/news_01.html?query=view&table=LimBo&botype=LIS_B01_01&bid=1635)"
+    "memo": "자동수집(울산연극협회 공식 홈페이지에 게시된 공고문 파일을 직접 분석). 제목에 '성료/마무리/결과 안내' 등 종료성 표현이 있어 이미 끝난 소식으로 분류됨. 신규 수집처라 관리자 승인 전까지 검토 대기. 공고문 파일: http://www.ulsantheatre.or.kr/nc_board/download.php?table=LimBo&bid=1635&num=1 (원문 게시글: http://www.ulsantheatre.or.kr/news_01.html?query=view&table=LimBo&botype=LIS_B01_01&bid=1635)",
+    "outOfScope": "결과·선정 공고"
   },
   {
     "id": "gh-ndQk9-Wo-YzIW2lF",
@@ -9233,7 +9529,8 @@
     "organizerType": "official",
     "noticeType": "recruit",
     "recruitStatus": "closed",
-    "memo": "자동수집(울산연극협회 공식 홈페이지에 게시된 공고문 파일을 직접 분석). 제목에 판매부스/체험부스/프리마켓/셀러 등 부스 모집 키워드가 명확히 포함됨 — 우선 검토 대상. 신규 수집처라 관리자 승인 전까지 검토 대기. 원문 행사 날짜 \"2025. 8. 14(금)\"의 요일이 달력과 달라 표기 오류가 의심됨 — 행사기간은 미확인으로 둠. 공고문 파일: http://www.ulsantheatre.or.kr/nc_board/download.php?table=LimBo&bid=1634&num=1 (원문 게시글: http://www.ulsantheatre.or.kr/news_01.html?query=view&table=LimBo&botype=LIS_B01_01&bid=1634)"
+    "memo": "자동수집(울산연극협회 공식 홈페이지에 게시된 공고문 파일을 직접 분석). 제목에 판매부스/체험부스/프리마켓/셀러 등 부스 모집 키워드가 명확히 포함됨 — 우선 검토 대상. 신규 수집처라 관리자 승인 전까지 검토 대기. 원문 행사 날짜 \"2025. 8. 14(금)\"의 요일이 달력과 달라 표기 오류가 의심됨 — 행사기간은 미확인으로 둠. 공고문 파일: http://www.ulsantheatre.or.kr/nc_board/download.php?table=LimBo&bid=1634&num=1 (원문 게시글: http://www.ulsantheatre.or.kr/news_01.html?query=view&table=LimBo&botype=LIS_B01_01&bid=1634)",
+    "boothEvidence": false
   },
   {
     "id": "gh-oj4jZCQNUDAd9nz6",
@@ -9267,7 +9564,8 @@
     "organizerType": "official",
     "noticeType": "general",
     "recruitStatus": "unknown",
-    "memo": "자동수집(GitHub Actions, 울산문화관광재단 — 검증된 공식 URL). 제목에 '성료/마무리/결과 안내' 등 종료성 표현이 있어 이미 끝난 소식으로 분류됨."
+    "memo": "자동수집(GitHub Actions, 울산문화관광재단 — 검증된 공식 URL). 제목에 '성료/마무리/결과 안내' 등 종료성 표현이 있어 이미 끝난 소식으로 분류됨.",
+    "outOfScope": "결과·선정 공고"
   },
   {
     "id": "gh--wL9G5aldzdfioTH",
@@ -9301,7 +9599,8 @@
     "organizerType": "official",
     "noticeType": "general",
     "recruitStatus": "unknown",
-    "memo": "자동수집(GitHub Actions, 울산광역시 울주군청). 제목상 모집공고가 아니라 일반 축제 개최/소식으로 분류됨."
+    "memo": "자동수집(GitHub Actions, 울산광역시 울주군청). 제목상 모집공고가 아니라 일반 축제 개최/소식으로 분류됨.",
+    "outOfScope": "부스 모집 아님(행사 소식·일반 공고)"
   },
   {
     "id": "gh-oyF8DsQmp1OdG6LG",
@@ -9372,7 +9671,8 @@
     "organizerType": "official",
     "noticeType": "general",
     "recruitStatus": "unknown",
-    "memo": "자동수집(GitHub Actions, 울산광역시 중구청). 제목상 모집공고가 아니라 일반 축제 개최/소식으로 분류됨."
+    "memo": "자동수집(GitHub Actions, 울산광역시 중구청). 제목상 모집공고가 아니라 일반 축제 개최/소식으로 분류됨.",
+    "outOfScope": "부스 모집 아님(행사 소식·일반 공고)"
   },
   {
     "id": "gh-tJPpMGIIRaeXLkrM",
@@ -9406,7 +9706,8 @@
     "organizerType": "official",
     "noticeType": "general",
     "recruitStatus": "unknown",
-    "memo": "자동수집(GitHub Actions, 울산광역시 중구청). 제목상 모집공고가 아니라 일반 축제 개최/소식으로 분류됨."
+    "memo": "자동수집(GitHub Actions, 울산광역시 중구청). 제목상 모집공고가 아니라 일반 축제 개최/소식으로 분류됨.",
+    "outOfScope": "부스 모집 아님(행사 소식·일반 공고)"
   },
   {
     "id": "gh-mhvYxgCwyQMwTMD3",
@@ -9440,7 +9741,8 @@
     "organizerType": "official",
     "noticeType": "general",
     "recruitStatus": "unknown",
-    "memo": "자동수집(GitHub Actions, 울산광역시 북구청 — 헤드리스 브라우저로 목록 발견). 제목상 부스/셀러 모집이 아니라 일반 참가자·교육프로그램·자원봉사 등 모집으로 분류됨."
+    "memo": "자동수집(GitHub Actions, 울산광역시 북구청 — 헤드리스 브라우저로 목록 발견). 제목상 부스/셀러 모집이 아니라 일반 참가자·교육프로그램·자원봉사 등 모집으로 분류됨.",
+    "outOfScope": "부스 모집 아님(행사 소식·일반 공고)"
   },
   {
     "id": "gh-6T-IMqcsjZn5-_99",
@@ -9510,7 +9812,8 @@
     "organizerType": "official",
     "noticeType": "general",
     "recruitStatus": "unknown",
-    "memo": "자동수집(GitHub Actions, 울산광역시 동구청). 제목에 '성료/마무리/결과 안내' 등 종료성 표현이 있어 이미 끝난 소식으로 분류됨."
+    "memo": "자동수집(GitHub Actions, 울산광역시 동구청). 제목에 '성료/마무리/결과 안내' 등 종료성 표현이 있어 이미 끝난 소식으로 분류됨.",
+    "outOfScope": "결과·선정 공고"
   },
   {
     "id": "gh-uu74Bx9O_MsCebI5",
@@ -9544,7 +9847,9 @@
     "organizerType": "official",
     "noticeType": "review",
     "recruitStatus": "unknown",
-    "memo": "자동수집(GitHub Actions, 울산광역시 남구청). 제목만으로는 모집공고 여부가 불분명하지만 본문에 부스 관련 표현이 있어 사람 확인 필요. 모집기간을 확인하지 못함 — 원문을 직접 확인하세요."
+    "memo": "자동수집(GitHub Actions, 울산광역시 남구청). 제목만으로는 모집공고 여부가 불분명하지만 본문에 부스 관련 표현이 있어 사람 확인 필요. 모집기간을 확인하지 못함 — 원문을 직접 확인하세요.",
+    "boothEvidence": false,
+    "outOfScope": "본문·첨부에서 판매자·부스 운영자 모집 근거를 찾지 못함"
   },
   {
     "id": "gh-dFqThbuT72K3cyX5",
@@ -9578,7 +9883,8 @@
     "organizerType": "official",
     "noticeType": "general",
     "recruitStatus": "unknown",
-    "memo": "자동수집(GitHub Actions, 울산광역시 울주군청 — 헤드리스 브라우저로 목록 발견). 제목상 부스/셀러 모집이 아니라 일반 참가자·교육프로그램·자원봉사 등 모집으로 분류됨."
+    "memo": "자동수집(GitHub Actions, 울산광역시 울주군청 — 헤드리스 브라우저로 목록 발견). 제목상 부스/셀러 모집이 아니라 일반 참가자·교육프로그램·자원봉사 등 모집으로 분류됨.",
+    "outOfScope": "일자리 모집"
   },
   {
     "id": "gh-TZIi8w8zgxaFqULG",
@@ -9612,7 +9918,8 @@
     "organizerType": "official",
     "noticeType": "general",
     "recruitStatus": "unknown",
-    "memo": "자동수집(GitHub Actions, 울산광역시 중구청 — 헤드리스 브라우저로 목록 발견). 제목상 부스/셀러 모집이 아니라 일반 참가자·교육프로그램·자원봉사 등 모집으로 분류됨."
+    "memo": "자동수집(GitHub Actions, 울산광역시 중구청 — 헤드리스 브라우저로 목록 발견). 제목상 부스/셀러 모집이 아니라 일반 참가자·교육프로그램·자원봉사 등 모집으로 분류됨.",
+    "outOfScope": "일자리 모집"
   },
   {
     "id": "gh-bxNFLy2IdeGPCNCK",
@@ -9682,7 +9989,8 @@
     "organizerType": "official",
     "noticeType": "general",
     "recruitStatus": "unknown",
-    "memo": "자동수집(GitHub Actions, 울산광역시 남구청 — 헤드리스 브라우저로 목록 발견). 제목상 부스/셀러 모집이 아니라 일반 참가자·교육프로그램·자원봉사 등 모집으로 분류됨."
+    "memo": "자동수집(GitHub Actions, 울산광역시 남구청 — 헤드리스 브라우저로 목록 발견). 제목상 부스/셀러 모집이 아니라 일반 참가자·교육프로그램·자원봉사 등 모집으로 분류됨.",
+    "outOfScope": "일반 행사 참가자 모집"
   },
   {
     "id": "gh-qjudT3D_IlqlMUDV",
@@ -9716,7 +10024,8 @@
     "organizerType": "official",
     "noticeType": "general",
     "recruitStatus": "unknown",
-    "memo": "자동수집(GitHub Actions, 울산광역시 울주군청). 제목상 모집공고가 아니라 일반 축제 개최/소식으로 분류됨."
+    "memo": "자동수집(GitHub Actions, 울산광역시 울주군청). 제목상 모집공고가 아니라 일반 축제 개최/소식으로 분류됨.",
+    "outOfScope": "부스 모집 아님(행사 소식·일반 공고)"
   },
   {
     "id": "gh-YpDVuRJM9D35NmIj",
@@ -9750,7 +10059,8 @@
     "organizerType": "official",
     "noticeType": "general",
     "recruitStatus": "unknown",
-    "memo": "자동수집(GitHub Actions, 부산광역시 동구청 — 검증된 공식 URL). 제목상 부스/셀러 모집이 아니라 일반 참가자·교육프로그램·자원봉사 등 모집으로 분류됨."
+    "memo": "자동수집(GitHub Actions, 부산광역시 동구청 — 검증된 공식 URL). 제목상 부스/셀러 모집이 아니라 일반 참가자·교육프로그램·자원봉사 등 모집으로 분류됨.",
+    "outOfScope": "부스 모집 아님(행사 소식·일반 공고)"
   },
   {
     "id": "gh-VXmEGQPrlBvVni8p",
@@ -9784,7 +10094,8 @@
     "organizerType": "official",
     "noticeType": "general",
     "recruitStatus": "unknown",
-    "memo": "자동수집(GitHub Actions, 부산광역시 동구청 — 검증된 공식 URL). 제목상 모집공고가 아니라 일반 축제 개최/소식으로 분류됨."
+    "memo": "자동수집(GitHub Actions, 부산광역시 동구청 — 검증된 공식 URL). 제목상 모집공고가 아니라 일반 축제 개최/소식으로 분류됨.",
+    "outOfScope": "부스 모집 아님(행사 소식·일반 공고)"
   },
   {
     "id": "gh-S0DJJ6jjMLn9xPZZ",
@@ -9818,7 +10129,8 @@
     "organizerType": "official",
     "noticeType": "general",
     "recruitStatus": "unknown",
-    "memo": "자동수집(GitHub Actions, 부산광역시 영도구청 — 검증된 공식 URL). 제목상 부스/셀러 모집이 아니라 일반 참가자·교육프로그램·자원봉사 등 모집으로 분류됨."
+    "memo": "자동수집(GitHub Actions, 부산광역시 영도구청 — 검증된 공식 URL). 제목상 부스/셀러 모집이 아니라 일반 참가자·교육프로그램·자원봉사 등 모집으로 분류됨.",
+    "outOfScope": "일자리 모집"
   },
   {
     "id": "gh-UPX4Lv4gj38tTJkc",
@@ -9852,7 +10164,8 @@
     "organizerType": "official",
     "noticeType": "general",
     "recruitStatus": "unknown",
-    "memo": "자동수집(GitHub Actions, 부산광역시 영도구청 — 검증된 공식 URL). 제목상 부스/셀러 모집이 아니라 일반 참가자·교육프로그램·자원봉사 등 모집으로 분류됨."
+    "memo": "자동수집(GitHub Actions, 부산광역시 영도구청 — 검증된 공식 URL). 제목상 부스/셀러 모집이 아니라 일반 참가자·교육프로그램·자원봉사 등 모집으로 분류됨.",
+    "outOfScope": "일반 행사 참가자 모집"
   },
   {
     "id": "gh-Pl6mWWW3_bV2Mlo1",
@@ -9886,7 +10199,8 @@
     "organizerType": "official",
     "noticeType": "general",
     "recruitStatus": "unknown",
-    "memo": "자동수집(GitHub Actions, 부산광역시 부산진구청 — 검증된 공식 URL). 제목상 부스/셀러 모집이 아니라 일반 참가자·교육프로그램·자원봉사 등 모집으로 분류됨."
+    "memo": "자동수집(GitHub Actions, 부산광역시 부산진구청 — 검증된 공식 URL). 제목상 부스/셀러 모집이 아니라 일반 참가자·교육프로그램·자원봉사 등 모집으로 분류됨.",
+    "outOfScope": "일자리 모집"
   },
   {
     "id": "gh-qtirlrC4n3KPWkrr",
@@ -9920,7 +10234,8 @@
     "organizerType": "official",
     "noticeType": "general",
     "recruitStatus": "unknown",
-    "memo": "자동수집(GitHub Actions, 부산광역시 부산진구청 — 검증된 공식 URL). 제목상 부스/셀러 모집이 아니라 일반 참가자·교육프로그램·자원봉사 등 모집으로 분류됨."
+    "memo": "자동수집(GitHub Actions, 부산광역시 부산진구청 — 검증된 공식 URL). 제목상 부스/셀러 모집이 아니라 일반 참가자·교육프로그램·자원봉사 등 모집으로 분류됨.",
+    "outOfScope": "일반 행사 참가자 모집"
   },
   {
     "id": "gh--cwzldU0Na7yzS5q",
@@ -9954,7 +10269,8 @@
     "organizerType": "official",
     "noticeType": "general",
     "recruitStatus": "unknown",
-    "memo": "자동수집(GitHub Actions, 부산광역시 동래구청 — 검증된 공식 URL). 제목상 부스/셀러 모집이 아니라 일반 참가자·교육프로그램·자원봉사 등 모집으로 분류됨."
+    "memo": "자동수집(GitHub Actions, 부산광역시 동래구청 — 검증된 공식 URL). 제목상 부스/셀러 모집이 아니라 일반 참가자·교육프로그램·자원봉사 등 모집으로 분류됨.",
+    "outOfScope": "일자리 모집"
   },
   {
     "id": "gh-ES4zAjtEbY9mifL_",
@@ -9988,7 +10304,8 @@
     "organizerType": "official",
     "noticeType": "general",
     "recruitStatus": "unknown",
-    "memo": "자동수집(GitHub Actions, 부산광역시 남구청 — 검증된 공식 URL). 제목상 부스/셀러 모집이 아니라 일반 참가자·교육프로그램·자원봉사 등 모집으로 분류됨."
+    "memo": "자동수집(GitHub Actions, 부산광역시 남구청 — 검증된 공식 URL). 제목상 부스/셀러 모집이 아니라 일반 참가자·교육프로그램·자원봉사 등 모집으로 분류됨.",
+    "outOfScope": "일자리 모집"
   },
   {
     "id": "gh-9oeBdTw-qauyZGuj",
@@ -10022,7 +10339,8 @@
     "organizerType": "official",
     "noticeType": "general",
     "recruitStatus": "unknown",
-    "memo": "자동수집(GitHub Actions, 부산광역시 해운대구청 — 검증된 공식 URL). 제목상 모집공고가 아니라 일반 축제 개최/소식으로 분류됨."
+    "memo": "자동수집(GitHub Actions, 부산광역시 해운대구청 — 검증된 공식 URL). 제목상 모집공고가 아니라 일반 축제 개최/소식으로 분류됨.",
+    "outOfScope": "부스 모집 아님(행사 소식·일반 공고)"
   },
   {
     "id": "gh-8oByyI8erJxdxQSA",
@@ -10056,7 +10374,8 @@
     "organizerType": "official",
     "noticeType": "general",
     "recruitStatus": "unknown",
-    "memo": "자동수집(GitHub Actions, 부산광역시 해운대구청 — 검증된 공식 URL). 제목상 부스/셀러 모집이 아니라 일반 참가자·교육프로그램·자원봉사 등 모집으로 분류됨."
+    "memo": "자동수집(GitHub Actions, 부산광역시 해운대구청 — 검증된 공식 URL). 제목상 부스/셀러 모집이 아니라 일반 참가자·교육프로그램·자원봉사 등 모집으로 분류됨.",
+    "outOfScope": "일반 행사 참가자 모집"
   },
   {
     "id": "gh-5D2n5pd7zLRCrTYw",
@@ -10090,7 +10409,8 @@
     "organizerType": "official",
     "noticeType": "general",
     "recruitStatus": "unknown",
-    "memo": "자동수집(GitHub Actions, 부산광역시 사하구청 — 검증된 공식 URL). 제목상 부스/셀러 모집이 아니라 일반 참가자·교육프로그램·자원봉사 등 모집으로 분류됨. (2026-12-01 재분류: 사이트 메뉴의 \"나눔장터\" 글자를 본문으로 오인했던 것을 바로잡음)"
+    "memo": "자동수집(GitHub Actions, 부산광역시 사하구청 — 검증된 공식 URL). 제목상 부스/셀러 모집이 아니라 일반 참가자·교육프로그램·자원봉사 등 모집으로 분류됨. (2026-12-01 재분류: 사이트 메뉴의 \"나눔장터\" 글자를 본문으로 오인했던 것을 바로잡음)",
+    "outOfScope": "자원봉사·공연·경연 등 부스 무관 모집"
   },
   {
     "id": "gh-IN1WeS7_B9ujsOCL",
@@ -10124,7 +10444,8 @@
     "organizerType": "official",
     "noticeType": "general",
     "recruitStatus": "unknown",
-    "memo": "자동수집(GitHub Actions, 부산광역시 사하구청 — 검증된 공식 URL). 제목상 부스/셀러 모집이 아니라 일반 참가자·교육프로그램·자원봉사 등 모집으로 분류됨. (2026-12-01 재분류: 사이트 메뉴의 \"나눔장터\" 글자를 본문으로 오인했던 것을 바로잡음)"
+    "memo": "자동수집(GitHub Actions, 부산광역시 사하구청 — 검증된 공식 URL). 제목상 부스/셀러 모집이 아니라 일반 참가자·교육프로그램·자원봉사 등 모집으로 분류됨. (2026-12-01 재분류: 사이트 메뉴의 \"나눔장터\" 글자를 본문으로 오인했던 것을 바로잡음)",
+    "outOfScope": "일자리 모집"
   },
   {
     "id": "gh-Ml5owLg-Sm_pmQBT",
@@ -10158,7 +10479,8 @@
     "organizerType": "official",
     "noticeType": "general",
     "recruitStatus": "unknown",
-    "memo": "자동수집(GitHub Actions, 부산광역시 금정구청 — 검증된 공식 URL). 제목상 부스/셀러 모집이 아니라 일반 참가자·교육프로그램·자원봉사 등 모집으로 분류됨."
+    "memo": "자동수집(GitHub Actions, 부산광역시 금정구청 — 검증된 공식 URL). 제목상 부스/셀러 모집이 아니라 일반 참가자·교육프로그램·자원봉사 등 모집으로 분류됨.",
+    "outOfScope": "자원봉사·공연·경연 등 부스 무관 모집"
   },
   {
     "id": "gh-pM-Z5O6wsE5GKxnJ",
@@ -10192,7 +10514,8 @@
     "organizerType": "official",
     "noticeType": "general",
     "recruitStatus": "unknown",
-    "memo": "자동수집(GitHub Actions, 부산광역시 연제구청 — 검증된 공식 URL). 제목상 부스/셀러 모집이 아니라 일반 참가자·교육프로그램·자원봉사 등 모집으로 분류됨. (2026-12-01 재분류: 사이트 메뉴의 \"나눔장터\" 글자를 본문으로 오인했던 것을 바로잡음)"
+    "memo": "자동수집(GitHub Actions, 부산광역시 연제구청 — 검증된 공식 URL). 제목상 부스/셀러 모집이 아니라 일반 참가자·교육프로그램·자원봉사 등 모집으로 분류됨. (2026-12-01 재분류: 사이트 메뉴의 \"나눔장터\" 글자를 본문으로 오인했던 것을 바로잡음)",
+    "outOfScope": "부스 모집 아님(행사 소식·일반 공고)"
   },
   {
     "id": "gh-08n5EQrKjd5eKH5j",
@@ -10226,7 +10549,8 @@
     "organizerType": "official",
     "noticeType": "recruit",
     "recruitStatus": "open",
-    "memo": "자동수집(GitHub Actions, 부산광역시 연제구청 — 검증된 공식 URL). 제목만으로는 모집공고 여부가 불분명하지만 본문에 부스 관련 표현이 있어 사람 확인 필요. 모집기간(2026-12-01~2026-12-14) 확인됨. 참가자격 근거: \"부산광역시 소재 업체\" (제한 지역: 부산광역시). 첨부 PDF·HWPX·HWP 공고문에서 세부정보를 추가로 확인함. (2026-12-01 상세정보 재추출) [2026-12-01 분류를 검토→모집으로 변경(요청사항 — 본문·첨부 기반 자동 승인 기준과 동일)]"
+    "memo": "자동수집(GitHub Actions, 부산광역시 연제구청 — 검증된 공식 URL). 제목만으로는 모집공고 여부가 불분명하지만 본문에 부스 관련 표현이 있어 사람 확인 필요. 모집기간(2026-12-01~2026-12-14) 확인됨. 참가자격 근거: \"부산광역시 소재 업체\" (제한 지역: 부산광역시). 첨부 PDF·HWPX·HWP 공고문에서 세부정보를 추가로 확인함. (2026-12-01 상세정보 재추출) [2026-12-01 분류를 검토→모집으로 변경(요청사항 — 본문·첨부 기반 자동 승인 기준과 동일)]",
+    "boothEvidence": true
   },
   {
     "id": "gh-8LJaxNAMiOfwL8qW",
@@ -10260,7 +10584,8 @@
     "organizerType": "official",
     "noticeType": "general",
     "recruitStatus": "unknown",
-    "memo": "자동수집(GitHub Actions, 부산광역시 연제구청 — 검증된 공식 URL). 제목상 모집공고가 아니라 일반 축제 개최/소식으로 분류됨. (2026-12-01 재분류: 사이트 메뉴의 \"나눔장터\" 글자를 본문으로 오인했던 것을 바로잡음)"
+    "memo": "자동수집(GitHub Actions, 부산광역시 연제구청 — 검증된 공식 URL). 제목상 모집공고가 아니라 일반 축제 개최/소식으로 분류됨. (2026-12-01 재분류: 사이트 메뉴의 \"나눔장터\" 글자를 본문으로 오인했던 것을 바로잡음)",
+    "outOfScope": "행사 운영 인력·용역 모집"
   },
   {
     "id": "gh--VaHZoxmRve4_vpd",
@@ -10294,7 +10619,8 @@
     "organizerType": "official",
     "noticeType": "general",
     "recruitStatus": "unknown",
-    "memo": "자동수집(GitHub Actions, 부산광역시 연제구청 — 검증된 공식 URL). 제목상 부스/셀러 모집이 아니라 일반 참가자·교육프로그램·자원봉사 등 모집으로 분류됨. (2026-12-01 재분류: 사이트 메뉴의 \"나눔장터\" 글자를 본문으로 오인했던 것을 바로잡음)"
+    "memo": "자동수집(GitHub Actions, 부산광역시 연제구청 — 검증된 공식 URL). 제목상 부스/셀러 모집이 아니라 일반 참가자·교육프로그램·자원봉사 등 모집으로 분류됨. (2026-12-01 재분류: 사이트 메뉴의 \"나눔장터\" 글자를 본문으로 오인했던 것을 바로잡음)",
+    "outOfScope": "자원봉사·공연·경연 등 부스 무관 모집"
   },
   {
     "id": "gh-I9Ogz3ZCPO-b31eo",
@@ -10328,7 +10654,8 @@
     "organizerType": "official",
     "noticeType": "general",
     "recruitStatus": "unknown",
-    "memo": "자동수집(GitHub Actions, 부산광역시 연제구청 — 검증된 공식 URL). 제목상 부스/셀러 모집이 아니라 일반 참가자·교육프로그램·자원봉사 등 모집으로 분류됨. (2026-12-01 재분류: 사이트 메뉴의 \"나눔장터\" 글자를 본문으로 오인했던 것을 바로잡음)"
+    "memo": "자동수집(GitHub Actions, 부산광역시 연제구청 — 검증된 공식 URL). 제목상 부스/셀러 모집이 아니라 일반 참가자·교육프로그램·자원봉사 등 모집으로 분류됨. (2026-12-01 재분류: 사이트 메뉴의 \"나눔장터\" 글자를 본문으로 오인했던 것을 바로잡음)",
+    "outOfScope": "일반 행사 참가자 모집"
   },
   {
     "id": "gh-fq2NaoNxzWP_fs2h",
@@ -10362,7 +10689,8 @@
     "organizerType": "official",
     "noticeType": "general",
     "recruitStatus": "unknown",
-    "memo": "자동수집(GitHub Actions, 부산광역시 연제구청 — 검증된 공식 URL). 제목상 부스/셀러 모집이 아니라 일반 참가자·교육프로그램·자원봉사 등 모집으로 분류됨. (2026-12-01 재분류: 사이트 메뉴의 \"나눔장터\" 글자를 본문으로 오인했던 것을 바로잡음)"
+    "memo": "자동수집(GitHub Actions, 부산광역시 연제구청 — 검증된 공식 URL). 제목상 부스/셀러 모집이 아니라 일반 참가자·교육프로그램·자원봉사 등 모집으로 분류됨. (2026-12-01 재분류: 사이트 메뉴의 \"나눔장터\" 글자를 본문으로 오인했던 것을 바로잡음)",
+    "outOfScope": "일반 행사 참가자 모집"
   },
   {
     "id": "gh-el3pyC1tklUzX8kt",
@@ -10396,7 +10724,8 @@
     "organizerType": "official",
     "noticeType": "general",
     "recruitStatus": "unknown",
-    "memo": "자동수집(GitHub Actions, 부산광역시 연제구청 — 검증된 공식 URL). 제목상 부스/셀러 모집이 아니라 일반 참가자·교육프로그램·자원봉사 등 모집으로 분류됨. (2026-12-01 재분류: 사이트 메뉴의 \"나눔장터\" 글자를 본문으로 오인했던 것을 바로잡음)"
+    "memo": "자동수집(GitHub Actions, 부산광역시 연제구청 — 검증된 공식 URL). 제목상 부스/셀러 모집이 아니라 일반 참가자·교육프로그램·자원봉사 등 모집으로 분류됨. (2026-12-01 재분류: 사이트 메뉴의 \"나눔장터\" 글자를 본문으로 오인했던 것을 바로잡음)",
+    "outOfScope": "일반 행사 참가자 모집"
   },
   {
     "id": "gh-T5jDbyzsJpSXZeKR",
@@ -10430,7 +10759,8 @@
     "organizerType": "official",
     "noticeType": "general",
     "recruitStatus": "unknown",
-    "memo": "자동수집(GitHub Actions, 부산광역시 수영구청 — 검증된 공식 URL). 제목상 부스/셀러 모집이 아니라 일반 참가자·교육프로그램·자원봉사 등 모집으로 분류됨."
+    "memo": "자동수집(GitHub Actions, 부산광역시 수영구청 — 검증된 공식 URL). 제목상 부스/셀러 모집이 아니라 일반 참가자·교육프로그램·자원봉사 등 모집으로 분류됨.",
+    "outOfScope": "부스 모집 아님(행사 소식·일반 공고)"
   },
   {
     "id": "gh-Vnu1Oo2Az0WGewjP",
@@ -10464,7 +10794,8 @@
     "organizerType": "official",
     "noticeType": "general",
     "recruitStatus": "unknown",
-    "memo": "자동수집(GitHub Actions, 부산광역시 수영구청 — 검증된 공식 URL). 제목상 부스/셀러 모집이 아니라 일반 참가자·교육프로그램·자원봉사 등 모집으로 분류됨."
+    "memo": "자동수집(GitHub Actions, 부산광역시 수영구청 — 검증된 공식 URL). 제목상 부스/셀러 모집이 아니라 일반 참가자·교육프로그램·자원봉사 등 모집으로 분류됨.",
+    "outOfScope": "일자리 모집"
   },
   {
     "id": "gh-AZTCwCeYcWvSZFNK",
@@ -10498,7 +10829,8 @@
     "organizerType": "official",
     "noticeType": "general",
     "recruitStatus": "unknown",
-    "memo": "자동수집(GitHub Actions, 부산관광공사 — 검증된 공식 URL). 제목상 부스/셀러 모집이 아니라 일반 참가자·교육프로그램·자원봉사 등 모집으로 분류됨."
+    "memo": "자동수집(GitHub Actions, 부산관광공사 — 검증된 공식 URL). 제목상 부스/셀러 모집이 아니라 일반 참가자·교육프로그램·자원봉사 등 모집으로 분류됨.",
+    "outOfScope": "자원봉사·공연·경연 등 부스 무관 모집"
   },
   {
     "id": "gh-hxNZBiGdil6VFtrX",
@@ -10532,7 +10864,8 @@
     "organizerType": "official",
     "noticeType": "general",
     "recruitStatus": "unknown",
-    "memo": "자동수집(GitHub Actions, 부산관광공사 — 검증된 공식 URL). 제목상 부스/셀러 모집이 아니라 일반 참가자·교육프로그램·자원봉사 등 모집으로 분류됨."
+    "memo": "자동수집(GitHub Actions, 부산관광공사 — 검증된 공식 URL). 제목상 부스/셀러 모집이 아니라 일반 참가자·교육프로그램·자원봉사 등 모집으로 분류됨.",
+    "outOfScope": "자원봉사·공연·경연 등 부스 무관 모집"
   },
   {
     "id": "gh-r1l222faP5kZWvd3",
@@ -10566,7 +10899,8 @@
     "organizerType": "official",
     "noticeType": "general",
     "recruitStatus": "unknown",
-    "memo": "자동수집(GitHub Actions, 부산관광공사 — 검증된 공식 URL). 제목상 부스/셀러 모집이 아니라 일반 참가자·교육프로그램·자원봉사 등 모집으로 분류됨."
+    "memo": "자동수집(GitHub Actions, 부산관광공사 — 검증된 공식 URL). 제목상 부스/셀러 모집이 아니라 일반 참가자·교육프로그램·자원봉사 등 모집으로 분류됨.",
+    "outOfScope": "자원봉사·공연·경연 등 부스 무관 모집"
   },
   {
     "id": "gh-7PiZYo9_6ZABSuRB",
@@ -10600,7 +10934,8 @@
     "organizerType": "official",
     "noticeType": "general",
     "recruitStatus": "unknown",
-    "memo": "자동수집(GitHub Actions, 부산관광공사 — 검증된 공식 URL). 제목상 부스/셀러 모집이 아니라 일반 참가자·교육프로그램·자원봉사 등 모집으로 분류됨."
+    "memo": "자동수집(GitHub Actions, 부산관광공사 — 검증된 공식 URL). 제목상 부스/셀러 모집이 아니라 일반 참가자·교육프로그램·자원봉사 등 모집으로 분류됨.",
+    "outOfScope": "자원봉사·공연·경연 등 부스 무관 모집"
   },
   {
     "id": "gh-gAyrYo4nNW-o5S8j",
@@ -10634,7 +10969,8 @@
     "organizerType": "official",
     "noticeType": "general",
     "recruitStatus": "unknown",
-    "memo": "자동수집(GitHub Actions, 부산광역시 서구청 — 헤드리스 브라우저로 목록 발견). 제목상 부스/셀러 모집이 아니라 일반 참가자·교육프로그램·자원봉사 등 모집으로 분류됨."
+    "memo": "자동수집(GitHub Actions, 부산광역시 서구청 — 헤드리스 브라우저로 목록 발견). 제목상 부스/셀러 모집이 아니라 일반 참가자·교육프로그램·자원봉사 등 모집으로 분류됨.",
+    "outOfScope": "일자리 모집"
   },
   {
     "id": "gh-j8-B-w11MPEkZ-kh",
@@ -10668,7 +11004,8 @@
     "organizerType": "official",
     "noticeType": "general",
     "recruitStatus": "unknown",
-    "memo": "자동수집(GitHub Actions, 울산광역시 중구청). 제목상 모집공고가 아니라 일반 축제 개최/소식으로 분류됨."
+    "memo": "자동수집(GitHub Actions, 울산광역시 중구청). 제목상 모집공고가 아니라 일반 축제 개최/소식으로 분류됨.",
+    "outOfScope": "부스 모집 아님(행사 소식·일반 공고)"
   },
   {
     "id": "gh-M1EF3462H0-PFM5q",
@@ -10702,7 +11039,8 @@
     "organizerType": "official",
     "noticeType": "general",
     "recruitStatus": "unknown",
-    "memo": "자동수집(GitHub Actions, 부산광역시 해운대구청 — 검증된 공식 URL). 제목상 부스/셀러 모집이 아니라 일반 참가자·교육프로그램·자원봉사 등 모집으로 분류됨."
+    "memo": "자동수집(GitHub Actions, 부산광역시 해운대구청 — 검증된 공식 URL). 제목상 부스/셀러 모집이 아니라 일반 참가자·교육프로그램·자원봉사 등 모집으로 분류됨.",
+    "outOfScope": "부스 모집 아님(행사 소식·일반 공고)"
   },
   {
     "id": "gh-zMuFXhcV5uLZMLWn",
@@ -10737,7 +11075,8 @@
     "noticeType": "general",
     "recruitStatus": "unknown",
     "memo": "자동수집(GitHub Actions, 부산광역시 해운대구청 — 검증된 공식 URL). 제목상 모집공고가 아니라 일반 축제 개최/소식으로 분류됨.",
-    "duplicateOf": "gh-9oeBdTw-qauyZGuj"
+    "duplicateOf": "gh-9oeBdTw-qauyZGuj",
+    "outOfScope": "부스 모집 아님(행사 소식·일반 공고)"
   },
   {
     "id": "gh-KX1g2v1-kmYEaUSj",
@@ -10772,7 +11111,8 @@
     "noticeType": "general",
     "recruitStatus": "unknown",
     "memo": "자동수집(GitHub Actions, 부산광역시 해운대구청 — 검증된 공식 URL). 제목상 부스/셀러 모집이 아니라 일반 참가자·교육프로그램·자원봉사 등 모집으로 분류됨.",
-    "duplicateOf": "gh-8oByyI8erJxdxQSA"
+    "duplicateOf": "gh-8oByyI8erJxdxQSA",
+    "outOfScope": "일반 행사 참가자 모집"
   },
   {
     "id": "gh-X9Qhmk-RIeQp26kJ",
@@ -10807,7 +11147,8 @@
     "noticeType": "general",
     "recruitStatus": "unknown",
     "memo": "자동수집(GitHub Actions, 부산광역시 수영구청 — 검증된 공식 URL). 제목상 부스/셀러 모집이 아니라 일반 참가자·교육프로그램·자원봉사 등 모집으로 분류됨.",
-    "duplicateOf": "gh-T5jDbyzsJpSXZeKR"
+    "duplicateOf": "gh-T5jDbyzsJpSXZeKR",
+    "outOfScope": "부스 모집 아님(행사 소식·일반 공고)"
   },
   {
     "id": "gh-aak_mDzPZyQ6IWbT",
@@ -10842,7 +11183,8 @@
     "noticeType": "general",
     "recruitStatus": "unknown",
     "memo": "자동수집(GitHub Actions, 부산광역시 수영구청 — 검증된 공식 URL). 제목상 부스/셀러 모집이 아니라 일반 참가자·교육프로그램·자원봉사 등 모집으로 분류됨.",
-    "duplicateOf": "gh-Vnu1Oo2Az0WGewjP"
+    "duplicateOf": "gh-Vnu1Oo2Az0WGewjP",
+    "outOfScope": "일자리 모집"
   },
   {
     "id": "gh-1TIYYJsH3bm0ufms",
@@ -10876,7 +11218,8 @@
     "organizerType": "official",
     "noticeType": "general",
     "recruitStatus": "unknown",
-    "memo": "자동수집(GitHub Actions, 부산광역시 서구청 — 헤드리스 브라우저로 목록 발견). 제목상 부스/셀러 모집이 아니라 일반 참가자·교육프로그램·자원봉사 등 모집으로 분류됨."
+    "memo": "자동수집(GitHub Actions, 부산광역시 서구청 — 헤드리스 브라우저로 목록 발견). 제목상 부스/셀러 모집이 아니라 일반 참가자·교육프로그램·자원봉사 등 모집으로 분류됨.",
+    "outOfScope": "일자리 모집"
   },
   {
     "id": "gh-z_ylwYADBdwuBUEe",
@@ -10910,7 +11253,8 @@
     "organizerType": "official",
     "noticeType": "general",
     "recruitStatus": "unknown",
-    "memo": "자동수집(GitHub Actions, 부산광역시 사하구청 — 헤드리스 브라우저로 목록 발견). 제목상 부스/셀러 모집이 아니라 일반 참가자·교육프로그램·자원봉사 등 모집으로 분류됨."
+    "memo": "자동수집(GitHub Actions, 부산광역시 사하구청 — 헤드리스 브라우저로 목록 발견). 제목상 부스/셀러 모집이 아니라 일반 참가자·교육프로그램·자원봉사 등 모집으로 분류됨.",
+    "outOfScope": "부스 모집 아님(행사 소식·일반 공고)"
   },
   {
     "id": "gh-aOfkzdCStJmu1gA6",
@@ -10944,7 +11288,8 @@
     "organizerType": "official",
     "noticeType": "general",
     "recruitStatus": "unknown",
-    "memo": "자동수집(GitHub Actions, 경상남도 진주시청 — 검증된 공식 URL). 제목상 모집공고가 아니라 일반 축제 개최/소식으로 분류됨."
+    "memo": "자동수집(GitHub Actions, 경상남도 진주시청 — 검증된 공식 URL). 제목상 모집공고가 아니라 일반 축제 개최/소식으로 분류됨.",
+    "outOfScope": "부스 모집 아님(행사 소식·일반 공고)"
   },
   {
     "id": "gh-hcYb2gG8vYBYEiPb",
@@ -10978,7 +11323,8 @@
     "organizerType": "official",
     "noticeType": "general",
     "recruitStatus": "unknown",
-    "memo": "자동수집(GitHub Actions, 경상남도 합천군청 — 검증된 공식 URL). 제목상 모집공고가 아니라 일반 축제 개최/소식으로 분류됨."
+    "memo": "자동수집(GitHub Actions, 경상남도 합천군청 — 검증된 공식 URL). 제목상 모집공고가 아니라 일반 축제 개최/소식으로 분류됨.",
+    "outOfScope": "부스 모집 아님(행사 소식·일반 공고)"
   },
   {
     "id": "gh-4-Hr9aUoIaG5ML_2",
@@ -11012,7 +11358,8 @@
     "organizerType": "official",
     "noticeType": "general",
     "recruitStatus": "unknown",
-    "memo": "자동수집(GitHub Actions, 경주시청 — 검증된 공식 URL). 제목상 부스/셀러 모집이 아니라 일반 참가자·교육프로그램·자원봉사 등 모집으로 분류됨."
+    "memo": "자동수집(GitHub Actions, 경주시청 — 검증된 공식 URL). 제목상 부스/셀러 모집이 아니라 일반 참가자·교육프로그램·자원봉사 등 모집으로 분류됨.",
+    "outOfScope": "일자리 모집"
   },
   {
     "id": "gh-aS9_acdjP4A-t_KG",
@@ -11046,7 +11393,9 @@
     "organizerType": "official",
     "noticeType": "review",
     "recruitStatus": "unknown",
-    "memo": "자동수집(GitHub Actions, 경상북도 영주시청 — 검증된 공식 URL). 제목은 일반 참가자·프로그램 모집으로 보이지만 본문에 부스 관련 표현이 있어 사람 확인 필요."
+    "memo": "자동수집(GitHub Actions, 경상북도 영주시청 — 검증된 공식 URL). 제목은 일반 참가자·프로그램 모집으로 보이지만 본문에 부스 관련 표현이 있어 사람 확인 필요.",
+    "boothEvidence": false,
+    "outOfScope": "일자리 모집"
   },
   {
     "id": "gh-7Eep_B80mbkYVhkg",
@@ -11080,7 +11429,9 @@
     "organizerType": "official",
     "noticeType": "review",
     "recruitStatus": "unknown",
-    "memo": "자동수집(GitHub Actions, 경상북도 성주군청 — 검증된 공식 URL). 제목은 일반 참가자·프로그램 모집으로 보이지만 본문에 부스 관련 표현이 있어 사람 확인 필요."
+    "memo": "자동수집(GitHub Actions, 경상북도 성주군청 — 검증된 공식 URL). 제목은 일반 참가자·프로그램 모집으로 보이지만 본문에 부스 관련 표현이 있어 사람 확인 필요.",
+    "boothEvidence": false,
+    "outOfScope": "일자리 모집"
   },
   {
     "id": "gh-BSkSOa2g_MT8rosF",
@@ -11114,7 +11465,8 @@
     "organizerType": "official",
     "noticeType": "general",
     "recruitStatus": "unknown",
-    "memo": "자동수집(GitHub Actions, 대구광역시 동구청 — 검증된 공식 URL). 제목상 부스/셀러 모집이 아니라 일반 참가자·교육프로그램·자원봉사 등 모집으로 분류됨."
+    "memo": "자동수집(GitHub Actions, 대구광역시 동구청 — 검증된 공식 URL). 제목상 부스/셀러 모집이 아니라 일반 참가자·교육프로그램·자원봉사 등 모집으로 분류됨.",
+    "outOfScope": "일자리 모집"
   },
   {
     "id": "gh-Msya0VwpabKC3CAc",
@@ -11148,7 +11500,8 @@
     "organizerType": "official",
     "noticeType": "general",
     "recruitStatus": "unknown",
-    "memo": "자동수집(GitHub Actions, 대구광역시 서구청 — 검증된 공식 URL). 제목상 모집공고가 아니라 일반 축제 개최/소식으로 분류됨."
+    "memo": "자동수집(GitHub Actions, 대구광역시 서구청 — 검증된 공식 URL). 제목상 모집공고가 아니라 일반 축제 개최/소식으로 분류됨.",
+    "outOfScope": "부스 모집 아님(행사 소식·일반 공고)"
   },
   {
     "id": "gh--6CzBrEi2rUWfSpc",

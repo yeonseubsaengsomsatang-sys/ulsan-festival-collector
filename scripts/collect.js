@@ -3048,6 +3048,39 @@ function refineNoticeByTitle(item, todayIso = new Date().toISOString()) {
   };
 }
 
+// 2026-12-03 신설(요청사항 — 수집 대상 변경): 셀러·판매부스·입점·먹거리부스·푸드트럭·전시부스·체험부스·
+// 플리마켓·장터 판매자 모집만 collected.json에 저장한다. 일자리, 자원봉사·일반 참가자, 공연·경연, 행사 소식·결과
+// 보도, 일반 행정공고 등 부스 운영과 무관한 공고는 저장하지 않는다(seen.json에는 남아 다시 처리하지 않음).
+// 제목에 "축제·장터·체험" 같은 단어가 있다는 것만으로는 통과시키지 않고, 본문·첨부에서 판매자·부스 운영자를
+// 모집하는 문맥(boothEvidence — fetchAndClassifyDetail)이 확인되거나, 제목 자체가 "셀러 모집"·"부스 참가업체
+// 모집"처럼 모집 대상(판매자·부스)을 분명히 적은 경우만 통과한다. 반환값: 제외 사유(통과면 null).
+const EXCLUDE_JOB_TITLE_RE = /(일자리|공공\s*근로|채용|구인|기간제|일\s*경험|인턴|인력\s*(?:모집|풀|pool))/i;
+// 행사 운영 인력·용역(제목에 "플리마켓"이 있어도 판매자 모집이 아님 — 실측 "플리마켓 운영자(관리자) 모집").
+const EXCLUDE_SERVICE_TITLE_RE = /(운영\s*PD|운영자\s*\(관리자\)|대행사|용역|입찰|제안서|위탁\s*운영)/;
+// 자원봉사·공연·경연 등 — 제목이 판매자·부스 모집을 분명히 적지 않았으면 제외.
+const NON_BOOTH_RECRUIT_TITLE_RE = new RegExp(`${GENERAL_PARTICIPANT_TITLE_RE.source}|${TITLE_STAFF_SERVICE_RE.source}|(공연|콘서트)`);
+// "참가자·참여자 모집"은 장터 판매 참가자일 수 있어(실측 "자원재활용 한마당 … 참가자 모집") 본문·첨부 근거가 없을 때만 제외.
+const GENERAL_ENTRANT_TITLE_RE = /(참가자|참여자)\s*(?:공개\s*)?모집/;
+const EXPLICIT_BOOTH_RECRUIT_TITLE_RE =
+  /(셀러|판매자|입점\s*업체|참여\s*상인|플리마켓|프리마켓|벼룩시장|푸드\s*트럭|부스|(?:장터|마켓|매대|판매대|야시장)[^\n]{0,8}(?:운영|판매|참가|참여|입점)|(?:축제|행사|박람회|전시회?|장터|마켓)[^\n]{0,15}참[가여]\s*업체)[^\n]{0,20}(모집|공모|신청|접수)/;
+function checkCollectTarget(item) {
+  const title = item.name || "";
+  if (EXCLUDE_JOB_TITLE_RE.test(title)) return "일자리 모집";
+  if (RESULT_TITLE_RE.test(title)) return "결과·선정 공고";
+  if (EXCLUDE_SERVICE_TITLE_RE.test(title)) return "행사 운영 인력·용역 모집";
+  const explicit = EXPLICIT_BOOTH_RECRUIT_TITLE_RE.test(title);
+  if (!explicit && NON_BOOTH_RECRUIT_TITLE_RE.test(title)) return "자원봉사·공연·경연 등 부스 무관 모집";
+  // 모음 사이트(플리모아·트럭공고·핀틀 등)는 글 자체가 셀러·푸드트럭 판매자 모집이다.
+  if (item.sourceCategory === "aggregator") return null;
+  if (!explicit && !item.boothEvidence && GENERAL_ENTRANT_TITLE_RE.test(title)) return "일반 행사 참가자 모집";
+  // 제목이 모집 대상(판매자·부스·참가업체)을 분명히 적었으면 분류기가 general이어도 수집한다(예: 기존 분류
+  // 키워드에 없는 "전시 참가업체 모집").
+  if (explicit) return null;
+  if (item.noticeType === "general") return "부스 모집 아님(행사 소식·일반 공고)";
+  if (item.boothEvidence) return null;
+  return "본문·첨부에서 판매자·부스 운영자 모집 근거를 찾지 못함";
+}
+
 // 2026-10-22 신설: "관리자 승인" 없이도 홈페이지에 자동 반영해도 안전한 공고인지 판정.
 // 관리자 화면은 공개 배포 사이트에서 보안상 비활성화돼 있어(요청사항, 해제하지 않음),
 // 사람이 눌러서 승인하는 경로 자체가 없다 — 그래서 "실제 셀러·푸드트럭·체험부스·
@@ -3495,6 +3528,7 @@ function buildDocNoticeItem(board, url, title, text, nowIso = new Date().toISOSt
     autoPublishCandidate: decideAutoPublishStatus(result) === "approved",
     organizerType: "official",
     noticeType: cls.noticeType,
+    boothEvidence: cls.noticeType !== "general" && hasBoothRecruitEvidence(title, flat), // 공고문 파일 본문 기준
     recruitStatus: dates.recruitStatus,
     memo:
       `자동수집(${board.org} 공식 홈페이지에 게시된 공고문 파일을 직접 분석). ${cls.reason} 신규 수집처라 관리자 승인 전까지 검토 대기.` +
@@ -4790,21 +4824,27 @@ async function fetchAndClassifyDetail(detailUrl, title, region, postedDate, prel
   // 부스 판정에만 메뉴·목록 페이지로 가는 링크 글자를 뺀 본문을 쓴다(날짜·자격 등 다른 추출은 그대로).
   const boothText = rawHtml ? stripHtml(removeNavLinks(rawHtml)) : bodyText;
   let cls = classifyNotice(title, boothText);
+  // 첨부 공고문 글자는 한 번만 받는다(아래 review 승격·부스 근거 확인·상세 추출이 같은 결과를 함께 씀).
+  let attTextCache;
+  const getAttText = async () => {
+    if (attTextCache === undefined) attTextCache = rawHtml ? await fetchAttachmentPdfText(rawHtml, detailUrl) : null;
+    return attTextCache;
+  };
   // 2026-11-08 신설: 행사 주최기관 게시판(opts.attachmentReview)에서만 — 제목이 "고래밥상 참여단체
   // 모집"처럼 부스 단어 없이 일반 모집으로 보이고 본문은 첨부 공고문뿐인 경우, 첨부에 부스 관련
   // 표현이 있으면 "review"(관리자 검토 대기)로 올린다. 자동 승인 대상(recruit)으로는 절대 바꾸지 않음.
   // 2026-11-08 확대(요청사항): 행사 주최기관뿐 아니라 울산 게시판 전체에 적용하고, 단순히 부스 단어가
   // "언급"된 것이 아니라 판매·체험업체를 "모집·신청·접수"하는 문맥이 본문·첨부에 있을 때만 올린다.
   // 자원봉사·관람객·수강생·공연팀·공모전 등 일반 참가자 모집은 첨부를 열지 않는다(오분류 방지).
+  // 2026-12-03 확대(요청사항 — 수집 대상은 본문·첨부로 판매자·부스 운영자 모집을 확인): 모든 지역 게시판에 적용.
   if (
-    opts.attachmentReview &&
     cls.noticeType === "general" &&
     rawHtml &&
     RECRUIT_TITLE_RE.test(title) &&
     !RESULT_TITLE_RE.test(title) &&
     !GENERAL_PARTICIPANT_TITLE_RE.test(title)
   ) {
-    const attText = await fetchAttachmentPdfText(rawHtml, detailUrl);
+    const attText = await getAttText();
     const evidence = [boothText, attText].find((t) => hasBoothRecruitEvidence(title, t));
     if (evidence) {
       cls = {
@@ -4823,6 +4863,12 @@ async function fetchAndClassifyDetail(detailUrl, title, region, postedDate, prel
   // 2026-12-01 확대(요청사항 — 부산 공고 마감일·신청방법 미추출): 부산 게시판의 "review"도 같은 방식으로
   // 추출한다(울산 전용인 첨부 기반 review 승격 — opts.attachmentReview — 은 그대로 울산만).
   const extractReviewFields = opts.attachmentReview || region === "부산";
+  // 2026-12-03 신설(요청사항 — 수집 대상 변경): 본문·첨부에 판매자·부스 운영자를 "모집·신청·접수"하는 문맥이
+  // 있는지 — 저장 직전 checkCollectTarget()이 이 값으로 수집 여부를 정한다. general은 본문에 부스 표현조차 없어
+  // (classifyNotice) 첨부를 열지 않고 false.
+  result.boothEvidence =
+    result.noticeType !== "general" &&
+    (hasBoothRecruitEvidence(title, boothText) || hasBoothRecruitEvidence(title, await getAttText()));
   if (result.noticeType !== "recruit" && !(extractReviewFields && result.noticeType === "review")) {
     result.recruitStatus = "unknown";
     result.memo = `${fetchFailNote}${cls.reason}`;
@@ -4835,7 +4881,7 @@ async function fetchAndClassifyDetail(detailUrl, title, region, postedDate, prel
   // 전부 커버됨. PDF 다운로드/파싱이 실패해도 본문 분석 결과는 그대로 유지(안전한 폴백).
   let pdfText = null;
   if (rawHtml) {
-    pdfText = await fetchAttachmentPdfText(rawHtml, detailUrl);
+    pdfText = await getAttText();
     result.attachmentParsed = !!pdfText;
   }
   const combinedText = pdfText ? `${bodyText}\n${pdfText}` : bodyText;
@@ -5455,6 +5501,7 @@ async function main() {
           status: decideAutoPublishStatus(cls),
           organizerType: "official",
           noticeType: cls.noticeType,
+          boothEvidence: cls.boothEvidence,
           recruitStatus: cls.recruitStatus,
           memo: `자동수집(GitHub Actions, ${board.org}). ${cls.memo}`,
         });
@@ -5614,6 +5661,7 @@ async function main() {
           status: decideAutoPublishStatus(cls),
           organizerType: "official",
           noticeType: cls.noticeType,
+          boothEvidence: cls.boothEvidence,
           recruitStatus: cls.recruitStatus,
           memo: `자동수집(GitHub Actions, ${board.org} — 검증된 공식 URL). ${cls.memo}`,
         });
@@ -5712,6 +5760,7 @@ async function main() {
           status: decideAutoPublishStatus(cls),
           organizerType: "official",
           noticeType: cls.noticeType,
+          boothEvidence: cls.boothEvidence,
           recruitStatus: cls.recruitStatus,
           memo: `자동수집(GitHub Actions, ${board.org} — 헤드리스 브라우저로 목록 발견). ${cls.memo}`,
         });
@@ -6041,6 +6090,22 @@ async function main() {
   }
   writeCoverageNotes();
 
+  // 2026-12-03 신설(요청사항 — 수집 대상 변경): 셀러·부스 운영자 모집이 아닌 새 공고는 저장하지 않는다
+  // (checkCollectTarget). 기존 항목은 지우지 않는다 — 화면에서 숨기는 표시(outOfScope)는 따로 붙어 있음.
+  const excludedByTarget = {};
+  const keptNewItems = newItems.filter((item) => {
+    const why = checkCollectTarget(item);
+    if (!why) return true;
+    excludedByTarget[why] = (excludedByTarget[why] || 0) + 1;
+    console.log(`  [수집 대상 아님 — 저장 안 함] ${item.sourceOrg} "${item.name}" — ${why}`);
+    return false;
+  });
+  newItems.splice(0, newItems.length, ...keptNewItems);
+  const excludedTotal = Object.values(excludedByTarget).reduce((a, b) => a + b, 0);
+  if (excludedTotal) {
+    console.log(`수집 대상 아님(저장 안 함) ${excludedTotal}건: ${Object.entries(excludedByTarget).map(([k, v]) => `${k} ${v}`).join(", ")}\n`);
+  }
+
   // Prune anything older than 45 days from the public feed — by then it's
   // either been reviewed (localStorage on the reviewer's own browser) or
   // stale enough not to matter. seen.json still remembers the URL forever,
@@ -6285,6 +6350,7 @@ module.exports = {
   extractPostCandidates,
   NEW_SITE_KEYWORD_RE,
   describeFetchError,
+  checkCollectTarget,
   fetchAndClassifyDetail,
   extractDateRange,
   extractEventPeriod,

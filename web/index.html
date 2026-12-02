@@ -1600,8 +1600,10 @@
     // 2026-10-22: duplicateOf가 있는 항목(같은 공고가 다른 id로 이미 등록된 경우)은
     // status·건수는 그대로 두고 공개 목록에서만 건너뛴다(scripts/collect.js의
     // dedupeByCanonicalUrl() 참고 — 데이터를 지우거나 상태를 바꾸지 않는 방식).
-    approvedAutoCache = merged.filter(f => f.status === "approved" && !f.duplicateOf);
-    pendingAutoCache = merged.filter(f => f.status !== "approved" && f.status !== "rejected" && !f.duplicateOf);
+    // 2026-12-03(요청사항 — 수집 대상 변경): 셀러·부스 운영자 모집이 아닌 기존 공고(outOfScope — 지우지 않고 사유만
+    // 표시해 둠)는 모든 화면에서 숨긴다.
+    approvedAutoCache = merged.filter(f => f.status === "approved" && !f.duplicateOf && !f.outOfScope);
+    pendingAutoCache = merged.filter(f => f.status !== "approved" && f.status !== "rejected" && !f.duplicateOf && !f.outOfScope);
   }
 
   // 2026-11-03: 로컬 서버(http://localhost 등)로 열었을 때는 이 저장소의 로컬
@@ -2502,6 +2504,7 @@
   // 관리자(로컬) 화면에서만 한다.
   let unreviewedFilters = { region: "all", city: "all", booth: "all", q: "" };
 
+  // 소식성 보도·일자리·자원봉사 등 수집 대상이 아닌 공고는 pendingAutoCache에서 이미 빠져 있다(outOfScope).
   function pickUnreviewed() {
     return pendingAutoCache.filter(f => getStatus(f) !== "closed" && f.recruitStatus !== "closed");
   }

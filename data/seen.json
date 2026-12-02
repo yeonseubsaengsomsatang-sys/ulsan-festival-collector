@@ -1866,5 +1866,9 @@
   "https://pintl.so/events/gyeongnam-jinjusi-20261206": {
     "firstSeen": "2026-12-02T16:07:23.174Z",
     "org": "핀틀(수동 확인)"
+  },
+  "https://eminwon.yeonje.go.kr/emwp/gov/mogaha/ntis/web/ofr/action/OfrAction.do?pageIndex=&jndinm=OfrNotAncmtEJB&context=NTIS&method=selectOfrNotAncmt&methodnm=selectOfrNotAncmtRegst&not_ancmt_mgt_no=44055&homepage_pbs_yn=Y&subCheck=Y&ofr_pageSize=10&not_ancmt_se_code=&title=&cha_dep_code_nm=&initValue=Y&countYn=Y&list_gubun=&not_ancmt_sj=": {
+    "firstSeen": "2026-12-02T17:49:51.336Z",
+    "org": "부산광역시 연제구청"
   }
 }

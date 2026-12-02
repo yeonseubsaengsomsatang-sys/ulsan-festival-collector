@@ -250,7 +250,7 @@ const EMINWON_PLAYWRIGHT_BOARDS = [
   { org: "울산광역시 울주군청", sourceOrg: "울주군청 고시공고(eminwon)", host: "eminwon.ulju.ulsan.kr", city: "울주", query: "?list_gubun=A&not_ancmt_se_code=01,02,04" },
   // 2026-12-01 추가(요청사항 — 부산 수집): 부산 구·군도 같은 eminwon 화면. 16곳을 실측해 헤드리스
   // 브라우저로 목록이 읽히는 11곳만 등록(고시+공고 전체 조건 — 동래·기장은 기본 목록이 안 읽힘).
-  // SKIPPED: 중구·동구·금정·사상(목록 글 링크가 15초 안에 안 나타남), 영도(eminwon 주소가 HTTP 400).
+  // SKIPPED: 중구(상세가 POST로만 열림)·동구(웹 방화벽 차단), 영도(eminwon 주소가 HTTP 400). 금정·사상은 2026-12-03 추가(아래).
   ...[
     ["서구청", "eminwon.bsseogu.go.kr", "서구"],
     ["부산진구청", "eminwon.busanjin.go.kr", "부산진구"],
@@ -263,6 +263,10 @@ const EMINWON_PLAYWRIGHT_BOARDS = [
     ["연제구청", "eminwon.yeonje.go.kr", "연제구"],
     ["수영구청", "eminwon.suyeong.go.kr", "수영구"],
     ["기장군청", "eminwon.gijang.go.kr", "기장군"],
+    // 2026-12-03 추가: 금정·사상은 글 링크가 href="javascript:searchDetail('N')"라 예전 선택자로 못 읽었음 — 선택자를
+    // 넓힌 뒤 목록·GET 상세 본문 실측 확인. 중구(상세가 POST로만 열림)·동구(웹 방화벽 차단)·영도(400)는 계속 제외.
+    ["금정구청", "eminwon.geumjeong.go.kr", "금정구"],
+    ["사상구청", "eminwon.sasang.go.kr", "사상구"],
   ].map(([name, host, city]) => ({
     org: `부산광역시 ${name}`, sourceOrg: `부산 ${name} 고시공고(eminwon)`, host, city, region: "부산", query: "?list_gubun=A&not_ancmt_se_code=01,02,04",
   })),
@@ -1514,6 +1518,24 @@ function makeBusanSimpleExtractor(itemRe) {
     return out;
   };
 }
+// 2026-12-03 신설(신규 공식 경로 — 부산시 사회적경제지원센터 모집 게시판): 목록이 서버 HTML로 내려오고
+// <a href="/business/recruitment.view?idx=N"> 안에 <h4>제목</h4><p>시작 ~ 마감</p>이 있다(실측). 사업설명회·교육·
+// 인턴·일경험 등 판매와 무관한 공고가 대부분이라, 판매·부스 성격의 제목만 후보로 넘긴다(상세는 분석기·수집 기준이 판정).
+// 실측 대상 예: "팝업빌리지(오프라인 판매기획전) 기업 모집", "상상하는 마케트 셀러 모집", "부산국제음식박람회 참여 마을기업 모집".
+const BSEC_ITEM_RE = /<a href="(\/business\/recruitment\.view\?idx=\d+)">[\s\S]{0,200}?<h4>([^<]{4,200})<\/h4>\s*<p>(\d{4}-\d{2}-\d{2})\s*~\s*(\d{4}-\d{2}-\d{2})?/g;
+const BSEC_SALES_TITLE_RE = /판매|셀러|부스|마켓|장터|박람회|기획전|팝업|입점|푸드|먹거리|플리|전시/;
+function extractBsecCandidates(html, pageUrl) {
+  const out = [];
+  // 목록 한 쪽에 2023년 글까지 함께 나온다(실측) — 목록의 모집 마감일이 60일 넘게 지난 글은 상세를 열지 않는다.
+  const staleBefore = new Date(Date.now() - 60 * 24 * 60 * 60 * 1000).toISOString().slice(0, 10);
+  for (const m of html.matchAll(BSEC_ITEM_RE)) {
+    const title = cleanTitle(decodeEntities(m[2]).replace(/\s+/g, " ").trim());
+    if (!BSEC_SALES_TITLE_RE.test(title) || NOISE_RE.test(title)) continue;
+    if ((m[4] || m[3]) < staleBefore) continue;
+    out.push({ title, url: new URL(m[1], pageUrl).href, postedDate: m[3], listApplyStart: m[3], listApplyEnd: m[4] || null });
+  }
+  return out;
+}
 const extractYeongdoCandidates = makeBusanSimpleExtractor(YEONGDO_ITEM_RE);
 const extractBtoCandidates = makeBusanSimpleExtractor(BTO_ITEM_RE);
 
@@ -1540,6 +1562,7 @@ const BUSAN_BOARDS = [
   ["부산광역시 사상구청", "사상구청 공연/전시/행사", "사상구", "https://www.sasang.go.kr/tour/board/list.sasang?boardId=BBS_0000006&menuCd=DOM_000000603004000000&contentsSid=746&cpath=%2Ftour", extractBusanGuCmsCandidates],
   ["부산관광공사", "부산관광공사 공고·행사", "부산", "https://bto.or.kr/kor/CMS/Board/Board.do?mCode=MN090", extractBtoCandidates],
   ["부산관광공사", "부산관광공사 공지사항", "부산", "https://bto.or.kr/kor/CMS/Board/Board.do?mCode=MN045", extractBtoCandidates],
+  ["부산광역시 사회적경제지원센터", "부산 사회적경제지원센터 모집공고", "부산", "https://bsec.or.kr/business/recruitment.list", extractBsecCandidates],
 ].map(([org, sourceOrg, city, url, extractor]) => ({
   org,
   // 울산 게시판 이름(예: "북구청 고시공고")과 겹치지 않게 "부산 "을 붙인다.
@@ -2662,8 +2685,10 @@ const RESULT_TITLE_RE =
 // 실측 사례: "울산공업축제 먹거리쉼터 모집", "큰애기 청년야시장 운영자 모집", "수암한우야시장 매대 운영자
 // 모집", "봄꽃축제 화훼마켓 모집", "예술버스킹데이 참가 마켓 모집", "아트페어 부스 분양안내",
 // "고래밥상 참여단체 모집".
+// 2026-12-03 보강(부산 사회적경제지원센터 실측 — "팝업빌리지(오프라인 판매기획전) 기업 모집"이 일반소식으로 빠짐):
+// 판매기획전·팝업 스토어/빌리지/마켓·오프라인 판매 참여 모집도 후보로 본다.
 const BOOTH_CANDIDATE_TITLE_RE =
-  /(먹거리\s*(?:쉼터|존|코너)|야시장[^\n]{0,15}(?:운영자|판매대|매대|상인)|(?:매대|판매대)\s*운영(?:자|팀|업체)?|마켓[^\n]{0,10}(?:셀러|참여|참가|입점|모집)|(?:셀러|참여업체|참가업체)[^\n]{0,6}모집|부스\s*(?:분양|임대)|(?:상품|물품|제품)\s*판매[^\n]{0,8}(?:참가|참여|업체|모집)|참여\s*단체\s*모집|참가\s*단체\s*모집|체험\s*프로그램[^\n]{0,8}운영(?:자|단체|팀|업체))/;
+  /(판매\s*기획전|팝업\s*(?:스토어|빌리지|마켓|부스)|오프라인\s*판매|먹거리\s*(?:쉼터|존|코너)|야시장[^\n]{0,15}(?:운영자|판매대|매대|상인)|(?:매대|판매대)\s*운영(?:자|팀|업체)?|마켓[^\n]{0,10}(?:셀러|참여|참가|입점|모집)|(?:셀러|참여업체|참가업체)[^\n]{0,6}모집|부스\s*(?:분양|임대)|(?:상품|물품|제품)\s*판매[^\n]{0,8}(?:참가|참여|업체|모집)|참여\s*단체\s*모집|참가\s*단체\s*모집|체험\s*프로그램[^\n]{0,8}운영(?:자|단체|팀|업체))/;
 // 본문·첨부에서 "판매·체험업체를 모집한다"는 문맥이 있는지(단순히 행사 안내에 "푸드트럭"이 언급된
 // 것과 구분하려고 모집/신청/접수 표현이 가까이 함께 있어야 함).
 // 부스와 무관한 일반 참가자 모집(첨부 확인 대상에서 제외) — 자원봉사·관람객·교육·공연·공모전·채용 등.
@@ -2675,8 +2700,9 @@ const ATTACHMENT_BOOTH_RECRUIT_RE =
 // "참여내용: 축제장 내 먹거리 부스 운영", "입점규모: 20개소"처럼 부스 운영 조건을 적은 표현. 단독으로는
 // 행사 안내에도 나올 수 있어, 제목에 모집·공모가 있을 때만 근거로 쓴다(hasBoothRecruitEvidence).
 // 실측: 고래밥상 추가모집 첨부는 "먹거리 부스 운영 … 추가모집"이 31자라 위 정규식(30자 이내)에 안 걸렸음.
+// 2026-12-03 보강: 오프라인 판매기획전·팝업 스토어/빌리지 참여(실측 "오프라인 판매기획전 … 참여기업 모집 공고").
 const BOOTH_OPERATION_EVIDENCE_RE =
-  /(먹거리|음식|식음료|판매|체험|홍보|플리마켓|프리마켓)\s*부스\s*(?:운영|참여|참가|입점)|입점\s*(?:규모|업체|신청|모집)|(?:부스|푸드트럭)\s*(?:배정|규격|사용료|참가비)/;
+  /(먹거리|음식|식음료|판매|체험|홍보|플리마켓|프리마켓)\s*부스\s*(?:운영|참여|참가|입점)|오프라인\s*판매\s*기획전|팝업\s*(?:스토어|빌리지|마켓)[^\n]{0,30}(?:참여|참가|입점)|입점\s*(?:규모|업체|신청|모집)|(?:부스|푸드트럭)\s*(?:배정|규격|사용료|참가비)/;
 function hasBoothRecruitEvidence(title, text) {
   if (!text) return false;
   if (ATTACHMENT_BOOTH_RECRUIT_RE.test(text)) return true;
@@ -2723,6 +2749,11 @@ const DATE_DEADLINE_ONLY_RE =
 // 전제(연도 없으면 수집 시점의 연도로 가정)로 마감일만 뽑는다.
 const KOREAN_MONTH_DAY_DEADLINE_RE =
   /(?:신청|접수|모집)\s*(?:기간|기한)?\s*\)?\s*[:：]?\s*~?\s*(\d{1,2})\s*월\s*(\d{1,2})\s*일\s*까지/;
+const APPLY_UNTIL_FILLED_RE = new RegExp(
+  "(?:모집|접수|신청)\\s*(?:기간|기한)?\\s*\\)?\\s*[:：]?\\s*(\\d{4}[.\\-/]\\s?\\d{1,2}[.\\-/]\\s?\\d{1,2})" +
+    DATE_TAIL_RE_SRC +
+    "\\s*~\\s*(?:모집\\s*)?(?:마감\\s*시|선착순|예산\\s*소진|조기\\s*마감|소진\\s*시)"
+);
 const ATTACHMENT_RE = /([^\s]+\.(?:hwp|hwpx|pdf|jpg|jpeg|png))\s*다운로드/gi;
 
 // ---- 2026-10-21 신설: 모집공고 상세정보(행사명/장소/기간/모집규모/참가비/신청방법) 자동
@@ -2799,7 +2830,7 @@ const APPLY_PERIOD_ANNOUNCE_RE =
 //     신청서 서식의 "사업장 소재지: 울산광역시 남구 …" 같은 주소 칸은 걸리지 않는다.
 // 앞뒤의 우선·우대·가점 문구는 findLocalBizEligibility가 걸러낸다(불분명하면 판단하지 않음).
 const ELIGIBILITY_LOCAL_BIZ_RE =
-  /([가-힣]{2,6}(?:시|군|구))에\s*사업(?:장|자)[을를]\s*(?:둔|두고|두거나)|([가-힣]{2,6}(?:특별시|광역시|시|군|구))\s*(?:(?:관내|內|내)\s*)?거주(?:자|하는)?\s*(?:및\s*사업자)?|([가-힣]{2,6})\s*지역\s*거주(?:자|하는)?|([가-힣]{2,6}(?:특별시|광역시|시|군|구))에\s*[^.\n]{0,20}?사업자\s*등록이?\s*된|([가-힣]{2,6}(?:특별시|광역시|시|군|구))\s*(?:(?:관내|內|내)\s*)?소재(?:한|하는|하고\s*있는)?\s*(?:업체|사업자|사업장|기업|단체)|([가-힣]{2,6}(?:특별시|광역시|시|군|구))\s*(?:관내|內|내)\s*(?:에\s*)?(?:사업자|사업장|업체|단체)[을를가이]?\s*(?:소재|등록|두고|둔|있는)|사업장\s*(?:소재지|주소지?)\s*(?:가|이|[:：])?\s*([가-힣]{2,6}(?:특별시|광역시|시|군|구))\s*(?:인|이며|관내|內|내)/;
+  /([가-힣]{2,6}(?:시|군|구))에\s*사업(?:장|자)[을를]\s*(?:둔|두고|두거나)|([가-힣]{2,6}(?:특별시|광역시|시|군|구))\s*(?:(?:관내|內|내)\s*)?거주(?:자|하는)?\s*(?:및\s*사업자)?|([가-힣]{2,6})\s*지역\s*거주(?:자|하는)?|([가-힣]{2,6}(?:특별시|광역시|시|군|구))에\s*[^.\n]{0,20}?사업자\s*등록이?\s*된|([가-힣]{2,6}(?:특별시|광역시|시|군|구))\s*(?:(?:관내|內|내)\s*)?소재(?:한|하는|하고\s*있는|의)?\s*(?:[가-힣()]{0,10}?)(?:업체|사업자|사업장|기업|단체)|([가-힣]{2,6}(?:특별시|광역시|시|군|구))\s*(?:관내|內|내)\s*(?:에\s*)?(?:사업자|사업장|업체|단체)[을를가이]?\s*(?:소재|등록|두고|둔|있는)|사업장\s*(?:소재지|주소지?)\s*(?:가|이|[:：])?\s*([가-힣]{2,6}(?:특별시|광역시|시|군|구))\s*(?:인|이며|관내|內|내)/;
 // 2026-12-01 신설(요청사항 — 참가자격 오판정): "연제구 거주 영업자를 우선 선정"처럼 우대 조건에 나오는
 // 지역 문구를 참가자격 한정으로 오인했다(실제 자격은 앞 문단의 "부산광역시 소재 업체"). 문구 바로 앞뒤에
 // 우선·우대·가점·가산점이 있으면 건너뛰고 다음 후보를 본다.
@@ -3061,13 +3092,17 @@ const EXCLUDE_SERVICE_TITLE_RE = /(운영\s*PD|운영자\s*\(관리자\)|대행�
 const NON_BOOTH_RECRUIT_TITLE_RE = new RegExp(`${GENERAL_PARTICIPANT_TITLE_RE.source}|${TITLE_STAFF_SERVICE_RE.source}|(공연|콘서트)`);
 // "참가자·참여자 모집"은 장터 판매 참가자일 수 있어(실측 "자원재활용 한마당 … 참가자 모집") 본문·첨부 근거가 없을 때만 제외.
 const GENERAL_ENTRANT_TITLE_RE = /(참가자|참여자)\s*(?:공개\s*)?모집/;
+// 온라인 쇼핑몰·복지몰 입점 등 부스·현장 판매가 없는 모집(실측 "우체국 쇼핑몰 입점 기업 모집") — 오프라인 요소가 있으면 제외하지 않는다.
+const ONLINE_ONLY_TITLE_RE = /(온라인|쇼핑몰|복지몰|소셜몰|라이브\s*커머스|홈쇼핑)/;
+const OFFLINE_SALES_TITLE_RE = /(오프라인|팝업|부스|현장|박람회|장터|마켓|축제|행사)/;
 const EXPLICIT_BOOTH_RECRUIT_TITLE_RE =
-  /(셀러|판매자|입점\s*업체|참여\s*상인|플리마켓|프리마켓|벼룩시장|푸드\s*트럭|부스|(?:장터|마켓|매대|판매대|야시장)[^\n]{0,8}(?:운영|판매|참가|참여|입점)|(?:축제|행사|박람회|전시회?|장터|마켓)[^\n]{0,15}참[가여]\s*업체)[^\n]{0,20}(모집|공모|신청|접수)/;
+  /(셀러|판매자|입점\s*업체|참여\s*상인|플리마켓|프리마켓|벼룩시장|푸드\s*트럭|부스|판매\s*기획전|팝업\s*(?:스토어|빌리지|마켓)|(?:장터|마켓|매대|판매대|야시장)[^\n]{0,8}(?:운영|판매|참가|참여|입점)|(?:축제|행사|박람회|전시회?|장터|마켓)[^\n]{0,15}참[가여]\s*업체)[^\n]{0,20}(모집|공모|신청|접수)/;
 function checkCollectTarget(item) {
   const title = item.name || "";
   if (EXCLUDE_JOB_TITLE_RE.test(title)) return "일자리 모집";
   if (RESULT_TITLE_RE.test(title)) return "결과·선정 공고";
   if (EXCLUDE_SERVICE_TITLE_RE.test(title)) return "행사 운영 인력·용역 모집";
+  if (ONLINE_ONLY_TITLE_RE.test(title) && !OFFLINE_SALES_TITLE_RE.test(title)) return "온라인 입점 모집(부스·현장 판매 아님)";
   const explicit = EXPLICIT_BOOTH_RECRUIT_TITLE_RE.test(title);
   if (!explicit && NON_BOOTH_RECRUIT_TITLE_RE.test(title)) return "자원봉사·공연·경연 등 부스 무관 모집";
   // 모음 사이트(플리모아·트럭공고·핀틀 등)는 글 자체가 셀러·푸드트럭 판매자 모집이다.
@@ -3224,6 +3259,13 @@ function parseFleamoaRecruitState(m, todayIso) {
     return { recruitStatus: "closed", applyEnd: end ? end.toISOString().slice(0, 10) : null, alwaysOpen: false };
   }
   if (/상시/.test(f["일시"] || "")) return { recruitStatus: "open", applyEnd: null, alwaysOpen: true };
+  // 2026-12-03 신설: 모집 중 카드의 부제에 적힌 마감일(실측 "경남 김해시 · 12/20(일) · 부스 15석 셀러 모집 · 12/8 마감")
+  // — 마감일로만 쓰고(시작일은 화면에 없음) 지나면 홈페이지가 마감으로 처리한다.
+  const due = (m.subtitle || "").match(/(\d{1,2})\/(\d{1,2})(?:\([일월화수목금토]\))?\s*마감/);
+  if (due) {
+    const end = resolveYearlessMonthDay(due[1], due[2], todayIso);
+    if (end) return { recruitStatus: "unknown", applyEnd: end.toISOString().slice(0, 10), alwaysOpen: false };
+  }
   return { recruitStatus: "unknown", applyEnd: null, alwaysOpen: false };
 }
 // 이미 수집된 플리모아 항목을 다시 읽은 화면 값으로 갱신 — 빈 칸만 채우고 마감/상시 상태만 반영한다.
@@ -3239,7 +3281,7 @@ function refreshFleamoaItem(existing, fresh) {
     existing.alwaysOpen = true;
     changes.push("상시 모집 표기 반영");
   }
-  for (const k of ["applyEnd", "festivalStart", "festivalEnd", "venue", "fee", "facilities", "originalUrl", "city"]) {
+  for (const k of ["applyEnd", "festivalStart", "festivalEnd", "venue", "fee", "facilities", "originalUrl", "city", "boothCount"]) {
     if (existing[k] == null && fresh[k] != null) {
       existing[k] = fresh[k];
       changes.push(k);
@@ -3317,6 +3359,9 @@ function buildFleamoaItem(m, nowIso = new Date().toISOString(), board = FLEAMOA_
   const city = cityRaw ? cityRaw.replace(/^울주군$/, "울주") : null;
   const dates = parseFleamoaDates(f["일시"] || m.subtitle, nowIso.slice(0, 10));
   const fee = f["부스비"] && !/문의|미정|확인|협의/.test(f["부스비"]) ? f["부스비"] : null;
+  // 2026-12-03: 화면의 "모집 부스" 칸, 없으면 부제의 "부스 N석"(실측) — 둘 다 없으면 비워 둔다.
+  const seats = (m.subtitle || "").match(/부스\s*(\d+)\s*석/);
+  const boothCount = f["모집 부스"] || (seats ? `${seats[1]}석` : null);
   const desc = [
     f["일시"] && `일시 ${f["일시"]}`,
     f["장소"] && `장소 ${f["장소"]}`,
@@ -3340,7 +3385,7 @@ function buildFleamoaItem(m, nowIso = new Date().toISOString(), board = FLEAMOA_
     festivalEnd: dates.festivalEnd,
     applyLink: m.originalUrl || m.url,
     venue: f["장소"] || null,
-    boothCount: null,
+    boothCount,
     fee,
     facilities: f["부스 규격"] && !/문의/.test(f["부스 규격"]) ? f["부스 규격"] : null,
     applyMethod: null,
@@ -3978,6 +4023,14 @@ function extractDateRange(bodyText, postedDate) {
       out.recruitStatus = today < start ? "upcoming" : today > end ? "closed" : "open";
       return out;
     }
+  }
+
+  // 2026-12-03 신설(부산 사회적경제지원센터 실측 "신청기간 : 2026. 11. 25.(수) ~ 모집마감 시까지"): 마감일 없이
+  // 선착순·모집마감·예산 소진 때까지 받는 공고 — 시작일만 기록하고 마감일은 추측하지 않는다(모집 상태도 unknown).
+  const untilFilled = bodyText.match(APPLY_UNTIL_FILLED_RE);
+  if (untilFilled) {
+    out.applyStart = normalizePostedDate(untilFilled[1]);
+    return out;
   }
 
   const deadlineMatch = bodyText.match(DATE_DEADLINE_ONLY_RE);
@@ -5442,7 +5495,9 @@ async function main() {
           continue; // 요청사항 — 학교 주관/대상 모집공고는 수집 대상에서 제외
         }
         // 2026-12-02: 경남·경북·대구 게시판은 제목의 자기 지역 지명(창원·포항·대구 등)이 곧 관할 지역이라 이 필터를 적용하지 않음.
-        if (!["경남", "경북", "대구"].includes(board.region) && isOutsideUlsanTitle(c.title)) {
+        // 2026-12-03 수정(점검에서 발견): 부산 게시판도 "부산 OO마켓 셀러 모집"처럼 제목에 "부산"이 있으면 울산 외 지역으로
+        // 버려지고 있었음 — 다른 두 경로(eminwon·주최기관)처럼 울산 게시판에만 적용한다.
+        if ((board.region || "울산") === "울산" && isOutsideUlsanTitle(c.title)) {
           outsideCount++;
           outsideExcludedTotal++;
           continue; // 요청사항 — 울산 외 지역 행사 안내 제외
@@ -5628,6 +5683,15 @@ async function main() {
           // 2026-11-08: 주최기관 한정 → 울산 게시판 전체로 확대. 2026-12-01: 부산 게시판도(본문·첨부 기반 자동 승인).
           attachmentReview: board.region === "울산" || board.region === "부산",
         });
+        // 2026-12-03 신설(부산 사회적경제지원센터 실측 — "상상하는 마케트 11월 셀러 모집" 본문에 날짜가 없음): 본문·첨부에서
+        // 모집기간을 전혀 못 찾았고 목록에 공식 모집기간(listApplyEnd)이 적혀 있으면 그 값을 쓴다(마감 처리가 되도록).
+        if (!cls.applyStart && !cls.applyEnd && c.listApplyEnd) {
+          cls.applyStart = c.listApplyStart || null;
+          cls.applyEnd = c.listApplyEnd;
+          const t = new Date().toISOString().slice(0, 10);
+          cls.recruitStatus = t > c.listApplyEnd ? "closed" : c.listApplyStart && t >= c.listApplyStart ? "open" : "unknown";
+          cls.memo = `${cls.memo} [모집기간은 게시판 목록 표기(${cls.applyStart || "?"}~${cls.applyEnd}) 기준]`;
+        }
         newItems.push({
           id: `gh-${require("crypto").createHash("sha256").update(c.url).digest("base64url").slice(0, 16)}`,
           name: c.title,

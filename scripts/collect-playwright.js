@@ -67,17 +67,19 @@ async function fetchEminwonCandidatesOnce(listUrl, keywordRe, noiseRe) {
     // 그린다. 예전엔 0.5초만 기다려 북구 목록을 항상 0건으로 읽었음(로그상 "0건 매칭"이라
     // 공고가 없는 것처럼 보였음). 글 링크가 실제로 나타날 때까지 최대 15초 기다리고,
     // 그래도 안 나타나면 "목록 0건"이 아니라 실패로 처리해 board_status에 드러나게 한다.
-    await page.waitForSelector("a[onclick*='searchDetail']", { timeout: 15000 });
+    // 2026-12-03 수정(부산 사상구 실측): 글 링크가 onclick이 아니라 href="javascript:searchDetail('N')"인 곳도 있다.
+    const LINK_SELECTOR = "a[onclick*='searchDetail'], a[href*='searchDetail']";
+    await page.waitForSelector(LINK_SELECTOR, { timeout: 15000 });
     await page.waitForTimeout(500);
-    const rows = await page.$$eval("a[onclick*='searchDetail']", (els) =>
-      els.map((e) => ({ text: e.textContent.trim(), onclick: e.getAttribute("onclick") }))
+    const rows = await page.$$eval(LINK_SELECTOR, (els) =>
+      els.map((e) => ({ text: e.textContent.trim(), onclick: `${e.getAttribute("onclick") || ""} ${e.getAttribute("href") || ""}` }))
     );
     const out = [];
     for (const r of rows) {
       if (!isRealTitle(r.text)) continue;
       if (!keywordRe.test(r.text)) continue;
       if (noiseRe && noiseRe.test(r.text)) continue;
-      const m = r.onclick && r.onclick.match(/searchDetail\('([^']+)'\)/);
+      const m = r.onclick.match(/searchDetail\('([^']+)'\)/);
       if (!m) continue;
       out.push({ id: m[1], title: r.text });
     }

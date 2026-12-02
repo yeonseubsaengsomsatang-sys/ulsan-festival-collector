@@ -10,176 +10,6 @@
     "checkedAt": "2026-10-24T05:57:56.587Z"
   },
   {
-    "org": "김해시청",
-    "region": "경남",
-    "status": "fetch_failed",
-    "boards": 1,
-    "okBoards": 0,
-    "failedBoards": 1,
-    "lastError": "fetch failed (원인: UND_ERR_CONNECT_TIMEOUT)",
-    "checkedAt": "2026-10-24T05:57:56.587Z"
-  },
-  {
-    "org": "경상남도 밀양시청",
-    "region": "경남",
-    "status": "fetch_failed",
-    "boards": 3,
-    "okBoards": 0,
-    "failedBoards": 3,
-    "lastError": "fetch failed (원인: UND_ERR_CONNECT_TIMEOUT)",
-    "checkedAt": "2026-10-24T05:57:56.587Z"
-  },
-  {
-    "org": "경상남도 창원특례시청",
-    "region": "경남",
-    "status": "fetch_failed",
-    "boards": 1,
-    "okBoards": 0,
-    "failedBoards": 1,
-    "lastError": "fetch failed (원인: UND_ERR_CONNECT_TIMEOUT)",
-    "checkedAt": "2026-10-24T05:57:56.587Z"
-  },
-  {
-    "org": "경상남도 진주시청",
-    "region": "경남",
-    "status": "fetch_failed",
-    "boards": 1,
-    "okBoards": 0,
-    "failedBoards": 1,
-    "lastError": "fetch failed (원인: UND_ERR_CONNECT_TIMEOUT)",
-    "checkedAt": "2026-10-24T05:57:56.587Z"
-  },
-  {
-    "org": "경상남도 통영시청",
-    "region": "경남",
-    "status": "fetch_failed",
-    "boards": 1,
-    "okBoards": 0,
-    "failedBoards": 1,
-    "lastError": "fetch failed (원인: UND_ERR_CONNECT_TIMEOUT)",
-    "checkedAt": "2026-10-24T05:57:56.587Z"
-  },
-  {
-    "org": "경상남도 사천시청",
-    "region": "경남",
-    "status": "fetch_failed",
-    "boards": 1,
-    "okBoards": 0,
-    "failedBoards": 1,
-    "lastError": "fetch failed (원인: UND_ERR_CONNECT_TIMEOUT)",
-    "checkedAt": "2026-10-24T05:57:56.587Z"
-  },
-  {
-    "org": "경상남도 함안군청",
-    "region": "경남",
-    "status": "fetch_failed",
-    "boards": 1,
-    "okBoards": 0,
-    "failedBoards": 1,
-    "lastError": "fetch failed (원인: UND_ERR_CONNECT_TIMEOUT)",
-    "checkedAt": "2026-10-24T05:57:56.587Z"
-  },
-  {
-    "org": "경상남도 함양군청",
-    "region": "경남",
-    "status": "fetch_failed",
-    "boards": 1,
-    "okBoards": 0,
-    "failedBoards": 1,
-    "lastError": "fetch failed (원인: UND_ERR_CONNECT_TIMEOUT)",
-    "checkedAt": "2026-10-24T05:57:56.587Z"
-  },
-  {
-    "org": "경상남도 합천군청",
-    "region": "경남",
-    "status": "fetch_failed",
-    "boards": 1,
-    "okBoards": 0,
-    "failedBoards": 1,
-    "lastError": "fetch failed (원인: UND_ERR_CONNECT_TIMEOUT)",
-    "checkedAt": "2026-10-24T05:57:56.587Z"
-  },
-  {
-    "org": "경상남도 하동군청",
-    "region": "경남",
-    "status": "fetch_failed",
-    "boards": 1,
-    "okBoards": 0,
-    "failedBoards": 1,
-    "lastError": "fetch failed (원인: UND_ERR_CONNECT_TIMEOUT)",
-    "checkedAt": "2026-10-24T05:57:56.587Z"
-  },
-  {
-    "org": "경상남도 거제시청",
-    "region": "경남",
-    "status": "fetch_failed",
-    "boards": 1,
-    "okBoards": 0,
-    "failedBoards": 1,
-    "lastError": "fetch failed (원인: UND_ERR_CONNECT_TIMEOUT)",
-    "checkedAt": "2026-10-24T05:57:56.587Z"
-  },
-  {
-    "org": "경상남도 고성군청",
-    "region": "경남",
-    "status": "fetch_failed",
-    "boards": 1,
-    "okBoards": 0,
-    "failedBoards": 1,
-    "lastError": "fetch failed (원인: UND_ERR_CONNECT_TIMEOUT)",
-    "checkedAt": "2026-10-24T05:57:56.587Z"
-  },
-  {
-    "org": "경남문화예술진흥원",
-    "region": "경남",
-    "status": "fetch_failed",
-    "boards": 1,
-    "okBoards": 0,
-    "failedBoards": 1,
-    "lastError": "fetch failed (원인: UND_ERR_CONNECT_TIMEOUT)",
-    "checkedAt": "2026-10-24T05:57:56.587Z"
-  },
-  {
-    "org": "경상남도 산청군청",
-    "region": "경남",
-    "status": "fetch_failed",
-    "boards": 1,
-    "okBoards": 0,
-    "failedBoards": 1,
-    "lastError": "fetch failed (원인: UND_ERR_CONNECT_TIMEOUT)",
-    "checkedAt": "2026-10-24T05:57:56.587Z"
-  },
-  {
-    "org": "경상남도 남해군청",
-    "region": "경남",
-    "status": "fetch_failed",
-    "boards": 1,
-    "okBoards": 0,
-    "failedBoards": 1,
-    "lastError": "fetch failed (원인: UND_ERR_CONNECT_TIMEOUT)",
-    "checkedAt": "2026-10-24T05:57:56.587Z"
-  },
-  {
-    "org": "경상남도 거창군청",
-    "region": "경남",
-    "status": "fetch_failed",
-    "boards": 1,
-    "okBoards": 0,
-    "failedBoards": 1,
-    "lastError": "fetch failed (원인: UND_ERR_CONNECT_TIMEOUT)",
-    "checkedAt": "2026-10-24T05:57:56.587Z"
-  },
-  {
-    "org": "경상남도 창녕군청",
-    "region": "경남",
-    "status": "fetch_failed",
-    "boards": 1,
-    "okBoards": 0,
-    "failedBoards": 1,
-    "lastError": "fetch failed (원인: UND_ERR_CONNECT_TIMEOUT)",
-    "checkedAt": "2026-10-24T05:57:56.587Z"
-  },
-  {
     "org": "경상북도 고령군청",
     "region": "경북",
     "status": "fetch_failed",
@@ -320,6 +150,193 @@
     "checkedAt": "2026-10-24T05:57:56.587Z"
   },
   {
+    "org": "김해시청",
+    "region": "경남",
+    "status": "ok",
+    "boards": 1,
+    "okBoards": 1,
+    "failedBoards": 0,
+    "lastError": null,
+    "checkedAt": "2026-12-02T11:41:02.623Z",
+    "collectedBy": "local"
+  },
+  {
+    "org": "경상남도 밀양시청",
+    "region": "경남",
+    "status": "ok",
+    "boards": 3,
+    "okBoards": 3,
+    "failedBoards": 0,
+    "lastError": null,
+    "checkedAt": "2026-12-02T11:41:02.623Z",
+    "collectedBy": "local"
+  },
+  {
+    "org": "경상남도 창원특례시청",
+    "region": "경남",
+    "status": "ok",
+    "boards": 1,
+    "okBoards": 1,
+    "failedBoards": 0,
+    "lastError": null,
+    "checkedAt": "2026-12-02T11:41:02.623Z",
+    "collectedBy": "local"
+  },
+  {
+    "org": "경상남도 진주시청",
+    "region": "경남",
+    "status": "ok",
+    "boards": 1,
+    "okBoards": 1,
+    "failedBoards": 0,
+    "lastError": null,
+    "checkedAt": "2026-12-02T11:41:02.623Z",
+    "collectedBy": "local"
+  },
+  {
+    "org": "경상남도 통영시청",
+    "region": "경남",
+    "status": "ok",
+    "boards": 1,
+    "okBoards": 1,
+    "failedBoards": 0,
+    "lastError": null,
+    "checkedAt": "2026-12-02T11:41:02.623Z",
+    "collectedBy": "local"
+  },
+  {
+    "org": "경상남도 사천시청",
+    "region": "경남",
+    "status": "ok",
+    "boards": 1,
+    "okBoards": 1,
+    "failedBoards": 0,
+    "lastError": null,
+    "checkedAt": "2026-12-02T11:41:02.623Z",
+    "collectedBy": "local"
+  },
+  {
+    "org": "경상남도 함안군청",
+    "region": "경남",
+    "status": "ok",
+    "boards": 1,
+    "okBoards": 1,
+    "failedBoards": 0,
+    "lastError": null,
+    "checkedAt": "2026-12-02T11:41:02.623Z",
+    "collectedBy": "local"
+  },
+  {
+    "org": "경상남도 함양군청",
+    "region": "경남",
+    "status": "ok",
+    "boards": 1,
+    "okBoards": 1,
+    "failedBoards": 0,
+    "lastError": null,
+    "checkedAt": "2026-12-02T11:41:02.623Z",
+    "collectedBy": "local"
+  },
+  {
+    "org": "경상남도 합천군청",
+    "region": "경남",
+    "status": "ok",
+    "boards": 1,
+    "okBoards": 1,
+    "failedBoards": 0,
+    "lastError": null,
+    "checkedAt": "2026-12-02T11:41:02.623Z",
+    "collectedBy": "local"
+  },
+  {
+    "org": "경상남도 하동군청",
+    "region": "경남",
+    "status": "ok",
+    "boards": 1,
+    "okBoards": 1,
+    "failedBoards": 0,
+    "lastError": null,
+    "checkedAt": "2026-12-02T11:41:02.623Z",
+    "collectedBy": "local"
+  },
+  {
+    "org": "경상남도 거제시청",
+    "region": "경남",
+    "status": "ok",
+    "boards": 1,
+    "okBoards": 1,
+    "failedBoards": 0,
+    "lastError": null,
+    "checkedAt": "2026-12-02T11:41:02.623Z",
+    "collectedBy": "local"
+  },
+  {
+    "org": "경상남도 고성군청",
+    "region": "경남",
+    "status": "ok",
+    "boards": 1,
+    "okBoards": 1,
+    "failedBoards": 0,
+    "lastError": null,
+    "checkedAt": "2026-12-02T11:41:02.623Z",
+    "collectedBy": "local"
+  },
+  {
+    "org": "경남문화예술진흥원",
+    "region": "경남",
+    "status": "ok",
+    "boards": 1,
+    "okBoards": 1,
+    "failedBoards": 0,
+    "lastError": null,
+    "checkedAt": "2026-12-02T11:41:02.623Z",
+    "collectedBy": "local"
+  },
+  {
+    "org": "경상남도 산청군청",
+    "region": "경남",
+    "status": "ok",
+    "boards": 1,
+    "okBoards": 1,
+    "failedBoards": 0,
+    "lastError": null,
+    "checkedAt": "2026-12-02T11:41:02.623Z",
+    "collectedBy": "local"
+  },
+  {
+    "org": "경상남도 남해군청",
+    "region": "경남",
+    "status": "ok",
+    "boards": 1,
+    "okBoards": 1,
+    "failedBoards": 0,
+    "lastError": null,
+    "checkedAt": "2026-12-02T11:41:02.623Z",
+    "collectedBy": "local"
+  },
+  {
+    "org": "경상남도 거창군청",
+    "region": "경남",
+    "status": "ok",
+    "boards": 1,
+    "okBoards": 1,
+    "failedBoards": 0,
+    "lastError": null,
+    "checkedAt": "2026-12-02T11:41:02.623Z",
+    "collectedBy": "local"
+  },
+  {
+    "org": "경상남도 창녕군청",
+    "region": "경남",
+    "status": "ok",
+    "boards": 1,
+    "okBoards": 1,
+    "failedBoards": 0,
+    "lastError": null,
+    "checkedAt": "2026-12-02T11:41:02.623Z",
+    "collectedBy": "local"
+  },
+  {
     "org": "경남관광재단",
     "region": "경남",
     "status": "ok",
@@ -327,7 +344,8 @@
     "okBoards": 2,
     "failedBoards": 0,
     "lastError": null,
-    "checkedAt": "2026-10-24T05:57:56.587Z"
+    "checkedAt": "2026-12-02T11:41:02.623Z",
+    "collectedBy": "local"
   },
   {
     "org": "경주시청",

@@ -5032,6 +5032,8 @@ const ULSAN_ONLY = process.env.COLLECT_SCOPE === "ulsan";
 // 실행(cron)의 새 기본 범위. COLLECT_SCOPE=busan은 부산 게시판만(수동 실행·시험용).
 const ULSAN_BUSAN = process.env.COLLECT_SCOPE === "ulsan-busan";
 const BUSAN_ONLY = process.env.COLLECT_SCOPE === "busan";
+// 2026-12-02 신설(요청사항 — 경남 수집): COLLECT_SCOPE=gyeongnam — 경남 게시판만(수동 실행 전용). cron 범위는 그대로.
+const GYEONGNAM_ONLY = process.env.COLLECT_SCOPE === "gyeongnam";
 // 2026-11-12 신설(요청사항 — 울산 실패 3곳 복구): 아래 기관들은 해외 IP(GitHub Actions)를
 // 호스팅사 방화벽에서 막아 등록 후 한 번도 Actions 수집에 성공한 적이 없음(로컬 한국 IP에서는
 // 200 정상 — 2026-11-12 실측). 그래서 사용자 PC에서 COLLECT_SCOPE=kr-local로 이 기관들만
@@ -5052,6 +5054,7 @@ function inScope(board) {
   if (ULSAN_ONLY) return (board.region || "울산") === "울산";
   if (ULSAN_BUSAN) return ["울산", "부산"].includes(board.region || "울산");
   if (BUSAN_ONLY) return board.region === "부산";
+  if (GYEONGNAM_ONLY) return board.region === "경남";
   return true;
 }
 function isBukguRelatedBoard(board) {
@@ -5147,6 +5150,9 @@ async function main() {
   if (BUSAN_ONLY) {
     console.log("=== COLLECT_SCOPE=busan — 부산 게시판만 수집합니다 ===\n");
   }
+  if (GYEONGNAM_ONLY) {
+    console.log("=== COLLECT_SCOPE=gyeongnam — 경남 게시판만 수집합니다 ===\n");
+  }
   if (KR_LOCAL_ONLY) {
     console.log(`=== COLLECT_SCOPE=kr-local — 해외 IP 차단 기관(${[...KR_IP_ONLY_ORGS].join(", ")})만 수집합니다 ===\n`);
   } else if (ON_GITHUB_ACTIONS) {
@@ -5223,7 +5229,8 @@ async function main() {
           schoolExcludedTotal++;
           continue; // 요청사항 — 학교 주관/대상 모집공고는 수집 대상에서 제외
         }
-        if (isOutsideUlsanTitle(c.title)) {
+        // 2026-12-02: 경남 게시판은 제목의 경남 지명(창원·김해 등)이 곧 관할 지역이라 이 필터를 적용하지 않음.
+        if (board.region !== "경남" && isOutsideUlsanTitle(c.title)) {
           outsideCount++;
           outsideExcludedTotal++;
           continue; // 요청사항 — 울산 외 지역 행사 안내 제외
@@ -5875,7 +5882,7 @@ async function main() {
     // 2026-11-03 수정(요청사항 — 기존 데이터 삭제 금지): 부분 범위(ulsan/bukgu) 실행에서는
     // 45일 정리를 하지 않고, 전체 실행에서도 사람이 승인한(approved) 항목은 지우지 않는다.
     [...existingCollected, ...newItems].filter(
-      (i) => ULSAN_ONLY || ULSAN_BUSAN || BUSAN_ONLY || BUKGU_ONLY || KR_LOCAL_ONLY || i.status === "approved" || new Date(i.collectedAt).getTime() >= cutoff
+      (i) => ULSAN_ONLY || ULSAN_BUSAN || BUSAN_ONLY || GYEONGNAM_ONLY || BUKGU_ONLY || KR_LOCAL_ONLY || i.status === "approved" || new Date(i.collectedAt).getTime() >= cutoff
     ).map((i) => refineNoticeByTitle(i))
   );
 

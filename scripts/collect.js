@@ -266,6 +266,19 @@ const EMINWON_PLAYWRIGHT_BOARDS = [
   ].map(([name, host, city]) => ({
     org: `부산광역시 ${name}`, sourceOrg: `부산 ${name} 고시공고(eminwon)`, host, city, region: "부산", query: "?list_gubun=A&not_ancmt_se_code=01,02,04",
   })),
+  // 2026-12-02 추가(요청사항 — 대구 구·군 추가): 홈페이지 고시/공고 메뉴가 eminwon iframe인 곳(DAEGU_BOARDS 주석 참고).
+  // 중구는 홈페이지 게시판을 못 쓰는 대신 eminwon 고시공고로 수집. 동구는 홈페이지 공고/고시로 수집.
+  // SKIPPED: 남구·군위군 eminwon(목록 화면은 열리지만 searchDetail 글 링크가 없는 다른 화면 — 기본·01,04·list_gubun=A
+  // 조건 모두 실측 실패). 남구는 홈페이지 공지사항으로만 수집, 군위군은 현재 수집 경로 없음.
+  ...[
+    ["중구청", "eminwon.jung.daegu.kr", "중구"],
+    ["서구청", "eminwon.dgs.go.kr", "서구"],
+    ["북구청", "eminwon.buk.daegu.kr", "북구"],
+    ["달서구청", "eminwon.dalseo.daegu.kr", "달서구"],
+    ["달성군청", "eminwon.dalseong.daegu.kr", "달성군"],
+  ].map(([name, host, city]) => ({
+    org: `대구광역시 ${name}`, sourceOrg: `대구 ${name} 고시공고(eminwon)`, host, city, region: "대구", query: "?list_gubun=A&not_ancmt_se_code=01,02,04",
+  })),
 ].map((b) => ({ ...b, region: b.region || "울산", listUrl: `https://${b.host}/emwp/jsp/ofr/OfrNotAncmtLSub.jsp${b.query || ""}` }));
 
 // 2026-10-23 신설: 북구청 산하 행사 주관기관(울산쇠부리축제추진위원회) 공식 공지사항 —
@@ -1533,6 +1546,83 @@ const BUSAN_BOARDS = [
   sourceOrg: sourceOrg.startsWith("부산") ? sourceOrg : `부산 ${sourceOrg}`,
   url,
   region: "부산",
+  city,
+  extractor,
+}));
+
+// ---- 2026-12-02 신설(요청사항 — "대구 나머지 구·군 게시판도 추가", 대구시청·수성구청 외 8곳 조사): 실제 fetch로
+// 목록 추출과 상세 GET(제목이 상세 페이지에 나오는지)을 직접 확인한 게시판만 등록. 첫 쪽만 읽는다.
+//   - 남·북·달서·달성: 수성구와 같은 대구 구청 CMS — fn_icms_navi_common('view', 'nttId', ...) + 페이지의
+//     hidden input bbsId로 index.do?menu_id=..&menu_link=/icms/bbs/selectBoardArticle.do&bbsId=..&nttId=N 조립.
+//   - 서구: /portal/board/post/view.do?bcIdx=..&mid=..&idx=N 링크가 href에 그대로 있음.
+//   - 동구 공지/홍보: href="#" + data-req-get-p-idx="N" — viewForm action(/portal/board/post/view.do?bcIdx=500&mid=..)
+//     뒤에 &idx=N을 붙인 GET으로 상세가 열림. 동구 공고/고시: data-action="/portal/saeol/gosi/view.do?notAncmtMgtNo=N.."
+//     (onclick은 POST지만 같은 주소 GET으로 열림 — 실측).
+//   - 북·달서·달성·서구·중구 고시/공고는 eminwon iframe이라 EMINWON_PLAYWRIGHT_BOARDS의 대구 항목으로 수집.
+//   - SKIPPED: 중구 홈페이지(봇 차단용 쿠키 검사 페이지만 내려옴 — 우회하지 않음), 군위군 홈페이지 게시판(목록은
+//     읽히지만 page.do?..bod_uid=N&cmd=2 상세가 GET으로 글을 보여주지 않음).
+function extractDaeguIcmsCandidates(html, pageUrl) {
+  const bbsId = (html.match(/(?:name|id)="bbsId"[^>]*value="([^"]+)"/) || [])[1];
+  if (!bbsId) return [];
+  const page = new URL(pageUrl);
+  const menuId = page.searchParams.get("menu_id");
+  const re = /fn_icms_navi_common\('view',\s*'(\d+)'[^)]*\);return false;">([^<]{4,200})<\/a>/g;
+  return daeguRowsToCandidates(html, re, (m) => ({
+    rawTitle: m[2],
+    url: `${page.origin}/index.do?menu_id=${menuId}&menu_link=/icms/bbs/selectBoardArticle.do&bbsId=${bbsId}&nttId=${m[1]}`,
+  }));
+}
+function extractDaeguPortalCandidates(html, pageUrl) {
+  // 서구: href에 상세 주소. 동구 공지: data-req-get-p-idx + viewForm action. 동구 고시: data-action(saeol).
+  const viewAction = (html.match(/id="viewForm"[^>]*action="([^"]+)"/) || [])[1];
+  const re = /<a\s[^>]*?(?:href="(\/portal\/board\/post\/view\.do\?[^"]*idx=\d+[^"]*)"|data-req-get-p-idx="(\d+)"|data-action="(\/portal\/saeol\/gosi\/view\.do\?[^"]+)")[^>]*>([\s\S]{1,600}?)<\/a>/g;
+  return daeguRowsToCandidates(html, re, (m) => {
+    let path = m[1] || m[3];
+    if (m[2]) {
+      if (!viewAction) return null;
+      path = `${decodeEntities(viewAction)}&idx=${m[2]}`;
+    }
+    return { rawTitle: m[4], url: new URL(decodeEntities(path), pageUrl).href };
+  });
+}
+function daeguRowsToCandidates(html, re, toItem) {
+  const out = [];
+  const seenUrl = new Set();
+  const matches = [...html.matchAll(re)];
+  matches.forEach((m, i) => {
+    const item = toItem(m);
+    if (!item || seenUrl.has(item.url)) return;
+    const title = cleanTitle(decodeEntities(item.rawTitle.replace(/<[^>]*>/g, " ")).replace(/\s+/g, " ").trim());
+    if (title.length < 4 || title.length > 200) return;
+    if (!NEW_SITE_KEYWORD_RE.test(title) || NOISE_RE.test(title)) return;
+    seenUrl.add(item.url);
+    // 게시일: 이 글 앵커부터 다음 글 앵커 전까지(같은 행)에서 처음 나오는 날짜. 마지막 행은 첨부 아이콘·작성 부서
+    // 칸이 길어(서구 실측 600자 초과) 1500자까지 본다.
+    const rowEnd = i + 1 < matches.length ? matches[i + 1].index : m.index + m[0].length + 1500;
+    const d = html.slice(m.index, rowEnd).match(/20\d\d[-.]\d{2}[-.]\d{2}/);
+    out.push({ title, url: item.url, ...(d ? { postedDate: d[0].replace(/\./g, "-") } : {}) });
+  });
+  return out;
+}
+
+const DAEGU_BOARDS = [
+  // [기관, 게시판 이름, 구·군, 목록 URL, 추출기]
+  ["대구광역시 동구청", "동구청 공지/홍보", "동구", "https://www.dong.daegu.kr/portal/contents.do?mid=0201010000", extractDaeguPortalCandidates],
+  ["대구광역시 동구청", "동구청 공고/고시", "동구", "https://www.dong.daegu.kr/portal/contents.do?mid=0201020000", extractDaeguPortalCandidates],
+  ["대구광역시 서구청", "서구청 공지사항", "서구", "https://www.dgs.go.kr/portal/contents.do?mid=0601010000", extractDaeguPortalCandidates],
+  ["대구광역시 서구청", "서구청 행사강좌", "서구", "https://www.dgs.go.kr/portal/contents.do?mid=0601060000", extractDaeguPortalCandidates],
+  ["대구광역시 남구청", "남구청 공지사항", "남구", "https://www.nam.daegu.kr/index.do?menu_id=00000848", extractDaeguIcmsCandidates],
+  ["대구광역시 북구청", "북구청 공지사항", "북구", "https://www.buk.daegu.kr/index.do?menu_id=00000195", extractDaeguIcmsCandidates],
+  ["대구광역시 북구청", "북구청 홍보/행사", "북구", "https://www.buk.daegu.kr/index.do?menu_id=00000196", extractDaeguIcmsCandidates],
+  ["대구광역시 달서구청", "달서구청 공지사항", "달서구", "https://www.dalseo.daegu.kr/index.do?menu_id=10000102", extractDaeguIcmsCandidates],
+  ["대구광역시 달서구청", "달서구청 행사/강좌", "달서구", "https://www.dalseo.daegu.kr/index.do?menu_id=00001851", extractDaeguIcmsCandidates],
+  ["대구광역시 달성군청", "달성군청 공지사항", "달성군", "https://www.dalseong.daegu.kr/index.do?menu_id=00000193", extractDaeguIcmsCandidates],
+].map(([org, sourceOrg, city, url, extractor]) => ({
+  org,
+  // 울산·부산 게시판 이름(예: "북구청 공지사항")과 겹치지 않게 "대구 "를 붙인다.
+  sourceOrg: `대구 ${sourceOrg}`,
+  url,
+  region: "대구",
   city,
   extractor,
 }));
@@ -5392,6 +5482,7 @@ async function main() {
     ...NATIONWIDE_PHASE2_BOARDS,
     ...NATIONWIDE_PHASE3_BOARDS,
     ...BUSAN_BOARDS,
+    ...DAEGU_BOARDS,
     ...NATIONWIDE_PHASE4_BOARDS,
     ...NATIONWIDE_PHASE5_BOARDS,
     ...NATIONWIDE_PHASE6_BOARDS,
@@ -6082,6 +6173,7 @@ const ALL_BOARDS = [
   ...NATIONWIDE_PHASE2_BOARDS,
   ...NATIONWIDE_PHASE3_BOARDS,
   ...BUSAN_BOARDS,
+  ...DAEGU_BOARDS,
   ...NATIONWIDE_PHASE4_BOARDS,
   ...NATIONWIDE_PHASE5_BOARDS,
   ...NATIONWIDE_PHASE6_BOARDS,

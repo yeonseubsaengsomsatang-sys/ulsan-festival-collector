@@ -1442,5 +1442,13 @@
   "https://sj.go.kr/page.do?srchEnable=1&srchSDate=&srchKwd=&srchColumn=&srchEDate=&mnu_uid=1044&&srchBgpUid=&srchDept=&bod_uid=628312&pageNo=1&cmd=2": {
     "firstSeen": "2026-12-02T11:45:41.678Z",
     "org": "경상북도 성주군청"
+  },
+  "https://www.dong.daegu.kr/portal/board/post/view.do?bcIdx=500&mid=0201010000&idx=196461": {
+    "firstSeen": "2026-12-02T11:54:28.402Z",
+    "org": "대구광역시 동구청"
+  },
+  "https://www.dgs.go.kr/portal/board/post/view.do?bcIdx=525&mid=0601060000&idx=245637": {
+    "firstSeen": "2026-12-02T11:54:34.887Z",
+    "org": "대구광역시 서구청"
   }
 }

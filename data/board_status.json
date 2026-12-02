@@ -457,7 +457,7 @@
     "okBoards": 1,
     "failedBoards": 0,
     "lastError": null,
-    "checkedAt": "2026-12-02T11:47:16.882Z",
+    "checkedAt": "2026-12-02T12:00:27.713Z",
     "collectedBy": "local"
   },
   {
@@ -468,7 +468,84 @@
     "okBoards": 1,
     "failedBoards": 0,
     "lastError": null,
-    "checkedAt": "2026-12-02T11:47:16.883Z",
+    "checkedAt": "2026-12-02T12:00:27.713Z",
+    "collectedBy": "local"
+  },
+  {
+    "org": "대구광역시 동구청",
+    "region": "대구",
+    "status": "ok",
+    "boards": 2,
+    "okBoards": 2,
+    "failedBoards": 0,
+    "lastError": null,
+    "checkedAt": "2026-12-02T12:00:27.713Z",
+    "collectedBy": "local"
+  },
+  {
+    "org": "대구광역시 서구청",
+    "region": "대구",
+    "status": "ok",
+    "boards": 3,
+    "okBoards": 3,
+    "failedBoards": 0,
+    "lastError": null,
+    "checkedAt": "2026-12-02T12:00:27.713Z",
+    "collectedBy": "local"
+  },
+  {
+    "org": "대구광역시 남구청",
+    "region": "대구",
+    "status": "ok",
+    "boards": 1,
+    "okBoards": 1,
+    "failedBoards": 0,
+    "lastError": null,
+    "checkedAt": "2026-12-02T12:00:27.713Z",
+    "collectedBy": "local"
+  },
+  {
+    "org": "대구광역시 북구청",
+    "region": "대구",
+    "status": "ok",
+    "boards": 3,
+    "okBoards": 3,
+    "failedBoards": 0,
+    "lastError": null,
+    "checkedAt": "2026-12-02T12:00:27.713Z",
+    "collectedBy": "local"
+  },
+  {
+    "org": "대구광역시 달서구청",
+    "region": "대구",
+    "status": "ok",
+    "boards": 3,
+    "okBoards": 3,
+    "failedBoards": 0,
+    "lastError": null,
+    "checkedAt": "2026-12-02T12:00:27.713Z",
+    "collectedBy": "local"
+  },
+  {
+    "org": "대구광역시 달성군청",
+    "region": "대구",
+    "status": "ok",
+    "boards": 2,
+    "okBoards": 2,
+    "failedBoards": 0,
+    "lastError": null,
+    "checkedAt": "2026-12-02T12:00:27.713Z",
+    "collectedBy": "local"
+  },
+  {
+    "org": "대구광역시 중구청",
+    "region": "대구",
+    "status": "ok",
+    "boards": 1,
+    "okBoards": 1,
+    "failedBoards": 0,
+    "lastError": null,
+    "checkedAt": "2026-12-02T12:00:27.713Z",
     "collectedBy": "local"
   },
   {

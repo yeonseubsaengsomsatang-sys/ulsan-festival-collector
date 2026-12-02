@@ -1,29 +1,5 @@
 [
   {
-    "at": "2026-11-13T18:16:40.139Z",
-    "runId": "43480495422",
-    "event": "schedule",
-    "retryOf": null,
-    "retryReason": null,
-    "govAllFailed": false,
-    "retryResult": null,
-    "okOrgs": 16,
-    "failedOrgs": [],
-    "newItems": 0
-  },
-  {
-    "at": "2026-11-14T12:01:27.611Z",
-    "runId": "43592460612",
-    "event": "schedule",
-    "retryOf": null,
-    "retryReason": null,
-    "govAllFailed": false,
-    "retryResult": null,
-    "okOrgs": 16,
-    "failedOrgs": [],
-    "newItems": 1
-  },
-  {
     "at": "2026-11-14T16:49:54.033Z",
     "runId": "43617392338",
     "event": "schedule",
@@ -831,6 +807,35 @@
     "govAllFailed": false,
     "retryResult": null,
     "okOrgs": 2,
+    "failedOrgs": [],
+    "newItems": 0
+  },
+  {
+    "at": "2026-12-02T11:57:29.120Z",
+    "runId": "local",
+    "event": "local",
+    "retryOf": null,
+    "retryReason": null,
+    "govAllFailed": false,
+    "retryResult": null,
+    "okOrgs": 9,
+    "failedOrgs": [
+      {
+        "org": "대구광역시 군위군청",
+        "cause": "페이지 구조 변경 의심"
+      }
+    ],
+    "newItems": 2
+  },
+  {
+    "at": "2026-12-02T12:00:27.741Z",
+    "runId": "local",
+    "event": "local",
+    "retryOf": null,
+    "retryReason": null,
+    "govAllFailed": false,
+    "retryResult": null,
+    "okOrgs": 9,
     "failedOrgs": [],
     "newItems": 0
   }

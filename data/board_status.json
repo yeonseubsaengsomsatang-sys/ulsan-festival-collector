@@ -457,7 +457,7 @@
     "okBoards": 1,
     "failedBoards": 0,
     "lastError": null,
-    "checkedAt": "2026-12-02T11:10:21.263Z",
+    "checkedAt": "2026-12-02T11:29:57.201Z",
     "collectedBy": "local"
   },
   {
@@ -468,7 +468,7 @@
     "okBoards": 1,
     "failedBoards": 0,
     "lastError": null,
-    "checkedAt": "2026-12-02T11:10:21.263Z",
+    "checkedAt": "2026-12-02T11:29:57.201Z",
     "collectedBy": "local"
   },
   {
@@ -479,7 +479,7 @@
     "okBoards": 2,
     "failedBoards": 0,
     "lastError": null,
-    "checkedAt": "2026-12-02T11:10:21.263Z",
+    "checkedAt": "2026-12-02T11:29:57.201Z",
     "collectedBy": "local"
   },
   {
@@ -490,8 +490,8 @@
     "okBoards": 1,
     "failedBoards": 0,
     "lastError": null,
-    "checkedAt": "2026-12-01T11:32:36.435Z",
-    "collectedBy": "github"
+    "checkedAt": "2026-12-02T11:29:57.201Z",
+    "collectedBy": "local"
   },
   {
     "org": "부산광역시 서구청",
@@ -501,8 +501,8 @@
     "okBoards": 2,
     "failedBoards": 0,
     "lastError": null,
-    "checkedAt": "2026-12-01T11:32:36.434Z",
-    "collectedBy": "github"
+    "checkedAt": "2026-12-02T11:29:57.201Z",
+    "collectedBy": "local"
   },
   {
     "org": "부산광역시 동구청",
@@ -512,8 +512,8 @@
     "okBoards": 2,
     "failedBoards": 0,
     "lastError": null,
-    "checkedAt": "2026-12-01T11:32:36.434Z",
-    "collectedBy": "github"
+    "checkedAt": "2026-12-02T11:29:57.201Z",
+    "collectedBy": "local"
   },
   {
     "org": "부산광역시 영도구청",
@@ -523,8 +523,8 @@
     "okBoards": 2,
     "failedBoards": 0,
     "lastError": null,
-    "checkedAt": "2026-12-01T11:32:36.434Z",
-    "collectedBy": "github"
+    "checkedAt": "2026-12-02T11:29:57.201Z",
+    "collectedBy": "local"
   },
   {
     "org": "부산광역시 동래구청",
@@ -534,8 +534,8 @@
     "okBoards": 2,
     "failedBoards": 0,
     "lastError": null,
-    "checkedAt": "2026-12-01T11:32:36.435Z",
-    "collectedBy": "github"
+    "checkedAt": "2026-12-02T11:29:57.201Z",
+    "collectedBy": "local"
   },
   {
     "org": "부산광역시 남구청",
@@ -545,8 +545,8 @@
     "okBoards": 2,
     "failedBoards": 0,
     "lastError": null,
-    "checkedAt": "2026-12-01T11:32:36.435Z",
-    "collectedBy": "github"
+    "checkedAt": "2026-12-02T11:29:57.201Z",
+    "collectedBy": "local"
   },
   {
     "org": "부산광역시 북구청",
@@ -556,8 +556,8 @@
     "okBoards": 2,
     "failedBoards": 0,
     "lastError": null,
-    "checkedAt": "2026-12-01T11:32:36.435Z",
-    "collectedBy": "github"
+    "checkedAt": "2026-12-02T11:29:57.201Z",
+    "collectedBy": "local"
   },
   {
     "org": "부산광역시 해운대구청",
@@ -567,8 +567,8 @@
     "okBoards": 2,
     "failedBoards": 0,
     "lastError": null,
-    "checkedAt": "2026-12-01T11:32:36.435Z",
-    "collectedBy": "github"
+    "checkedAt": "2026-12-02T11:29:57.201Z",
+    "collectedBy": "local"
   },
   {
     "org": "부산광역시 사하구청",
@@ -578,8 +578,8 @@
     "okBoards": 2,
     "failedBoards": 0,
     "lastError": null,
-    "checkedAt": "2026-12-01T11:32:36.435Z",
-    "collectedBy": "github"
+    "checkedAt": "2026-12-02T11:29:57.201Z",
+    "collectedBy": "local"
   },
   {
     "org": "부산광역시 금정구청",
@@ -589,8 +589,8 @@
     "okBoards": 1,
     "failedBoards": 0,
     "lastError": null,
-    "checkedAt": "2026-12-01T11:32:36.435Z",
-    "collectedBy": "github"
+    "checkedAt": "2026-12-02T11:29:57.201Z",
+    "collectedBy": "local"
   },
   {
     "org": "부산광역시 연제구청",
@@ -600,8 +600,8 @@
     "okBoards": 3,
     "failedBoards": 0,
     "lastError": null,
-    "checkedAt": "2026-12-01T11:32:36.435Z",
-    "collectedBy": "github"
+    "checkedAt": "2026-12-02T11:29:57.201Z",
+    "collectedBy": "local"
   },
   {
     "org": "부산광역시 수영구청",
@@ -611,8 +611,8 @@
     "okBoards": 3,
     "failedBoards": 0,
     "lastError": null,
-    "checkedAt": "2026-12-01T11:32:36.435Z",
-    "collectedBy": "github"
+    "checkedAt": "2026-12-02T11:29:57.201Z",
+    "collectedBy": "local"
   },
   {
     "org": "부산광역시 사상구청",
@@ -622,8 +622,8 @@
     "okBoards": 2,
     "failedBoards": 0,
     "lastError": null,
-    "checkedAt": "2026-12-01T11:32:36.435Z",
-    "collectedBy": "github"
+    "checkedAt": "2026-12-02T11:29:57.201Z",
+    "collectedBy": "local"
   },
   {
     "org": "부산관광공사",
@@ -633,8 +633,8 @@
     "okBoards": 2,
     "failedBoards": 0,
     "lastError": null,
-    "checkedAt": "2026-12-01T11:32:36.435Z",
-    "collectedBy": "github"
+    "checkedAt": "2026-12-02T11:29:57.201Z",
+    "collectedBy": "local"
   },
   {
     "org": "부산광역시 강서구청",
@@ -644,8 +644,8 @@
     "okBoards": 1,
     "failedBoards": 0,
     "lastError": null,
-    "checkedAt": "2026-12-01T11:32:36.435Z",
-    "collectedBy": "github"
+    "checkedAt": "2026-12-02T11:29:57.201Z",
+    "collectedBy": "local"
   },
   {
     "org": "서울특별시 강남구청",

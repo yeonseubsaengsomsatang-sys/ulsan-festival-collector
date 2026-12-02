@@ -695,11 +695,11 @@
     "okBoards": 16,
     "failedBoards": 0,
     "lastError": null,
-    "checkedAt": "2026-12-01T11:32:36.434Z",
-    "collectedBy": "github",
+    "checkedAt": "2026-12-02T11:34:52.054Z",
+    "collectedBy": "local",
     "coverage": [
-      "중구청 새소식: 3쪽 읽음, 게시일 2026-10-21 ~ 2026-12-01",
-      "중구청 보도자료: 9쪽 읽음, 게시일 2026-11-24 ~ 2026-12-01",
+      "중구청 새소식: 3쪽 읽음, 게시일 2026-10-23 ~ 2026-12-02",
+      "중구청 보도자료: 9쪽 읽음, 게시일 2026-11-25 ~ 2026-12-02",
       "중구청 타기관소식: 3쪽 읽음, 게시일 2026-10-07 ~ 2026-11-23"
     ]
   },
@@ -711,10 +711,10 @@
     "okBoards": 7,
     "failedBoards": 0,
     "lastError": null,
-    "checkedAt": "2026-12-01T11:32:36.434Z",
-    "collectedBy": "github",
+    "checkedAt": "2026-12-02T11:34:52.054Z",
+    "collectedBy": "local",
     "coverage": [
-      "동구청 알림사항: 3쪽 읽음, 게시일 2026-11-03 ~ 2026-12-01",
+      "동구청 알림사항: 3쪽 읽음, 게시일 2026-11-05 ~ 2026-12-02",
       "동구청 보도자료: 3쪽 읽음, 게시일 2026-11-20 ~ 2026-11-28"
     ]
   },
@@ -726,8 +726,8 @@
     "okBoards": 4,
     "failedBoards": 0,
     "lastError": null,
-    "checkedAt": "2026-12-01T11:32:36.434Z",
-    "collectedBy": "github",
+    "checkedAt": "2026-12-02T11:34:52.054Z",
+    "collectedBy": "local",
     "coverage": [
       "남구청 보도자료: 3쪽 읽음, 게시일 2026-10-06 ~ 2026-11-30"
     ]
@@ -740,8 +740,8 @@
     "okBoards": 8,
     "failedBoards": 0,
     "lastError": null,
-    "checkedAt": "2026-12-01T11:32:36.434Z",
-    "collectedBy": "github"
+    "checkedAt": "2026-12-02T11:34:52.054Z",
+    "collectedBy": "local"
   },
   {
     "org": "울산광역시청",
@@ -751,10 +751,10 @@
     "okBoards": 5,
     "failedBoards": 0,
     "lastError": null,
-    "checkedAt": "2026-12-01T11:32:36.434Z",
-    "collectedBy": "github",
+    "checkedAt": "2026-12-02T11:34:52.054Z",
+    "collectedBy": "local",
     "coverage": [
-      "울산시청 울산소식: 5쪽 읽음, 게시일 2026-10-02 ~ 2026-11-25"
+      "울산시청 울산소식: 5쪽 읽음, 게시일 2026-10-06 ~ 2026-12-02"
     ]
   },
   {
@@ -765,8 +765,8 @@
     "okBoards": 10,
     "failedBoards": 0,
     "lastError": null,
-    "checkedAt": "2026-12-01T11:32:36.433Z",
-    "collectedBy": "github",
+    "checkedAt": "2026-12-02T11:34:52.054Z",
+    "collectedBy": "local",
     "coverage": [
       "북구청 알림사항: 3쪽 읽음, 게시일 2026-10-29 ~ 2026-11-30",
       "북구청 북구공보: 3쪽 읽음, 게시일 2026-10-08 ~ 2026-11-26",
@@ -781,8 +781,8 @@
     "okBoards": 1,
     "failedBoards": 0,
     "lastError": null,
-    "checkedAt": "2026-12-01T11:32:36.435Z",
-    "collectedBy": "github"
+    "checkedAt": "2026-12-02T11:34:52.054Z",
+    "collectedBy": "local"
   },
   {
     "org": "울산쇠부리축제추진위원회",
@@ -792,7 +792,7 @@
     "okBoards": 2,
     "failedBoards": 0,
     "lastError": null,
-    "checkedAt": "2026-12-02T11:10:21.263Z",
+    "checkedAt": "2026-12-02T11:34:52.054Z",
     "collectedBy": "local"
   },
   {
@@ -803,7 +803,7 @@
     "okBoards": 2,
     "failedBoards": 0,
     "lastError": null,
-    "checkedAt": "2026-12-02T11:10:21.263Z",
+    "checkedAt": "2026-12-02T11:34:52.054Z",
     "collectedBy": "local"
   },
   {
@@ -814,7 +814,7 @@
     "okBoards": 1,
     "failedBoards": 0,
     "lastError": null,
-    "checkedAt": "2026-12-02T11:10:21.263Z",
+    "checkedAt": "2026-12-02T11:34:52.054Z",
     "collectedBy": "local"
   },
   {
@@ -825,8 +825,8 @@
     "okBoards": 1,
     "failedBoards": 0,
     "lastError": null,
-    "checkedAt": "2026-12-01T11:32:36.435Z",
-    "collectedBy": "github"
+    "checkedAt": "2026-12-02T11:34:52.054Z",
+    "collectedBy": "local"
   },
   {
     "org": "울산문화관광재단",
@@ -836,8 +836,8 @@
     "okBoards": 3,
     "failedBoards": 0,
     "lastError": null,
-    "checkedAt": "2026-12-01T11:32:36.434Z",
-    "collectedBy": "github"
+    "checkedAt": "2026-12-02T11:34:52.054Z",
+    "collectedBy": "local"
   },
   {
     "org": "고래문화재단",
@@ -847,8 +847,8 @@
     "okBoards": 2,
     "failedBoards": 0,
     "lastError": null,
-    "checkedAt": "2026-12-01T11:32:36.434Z",
-    "collectedBy": "github"
+    "checkedAt": "2026-12-02T11:34:52.054Z",
+    "collectedBy": "local"
   },
   {
     "org": "트럭공고",
@@ -858,8 +858,8 @@
     "okBoards": 1,
     "failedBoards": 0,
     "lastError": null,
-    "checkedAt": "2026-12-01T11:32:36.435Z",
-    "collectedBy": "github"
+    "checkedAt": "2026-12-02T11:34:52.054Z",
+    "collectedBy": "local"
   },
   {
     "org": "센트럴 플랫폼",
@@ -869,8 +869,8 @@
     "okBoards": 1,
     "failedBoards": 0,
     "lastError": null,
-    "checkedAt": "2026-12-01T11:32:36.435Z",
-    "collectedBy": "github"
+    "checkedAt": "2026-12-02T11:34:52.054Z",
+    "collectedBy": "local"
   },
   {
     "org": "울산대공원 장미축제 준비사무국",
@@ -880,8 +880,8 @@
     "okBoards": 1,
     "failedBoards": 0,
     "lastError": null,
-    "checkedAt": "2026-12-01T11:32:36.435Z",
-    "collectedBy": "github"
+    "checkedAt": "2026-12-02T11:34:52.054Z",
+    "collectedBy": "local"
   },
   {
     "org": "울산경제일자리진흥원",
@@ -891,8 +891,8 @@
     "okBoards": 1,
     "failedBoards": 0,
     "lastError": null,
-    "checkedAt": "2026-12-01T11:32:36.435Z",
-    "collectedBy": "github"
+    "checkedAt": "2026-12-02T11:34:52.054Z",
+    "collectedBy": "local"
   },
   {
     "org": "울산시설공단",
@@ -902,8 +902,8 @@
     "okBoards": 2,
     "failedBoards": 0,
     "lastError": null,
-    "checkedAt": "2026-12-01T11:32:36.434Z",
-    "collectedBy": "github"
+    "checkedAt": "2026-12-02T11:34:52.054Z",
+    "collectedBy": "local"
   },
   {
     "org": "울산광역시청소년활동진흥센터",
@@ -913,8 +913,8 @@
     "okBoards": 2,
     "failedBoards": 0,
     "lastError": null,
-    "checkedAt": "2026-12-01T11:32:36.434Z",
-    "collectedBy": "github"
+    "checkedAt": "2026-12-02T11:34:52.054Z",
+    "collectedBy": "local"
   },
   {
     "org": "인천광역시청",

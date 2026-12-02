@@ -457,7 +457,8 @@
     "okBoards": 1,
     "failedBoards": 0,
     "lastError": null,
-    "checkedAt": "2026-10-24T05:57:56.587Z"
+    "checkedAt": "2026-12-02T11:47:16.882Z",
+    "collectedBy": "local"
   },
   {
     "org": "대구광역시 수성구청",
@@ -467,7 +468,8 @@
     "okBoards": 1,
     "failedBoards": 0,
     "lastError": null,
-    "checkedAt": "2026-10-24T05:57:56.587Z"
+    "checkedAt": "2026-12-02T11:47:16.883Z",
+    "collectedBy": "local"
   },
   {
     "org": "대전광역시청",

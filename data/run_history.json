@@ -1,17 +1,5 @@
 [
   {
-    "at": "2026-11-13T12:58:04.304Z",
-    "runId": "43428996639",
-    "event": "schedule",
-    "retryOf": null,
-    "retryReason": null,
-    "govAllFailed": false,
-    "retryResult": null,
-    "okOrgs": 16,
-    "failedOrgs": [],
-    "newItems": 0
-  },
-  {
     "at": "2026-11-13T18:16:40.139Z",
     "runId": "43480495422",
     "event": "schedule",
@@ -833,5 +821,17 @@
       }
     ],
     "newItems": 3
+  },
+  {
+    "at": "2026-12-02T11:47:16.910Z",
+    "runId": "local",
+    "event": "local",
+    "retryOf": null,
+    "retryReason": null,
+    "govAllFailed": false,
+    "retryResult": null,
+    "okOrgs": 2,
+    "failedOrgs": [],
+    "newItems": 0
   }
 ]

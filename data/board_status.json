@@ -10,34 +10,16 @@
     "checkedAt": "2026-10-24T05:57:56.587Z"
   },
   {
-    "org": "경상북도 고령군청",
+    "org": "경상북도 칠곡군청",
     "region": "경북",
     "status": "fetch_failed",
     "boards": 1,
     "okBoards": 0,
     "failedBoards": 1,
-    "lastError": "HTTP 404",
-    "checkedAt": "2026-10-24T05:57:56.587Z"
-  },
-  {
-    "org": "경상북도 김천시청",
-    "region": "경북",
-    "status": "fetch_failed",
-    "boards": 1,
-    "okBoards": 0,
-    "failedBoards": 1,
-    "lastError": "HTTP 404",
-    "checkedAt": "2026-10-24T05:57:56.587Z"
-  },
-  {
-    "org": "경상북도 청송군청",
-    "region": "경북",
-    "status": "fetch_failed",
-    "boards": 1,
-    "okBoards": 0,
-    "failedBoards": 1,
-    "lastError": "HTTP 404",
-    "checkedAt": "2026-10-24T05:57:56.587Z"
+    "lastError": "fetch failed (원인: UNABLE_TO_VERIFY_LEAF_SIGNATURE)",
+    "failureType": "인증서 오류",
+    "checkedAt": "2026-12-02T11:45:57.378Z",
+    "collectedBy": "local"
   },
   {
     "org": "광주광역시 광산구청",
@@ -348,6 +330,39 @@
     "collectedBy": "local"
   },
   {
+    "org": "경상북도 고령군청",
+    "region": "경북",
+    "status": "ok",
+    "boards": 1,
+    "okBoards": 1,
+    "failedBoards": 0,
+    "lastError": null,
+    "checkedAt": "2026-12-02T11:45:57.378Z",
+    "collectedBy": "local"
+  },
+  {
+    "org": "경상북도 김천시청",
+    "region": "경북",
+    "status": "ok",
+    "boards": 1,
+    "okBoards": 1,
+    "failedBoards": 0,
+    "lastError": null,
+    "checkedAt": "2026-12-02T11:45:57.378Z",
+    "collectedBy": "local"
+  },
+  {
+    "org": "경상북도 청송군청",
+    "region": "경북",
+    "status": "ok",
+    "boards": 1,
+    "okBoards": 1,
+    "failedBoards": 0,
+    "lastError": null,
+    "checkedAt": "2026-12-02T11:45:57.378Z",
+    "collectedBy": "local"
+  },
+  {
     "org": "경주시청",
     "region": "경북",
     "status": "ok",
@@ -355,7 +370,8 @@
     "okBoards": 2,
     "failedBoards": 0,
     "lastError": null,
-    "checkedAt": "2026-10-24T05:57:56.587Z"
+    "checkedAt": "2026-12-02T11:45:57.378Z",
+    "collectedBy": "local"
   },
   {
     "org": "신라문화제추진위원회",
@@ -365,7 +381,8 @@
     "okBoards": 1,
     "failedBoards": 0,
     "lastError": null,
-    "checkedAt": "2026-10-24T05:57:56.587Z"
+    "checkedAt": "2026-12-02T11:45:57.378Z",
+    "collectedBy": "local"
   },
   {
     "org": "경상북도 영주시청",
@@ -375,7 +392,8 @@
     "okBoards": 1,
     "failedBoards": 0,
     "lastError": null,
-    "checkedAt": "2026-10-24T05:57:56.587Z"
+    "checkedAt": "2026-12-02T11:45:57.378Z",
+    "collectedBy": "local"
   },
   {
     "org": "경상북도 경산시청",
@@ -385,7 +403,8 @@
     "okBoards": 1,
     "failedBoards": 0,
     "lastError": null,
-    "checkedAt": "2026-10-24T05:57:56.587Z"
+    "checkedAt": "2026-12-02T11:45:57.378Z",
+    "collectedBy": "local"
   },
   {
     "org": "경상북도 성주군청",
@@ -395,7 +414,8 @@
     "okBoards": 1,
     "failedBoards": 0,
     "lastError": null,
-    "checkedAt": "2026-10-24T05:57:56.587Z"
+    "checkedAt": "2026-12-02T11:45:57.378Z",
+    "collectedBy": "local"
   },
   {
     "org": "경상북도 울진군청",
@@ -405,7 +425,8 @@
     "okBoards": 1,
     "failedBoards": 0,
     "lastError": null,
-    "checkedAt": "2026-10-24T05:57:56.587Z"
+    "checkedAt": "2026-12-02T11:45:57.378Z",
+    "collectedBy": "local"
   },
   {
     "org": "경상북도 의성군청",
@@ -415,17 +436,8 @@
     "okBoards": 1,
     "failedBoards": 0,
     "lastError": null,
-    "checkedAt": "2026-10-24T05:57:56.587Z"
-  },
-  {
-    "org": "경상북도 칠곡군청",
-    "region": "경북",
-    "status": "ok",
-    "boards": 1,
-    "okBoards": 1,
-    "failedBoards": 0,
-    "lastError": null,
-    "checkedAt": "2026-10-24T05:57:56.587Z"
+    "checkedAt": "2026-12-02T11:45:57.378Z",
+    "collectedBy": "local"
   },
   {
     "org": "광주광역시청",

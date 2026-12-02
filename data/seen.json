@@ -1430,5 +1430,17 @@
   "https://www.hc.go.kr/04923/04924/04953.web?gcode=1017&idx=29032109&amode=view&": {
     "firstSeen": "2026-12-02T11:40:54.607Z",
     "org": "경상남도 합천군청"
+  },
+  "https://www.gyeongju.go.kr/open_content/ko/page.do?pageNo=1&pagePrvNxt=1&pageRef=0&pageOrder=0&step=258&parm_bod_uid=339658&srchVoteType=-1&parm_mnu_uid=0&srchEnable=1&srchBgpUid=-1&srchKeyword=&srchSDate=1960-01-01&srchColumn=&srchEDate=9999-12-31&mnu_uid=416&": {
+    "firstSeen": "2026-12-02T11:45:34.195Z",
+    "org": "경주시청"
+  },
+  "https://www.yeongju.go.kr/open_content/main/page.do?pageNo=1&pagePrvNxt=1&pageRef=0&pageOrder=0&step=258&parm_bod_uid=1230151&srchVoteType=-1&srchBookType=&srchEnable=-1&srchBgpUid=-1&srchKeyword=&srchSDate=1990-01-01&srchPubYear=&srchColumn=&srchEDate=2100-01-01&mnu_uid=1521&": {
+    "firstSeen": "2026-12-02T11:45:38.661Z",
+    "org": "경상북도 영주시청"
+  },
+  "https://sj.go.kr/page.do?srchEnable=1&srchSDate=&srchKwd=&srchColumn=&srchEDate=&mnu_uid=1044&&srchBgpUid=&srchDept=&bod_uid=628312&pageNo=1&cmd=2": {
+    "firstSeen": "2026-12-02T11:45:41.678Z",
+    "org": "경상북도 성주군청"
   }
 }

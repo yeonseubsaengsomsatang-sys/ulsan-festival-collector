@@ -18,7 +18,7 @@
     "failedBoards": 1,
     "lastError": "fetch failed (원인: UNABLE_TO_VERIFY_LEAF_SIGNATURE)",
     "failureType": "인증서 오류",
-    "checkedAt": "2026-12-02T11:45:57.378Z",
+    "checkedAt": "2026-12-02T12:46:18.377Z",
     "collectedBy": "local"
   },
   {
@@ -139,7 +139,7 @@
     "okBoards": 1,
     "failedBoards": 0,
     "lastError": null,
-    "checkedAt": "2026-12-02T11:41:02.623Z",
+    "checkedAt": "2026-12-02T12:45:53.012Z",
     "collectedBy": "local"
   },
   {
@@ -150,7 +150,7 @@
     "okBoards": 3,
     "failedBoards": 0,
     "lastError": null,
-    "checkedAt": "2026-12-02T11:41:02.623Z",
+    "checkedAt": "2026-12-02T12:45:53.012Z",
     "collectedBy": "local"
   },
   {
@@ -161,7 +161,7 @@
     "okBoards": 1,
     "failedBoards": 0,
     "lastError": null,
-    "checkedAt": "2026-12-02T11:41:02.623Z",
+    "checkedAt": "2026-12-02T12:45:53.012Z",
     "collectedBy": "local"
   },
   {
@@ -172,7 +172,7 @@
     "okBoards": 1,
     "failedBoards": 0,
     "lastError": null,
-    "checkedAt": "2026-12-02T11:41:02.623Z",
+    "checkedAt": "2026-12-02T12:45:53.012Z",
     "collectedBy": "local"
   },
   {
@@ -183,7 +183,7 @@
     "okBoards": 1,
     "failedBoards": 0,
     "lastError": null,
-    "checkedAt": "2026-12-02T11:41:02.623Z",
+    "checkedAt": "2026-12-02T12:45:53.012Z",
     "collectedBy": "local"
   },
   {
@@ -194,7 +194,7 @@
     "okBoards": 1,
     "failedBoards": 0,
     "lastError": null,
-    "checkedAt": "2026-12-02T11:41:02.623Z",
+    "checkedAt": "2026-12-02T12:45:53.012Z",
     "collectedBy": "local"
   },
   {
@@ -205,7 +205,7 @@
     "okBoards": 1,
     "failedBoards": 0,
     "lastError": null,
-    "checkedAt": "2026-12-02T11:41:02.623Z",
+    "checkedAt": "2026-12-02T12:45:53.012Z",
     "collectedBy": "local"
   },
   {
@@ -216,7 +216,7 @@
     "okBoards": 1,
     "failedBoards": 0,
     "lastError": null,
-    "checkedAt": "2026-12-02T11:41:02.623Z",
+    "checkedAt": "2026-12-02T12:45:53.012Z",
     "collectedBy": "local"
   },
   {
@@ -227,7 +227,7 @@
     "okBoards": 1,
     "failedBoards": 0,
     "lastError": null,
-    "checkedAt": "2026-12-02T11:41:02.623Z",
+    "checkedAt": "2026-12-02T12:45:53.012Z",
     "collectedBy": "local"
   },
   {
@@ -238,7 +238,7 @@
     "okBoards": 1,
     "failedBoards": 0,
     "lastError": null,
-    "checkedAt": "2026-12-02T11:41:02.623Z",
+    "checkedAt": "2026-12-02T12:45:53.012Z",
     "collectedBy": "local"
   },
   {
@@ -249,7 +249,7 @@
     "okBoards": 1,
     "failedBoards": 0,
     "lastError": null,
-    "checkedAt": "2026-12-02T11:41:02.623Z",
+    "checkedAt": "2026-12-02T12:45:53.012Z",
     "collectedBy": "local"
   },
   {
@@ -260,7 +260,7 @@
     "okBoards": 1,
     "failedBoards": 0,
     "lastError": null,
-    "checkedAt": "2026-12-02T11:41:02.623Z",
+    "checkedAt": "2026-12-02T12:45:53.012Z",
     "collectedBy": "local"
   },
   {
@@ -271,7 +271,7 @@
     "okBoards": 1,
     "failedBoards": 0,
     "lastError": null,
-    "checkedAt": "2026-12-02T11:41:02.623Z",
+    "checkedAt": "2026-12-02T12:45:53.012Z",
     "collectedBy": "local"
   },
   {
@@ -282,7 +282,7 @@
     "okBoards": 1,
     "failedBoards": 0,
     "lastError": null,
-    "checkedAt": "2026-12-02T11:41:02.623Z",
+    "checkedAt": "2026-12-02T12:45:53.012Z",
     "collectedBy": "local"
   },
   {
@@ -293,7 +293,7 @@
     "okBoards": 1,
     "failedBoards": 0,
     "lastError": null,
-    "checkedAt": "2026-12-02T11:41:02.623Z",
+    "checkedAt": "2026-12-02T12:45:53.012Z",
     "collectedBy": "local"
   },
   {
@@ -304,7 +304,7 @@
     "okBoards": 1,
     "failedBoards": 0,
     "lastError": null,
-    "checkedAt": "2026-12-02T11:41:02.623Z",
+    "checkedAt": "2026-12-02T12:45:53.012Z",
     "collectedBy": "local"
   },
   {
@@ -315,7 +315,7 @@
     "okBoards": 1,
     "failedBoards": 0,
     "lastError": null,
-    "checkedAt": "2026-12-02T11:41:02.623Z",
+    "checkedAt": "2026-12-02T12:45:53.012Z",
     "collectedBy": "local"
   },
   {
@@ -326,7 +326,7 @@
     "okBoards": 2,
     "failedBoards": 0,
     "lastError": null,
-    "checkedAt": "2026-12-02T11:41:02.623Z",
+    "checkedAt": "2026-12-02T12:45:53.012Z",
     "collectedBy": "local"
   },
   {
@@ -337,7 +337,7 @@
     "okBoards": 1,
     "failedBoards": 0,
     "lastError": null,
-    "checkedAt": "2026-12-02T11:45:57.378Z",
+    "checkedAt": "2026-12-02T12:46:18.377Z",
     "collectedBy": "local"
   },
   {
@@ -348,7 +348,7 @@
     "okBoards": 1,
     "failedBoards": 0,
     "lastError": null,
-    "checkedAt": "2026-12-02T11:45:57.378Z",
+    "checkedAt": "2026-12-02T12:46:18.377Z",
     "collectedBy": "local"
   },
   {
@@ -359,7 +359,7 @@
     "okBoards": 1,
     "failedBoards": 0,
     "lastError": null,
-    "checkedAt": "2026-12-02T11:45:57.378Z",
+    "checkedAt": "2026-12-02T12:46:18.377Z",
     "collectedBy": "local"
   },
   {
@@ -370,7 +370,7 @@
     "okBoards": 2,
     "failedBoards": 0,
     "lastError": null,
-    "checkedAt": "2026-12-02T11:45:57.378Z",
+    "checkedAt": "2026-12-02T12:46:18.377Z",
     "collectedBy": "local"
   },
   {
@@ -381,7 +381,7 @@
     "okBoards": 1,
     "failedBoards": 0,
     "lastError": null,
-    "checkedAt": "2026-12-02T11:45:57.378Z",
+    "checkedAt": "2026-12-02T12:46:18.377Z",
     "collectedBy": "local"
   },
   {
@@ -392,7 +392,7 @@
     "okBoards": 1,
     "failedBoards": 0,
     "lastError": null,
-    "checkedAt": "2026-12-02T11:45:57.378Z",
+    "checkedAt": "2026-12-02T12:46:18.377Z",
     "collectedBy": "local"
   },
   {
@@ -403,7 +403,7 @@
     "okBoards": 1,
     "failedBoards": 0,
     "lastError": null,
-    "checkedAt": "2026-12-02T11:45:57.378Z",
+    "checkedAt": "2026-12-02T12:46:18.377Z",
     "collectedBy": "local"
   },
   {
@@ -414,7 +414,7 @@
     "okBoards": 1,
     "failedBoards": 0,
     "lastError": null,
-    "checkedAt": "2026-12-02T11:45:57.378Z",
+    "checkedAt": "2026-12-02T12:46:18.377Z",
     "collectedBy": "local"
   },
   {
@@ -425,7 +425,7 @@
     "okBoards": 1,
     "failedBoards": 0,
     "lastError": null,
-    "checkedAt": "2026-12-02T11:45:57.378Z",
+    "checkedAt": "2026-12-02T12:46:18.377Z",
     "collectedBy": "local"
   },
   {
@@ -436,7 +436,7 @@
     "okBoards": 1,
     "failedBoards": 0,
     "lastError": null,
-    "checkedAt": "2026-12-02T11:45:57.378Z",
+    "checkedAt": "2026-12-02T12:46:18.377Z",
     "collectedBy": "local"
   },
   {
@@ -457,7 +457,7 @@
     "okBoards": 1,
     "failedBoards": 0,
     "lastError": null,
-    "checkedAt": "2026-12-02T12:00:27.713Z",
+    "checkedAt": "2026-12-02T12:47:15.980Z",
     "collectedBy": "local"
   },
   {
@@ -468,7 +468,7 @@
     "okBoards": 1,
     "failedBoards": 0,
     "lastError": null,
-    "checkedAt": "2026-12-02T12:00:27.713Z",
+    "checkedAt": "2026-12-02T12:47:15.980Z",
     "collectedBy": "local"
   },
   {
@@ -479,7 +479,7 @@
     "okBoards": 2,
     "failedBoards": 0,
     "lastError": null,
-    "checkedAt": "2026-12-02T12:00:27.713Z",
+    "checkedAt": "2026-12-02T12:47:15.980Z",
     "collectedBy": "local"
   },
   {
@@ -490,7 +490,7 @@
     "okBoards": 3,
     "failedBoards": 0,
     "lastError": null,
-    "checkedAt": "2026-12-02T12:00:27.713Z",
+    "checkedAt": "2026-12-02T12:47:15.980Z",
     "collectedBy": "local"
   },
   {
@@ -501,7 +501,7 @@
     "okBoards": 1,
     "failedBoards": 0,
     "lastError": null,
-    "checkedAt": "2026-12-02T12:00:27.713Z",
+    "checkedAt": "2026-12-02T12:47:15.980Z",
     "collectedBy": "local"
   },
   {
@@ -512,7 +512,7 @@
     "okBoards": 3,
     "failedBoards": 0,
     "lastError": null,
-    "checkedAt": "2026-12-02T12:00:27.713Z",
+    "checkedAt": "2026-12-02T12:47:15.980Z",
     "collectedBy": "local"
   },
   {
@@ -523,7 +523,7 @@
     "okBoards": 3,
     "failedBoards": 0,
     "lastError": null,
-    "checkedAt": "2026-12-02T12:00:27.713Z",
+    "checkedAt": "2026-12-02T12:47:15.980Z",
     "collectedBy": "local"
   },
   {
@@ -534,7 +534,7 @@
     "okBoards": 2,
     "failedBoards": 0,
     "lastError": null,
-    "checkedAt": "2026-12-02T12:00:27.713Z",
+    "checkedAt": "2026-12-02T12:47:15.980Z",
     "collectedBy": "local"
   },
   {
@@ -545,7 +545,7 @@
     "okBoards": 1,
     "failedBoards": 0,
     "lastError": null,
-    "checkedAt": "2026-12-02T12:00:27.713Z",
+    "checkedAt": "2026-12-02T12:47:15.980Z",
     "collectedBy": "local"
   },
   {
@@ -566,7 +566,7 @@
     "okBoards": 1,
     "failedBoards": 0,
     "lastError": null,
-    "checkedAt": "2026-12-02T11:29:57.201Z",
+    "checkedAt": "2026-12-02T12:45:36.024Z",
     "collectedBy": "local"
   },
   {
@@ -577,7 +577,7 @@
     "okBoards": 1,
     "failedBoards": 0,
     "lastError": null,
-    "checkedAt": "2026-12-02T11:29:57.201Z",
+    "checkedAt": "2026-12-02T12:45:36.024Z",
     "collectedBy": "local"
   },
   {
@@ -588,7 +588,7 @@
     "okBoards": 2,
     "failedBoards": 0,
     "lastError": null,
-    "checkedAt": "2026-12-02T11:29:57.201Z",
+    "checkedAt": "2026-12-02T12:45:36.024Z",
     "collectedBy": "local"
   },
   {
@@ -901,7 +901,7 @@
     "okBoards": 2,
     "failedBoards": 0,
     "lastError": null,
-    "checkedAt": "2026-12-02T11:34:52.054Z",
+    "checkedAt": "2026-12-02T12:45:36.024Z",
     "collectedBy": "local"
   },
   {
@@ -912,7 +912,7 @@
     "okBoards": 2,
     "failedBoards": 0,
     "lastError": null,
-    "checkedAt": "2026-12-02T11:34:52.054Z",
+    "checkedAt": "2026-12-02T12:45:36.024Z",
     "collectedBy": "local"
   },
   {
@@ -923,7 +923,7 @@
     "okBoards": 1,
     "failedBoards": 0,
     "lastError": null,
-    "checkedAt": "2026-12-02T11:34:52.054Z",
+    "checkedAt": "2026-12-02T12:45:36.024Z",
     "collectedBy": "local"
   },
   {

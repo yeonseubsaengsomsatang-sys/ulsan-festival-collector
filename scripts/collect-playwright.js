@@ -132,7 +132,10 @@ function extractEminwonDetailTitle(html) {
 const FLEAMOA_NEWS_URL = "https://fleamoa.com/market-news.html";
 const FLEAMOA_FIELD_LABELS = ["일시", "장소", "부스비", "부스 규격", "모집 부스", "선정 방식"];
 
-async function fetchFleamoaUlsanMarkets() {
+// 2026-12-02 수정(요청사항 — 부산·경남·경북 민간 모집처): 지역을 인자로 받는다(필터 버튼 이름 그대로: "울산"·"부산"·
+// "경남"·"경북"). 카드·부제도 같은 이름으로 시작함(실측 "경남 김해시 · 12/20(일)").
+async function fetchFleamoaMarkets(region = "울산") {
+  const regionStart = new RegExp(`^${region}`);
   const chromium = loadChromium();
   const browser = await chromium.launch();
   try {
@@ -140,7 +143,7 @@ async function fetchFleamoaUlsanMarkets() {
     await page.goto(FLEAMOA_NEWS_URL, { waitUntil: "domcontentloaded", timeout: LIST_WAIT_TIMEOUT_MS });
     await page.waitForSelector('a[href*="market-detail"]', { timeout: 30000 });
     await page.getByText("지역 전체 ▾").click();
-    await page.locator("#rfSheet").getByText(/^울산/).first().click();
+    await page.locator("#rfSheet").getByText(regionStart).first().click();
     await page.locator("#rfSheet").getByText("적용하기").click();
     await page.waitForTimeout(2500);
 
@@ -152,7 +155,7 @@ async function fetchFleamoaUlsanMarkets() {
         els.map((e) => ({ href: e.href, text: e.innerText.replace(/\s+/g, " ").trim() }))
       );
       for (const c of found) {
-        if (!/울산/.test(c.text)) continue; // 필터가 풀려도 울산 아닌 카드는 절대 담지 않음
+        if (!c.text.includes(region)) continue; // 필터가 풀려도 다른 지역 카드는 절대 담지 않음
         if (!cards.has(c.href)) cards.set(c.href, { ...c, tab });
       }
     }
@@ -162,7 +165,7 @@ async function fetchFleamoaUlsanMarkets() {
       await page.goto(card.href, { waitUntil: "domcontentloaded", timeout: LIST_WAIT_TIMEOUT_MS });
       await page.waitForSelector("h1, h2", { timeout: 20000 });
       await page.waitForTimeout(2500);
-      const d = await page.evaluate((labels) => {
+      const d = await page.evaluate(([labels, region]) => {
         const title = ((document.querySelector("h1") || document.querySelector("h2") || {}).innerText || "").trim();
         const lines = document.body.innerText.split("\n").map((s) => s.trim()).filter(Boolean);
         const fields = {};
@@ -172,13 +175,13 @@ async function fetchFleamoaUlsanMarkets() {
         }
         const introIdx = lines.indexOf("마켓 소개");
         const intro = introIdx !== -1 ? lines.slice(introIdx + 1, introIdx + 4).join(" ") : "";
-        const subtitle = lines.find((l) => /^울산\s/.test(l) && l.includes("·")) || "";
+        const subtitle = lines.find((l) => l.startsWith(`${region} `) && l.includes("·")) || "";
         const src = (lines.find((l) => /^출처:/.test(l)) || "").replace(/^출처:\s*/, "").replace(/\s*·.*$/, "");
         const originalUrl = [...document.querySelectorAll("a")].filter((a) => /원문/.test(a.innerText)).map((a) => a.href)[0] || null;
         // 2026-11-12: 마감 안내 문구(실측 "이 공고는 10월 21일에 모집이 끝났어요.")
         const closedNotice = lines.find((l) => /모집이 끝났어요/.test(l)) || "";
         return { title, fields, intro, subtitle, src, originalUrl, closedNotice };
-      }, FLEAMOA_FIELD_LABELS);
+      }, [FLEAMOA_FIELD_LABELS, region]);
       out.push({ url: card.href, tab: card.tab, listText: card.text, ...d });
     }
     return out;
@@ -187,4 +190,4 @@ async function fetchFleamoaUlsanMarkets() {
   }
 }
 
-module.exports = { fetchEminwonCandidates, buildEminwonDetailUrl, extractEminwonDetailTitle, fetchFleamoaUlsanMarkets };
+module.exports = { fetchEminwonCandidates, buildEminwonDetailUrl, extractEminwonDetailTitle, fetchFleamoaMarkets };

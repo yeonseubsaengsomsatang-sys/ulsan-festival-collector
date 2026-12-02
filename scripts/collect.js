@@ -38,7 +38,7 @@ const {
   fetchEminwonCandidates,
   buildEminwonDetailUrl,
   extractEminwonDetailTitle,
-  fetchFleamoaUlsanMarkets,
+  fetchFleamoaMarkets,
 } = require("./collect-playwright.js");
 
 const DATA_DIR = path.join(__dirname, "..", "data");
@@ -3146,6 +3146,17 @@ const FLEAMOA_BOARD = {
   city: null,
   sourceCategory: "aggregator",
 };
+// 2026-12-02 추가(요청사항 — 부산·경남·경북 민간 모집처): 같은 화면을 지역 필터만 바꿔 읽는다(실측: 부산 39·경남 26·
+// 경북 17건, 원문은 대부분 네이버 블로그·카페). 기관 상태(board_status)가 기관 이름 단위라 지역별로 이름을 나눈다.
+const FLEAMOA_BOARDS = [
+  FLEAMOA_BOARD,
+  ...["부산", "경남", "경북"].map((region) => ({
+    ...FLEAMOA_BOARD,
+    org: `플리모아(${region})`,
+    sourceOrg: `플리모아 외부마켓소식(${region})`,
+    region,
+  })),
+];
 // 연도 없는 "M/D(요일)"은 요일이 계산 결과와 맞을 때만 채운다 — 실측: "10/21(토)"는 2026년이면
 // 수요일이라 다른 해 행사일 가능성이 있어 비워 둠(추측 금지).
 const KO_WEEKDAYS = ["일", "월", "화", "수", "목", "금", "토"];
@@ -3265,11 +3276,11 @@ async function verifyPrivateOriginal(item) {
   return item;
 }
 
-function buildFleamoaItem(m, nowIso = new Date().toISOString()) {
+function buildFleamoaItem(m, nowIso = new Date().toISOString(), board = FLEAMOA_BOARD) {
   const title = cleanTitle((m.title || m.listText || "").replace(/\s+/g, " ").trim());
   const f = m.fields || {};
   const state = parseFleamoaRecruitState(m, nowIso.slice(0, 10));
-  const cityRaw = ((m.subtitle || m.listText || "").match(/울산\s+(\S+?)(?:\s|·|$)/) || [])[1] || null;
+  const cityRaw = ((m.subtitle || m.listText || "").match(new RegExp(`${board.region}\\s+(\\S+?)(?:\\s|·|$)`)) || [])[1] || null;
   const city = cityRaw ? cityRaw.replace(/^울주군$/, "울주") : null;
   const dates = parseFleamoaDates(f["일시"] || m.subtitle, nowIso.slice(0, 10));
   const fee = f["부스비"] && !/문의|미정|확인|협의/.test(f["부스비"]) ? f["부스비"] : null;
@@ -3283,10 +3294,10 @@ function buildFleamoaItem(m, nowIso = new Date().toISOString()) {
   return {
     id: `gh-${require("crypto").createHash("sha256").update(m.url).digest("base64url").slice(0, 16)}`,
     name: title,
-    region: "울산",
+    region: board.region,
     city,
-    sourceOrg: FLEAMOA_BOARD.sourceOrg,
-    sourceCategory: FLEAMOA_BOARD.sourceCategory,
+    sourceOrg: board.sourceOrg,
+    sourceCategory: board.sourceCategory,
     sourceUrl: m.url,
     originalUrl: m.originalUrl || null,
     postedDate: null,
@@ -3604,6 +3615,30 @@ const TRUCKGONGGO_BOARD = {
   sourceCategory: "aggregator",
   url: "https://www.truckgonggo.com/region/ulsan/",
 };
+// 2026-12-02 추가(요청사항 — 부산·경남·경북 민간 모집처): 같은 형식의 지역 페이지(/region/busan/ 등 — 실측 200).
+// placeRe: 장소 칸이 이 지역을 가리키는지 판단할 지명(광역 이름 + 시·군). 울산은 기존 판정 그대로.
+const TRUCKGONGGO_BOARDS = [
+  TRUCKGONGGO_BOARD,
+  ...[
+    ["부산", "busan", /부산/],
+    ["경남", "gyeongnam", /경남|경상남도|창원|진주|통영|사천|김해|밀양|거제|양산|의령|함안|창녕|고성|남해|하동|산청|함양|거창|합천/],
+    ["경북", "gyeongbuk", /경북|경상북도|포항|경주|김천|안동|구미|영주|영천|상주|문경|경산|의성|청송|영양|영덕|청도|고령|성주|칠곡|예천|봉화|울진|울릉/],
+  ].map(([region, slug, placeRe]) => ({
+    ...TRUCKGONGGO_BOARD,
+    org: `트럭공고(${region})`,
+    sourceOrg: `트럭공고 ${region} 푸드트럭 모집`,
+    region,
+    url: `https://www.truckgonggo.com/region/${slug}/`,
+    placeRe,
+  })),
+];
+// 장소가 이 게시판 지역만 가리키는지 — 다른 시·도 지명이 하나라도 섞이면(예: "부산 · 울산") 불명확으로 본다.
+function isTruckgonggoPlaceInRegion(place, board) {
+  if (!board.placeRe) return /울산/.test(place) && !OTHER_REGION_RE.test(place);
+  if (!board.placeRe.test(place)) return false;
+  const others = place.match(new RegExp(OTHER_REGION_RE.source, "g")) || [];
+  return others.every((name) => board.placeRe.test(name)) && !/울산/.test(place);
+}
 const TRUCKGONGGO_ROW_RE =
   /data-region-row="true" href="(\/notice\/[^"]+)"><span[^>]*>([^<]+)<\/span><span[^>]*>([^<]+)<\/span>/g;
 function extractTruckgonggoRows(html, pageUrl) {
@@ -3635,7 +3670,7 @@ function parseTruckgonggoDetail(html) {
   const kind = lines.find((l) => /단톡 모집글|관공서|축제 공고/.test(l)) || "";
   return { fields, og: decodeEntities(og), kind };
 }
-function buildTruckgonggoItem(row, detail, nowIso = new Date().toISOString()) {
+function buildTruckgonggoItem(row, detail, nowIso = new Date().toISOString(), board = TRUCKGONGGO_BOARD) {
   const f = detail.fields;
   const dates = parseFleamoaDates(detail.og || row.sub, nowIso.slice(0, 10)); // "11/29(일)" 형식·요일 확인 재사용
   const feeParts = [
@@ -3643,14 +3678,15 @@ function buildTruckgonggoItem(row, detail, nowIso = new Date().toISOString()) {
     f["수수료(오더자)"] && `수수료 ${f["수수료(오더자)"]}`,
     f["운영비(협회)"] && `운영비 ${f["운영비(협회)"]}`,
   ].filter(Boolean);
-  const venue = f["장소"] && !/^울산\s*·?\s*(\(.*\))?$/.test(f["장소"]) ? f["장소"] : null; // "울산 · (상세주소 톡방공유)"는 장소 미상
+  // "울산 · (상세주소 톡방공유)"처럼 지역 이름뿐인 장소는 장소 미상
+  const venue = f["장소"] && !new RegExp(`^${board.region}\\s*·?\\s*(\\(.*\\))?$`).test(f["장소"]) ? f["장소"] : null;
   return {
     id: `gh-${require("crypto").createHash("sha256").update(row.url).digest("base64url").slice(0, 16)}`,
     name: cleanTitle(row.title),
-    region: "울산",
+    region: board.region,
     city: null,
-    sourceOrg: TRUCKGONGGO_BOARD.sourceOrg,
-    sourceCategory: TRUCKGONGGO_BOARD.sourceCategory,
+    sourceOrg: board.sourceOrg,
+    sourceCategory: board.sourceCategory,
     sourceUrl: row.url,
     originalUrl: null,
     postedDate: null,
@@ -5695,9 +5731,10 @@ async function main() {
 
   // ---- 2026-11-08 신설(민간 수집 2차): 플리모아 외부마켓소식 울산 공고(공개 화면만 읽음) ----
   // 전부 관리자 검토 대기로 들어가고, 다른 사이트에 이미 있는 같은 행사는 건너뛴다.
-  if (inScope(FLEAMOA_BOARD)) {
+  // 2026-12-02: 지역별(울산·부산·경남·경북) 게시판을 차례로 — 수집 범위(inScope)는 지역으로 판단.
+  for (const board of FLEAMOA_BOARDS.filter(inScope)) {
     try {
-      const markets = await fetchFleamoaUlsanMarkets();
+      const markets = await fetchFleamoaMarkets(board.region);
       let added = 0;
       let dup = 0;
       let refreshed = 0;
@@ -5706,7 +5743,7 @@ async function main() {
           // 2026-11-12: 이미 수집한 공고도 다시 읽은 화면으로 마감·상시·빈 칸을 갱신(전에는 첫 수집 값에 고정됨)
           const prev = existingCollected.find((i) => i.sourceUrl === m.url);
           if (prev) {
-            const changes = refreshFleamoaItem(prev, buildFleamoaItem(m));
+            const changes = refreshFleamoaItem(prev, buildFleamoaItem(m, undefined, board));
             if (changes.length) {
               refreshed++;
               console.log(`  [갱신] 플리모아 "${prev.name}": ${changes.join(", ")}`);
@@ -5714,8 +5751,8 @@ async function main() {
           }
           continue;
         }
-        const item = buildFleamoaItem(m);
-        seen[m.url] = { firstSeen: new Date().toISOString(), org: FLEAMOA_BOARD.org };
+        const item = buildFleamoaItem(m, undefined, board);
+        seen[m.url] = { firstSeen: new Date().toISOString(), org: board.org };
         const d = findCrossSourceDuplicate(item, [...existingCollected, ...newItems]);
         if (d) {
           dup++;
@@ -5726,19 +5763,20 @@ async function main() {
         newItems.push(item);
         added++;
       }
-      perBoardCounts.push(`${FLEAMOA_BOARD.sourceOrg}: 울산 ${markets.length}건 (헤드리스 브라우저) → 신규 ${added}건, 기존 갱신 ${refreshed}건, 타사이트 중복 ${dup}건`);
-      recordBoardResult(FLEAMOA_BOARD, true);
+      perBoardCounts.push(`${board.sourceOrg}: ${board.region} ${markets.length}건 (헤드리스 브라우저) → 신규 ${added}건, 기존 갱신 ${refreshed}건, 타사이트 중복 ${dup}건`);
+      recordBoardResult(board, true);
     } catch (err) {
-      perBoardCounts.push(`${FLEAMOA_BOARD.sourceOrg}: FETCH FAILED (헤드리스 브라우저) — ${describeFetchError(err)}`);
-      recordBoardResult(FLEAMOA_BOARD, false, describeFetchError(err));
+      perBoardCounts.push(`${board.sourceOrg}: FETCH FAILED (헤드리스 브라우저) — ${describeFetchError(err)}`);
+      recordBoardResult(board, false, describeFetchError(err));
     }
   }
 
   // ---- 2026-11-08 신설(민간 수집 3차): 트럭공고 울산 푸드트럭 모집(공개 페이지, 일반 HTTP) ----
   // 장소에 울산 외 지역이 함께 적힌 공고(예: "울산 · 포항")는 울산 행사인지 불분명해 제외한다.
-  if (inScope(TRUCKGONGGO_BOARD)) {
+  // 2026-12-02: 지역별(울산·부산·경남·경북) 페이지를 차례로. 한 공고가 여러 지역 페이지에 걸려도 seen으로 한 번만 처리.
+  for (const board of TRUCKGONGGO_BOARDS.filter(inScope)) {
     try {
-      const rows = extractTruckgonggoRows(await fetchText(TRUCKGONGGO_BOARD.url), TRUCKGONGGO_BOARD.url);
+      const rows = extractTruckgonggoRows(await fetchText(board.url), board.url);
       let added = 0;
       let dup = 0;
       let outside = 0;
@@ -5746,14 +5784,14 @@ async function main() {
         if (seen[row.url]) continue;
         const detail = parseTruckgonggoDetail(await fetchText(row.url));
         const place = detail.fields["장소"] || row.sub;
-        if (!/울산/.test(place) || OTHER_REGION_RE.test(place)) {
+        if (!isTruckgonggoPlaceInRegion(place, board)) {
           outside++;
           console.log(`  [지역 불명확 제외] 트럭공고 "${row.title}" — 장소: ${place}`);
-          seen[row.url] = { firstSeen: new Date().toISOString(), org: TRUCKGONGGO_BOARD.org };
+          seen[row.url] = { firstSeen: new Date().toISOString(), org: board.org };
           continue;
         }
-        const item = buildTruckgonggoItem(row, detail);
-        seen[row.url] = { firstSeen: new Date().toISOString(), org: TRUCKGONGGO_BOARD.org };
+        const item = buildTruckgonggoItem(row, detail, undefined, board);
+        seen[row.url] = { firstSeen: new Date().toISOString(), org: board.org };
         const d = findCrossSourceDuplicate(item, [...existingCollected, ...newItems]);
         if (d) {
           dup++;
@@ -5764,12 +5802,12 @@ async function main() {
         added++;
       }
       perBoardCounts.push(
-        `${TRUCKGONGGO_BOARD.sourceOrg}: 목록 ${rows.length}건 → 신규 ${added}건, 중복 ${dup}건, 지역 불명확 제외 ${outside}건`
+        `${board.sourceOrg}: 목록 ${rows.length}건 → 신규 ${added}건, 중복 ${dup}건, 지역 불명확 제외 ${outside}건`
       );
-      recordBoardResult(TRUCKGONGGO_BOARD, true);
+      recordBoardResult(board, true);
     } catch (err) {
-      perBoardCounts.push(`${TRUCKGONGGO_BOARD.sourceOrg}: FETCH FAILED (재시도 ${FETCH_MAX_RETRIES}회 모두 실패) — ${describeFetchError(err)}`);
-      recordBoardResult(TRUCKGONGGO_BOARD, false, describeFetchError(err));
+      perBoardCounts.push(`${board.sourceOrg}: FETCH FAILED (재시도 ${FETCH_MAX_RETRIES}회 모두 실패) — ${describeFetchError(err)}`);
+      recordBoardResult(board, false, describeFetchError(err));
     }
   }
 

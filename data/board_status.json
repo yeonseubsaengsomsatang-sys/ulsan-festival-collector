@@ -127,7 +127,7 @@
     "okBoards": 1,
     "failedBoards": 0,
     "lastError": null,
-    "checkedAt": "2026-12-02T12:45:53.012Z",
+    "checkedAt": "2026-12-02T14:49:16.878Z",
     "collectedBy": "local"
   },
   {
@@ -138,7 +138,7 @@
     "okBoards": 3,
     "failedBoards": 0,
     "lastError": null,
-    "checkedAt": "2026-12-02T12:45:53.012Z",
+    "checkedAt": "2026-12-02T14:49:16.878Z",
     "collectedBy": "local"
   },
   {
@@ -149,7 +149,7 @@
     "okBoards": 1,
     "failedBoards": 0,
     "lastError": null,
-    "checkedAt": "2026-12-02T12:45:53.012Z",
+    "checkedAt": "2026-12-02T14:49:16.878Z",
     "collectedBy": "local"
   },
   {
@@ -160,7 +160,7 @@
     "okBoards": 1,
     "failedBoards": 0,
     "lastError": null,
-    "checkedAt": "2026-12-02T12:45:53.012Z",
+    "checkedAt": "2026-12-02T14:49:16.878Z",
     "collectedBy": "local"
   },
   {
@@ -171,7 +171,7 @@
     "okBoards": 1,
     "failedBoards": 0,
     "lastError": null,
-    "checkedAt": "2026-12-02T12:45:53.012Z",
+    "checkedAt": "2026-12-02T14:49:16.878Z",
     "collectedBy": "local"
   },
   {
@@ -182,7 +182,7 @@
     "okBoards": 1,
     "failedBoards": 0,
     "lastError": null,
-    "checkedAt": "2026-12-02T12:45:53.012Z",
+    "checkedAt": "2026-12-02T14:49:16.879Z",
     "collectedBy": "local"
   },
   {
@@ -193,7 +193,7 @@
     "okBoards": 1,
     "failedBoards": 0,
     "lastError": null,
-    "checkedAt": "2026-12-02T12:45:53.012Z",
+    "checkedAt": "2026-12-02T14:49:16.879Z",
     "collectedBy": "local"
   },
   {
@@ -204,7 +204,7 @@
     "okBoards": 1,
     "failedBoards": 0,
     "lastError": null,
-    "checkedAt": "2026-12-02T12:45:53.012Z",
+    "checkedAt": "2026-12-02T14:49:16.879Z",
     "collectedBy": "local"
   },
   {
@@ -215,7 +215,7 @@
     "okBoards": 1,
     "failedBoards": 0,
     "lastError": null,
-    "checkedAt": "2026-12-02T12:45:53.012Z",
+    "checkedAt": "2026-12-02T14:49:16.879Z",
     "collectedBy": "local"
   },
   {
@@ -226,7 +226,7 @@
     "okBoards": 1,
     "failedBoards": 0,
     "lastError": null,
-    "checkedAt": "2026-12-02T12:45:53.012Z",
+    "checkedAt": "2026-12-02T14:49:16.879Z",
     "collectedBy": "local"
   },
   {
@@ -237,7 +237,7 @@
     "okBoards": 1,
     "failedBoards": 0,
     "lastError": null,
-    "checkedAt": "2026-12-02T12:45:53.012Z",
+    "checkedAt": "2026-12-02T14:49:16.879Z",
     "collectedBy": "local"
   },
   {
@@ -248,7 +248,7 @@
     "okBoards": 1,
     "failedBoards": 0,
     "lastError": null,
-    "checkedAt": "2026-12-02T12:45:53.012Z",
+    "checkedAt": "2026-12-02T14:49:16.879Z",
     "collectedBy": "local"
   },
   {
@@ -259,7 +259,7 @@
     "okBoards": 1,
     "failedBoards": 0,
     "lastError": null,
-    "checkedAt": "2026-12-02T12:45:53.012Z",
+    "checkedAt": "2026-12-02T14:49:16.879Z",
     "collectedBy": "local"
   },
   {
@@ -270,7 +270,7 @@
     "okBoards": 1,
     "failedBoards": 0,
     "lastError": null,
-    "checkedAt": "2026-12-02T12:45:53.012Z",
+    "checkedAt": "2026-12-02T14:49:16.879Z",
     "collectedBy": "local"
   },
   {
@@ -281,7 +281,7 @@
     "okBoards": 1,
     "failedBoards": 0,
     "lastError": null,
-    "checkedAt": "2026-12-02T12:45:53.012Z",
+    "checkedAt": "2026-12-02T14:49:16.879Z",
     "collectedBy": "local"
   },
   {
@@ -292,7 +292,7 @@
     "okBoards": 1,
     "failedBoards": 0,
     "lastError": null,
-    "checkedAt": "2026-12-02T12:45:53.012Z",
+    "checkedAt": "2026-12-02T14:49:16.879Z",
     "collectedBy": "local"
   },
   {
@@ -303,7 +303,7 @@
     "okBoards": 1,
     "failedBoards": 0,
     "lastError": null,
-    "checkedAt": "2026-12-02T12:45:53.012Z",
+    "checkedAt": "2026-12-02T14:49:16.879Z",
     "collectedBy": "local"
   },
   {
@@ -314,7 +314,29 @@
     "okBoards": 2,
     "failedBoards": 0,
     "lastError": null,
-    "checkedAt": "2026-12-02T12:45:53.012Z",
+    "checkedAt": "2026-12-02T14:49:16.879Z",
+    "collectedBy": "local"
+  },
+  {
+    "org": "플리모아(경남)",
+    "region": "경남",
+    "status": "ok",
+    "boards": 1,
+    "okBoards": 1,
+    "failedBoards": 0,
+    "lastError": null,
+    "checkedAt": "2026-12-02T14:49:16.879Z",
+    "collectedBy": "local"
+  },
+  {
+    "org": "트럭공고(경남)",
+    "region": "경남",
+    "status": "ok",
+    "boards": 1,
+    "okBoards": 1,
+    "failedBoards": 0,
+    "lastError": null,
+    "checkedAt": "2026-12-02T14:49:16.879Z",
     "collectedBy": "local"
   },
   {
@@ -325,7 +347,7 @@
     "okBoards": 1,
     "failedBoards": 0,
     "lastError": null,
-    "checkedAt": "2026-12-02T14:14:49.618Z",
+    "checkedAt": "2026-12-02T14:50:54.595Z",
     "collectedBy": "local"
   },
   {
@@ -336,7 +358,7 @@
     "okBoards": 1,
     "failedBoards": 0,
     "lastError": null,
-    "checkedAt": "2026-12-02T14:14:49.618Z",
+    "checkedAt": "2026-12-02T14:50:54.595Z",
     "collectedBy": "local"
   },
   {
@@ -347,7 +369,7 @@
     "okBoards": 1,
     "failedBoards": 0,
     "lastError": null,
-    "checkedAt": "2026-12-02T14:14:49.618Z",
+    "checkedAt": "2026-12-02T14:50:54.595Z",
     "collectedBy": "local"
   },
   {
@@ -358,7 +380,7 @@
     "okBoards": 1,
     "failedBoards": 0,
     "lastError": null,
-    "checkedAt": "2026-12-02T14:14:49.618Z",
+    "checkedAt": "2026-12-02T14:50:54.595Z",
     "collectedBy": "local"
   },
   {
@@ -369,7 +391,7 @@
     "okBoards": 2,
     "failedBoards": 0,
     "lastError": null,
-    "checkedAt": "2026-12-02T14:14:49.618Z",
+    "checkedAt": "2026-12-02T14:50:54.595Z",
     "collectedBy": "local"
   },
   {
@@ -380,7 +402,7 @@
     "okBoards": 1,
     "failedBoards": 0,
     "lastError": null,
-    "checkedAt": "2026-12-02T14:14:49.618Z",
+    "checkedAt": "2026-12-02T14:50:54.595Z",
     "collectedBy": "local"
   },
   {
@@ -391,7 +413,7 @@
     "okBoards": 1,
     "failedBoards": 0,
     "lastError": null,
-    "checkedAt": "2026-12-02T14:14:49.618Z",
+    "checkedAt": "2026-12-02T14:50:54.595Z",
     "collectedBy": "local"
   },
   {
@@ -402,7 +424,7 @@
     "okBoards": 1,
     "failedBoards": 0,
     "lastError": null,
-    "checkedAt": "2026-12-02T14:14:49.618Z",
+    "checkedAt": "2026-12-02T14:50:54.595Z",
     "collectedBy": "local"
   },
   {
@@ -413,7 +435,7 @@
     "okBoards": 1,
     "failedBoards": 0,
     "lastError": null,
-    "checkedAt": "2026-12-02T14:14:49.618Z",
+    "checkedAt": "2026-12-02T14:50:54.595Z",
     "collectedBy": "local"
   },
   {
@@ -424,7 +446,7 @@
     "okBoards": 1,
     "failedBoards": 0,
     "lastError": null,
-    "checkedAt": "2026-12-02T14:14:49.618Z",
+    "checkedAt": "2026-12-02T14:50:54.595Z",
     "collectedBy": "local"
   },
   {
@@ -435,7 +457,29 @@
     "okBoards": 1,
     "failedBoards": 0,
     "lastError": null,
-    "checkedAt": "2026-12-02T14:14:49.618Z",
+    "checkedAt": "2026-12-02T14:50:54.595Z",
+    "collectedBy": "local"
+  },
+  {
+    "org": "플리모아(경북)",
+    "region": "경북",
+    "status": "ok",
+    "boards": 1,
+    "okBoards": 1,
+    "failedBoards": 0,
+    "lastError": null,
+    "checkedAt": "2026-12-02T14:50:54.595Z",
+    "collectedBy": "local"
+  },
+  {
+    "org": "트럭공고(경북)",
+    "region": "경북",
+    "status": "ok",
+    "boards": 1,
+    "okBoards": 1,
+    "failedBoards": 0,
+    "lastError": null,
+    "checkedAt": "2026-12-02T14:50:54.595Z",
     "collectedBy": "local"
   },
   {
@@ -565,7 +609,7 @@
     "okBoards": 1,
     "failedBoards": 0,
     "lastError": null,
-    "checkedAt": "2026-12-02T12:45:36.024Z",
+    "checkedAt": "2026-12-02T14:56:46.692Z",
     "collectedBy": "local"
   },
   {
@@ -576,7 +620,7 @@
     "okBoards": 1,
     "failedBoards": 0,
     "lastError": null,
-    "checkedAt": "2026-12-02T12:45:36.024Z",
+    "checkedAt": "2026-12-02T14:56:46.692Z",
     "collectedBy": "local"
   },
   {
@@ -587,7 +631,7 @@
     "okBoards": 2,
     "failedBoards": 0,
     "lastError": null,
-    "checkedAt": "2026-12-02T12:45:36.024Z",
+    "checkedAt": "2026-12-02T14:56:46.692Z",
     "collectedBy": "local"
   },
   {
@@ -598,7 +642,7 @@
     "okBoards": 1,
     "failedBoards": 0,
     "lastError": null,
-    "checkedAt": "2026-12-02T11:29:57.201Z",
+    "checkedAt": "2026-12-02T14:56:46.692Z",
     "collectedBy": "local"
   },
   {
@@ -609,7 +653,7 @@
     "okBoards": 2,
     "failedBoards": 0,
     "lastError": null,
-    "checkedAt": "2026-12-02T11:29:57.201Z",
+    "checkedAt": "2026-12-02T14:56:46.692Z",
     "collectedBy": "local"
   },
   {
@@ -620,7 +664,7 @@
     "okBoards": 2,
     "failedBoards": 0,
     "lastError": null,
-    "checkedAt": "2026-12-02T11:29:57.201Z",
+    "checkedAt": "2026-12-02T14:56:46.692Z",
     "collectedBy": "local"
   },
   {
@@ -631,7 +675,7 @@
     "okBoards": 2,
     "failedBoards": 0,
     "lastError": null,
-    "checkedAt": "2026-12-02T11:29:57.201Z",
+    "checkedAt": "2026-12-02T14:56:46.692Z",
     "collectedBy": "local"
   },
   {
@@ -642,7 +686,7 @@
     "okBoards": 2,
     "failedBoards": 0,
     "lastError": null,
-    "checkedAt": "2026-12-02T11:29:57.201Z",
+    "checkedAt": "2026-12-02T14:56:46.692Z",
     "collectedBy": "local"
   },
   {
@@ -653,7 +697,7 @@
     "okBoards": 2,
     "failedBoards": 0,
     "lastError": null,
-    "checkedAt": "2026-12-02T11:29:57.201Z",
+    "checkedAt": "2026-12-02T14:56:46.692Z",
     "collectedBy": "local"
   },
   {
@@ -664,7 +708,7 @@
     "okBoards": 2,
     "failedBoards": 0,
     "lastError": null,
-    "checkedAt": "2026-12-02T11:29:57.201Z",
+    "checkedAt": "2026-12-02T14:56:46.692Z",
     "collectedBy": "local"
   },
   {
@@ -675,7 +719,7 @@
     "okBoards": 2,
     "failedBoards": 0,
     "lastError": null,
-    "checkedAt": "2026-12-02T11:29:57.201Z",
+    "checkedAt": "2026-12-02T14:56:46.692Z",
     "collectedBy": "local"
   },
   {
@@ -686,7 +730,7 @@
     "okBoards": 2,
     "failedBoards": 0,
     "lastError": null,
-    "checkedAt": "2026-12-02T11:29:57.201Z",
+    "checkedAt": "2026-12-02T14:56:46.692Z",
     "collectedBy": "local"
   },
   {
@@ -697,7 +741,7 @@
     "okBoards": 1,
     "failedBoards": 0,
     "lastError": null,
-    "checkedAt": "2026-12-02T11:29:57.201Z",
+    "checkedAt": "2026-12-02T14:56:46.692Z",
     "collectedBy": "local"
   },
   {
@@ -708,7 +752,7 @@
     "okBoards": 3,
     "failedBoards": 0,
     "lastError": null,
-    "checkedAt": "2026-12-02T11:29:57.201Z",
+    "checkedAt": "2026-12-02T14:56:46.692Z",
     "collectedBy": "local"
   },
   {
@@ -719,7 +763,7 @@
     "okBoards": 3,
     "failedBoards": 0,
     "lastError": null,
-    "checkedAt": "2026-12-02T11:29:57.201Z",
+    "checkedAt": "2026-12-02T14:56:46.692Z",
     "collectedBy": "local"
   },
   {
@@ -730,7 +774,7 @@
     "okBoards": 2,
     "failedBoards": 0,
     "lastError": null,
-    "checkedAt": "2026-12-02T11:29:57.201Z",
+    "checkedAt": "2026-12-02T14:56:46.692Z",
     "collectedBy": "local"
   },
   {
@@ -741,7 +785,7 @@
     "okBoards": 2,
     "failedBoards": 0,
     "lastError": null,
-    "checkedAt": "2026-12-02T11:29:57.201Z",
+    "checkedAt": "2026-12-02T14:56:46.692Z",
     "collectedBy": "local"
   },
   {
@@ -752,7 +796,29 @@
     "okBoards": 1,
     "failedBoards": 0,
     "lastError": null,
-    "checkedAt": "2026-12-02T11:29:57.201Z",
+    "checkedAt": "2026-12-02T14:56:46.692Z",
+    "collectedBy": "local"
+  },
+  {
+    "org": "플리모아(부산)",
+    "region": "부산",
+    "status": "ok",
+    "boards": 1,
+    "okBoards": 1,
+    "failedBoards": 0,
+    "lastError": null,
+    "checkedAt": "2026-12-02T14:56:46.692Z",
+    "collectedBy": "local"
+  },
+  {
+    "org": "트럭공고(부산)",
+    "region": "부산",
+    "status": "ok",
+    "boards": 1,
+    "okBoards": 1,
+    "failedBoards": 0,
+    "lastError": null,
+    "checkedAt": "2026-12-02T14:56:46.692Z",
     "collectedBy": "local"
   },
   {
@@ -803,7 +869,7 @@
     "okBoards": 16,
     "failedBoards": 0,
     "lastError": null,
-    "checkedAt": "2026-12-02T11:34:52.054Z",
+    "checkedAt": "2026-12-02T15:00:34.601Z",
     "collectedBy": "local",
     "coverage": [
       "중구청 새소식: 3쪽 읽음, 게시일 2026-10-23 ~ 2026-12-02",
@@ -819,7 +885,7 @@
     "okBoards": 7,
     "failedBoards": 0,
     "lastError": null,
-    "checkedAt": "2026-12-02T11:34:52.054Z",
+    "checkedAt": "2026-12-02T15:00:34.601Z",
     "collectedBy": "local",
     "coverage": [
       "동구청 알림사항: 3쪽 읽음, 게시일 2026-11-05 ~ 2026-12-02",
@@ -834,7 +900,7 @@
     "okBoards": 4,
     "failedBoards": 0,
     "lastError": null,
-    "checkedAt": "2026-12-02T11:34:52.054Z",
+    "checkedAt": "2026-12-02T15:00:34.601Z",
     "collectedBy": "local",
     "coverage": [
       "남구청 보도자료: 3쪽 읽음, 게시일 2026-10-06 ~ 2026-11-30"
@@ -848,7 +914,7 @@
     "okBoards": 8,
     "failedBoards": 0,
     "lastError": null,
-    "checkedAt": "2026-12-02T11:34:52.054Z",
+    "checkedAt": "2026-12-02T15:00:34.601Z",
     "collectedBy": "local"
   },
   {
@@ -859,7 +925,7 @@
     "okBoards": 5,
     "failedBoards": 0,
     "lastError": null,
-    "checkedAt": "2026-12-02T11:34:52.054Z",
+    "checkedAt": "2026-12-02T15:00:34.601Z",
     "collectedBy": "local",
     "coverage": [
       "울산시청 울산소식: 5쪽 읽음, 게시일 2026-10-06 ~ 2026-12-02"
@@ -873,7 +939,7 @@
     "okBoards": 10,
     "failedBoards": 0,
     "lastError": null,
-    "checkedAt": "2026-12-02T11:34:52.054Z",
+    "checkedAt": "2026-12-02T15:00:34.601Z",
     "collectedBy": "local",
     "coverage": [
       "북구청 알림사항: 3쪽 읽음, 게시일 2026-10-29 ~ 2026-11-30",
@@ -889,7 +955,7 @@
     "okBoards": 1,
     "failedBoards": 0,
     "lastError": null,
-    "checkedAt": "2026-12-02T11:34:52.054Z",
+    "checkedAt": "2026-12-02T15:00:34.601Z",
     "collectedBy": "local"
   },
   {
@@ -900,7 +966,7 @@
     "okBoards": 2,
     "failedBoards": 0,
     "lastError": null,
-    "checkedAt": "2026-12-02T12:45:36.024Z",
+    "checkedAt": "2026-12-02T15:00:34.601Z",
     "collectedBy": "local"
   },
   {
@@ -911,7 +977,7 @@
     "okBoards": 2,
     "failedBoards": 0,
     "lastError": null,
-    "checkedAt": "2026-12-02T12:45:36.024Z",
+    "checkedAt": "2026-12-02T15:00:34.601Z",
     "collectedBy": "local"
   },
   {
@@ -922,7 +988,7 @@
     "okBoards": 1,
     "failedBoards": 0,
     "lastError": null,
-    "checkedAt": "2026-12-02T12:45:36.024Z",
+    "checkedAt": "2026-12-02T15:00:34.601Z",
     "collectedBy": "local"
   },
   {
@@ -933,7 +999,7 @@
     "okBoards": 1,
     "failedBoards": 0,
     "lastError": null,
-    "checkedAt": "2026-12-02T11:34:52.054Z",
+    "checkedAt": "2026-12-02T15:00:34.601Z",
     "collectedBy": "local"
   },
   {
@@ -944,7 +1010,7 @@
     "okBoards": 3,
     "failedBoards": 0,
     "lastError": null,
-    "checkedAt": "2026-12-02T11:34:52.054Z",
+    "checkedAt": "2026-12-02T15:00:34.601Z",
     "collectedBy": "local"
   },
   {
@@ -955,7 +1021,7 @@
     "okBoards": 2,
     "failedBoards": 0,
     "lastError": null,
-    "checkedAt": "2026-12-02T11:34:52.054Z",
+    "checkedAt": "2026-12-02T15:00:34.601Z",
     "collectedBy": "local"
   },
   {
@@ -966,7 +1032,7 @@
     "okBoards": 1,
     "failedBoards": 0,
     "lastError": null,
-    "checkedAt": "2026-12-02T11:34:52.054Z",
+    "checkedAt": "2026-12-02T15:00:34.601Z",
     "collectedBy": "local"
   },
   {
@@ -977,7 +1043,7 @@
     "okBoards": 1,
     "failedBoards": 0,
     "lastError": null,
-    "checkedAt": "2026-12-02T11:34:52.054Z",
+    "checkedAt": "2026-12-02T15:00:34.601Z",
     "collectedBy": "local"
   },
   {
@@ -988,7 +1054,7 @@
     "okBoards": 1,
     "failedBoards": 0,
     "lastError": null,
-    "checkedAt": "2026-12-02T11:34:52.054Z",
+    "checkedAt": "2026-12-02T15:00:34.601Z",
     "collectedBy": "local"
   },
   {
@@ -999,7 +1065,7 @@
     "okBoards": 1,
     "failedBoards": 0,
     "lastError": null,
-    "checkedAt": "2026-12-02T11:34:52.054Z",
+    "checkedAt": "2026-12-02T15:00:34.601Z",
     "collectedBy": "local"
   },
   {
@@ -1010,7 +1076,7 @@
     "okBoards": 2,
     "failedBoards": 0,
     "lastError": null,
-    "checkedAt": "2026-12-02T11:34:52.054Z",
+    "checkedAt": "2026-12-02T15:00:34.601Z",
     "collectedBy": "local"
   },
   {
@@ -1021,7 +1087,7 @@
     "okBoards": 2,
     "failedBoards": 0,
     "lastError": null,
-    "checkedAt": "2026-12-02T11:34:52.054Z",
+    "checkedAt": "2026-12-02T15:00:34.601Z",
     "collectedBy": "local"
   },
   {

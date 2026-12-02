@@ -500,7 +500,7 @@
     "okBoards": 1,
     "failedBoards": 0,
     "lastError": null,
-    "checkedAt": "2026-12-02T12:47:15.980Z",
+    "checkedAt": "2026-12-02T16:02:05.415Z",
     "collectedBy": "local"
   },
   {
@@ -511,7 +511,7 @@
     "okBoards": 1,
     "failedBoards": 0,
     "lastError": null,
-    "checkedAt": "2026-12-02T12:47:15.980Z",
+    "checkedAt": "2026-12-02T16:02:05.415Z",
     "collectedBy": "local"
   },
   {
@@ -522,7 +522,7 @@
     "okBoards": 2,
     "failedBoards": 0,
     "lastError": null,
-    "checkedAt": "2026-12-02T12:47:15.980Z",
+    "checkedAt": "2026-12-02T16:02:05.415Z",
     "collectedBy": "local"
   },
   {
@@ -533,7 +533,7 @@
     "okBoards": 3,
     "failedBoards": 0,
     "lastError": null,
-    "checkedAt": "2026-12-02T12:47:15.980Z",
+    "checkedAt": "2026-12-02T16:02:05.415Z",
     "collectedBy": "local"
   },
   {
@@ -544,7 +544,7 @@
     "okBoards": 1,
     "failedBoards": 0,
     "lastError": null,
-    "checkedAt": "2026-12-02T12:47:15.980Z",
+    "checkedAt": "2026-12-02T16:02:05.415Z",
     "collectedBy": "local"
   },
   {
@@ -555,7 +555,7 @@
     "okBoards": 3,
     "failedBoards": 0,
     "lastError": null,
-    "checkedAt": "2026-12-02T12:47:15.980Z",
+    "checkedAt": "2026-12-02T16:02:05.415Z",
     "collectedBy": "local"
   },
   {
@@ -566,7 +566,7 @@
     "okBoards": 3,
     "failedBoards": 0,
     "lastError": null,
-    "checkedAt": "2026-12-02T12:47:15.980Z",
+    "checkedAt": "2026-12-02T16:02:05.415Z",
     "collectedBy": "local"
   },
   {
@@ -577,7 +577,7 @@
     "okBoards": 2,
     "failedBoards": 0,
     "lastError": null,
-    "checkedAt": "2026-12-02T12:47:15.980Z",
+    "checkedAt": "2026-12-02T16:02:05.415Z",
     "collectedBy": "local"
   },
   {
@@ -588,7 +588,29 @@
     "okBoards": 1,
     "failedBoards": 0,
     "lastError": null,
-    "checkedAt": "2026-12-02T12:47:15.980Z",
+    "checkedAt": "2026-12-02T16:02:05.415Z",
+    "collectedBy": "local"
+  },
+  {
+    "org": "플리모아(대구)",
+    "region": "대구",
+    "status": "ok",
+    "boards": 1,
+    "okBoards": 1,
+    "failedBoards": 0,
+    "lastError": null,
+    "checkedAt": "2026-12-02T16:02:05.415Z",
+    "collectedBy": "local"
+  },
+  {
+    "org": "트럭공고(대구)",
+    "region": "대구",
+    "status": "ok",
+    "boards": 1,
+    "okBoards": 1,
+    "failedBoards": 0,
+    "lastError": null,
+    "checkedAt": "2026-12-02T16:02:05.415Z",
     "collectedBy": "local"
   },
   {

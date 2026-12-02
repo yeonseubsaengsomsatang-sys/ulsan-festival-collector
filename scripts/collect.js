@@ -4947,11 +4947,36 @@ const BROWSER_UA = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36
 const MALFORMED_HEADER_RE = /does not match the HTTP\/1\.1 protocol|Parse Error|invalid header/i;
 
 function fetchTextLenient(url) {
+  return httpGetText(url, { insecureHTTPParser: true });
+}
+
+// 2026-12-02 신설(요청사항 — 칠곡군청 인증서 오류): 칠곡군청 서버가 자기 인증서(*.chilgok.go.kr)만 보내고 중간
+// 인증서(Thawte TLS RSA CA G1)를 빼먹어 Node가 UNABLE_TO_VERIFY_LEAF_SIGNATURE로 거부함(브라우저는 중간 인증서를
+// 따로 받아와 열림). 발급기관 공식 주소(cacerts.thawte.com, 인증서의 AIA)에서 받은 중간 인증서를 scripts/certs에
+// 두고, 이 호스트에만 Node 기본 루트 목록 + 중간 인증서로 접속한다 — 검증은 그대로 켜져 있고 체인은 DigiCert Global
+// Root G2까지 확인됨(실측). 중간 인증서 만료: 2027-11-02 — 그 전에 서버가 바뀌지 않으면 새 중간 인증서로 교체.
+const EXTRA_INTERMEDIATE_CA = {
+  "www.chilgok.go.kr": "thawte-tls-rsa-ca-g1.pem",
+};
+function extraCaFor(url) {
+  let host;
+  try {
+    host = new URL(url).hostname;
+  } catch {
+    return null;
+  }
+  const file = EXTRA_INTERMEDIATE_CA[host];
+  if (!file) return null;
+  const pem = fs.readFileSync(path.join(__dirname, "certs", file), "utf8");
+  return [...require("tls").rootCertificates, pem];
+}
+
+function httpGetText(url, extraOptions) {
   return new Promise((resolve, reject) => {
     const mod = url.startsWith("http://") ? require("http") : require("https");
     const req = mod.get(
       url,
-      { headers: { "User-Agent": BROWSER_UA }, insecureHTTPParser: true, timeout: FETCH_TIMEOUT_MS },
+      { headers: { "User-Agent": BROWSER_UA }, timeout: FETCH_TIMEOUT_MS, ...extraOptions },
       (res) => {
         if (res.statusCode && res.statusCode >= 400) {
           res.resume();
@@ -4964,15 +4989,17 @@ function fetchTextLenient(url) {
         res.on("end", () => resolve(data));
       }
     );
-    req.on("timeout", () => req.destroy(new Error("lenient fetch timeout")));
+    req.on("timeout", () => req.destroy(new Error("http get timeout")));
     req.on("error", reject);
   });
 }
 
 async function fetchText(url) {
   let lastErr;
+  const extraCa = extraCaFor(url);
   for (let attempt = 1; attempt <= FETCH_MAX_RETRIES + 1; attempt++) {
     try {
+      if (extraCa) return await httpGetText(url, { ca: extraCa });
       const res = await fetch(url, {
         // 2026-10-18: 전국 확대 과정에서 사천·함안·창녕·함양시청 등 일부 기관이 이
         // 식별용 User-Agent를 WAF로 차단(HTTP 400 "Request Blocked")하는 것을 실측으로

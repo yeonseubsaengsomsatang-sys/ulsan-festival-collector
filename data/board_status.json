@@ -10,18 +10,6 @@
     "checkedAt": "2026-10-24T05:57:56.587Z"
   },
   {
-    "org": "경상북도 칠곡군청",
-    "region": "경북",
-    "status": "fetch_failed",
-    "boards": 1,
-    "okBoards": 0,
-    "failedBoards": 1,
-    "lastError": "fetch failed (원인: UNABLE_TO_VERIFY_LEAF_SIGNATURE)",
-    "failureType": "인증서 오류",
-    "checkedAt": "2026-12-02T12:46:18.377Z",
-    "collectedBy": "local"
-  },
-  {
     "org": "광주광역시 광산구청",
     "region": "광주",
     "status": "fetch_failed",
@@ -330,6 +318,17 @@
     "collectedBy": "local"
   },
   {
+    "org": "경상북도 칠곡군청",
+    "region": "경북",
+    "status": "ok",
+    "boards": 1,
+    "okBoards": 1,
+    "failedBoards": 0,
+    "lastError": null,
+    "checkedAt": "2026-12-02T14:14:49.618Z",
+    "collectedBy": "local"
+  },
+  {
     "org": "경상북도 고령군청",
     "region": "경북",
     "status": "ok",
@@ -337,7 +336,7 @@
     "okBoards": 1,
     "failedBoards": 0,
     "lastError": null,
-    "checkedAt": "2026-12-02T12:46:18.377Z",
+    "checkedAt": "2026-12-02T14:14:49.618Z",
     "collectedBy": "local"
   },
   {
@@ -348,7 +347,7 @@
     "okBoards": 1,
     "failedBoards": 0,
     "lastError": null,
-    "checkedAt": "2026-12-02T12:46:18.377Z",
+    "checkedAt": "2026-12-02T14:14:49.618Z",
     "collectedBy": "local"
   },
   {
@@ -359,7 +358,7 @@
     "okBoards": 1,
     "failedBoards": 0,
     "lastError": null,
-    "checkedAt": "2026-12-02T12:46:18.377Z",
+    "checkedAt": "2026-12-02T14:14:49.618Z",
     "collectedBy": "local"
   },
   {
@@ -370,7 +369,7 @@
     "okBoards": 2,
     "failedBoards": 0,
     "lastError": null,
-    "checkedAt": "2026-12-02T12:46:18.377Z",
+    "checkedAt": "2026-12-02T14:14:49.618Z",
     "collectedBy": "local"
   },
   {
@@ -381,7 +380,7 @@
     "okBoards": 1,
     "failedBoards": 0,
     "lastError": null,
-    "checkedAt": "2026-12-02T12:46:18.377Z",
+    "checkedAt": "2026-12-02T14:14:49.618Z",
     "collectedBy": "local"
   },
   {
@@ -392,7 +391,7 @@
     "okBoards": 1,
     "failedBoards": 0,
     "lastError": null,
-    "checkedAt": "2026-12-02T12:46:18.377Z",
+    "checkedAt": "2026-12-02T14:14:49.618Z",
     "collectedBy": "local"
   },
   {
@@ -403,7 +402,7 @@
     "okBoards": 1,
     "failedBoards": 0,
     "lastError": null,
-    "checkedAt": "2026-12-02T12:46:18.377Z",
+    "checkedAt": "2026-12-02T14:14:49.618Z",
     "collectedBy": "local"
   },
   {
@@ -414,7 +413,7 @@
     "okBoards": 1,
     "failedBoards": 0,
     "lastError": null,
-    "checkedAt": "2026-12-02T12:46:18.377Z",
+    "checkedAt": "2026-12-02T14:14:49.618Z",
     "collectedBy": "local"
   },
   {
@@ -425,7 +424,7 @@
     "okBoards": 1,
     "failedBoards": 0,
     "lastError": null,
-    "checkedAt": "2026-12-02T12:46:18.377Z",
+    "checkedAt": "2026-12-02T14:14:49.618Z",
     "collectedBy": "local"
   },
   {
@@ -436,7 +435,7 @@
     "okBoards": 1,
     "failedBoards": 0,
     "lastError": null,
-    "checkedAt": "2026-12-02T12:46:18.377Z",
+    "checkedAt": "2026-12-02T14:14:49.618Z",
     "collectedBy": "local"
   },
   {

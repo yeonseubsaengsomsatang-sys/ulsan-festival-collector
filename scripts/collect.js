@@ -2883,10 +2883,29 @@ function extractFee(text) {
   const v = m ? cleanValue(m[1]) : null;
   return v && /[0-9가-힣]/.test(v) ? v : null;
 }
+// 2026-12-03 보강(실측 — 고래축제·마두희·부산 사회적경제지원센터 첨부 공고문): "접수방법"·"참가방법"·"신청방법" 라벨이
+// 한 줄에 따로 있고 값이 다음 줄들에 오는 양식(콜론·괄호 없음)을 못 읽었다. 라벨 다음 줄부터 다음 항목 제목·※
+// 안내가 나오기 전까지(최대 6줄)를 이어 붙인다.
+const APPLY_METHOD_LABEL_LINE_RE = /(?:^|\n)[ \t]*(?:\d+\.\s*|[가-하]\.\s*|[○◦⦁•▶■□\-]\s*)?(?:접수|신청|제출|참가)\s*방\s*법[ \t]*\n/;
+const APPLY_METHOD_STOP_RE = /^(?:\d+\.\s|[가-하]\.\s|[■□]|※|제출\s*서류|구비\s*서류|선정|심사|문의|기타|유의)/;
 function extractApplyMethod(text) {
   const m = text.match(APPLY_METHOD_RE);
-  return m ? cleanValue(m[1]) : null;
+  if (m) return cleanValue(m[1]);
+  const label = text.match(APPLY_METHOD_LABEL_LINE_RE);
+  if (!label) return null;
+  const lines = [];
+  for (const raw of text.slice(label.index + label[0].length).split("\n")) {
+    const line = raw.replace(/[\t ]+/g, " ").trim();
+    if (!line || line === "⇨") continue;
+    if (APPLY_METHOD_STOP_RE.test(line) || lines.length >= 6) break;
+    lines.push(line.replace(/^[⦁•○◦\-]\s*/, ""));
+  }
+  const value = lines.join(" ").slice(0, 120).trim();
+  // 라벨 뒤가 사이트 메뉴 글자인 경우(실측 "프로그램 프로그램 소개 알림마당 공지사항")를 거르려고, 신청 수단을 가리키는
+  // 말이 있을 때만 쓴다.
+  return value.length >= 4 && APPLY_MEANS_RE.test(value) ? value : null;
 }
+const APPLY_MEANS_RE = /메일|@|방문|우편|온라인|홈페이지|누리집|접수|제출|신청서|https?:|폼|팩스|전화|QR/i;
 function extractApplyLink(text) {
   const m = text.match(APPLY_LINK_RE);
   if (!m) return null;

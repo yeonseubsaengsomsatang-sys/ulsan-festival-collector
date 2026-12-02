@@ -1623,8 +1623,8 @@
     "postedDate": "2026-10-13",
     "applyStart": "2026-10-14",
     "applyEnd": "2026-10-21",
-    "festivalStart": null,
-    "festivalEnd": null,
+    "festivalStart": "2026-11-07",
+    "festivalEnd": "2026-11-07",
     "applyLink": "https://www.yeongju.go.kr/open_content/main/page.do?pageNo=1&pagePrvNxt=1&pageRef=0&pageOrder=0&step=258&parm_bod_uid=1219394&srchVoteType=-1&srchEnable=-1&srchBgpUid=-1&srchKeyword=&srchSDate=1990-01-01&srchColumn=&srchEDate=2100-01-01&mnu_uid=1521&",
     "fee": null,
     "boothType": "프리마켓",
@@ -1635,9 +1635,9 @@
     "organizerType": "official",
     "noticeType": "recruit",
     "recruitStatus": "closed",
-    "memo": "자동수집(GitHub Actions, 경상북도 영주시청 — 검증된 공식 URL). 제목은 일반 참가자·프로그램 모집으로 보이지만 본문에 부스 관련 표현이 있어 사람 확인 필요. [2026-10-22 사람 검증 후 수동 승격] 제목에는 부스 키워드가 없어 자동으로는 review였으나, 원문의 \"프리마켓존\"(친환경 공방 모집) 트랙이 실제 플리마켓 셀러 모집임을 확인함.",
+    "memo": "자동수집(GitHub Actions, 경상북도 영주시청 — 검증된 공식 URL). 제목은 일반 참가자·프로그램 모집으로 보이지만 본문에 부스 관련 표현이 있어 사람 확인 필요. [2026-10-22 사람 검증 후 수동 승격] 제목에는 부스 키워드가 없어 자동으로는 review였으나, 원문의 \"프리마켓존\"(친환경 공방 모집) 트랙이 실제 플리마켓 셀러 모집임을 확인함. [2026-12-02 현재 분석 코드로 재확인: festivalStart, festivalEnd, applyMethod 보완, 마감 확인]",
     "venue": "영주국민체육센터",
-    "applyMethod": null,
+    "applyMethod": "신청서[가] 작성 후 메일접수(h2school@nate.com)",
     "eligibilityCategory": "local_only",
     "restrictedRegion": "영주시",
     "boothEvidence": true
@@ -5896,7 +5896,7 @@
     "boothCount": null,
     "fee": null,
     "facilities": null,
-    "applyMethod": null,
+    "applyMethod": "1) 태화강마두희축제 E-mail: a-p@hanmail.net 2) 6월 9일(화) 마감일 18시까지 접수(메일 수신)된 신청서만 인정",
     "boothType": "판매부스",
     "eligibility": null,
     "ulsanEligible": "unknown",
@@ -5911,7 +5911,7 @@
     "organizerType": "official",
     "noticeType": "recruit",
     "recruitStatus": "closed",
-    "memo": "로컬 수집(2026-11-08, 태화강마두희축제추진위원회 — 검증된 공식 URL; GitHub Actions 접속이 HTTP 403으로 차단돼 이 PC에서 수집함). 제목에 판매부스/체험부스/프리마켓/셀러 등 부스 모집 키워드가 명확히 포함됨 — 우선 검토 대상. 모집기간(2026-05-28~2026-06-09) 확인됨. 첨부 PDF·HWPX·HWP 공고문에서 세부정보를 추가로 확인함.",
+    "memo": "로컬 수집(2026-11-08, 태화강마두희축제추진위원회 — 검증된 공식 URL; GitHub Actions 접속이 HTTP 403으로 차단돼 이 PC에서 수집함). 제목에 판매부스/체험부스/프리마켓/셀러 등 부스 모집 키워드가 명확히 포함됨 — 우선 검토 대상. 모집기간(2026-05-28~2026-06-09) 확인됨. 첨부 PDF·HWPX·HWP 공고문에서 세부정보를 추가로 확인함. [2026-12-02 현재 분석 코드로 재확인: applyMethod 보완, 마감 확인]",
     "boothEvidence": true
   },
   {
@@ -6323,7 +6323,7 @@
     "boothCount": null,
     "fee": null,
     "facilities": null,
-    "applyMethod": null,
+    "applyMethod": "태화강마두희축제 홈페이지 접속 http://ulsanmaduhee.co.kr/ [알림마당–공지사항] 2026태화강마두희축제 체험부스 모집 게시물 확인 첨부파일 신청서 다운로드 후 작성",
     "boothType": "체험부스",
     "eligibility": null,
     "ulsanEligible": "unknown",
@@ -6338,7 +6338,7 @@
     "organizerType": "official",
     "noticeType": "recruit",
     "recruitStatus": "closed",
-    "memo": "로컬 수집(2026-11-08, 태화강마두희축제추진위원회 — 검증된 공식 URL; GitHub Actions 접속이 HTTP 403으로 차단돼 이 PC에서 수집함). 제목에 판매부스/체험부스/프리마켓/셀러 등 부스 모집 키워드가 명확히 포함됨 — 우선 검토 대상. 모집기간(2026-04-21~2026-05-08) 확인됨. 첨부 PDF·HWPX·HWP 공고문에서 세부정보를 추가로 확인함.",
+    "memo": "로컬 수집(2026-11-08, 태화강마두희축제추진위원회 — 검증된 공식 URL; GitHub Actions 접속이 HTTP 403으로 차단돼 이 PC에서 수집함). 제목에 판매부스/체험부스/프리마켓/셀러 등 부스 모집 키워드가 명확히 포함됨 — 우선 검토 대상. 모집기간(2026-04-21~2026-05-08) 확인됨. 첨부 PDF·HWPX·HWP 공고문에서 세부정보를 추가로 확인함. [2026-12-02 현재 분석 코드로 재확인: applyMethod 보완, 마감 확인]",
     "boothEvidence": true
   },
   {
@@ -7118,7 +7118,7 @@
     "organizerType": "official",
     "noticeType": "review",
     "recruitStatus": "closed",
-    "memo": "자동수집(GitHub Actions, 고래문화재단 — 검증된 공식 URL). 제목은 일반 모집으로 보이지만 첨부 공고문에 부스 관련 표현이 있어 사람 확인 필요. [2026-12-02 현재 분석 코드로 재확인: applyStart, applyEnd, festivalStart, festivalEnd, venue, facilities, eligibility, restrictedRegion 보완, 마감 확인]",
+    "memo": "자동수집(GitHub Actions, 고래문화재단 — 검증된 공식 URL). 제목은 일반 모집으로 보이지만 첨부 공고문에 부스 관련 표현이 있어 사람 확인 필요. [2026-12-02 현재 분석 코드로 재확인: applyStart, applyEnd, festivalStart, festivalEnd, venue, facilities, eligibility, restrictedRegion 보완, 마감 확인] [2026-12-02 현재 분석 코드로 재확인: - 보완, 마감 확인]",
     "boothEvidence": true
   },
   {
@@ -7139,7 +7139,7 @@
     "boothCount": null,
     "fee": null,
     "facilities": null,
-    "applyMethod": null,
+    "applyMethod": "전자우편(uwcf1995@naver.com)을 통한 참가신청서 및 제출서류 접수",
     "boothType": "부스모집",
     "eligibility": null,
     "ulsanEligible": "unknown",
@@ -7154,7 +7154,7 @@
     "organizerType": "official",
     "noticeType": "recruit",
     "recruitStatus": "closed",
-    "memo": "자동수집(GitHub Actions, 고래문화재단 — 검증된 공식 URL). 제목에 판매부스/체험부스/프리마켓/셀러 등 부스 모집 키워드가 명확히 포함됨 — 우선 검토 대상. 모집기간(2026-09-02~2026-09-21) 확인됨. 첨부 PDF·HWPX·HWP 공고문에서 세부정보를 추가로 확인함.",
+    "memo": "자동수집(GitHub Actions, 고래문화재단 — 검증된 공식 URL). 제목에 판매부스/체험부스/프리마켓/셀러 등 부스 모집 키워드가 명확히 포함됨 — 우선 검토 대상. 모집기간(2026-09-02~2026-09-21) 확인됨. 첨부 PDF·HWPX·HWP 공고문에서 세부정보를 추가로 확인함. [2026-12-02 현재 분석 코드로 재확인: applyMethod 보완, 마감 확인]",
     "boothEvidence": true
   },
   {
@@ -7262,7 +7262,7 @@
     "organizerType": "official",
     "noticeType": "recruit",
     "recruitStatus": "closed",
-    "memo": "자동수집(GitHub Actions, 고래문화재단 — 검증된 공식 URL). 제목에 판매부스/체험부스/프리마켓/셀러 등 부스 모집 키워드가 명확히 포함됨 — 우선 검토 대상. 모집기간(2026-09-01~2026-09-18) 확인됨. 첨부 PDF·HWPX·HWP 공고문에서 세부정보를 추가로 확인함.",
+    "memo": "자동수집(GitHub Actions, 고래문화재단 — 검증된 공식 URL). 제목에 판매부스/체험부스/프리마켓/셀러 등 부스 모집 키워드가 명확히 포함됨 — 우선 검토 대상. 모집기간(2026-09-01~2026-09-18) 확인됨. 첨부 PDF·HWPX·HWP 공고문에서 세부정보를 추가로 확인함. [2026-12-02 현재 분석 코드로 재확인: - 보완, 마감 확인]",
     "boothEvidence": true
   },
   {
@@ -7298,7 +7298,7 @@
     "organizerType": "official",
     "noticeType": "review",
     "recruitStatus": "closed",
-    "memo": "자동수집(GitHub Actions, 고래문화재단 — 검증된 공식 URL). 제목은 일반 모집으로 보이지만 첨부 공고문에 부스 관련 표현이 있어 사람 확인 필요. [2026-12-02 현재 분석 코드로 재확인: applyStart, applyEnd, festivalStart, festivalEnd, venue, facilities, eligibility, restrictedRegion 보완, 마감 확인]",
+    "memo": "자동수집(GitHub Actions, 고래문화재단 — 검증된 공식 URL). 제목은 일반 모집으로 보이지만 첨부 공고문에 부스 관련 표현이 있어 사람 확인 필요. [2026-12-02 현재 분석 코드로 재확인: applyStart, applyEnd, festivalStart, festivalEnd, venue, facilities, eligibility, restrictedRegion 보완, 마감 확인] [2026-12-02 현재 분석 코드로 재확인: - 보완, 마감 확인]",
     "boothEvidence": true
   },
   {
@@ -14976,7 +14976,7 @@
     "boothCount": "제품 전시 마켓 30 여 개사 내외 ( 선착순 마감 ) * 현장 상황에",
     "fee": null,
     "facilities": null,
-    "applyMethod": null,
+    "applyMethod": "① [ 부산사회적경제지원센터 홈페이지 ( https://www.bsec.or.kr/)/ 모집공고 ] 에서 신청서 다운로드 ② 제출처 : 이메일 신청 ☞ busan@bsec.or.kr",
     "boothType": null,
     "eligibility": "부산시 소재의 사회적경제기업",
     "ulsanEligible": "no",
@@ -14992,7 +14992,7 @@
     "noticeType": "review",
     "boothEvidence": true,
     "recruitStatus": "unknown",
-    "memo": "자동수집(GitHub Actions, 부산광역시 사회적경제지원센터 — 검증된 공식 URL). 제목에 판매·체험업체 모집으로 보이는 표현(먹거리쉼터·운영자·매대·마켓 셀러·부스 분양 등)이 있어 사람 확인 필요(자동 승인 안 함). 모집기간을 확인하지 못함 — 원문을 직접 확인하세요. 참가자격 근거: \"부산시 소재의 사회적경제기업\" (제한 지역: 부산시). 첨부 PDF·HWPX·HWP 공고문에서 세부정보를 추가로 확인함."
+    "memo": "자동수집(GitHub Actions, 부산광역시 사회적경제지원센터 — 검증된 공식 URL). 제목에 판매·체험업체 모집으로 보이는 표현(먹거리쉼터·운영자·매대·마켓 셀러·부스 분양 등)이 있어 사람 확인 필요(자동 승인 안 함). 모집기간을 확인하지 못함 — 원문을 직접 확인하세요. 참가자격 근거: \"부산시 소재의 사회적경제기업\" (제한 지역: 부산시). 첨부 PDF·HWPX·HWP 공고문에서 세부정보를 추가로 확인함. [2026-12-02 현재 분석 코드로 재확인: applyMethod 보완]"
   },
   {
     "id": "gh-kw8H26Qe0UjDpTiF",

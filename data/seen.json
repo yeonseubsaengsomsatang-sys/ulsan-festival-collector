@@ -1890,5 +1890,9 @@
   "https://bsec.or.kr/business/recruitment.view?idx=383": {
     "firstSeen": "2026-12-02T18:04:55.485Z",
     "org": "부산광역시 사회적경제지원센터"
+  },
+  "https://sj.go.kr/page.do?srchEnable=1&srchSDate=&srchKwd=&srchColumn=&srchEDate=&mnu_uid=1044&&srchBgpUid=&srchDept=&bod_uid=628466&pageNo=1&cmd=2": {
+    "firstSeen": "2026-12-03T05:38:38.363Z",
+    "org": "경상북도 성주군청"
   }
 }

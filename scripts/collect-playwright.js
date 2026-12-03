@@ -36,11 +36,11 @@ function isRealTitle(text) {
 // 오류 화면(HTTP 400 이상)은 글 링크를 15초 기다리지 않고 바로 재시도한다. 성공하면 동작은 이전과 같다.
 const EMINWON_MAX_RETRIES = 2;
 const EMINWON_RETRY_DELAY_MS = 3000;
-async function fetchEminwonCandidates(listUrl, keywordRe, noiseRe) {
+async function fetchEminwonCandidates(listUrl, keywordRe, noiseRe, options = {}) {
   let lastErr;
   for (let attempt = 1; attempt <= EMINWON_MAX_RETRIES + 1; attempt++) {
     try {
-      return await fetchEminwonCandidatesOnce(listUrl, keywordRe, noiseRe);
+      return await fetchEminwonCandidatesOnce(listUrl, keywordRe, noiseRe, options);
     } catch (err) {
       lastErr = err;
       if (attempt <= EMINWON_MAX_RETRIES) {
@@ -52,7 +52,10 @@ async function fetchEminwonCandidates(listUrl, keywordRe, noiseRe) {
   throw lastErr;
 }
 
-async function fetchEminwonCandidatesOnce(listUrl, keywordRe, noiseRe) {
+// options.pages(기본 1): 목록 몇 쪽까지 읽을지. 2026-12-03 추가 — eminwon 목록은 10건 고정(ofr_pageSize 등 무시,
+// 실측)이라 하루 10건 넘게 올라오는 시청(창원 첫 쪽 10건이 모두 당일 글)은 하루 한 번 수집 사이에 모집공고가 2쪽으로
+// 밀릴 수 있다. 화면의 goPage()로 다음 쪽을 연다. 다음 쪽을 못 열면 그때까지 읽은 쪽만 쓴다(실패로 처리하지 않음).
+async function fetchEminwonCandidatesOnce(listUrl, keywordRe, noiseRe, options = {}) {
   const chromium = loadChromium();
   const browser = await chromium.launch();
   try {
@@ -81,6 +84,22 @@ async function fetchEminwonCandidatesOnce(listUrl, keywordRe, noiseRe) {
     let rows = await readRows(LINK_SELECTOR);
     const fromCells = rows.length === 0;
     if (fromCells) rows = await readRows(CELL_SELECTOR);
+    for (let pageNo = 2; pageNo <= (options.pages || 1); pageNo++) {
+      try {
+        // 폼 이름이 화면마다 다르다(창원·거제 form1, 통영·김천 등 form — 실측) — pageIndex 칸이 든 폼을 쓴다.
+        await page.evaluate((n) => {
+          document.querySelector("input[name=pageIndex]").value = n;
+          goPage(); // eslint-disable-line no-undef — 목록 화면 자체 함수
+        }, pageNo);
+        await page.waitForLoadState("networkidle", { timeout: LIST_WAIT_TIMEOUT_MS });
+        await page.waitForSelector(fromCells ? CELL_SELECTOR : LINK_SELECTOR, { timeout: 15000 });
+        await page.waitForTimeout(500);
+        rows = rows.concat(await readRows(fromCells ? CELL_SELECTOR : LINK_SELECTOR));
+      } catch (err) {
+        console.log(`  [eminwon ${pageNo}쪽 읽기 생략] ${listUrl} — ${err.message.split("\n")[0]}`);
+        break;
+      }
+    }
     const out = [];
     for (const r of rows) {
       if (!isRealTitle(r.text)) continue;
@@ -89,9 +108,9 @@ async function fetchEminwonCandidatesOnce(listUrl, keywordRe, noiseRe) {
       const m = r.onclick.match(/searchDetail\('([^']+)'\)/);
       if (!m) continue;
       // 칸 방식은 한 행의 번호·고시번호·제목·부서 칸이 같은 글 ID를 가진다 — 가장 긴 글자(제목 칸)만 남긴다.
-      const prev = fromCells && out.find((o) => o.id === m[1]);
+      const prev = out.find((o) => o.id === m[1]);
       if (prev) {
-        if (r.text.length > prev.title.length) prev.title = r.text;
+        if (fromCells && r.text.length > prev.title.length) prev.title = r.text;
         continue;
       }
       out.push({ id: m[1], title: r.text });

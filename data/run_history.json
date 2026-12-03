@@ -1,90 +1,5 @@
 [
   {
-    "at": "2026-11-25T20:35:38.389Z",
-    "runId": "45693384554",
-    "event": "schedule",
-    "retryOf": null,
-    "retryReason": null,
-    "govAllFailed": true,
-    "retryResult": null,
-    "okOrgs": 10,
-    "failedOrgs": [
-      {
-        "org": "울산광역시 북구청",
-        "cause": "접속 시간 초과"
-      },
-      {
-        "org": "울산광역시 중구청",
-        "cause": "접속 시간 초과"
-      },
-      {
-        "org": "울산광역시 동구청",
-        "cause": "접속 시간 초과"
-      },
-      {
-        "org": "울산광역시 남구청",
-        "cause": "접속 시간 초과"
-      },
-      {
-        "org": "울산광역시 울주군청",
-        "cause": "접속 시간 초과"
-      },
-      {
-        "org": "울산광역시청",
-        "cause": "접속 시간 초과"
-      }
-    ],
-    "newItems": 0
-  },
-  {
-    "at": "2026-11-25T20:39:49.978Z",
-    "runId": "45696451375",
-    "event": "workflow_dispatch",
-    "retryOf": "45693384554",
-    "retryReason": "접속 시간 초과",
-    "govAllFailed": false,
-    "retryResult": "재실행 성공",
-    "okOrgs": 16,
-    "failedOrgs": [],
-    "newItems": 0
-  },
-  {
-    "at": "2026-11-26T07:31:40.462Z",
-    "runId": "local",
-    "event": "local",
-    "retryOf": null,
-    "retryReason": null,
-    "govAllFailed": false,
-    "retryResult": null,
-    "okOrgs": 3,
-    "failedOrgs": [],
-    "newItems": 0
-  },
-  {
-    "at": "2026-11-26T14:52:11.268Z",
-    "runId": "45842518218",
-    "event": "schedule",
-    "retryOf": null,
-    "retryReason": null,
-    "govAllFailed": false,
-    "retryResult": null,
-    "okOrgs": 16,
-    "failedOrgs": [],
-    "newItems": 1
-  },
-  {
-    "at": "2026-11-26T19:58:20.196Z",
-    "runId": "45887089980",
-    "event": "schedule",
-    "retryOf": null,
-    "retryReason": null,
-    "govAllFailed": false,
-    "retryResult": null,
-    "okOrgs": 16,
-    "failedOrgs": [],
-    "newItems": 1
-  },
-  {
     "at": "2026-11-27T14:49:22.756Z",
     "runId": "46018752970",
     "event": "schedule",
@@ -823,6 +738,71 @@
     "govAllFailed": false,
     "retryResult": null,
     "okOrgs": 23,
+    "failedOrgs": [],
+    "newItems": 0
+  },
+  {
+    "at": "2026-12-03T07:17:47.952Z",
+    "runId": "local",
+    "event": "local",
+    "retryOf": null,
+    "retryReason": null,
+    "govAllFailed": false,
+    "retryResult": null,
+    "okOrgs": 23,
+    "failedOrgs": [],
+    "newItems": 0
+  },
+  {
+    "at": "2026-12-03T07:20:12.751Z",
+    "runId": "local",
+    "event": "local",
+    "retryOf": null,
+    "retryReason": null,
+    "govAllFailed": false,
+    "retryResult": null,
+    "okOrgs": 14,
+    "failedOrgs": [],
+    "newItems": 0
+  },
+  {
+    "at": "2026-12-03T07:30:26.685Z",
+    "runId": "local",
+    "event": "local",
+    "retryOf": null,
+    "retryReason": null,
+    "govAllFailed": false,
+    "retryResult": null,
+    "okOrgs": 22,
+    "failedOrgs": [
+      {
+        "org": "경상남도 합천군청",
+        "cause": "접속 시간 초과"
+      }
+    ],
+    "newItems": 1
+  },
+  {
+    "at": "2026-12-03T07:33:47.931Z",
+    "runId": "local",
+    "event": "local",
+    "retryOf": null,
+    "retryReason": null,
+    "govAllFailed": false,
+    "retryResult": null,
+    "okOrgs": 14,
+    "failedOrgs": [],
+    "newItems": 0
+  },
+  {
+    "at": "2026-12-03T07:38:49.236Z",
+    "runId": "local",
+    "event": "local",
+    "retryOf": null,
+    "retryReason": null,
+    "govAllFailed": false,
+    "retryResult": null,
+    "okOrgs": 22,
     "failedOrgs": [],
     "newItems": 0
   }

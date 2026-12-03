@@ -306,7 +306,7 @@ const EMINWON_PLAYWRIGHT_BOARDS = [
     ["경상남도 함양군청", "함양군청", "eminwon.hygn.go.kr", "함양"],
     ["경상남도 거창군청", "거창군청", "eminwon.geochang.go.kr", "거창"],
   ].map(([org, short, host, city]) => ({
-    org, sourceOrg: `${short} 고시공고(eminwon)`, host, city, region: "경남", query: "?list_gubun=A&not_ancmt_se_code=01,02,04",
+    org, sourceOrg: `${short} 고시공고(eminwon)`, host, city, region: "경남", query: "?list_gubun=A&not_ancmt_se_code=01,02,04", pages: 3,
   })),
   ...[
     ["경상북도 김천시청", "김천시청", "eminwon.gc.go.kr", "김천"],
@@ -316,7 +316,7 @@ const EMINWON_PLAYWRIGHT_BOARDS = [
     ["경상북도 칠곡군청", "칠곡군청", "eminwon.chilgok.go.kr", "칠곡"],
     ["경상북도 울진군청", "울진군청", "eminwon.uljin.go.kr", "울진"],
   ].map(([org, short, host, city]) => ({
-    org, sourceOrg: `${short} 고시공고(eminwon)`, host, city, region: "경북", query: "?list_gubun=A&not_ancmt_se_code=01,02,04",
+    org, sourceOrg: `${short} 고시공고(eminwon)`, host, city, region: "경북", query: "?list_gubun=A&not_ancmt_se_code=01,02,04", pages: 3,
   })),
 ].map((b) => ({ ...b, region: b.region || "울산", listUrl: `https://${b.host}/emwp/jsp/ofr/OfrNotAncmtLSub.jsp${b.query || ""}` }));
 
@@ -6015,7 +6015,7 @@ async function main() {
   // 나머지 수집은 그대로 진행되도록 기관별 try/catch로 감싼다.
   // 2026-10-24 리팩터: 표준 보드와 동일한 이유로 함수화 — 맨 뒤 지연 재시도 패스에서 재사용.
   async function processEminwonBoard(board) {
-    const candidates = await fetchEminwonCandidates(board.listUrl, NEW_SITE_KEYWORD_RE, NOISE_RE);
+    const candidates = await fetchEminwonCandidates(board.listUrl, NEW_SITE_KEYWORD_RE, NOISE_RE, { pages: board.pages });
     recordBoardResult(board, true);
 
       // 2026-10-24 신설: 다른 두 반복문과 동일하게 신규/중복 건수를 구분해 로그에 남김.

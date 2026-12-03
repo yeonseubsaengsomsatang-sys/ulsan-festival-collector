@@ -12473,7 +12473,8 @@
     "organizerType": "private",
     "noticeType": "review",
     "recruitStatus": "unknown",
-    "memo": "자동수집(트럭공고 — 푸드트럭 모집 모음 사이트). 원문(단체 대화방 등)을 사람이 확인하기 전이라 자동 승인하지 않고 관리자 검토 대기로 둠. 연락처는 사이트 로그인 필요(수집 안 함). 트럭공고 표시값: 장소 경남 의령군 · 전통문화체험시설(의령군 궁류면 벽계로 16-32 일원) 내 허가 지역, 입점비 22,715원, 시간 협의하여 조정, 모집 1대, 참고 현장방문: 응모 전 반드시 현장 방문하여 현지여건, 유동인구 등 상권 분석 후 응모 / 추첨일자: 2026. 12. 16.(수) 10:00 의령."
+    "memo": "자동수집(트럭공고 — 푸드트럭 모집 모음 사이트). 원문(단체 대화방 등)을 사람이 확인하기 전이라 자동 승인하지 않고 관리자 검토 대기로 둠. 연락처는 사이트 로그인 필요(수집 안 함). 트럭공고 표시값: 장소 경남 의령군 · 전통문화체험시설(의령군 궁류면 벽계로 16-32 일원) 내 허가 지역, 입점비 22,715원, 시간 협의하여 조정, 모집 1대, 참고 현장방문: 응모 전 반드시 현장 방문하여 현지여건, 유동인구 등 상권 분석 후 응모 / 추첨일자: 2026. 12. 16.(수) 10:00 의령. [2026-12-03 중복 표시: 같은 공고의 의령군청 고시공고(eminwon) 원문이 수집됨 — 공식 공고(gh-yeNjA57HLpNcz1R7)로 대체, 이 항목은 보존]",
+    "duplicateOf": "gh-yeNjA57HLpNcz1R7"
   },
   {
     "id": "gh-Zx7EjHO9wIISDkKe",
@@ -15351,5 +15352,40 @@
     "noticeType": "review",
     "recruitStatus": "open",
     "memo": "자동수집(핀틀 — 셀러 모집 모음 사이트, 주최 지니컴퍼니). 핀틀 \"모집 중\" 목록에서 확인. 주최 측 원문(cafe.naver.com)을 사람이 확인하기 전이라 관리자 검토 대기로 둠. 핀틀 표시값: 일정 2026-11-27~2026-12-27, 마감 모집 마감시까지, 접수 이메일. 원문 링크: https://cafe.naver.com/f-e/cafes/25654684/articles/667063?boardtype=L&menuid=219&referrerAllArticles=false [자동 승인 안 함: 원문이 블로그·카페·SNS(cafe.naver.com)라 주최 측 원문인지 확인 불가]"
+  },
+  {
+    "id": "gh-yeNjA57HLpNcz1R7",
+    "name": "전통문화체험시설 푸드트럭 영업자 모집 공고",
+    "region": "경남",
+    "city": "의령",
+    "eventCity": null,
+    "sourceOrg": "의령군청 고시공고(eminwon)",
+    "sourceUrl": "https://eminwon.uiryeong.go.kr/emwp/gov/mogaha/ntis/web/ofr/action/OfrAction.do?pageIndex=&jndinm=OfrNotAncmtEJB&context=NTIS&method=selectOfrNotAncmt&methodnm=selectOfrNotAncmtRegst&not_ancmt_mgt_no=36793&homepage_pbs_yn=Y&subCheck=Y&ofr_pageSize=10&not_ancmt_se_code=&title=&cha_dep_code_nm=&initValue=Y&countYn=Y&list_gubun=&not_ancmt_sj=",
+    "applyStart": "2026-12-01",
+    "applyEnd": "2026-12-14",
+    "festivalStart": null,
+    "festivalEnd": null,
+    "applyLink": "https://eminwon.uiryeong.go.kr/emwp/gov/mogaha/ntis/web/ofr/action/OfrAction.do?pageIndex=&jndinm=OfrNotAncmtEJB&context=NTIS&method=selectOfrNotAncmt&methodnm=selectOfrNotAncmtRegst&not_ancmt_mgt_no=36793&homepage_pbs_yn=Y&subCheck=Y&ofr_pageSize=10&not_ancmt_se_code=&title=&cha_dep_code_nm=&initValue=Y&countYn=Y&list_gubun=&not_ancmt_sj=",
+    "venue": "전통문화체험시설(의령군 궁류면 벽계로 16-32 일원) 내 허가 지역",
+    "boothCount": null,
+    "fee": null,
+    "facilities": null,
+    "applyMethod": "방문 또는 우편(우편접수는 접수마감일 도착분까지만 유효)",
+    "boothType": "푸드트럭",
+    "eligibility": null,
+    "ulsanEligible": "unknown",
+    "eligibilityCategory": "unknown",
+    "restrictedRegion": null,
+    "attachmentParsed": true,
+    "linkStatus": "ok",
+    "linkCheckedAt": "2026-12-03T07:26:26.072Z",
+    "linkCheckDetail": null,
+    "collectedAt": "2026-12-03T07:26:26.602Z",
+    "status": "approved",
+    "organizerType": "official",
+    "noticeType": "recruit",
+    "boothEvidence": true,
+    "recruitStatus": "open",
+    "memo": "자동수집(GitHub Actions, 경상남도 의령군청 — 헤드리스 브라우저로 목록 발견). 제목에 판매부스/체험부스/프리마켓/셀러 등 부스 모집 키워드가 명확히 포함됨 — 우선 검토 대상. 모집기간(2026-12-01~2026-12-14) 확인됨. 첨부 PDF·HWPX·HWP 공고문에서 세부정보를 추가로 확인함."
   }
 ]

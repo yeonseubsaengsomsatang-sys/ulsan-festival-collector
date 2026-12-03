@@ -373,17 +373,6 @@
     "collectedBy": "local"
   },
   {
-    "org": "플릿(경남)",
-    "region": "경남",
-    "status": "ok",
-    "boards": 1,
-    "okBoards": 1,
-    "failedBoards": 0,
-    "lastError": null,
-    "checkedAt": "2026-12-03T14:10:37.980Z",
-    "collectedBy": "local"
-  },
-  {
     "org": "경상북도 칠곡군청",
     "region": "경북",
     "status": "ok",
@@ -670,17 +659,6 @@
     "collectedBy": "local"
   },
   {
-    "org": "플릿(경북)",
-    "region": "경북",
-    "status": "ok",
-    "boards": 1,
-    "okBoards": 1,
-    "failedBoards": 0,
-    "lastError": null,
-    "checkedAt": "2026-12-03T13:58:13.707Z",
-    "collectedBy": "local"
-  },
-  {
     "org": "광주광역시청",
     "region": "광주",
     "status": "ok",
@@ -824,17 +802,6 @@
   },
   {
     "org": "대구광역시 군위군청",
-    "region": "대구",
-    "status": "ok",
-    "boards": 1,
-    "okBoards": 1,
-    "failedBoards": 0,
-    "lastError": null,
-    "checkedAt": "2026-12-03T14:31:01.558Z",
-    "collectedBy": "local"
-  },
-  {
-    "org": "플릿(대구)",
     "region": "대구",
     "status": "ok",
     "boards": 1,
@@ -1087,28 +1054,6 @@
   },
   {
     "org": "핀틀(부산)",
-    "region": "부산",
-    "status": "ok",
-    "boards": 1,
-    "okBoards": 1,
-    "failedBoards": 0,
-    "lastError": null,
-    "checkedAt": "2026-12-03T14:25:34.073Z",
-    "collectedBy": "local"
-  },
-  {
-    "org": "무수비 블로그",
-    "region": "부산",
-    "status": "ok",
-    "boards": 1,
-    "okBoards": 1,
-    "failedBoards": 0,
-    "lastError": null,
-    "checkedAt": "2026-12-03T14:31:01.558Z",
-    "collectedBy": "local"
-  },
-  {
-    "org": "플릿(부산)",
     "region": "부산",
     "status": "ok",
     "boards": 1,
@@ -1399,28 +1344,6 @@
     "collectedBy": "local"
   },
   {
-    "org": "플릿(울산)",
-    "region": "울산",
-    "status": "ok",
-    "boards": 1,
-    "okBoards": 1,
-    "failedBoards": 0,
-    "lastError": null,
-    "checkedAt": "2026-12-03T14:25:34.073Z",
-    "collectedBy": "local"
-  },
-  {
-    "org": "웰컴시티상인회 블로그",
-    "region": "울산",
-    "status": "ok",
-    "boards": 1,
-    "okBoards": 1,
-    "failedBoards": 0,
-    "lastError": null,
-    "checkedAt": "2026-12-03T14:25:34.073Z",
-    "collectedBy": "local"
-  },
-  {
     "org": "인천광역시청",
     "region": "인천",
     "status": "ok",
@@ -1459,5 +1382,82 @@
     "failedBoards": 0,
     "lastError": null,
     "checkedAt": "2026-10-24T05:57:56.587Z"
+  },
+  {
+    "org": "플릿(경남)",
+    "region": "경남",
+    "status": "ok",
+    "boards": 1,
+    "okBoards": 1,
+    "failedBoards": 0,
+    "lastError": null,
+    "checkedAt": "2026-12-03T14:10:37.980Z",
+    "collectedBy": "local"
+  },
+  {
+    "org": "플릿(경북)",
+    "region": "경북",
+    "status": "ok",
+    "boards": 1,
+    "okBoards": 1,
+    "failedBoards": 0,
+    "lastError": null,
+    "checkedAt": "2026-12-03T13:58:13.707Z",
+    "collectedBy": "local"
+  },
+  {
+    "org": "플릿(대구)",
+    "region": "대구",
+    "status": "ok",
+    "boards": 1,
+    "okBoards": 1,
+    "failedBoards": 0,
+    "lastError": null,
+    "checkedAt": "2026-12-03T14:31:01.558Z",
+    "collectedBy": "local"
+  },
+  {
+    "org": "무수비 블로그",
+    "region": "부산",
+    "status": "ok",
+    "boards": 1,
+    "okBoards": 1,
+    "failedBoards": 0,
+    "lastError": null,
+    "checkedAt": "2026-12-03T14:31:01.558Z",
+    "collectedBy": "local"
+  },
+  {
+    "org": "플릿(부산)",
+    "region": "부산",
+    "status": "ok",
+    "boards": 1,
+    "okBoards": 1,
+    "failedBoards": 0,
+    "lastError": null,
+    "checkedAt": "2026-12-03T14:25:34.073Z",
+    "collectedBy": "local"
+  },
+  {
+    "org": "플릿(울산)",
+    "region": "울산",
+    "status": "ok",
+    "boards": 1,
+    "okBoards": 1,
+    "failedBoards": 0,
+    "lastError": null,
+    "checkedAt": "2026-12-03T14:25:34.073Z",
+    "collectedBy": "local"
+  },
+  {
+    "org": "웰컴시티상인회 블로그",
+    "region": "울산",
+    "status": "ok",
+    "boards": 1,
+    "okBoards": 1,
+    "failedBoards": 0,
+    "lastError": null,
+    "checkedAt": "2026-12-03T14:25:34.073Z",
+    "collectedBy": "local"
   }
 ]

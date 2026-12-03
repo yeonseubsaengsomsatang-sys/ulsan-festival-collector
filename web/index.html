@@ -1208,8 +1208,13 @@
     if (isAlwaysOpen(f)) return "open";
 
     const start = parseDate(f.applyStart);
-    if (!start || !end || !f.eligibility) return "unknown";
-    if (t < start) return "upcoming";
+    if (start && t < start) return "upcoming";
+    // 2026-12-03 수정(요청사항 — "수집·승인한 공고가 홈페이지에 안 보임"): 예전엔 시작일·마감일·참가자격이 모두
+    // 있어야 모집중이었다 — 마감일이 남은 승인 공고(실측: 광복로 트리축제 12/13 마감, 어쩌다보니 수집가)도 시작일이나
+    // 자격이 비면 "확인 필요" 탭에만 있어 지역 화면 기본 탭·지역 숫자·모집 중 목록에서 빠졌다. 마감일이 확인되고
+    // 아직 지나지 않았으면 모집중으로 보고, 비어 있는 시작일·자격은 orgBadge의 "확인 필요" 배지로 알린다.
+    // 마감일 자체가 없으면 지금처럼 확인 필요.
+    if (!end) return "unknown";
     return "open";
   }
 
@@ -1283,8 +1288,12 @@
         ? `<span class="org-badge official">공식 모집</span>`
         : `<span class="org-badge private">민간 모집</span>`;
       // 상시 모집은 모집기간 대신 원문의 "상시" 표기로 열린 것이라, 자격·참가비가 비어 있으면 함께 알린다.
-      const unchecked = isAlwaysOpen(f) && (!f.eligibility || !f.fee)
-        ? ` <span class="org-badge review" title="${!f.eligibility && !f.fee ? "참가 자격·참가비" : !f.eligibility ? "참가 자격" : "참가비"} 확인 필요 — 원문에서 확인하세요">확인 필요</span>`
+      // 2026-12-03: 마감일만 확인된 모집중 공고(시작일·참가자격 미확인)도 같은 배지로 알린다(getStatus 주석 참고).
+      const missing = isAlwaysOpen(f)
+        ? [!f.eligibility && "참가 자격", !f.fee && "참가비"].filter(Boolean)
+        : [!f.applyStart && "모집 시작일", !f.eligibility && "참가 자격"].filter(Boolean);
+      const unchecked = missing.length
+        ? ` <span class="org-badge review" title="${missing.join("·")} 확인 필요 — 원문에서 확인하세요">확인 필요</span>`
         : "";
       return kind + unchecked;
     }
@@ -2741,6 +2750,9 @@
       return cat && cat.key === regionBoothFilter;
     })).map(f => ({ f, status: getStatus(f) }));
     const activeTab = tab || "open";
+    // 2026-12-03 신설(요청사항 — 새로 수집한 공고가 지역 화면에서 안 보임): 지역 화면은 승인 공고만 보여주므로,
+    // 같은 지역의 미검토 자동수집 공고(확인 필요 공고 화면) 수와 바로가기를 함께 보여준다.
+    const regionUnreviewedCount = pickUnreviewed().filter(f => f.region === region).length;
 
     const tabDefs = [
       { key: "open", label: "모집중" },
@@ -2837,6 +2849,7 @@
         <select id="regionBoothFilter">${boothFilterOptions}</select>
       </div>
       <p class="page-sub">등록된 축제 ${items.length}건</p>
+      ${regionUnreviewedCount ? `<p class="page-sub"><a href="#unreviewed" id="regionUnreviewedLink">이 지역의 확인 필요 공고(자동수집·미검토) ${regionUnreviewedCount}건 보기 →</a></p>` : ""}
       <div class="tabs">${tabsHtml}</div>
       ${bodyHtml}
       <footer>직접 추가한 축제는 이 브라우저에 저장되어 여기서 수정·삭제할 수 있습니다. (예시 데이터는 공개 목록에 표시되지 않습니다.)</footer>
@@ -2855,6 +2868,12 @@
         location.hash = `#region-${encodeURIComponent(region)}-${btn.dataset.tab}`;
       });
     });
+    const unreviewedLink = document.getElementById("regionUnreviewedLink");
+    if (unreviewedLink) {
+      unreviewedLink.addEventListener("click", () => {
+        unreviewedFilters = { ...unreviewedFilters, region, city: "all" };
+      });
+    }
     document.getElementById("regionBoothFilter").addEventListener("change", ev => {
       regionBoothFilter = ev.target.value;
       renderRegion(region, activeTab);

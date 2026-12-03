@@ -3249,14 +3249,19 @@ const FLEAMOA_BOARDS = [
 const KO_WEEKDAYS = ["일", "월", "화", "수", "목", "금", "토"];
 function parseFleamoaDates(text, todayIso) {
   const none = { festivalStart: null, festivalEnd: null };
-  const m = (text || "").match(/(\d{1,2})\/(\d{1,2})(?:\(([일월화수목금토])\))?(?:\s*~\s*(\d{1,2})\/(\d{1,2}))?/);
+  // 2026-12-03: 끝 날짜의 연도 표기(실측 "12/4(금)~2027.1/31(토)")와 일만 적은 끝 날짜(실측 "1/16(토)~17(일)")도
+  // 읽는다 — 예전엔 둘 다 끝 날짜를 놓쳐 시작일로 채웠고, 행사 중인 공고가 첫날 다음 날 마감으로 보였다.
+  const m = (text || "").match(/(\d{1,2})\/(\d{1,2})(?:\(([일월화수목금토])\))?(?:\s*~\s*(?:(\d{4})\.\s*)?(?:(\d{1,2})\/)?(\d{1,2})(?![\d:]))?/);
   if (!m) return none;
   const start = resolveYearlessMonthDay(m[1], m[2], todayIso);
   if (!start) return none;
   if (m[3] && KO_WEEKDAYS[start.getUTCDay()] !== m[3]) return none;
-  m.splice(3, 1); // 아래 m[3], m[4]가 끝 날짜(월, 일)를 가리키도록 요일 그룹 제거
-  let end = m[3] ? resolveYearlessMonthDay(m[3], m[4], todayIso) : start;
-  if (end && end < start) end = parseKoMonthDay(m[3], m[4], start.getUTCFullYear() + 1);
+  const [, , , , endYear, endMonth, endDay] = m;
+  let end = start;
+  if (endDay && endYear && endMonth) end = parseKoMonthDay(endMonth, endDay, Number(endYear));
+  else if (endDay && endMonth) end = resolveYearlessMonthDay(endMonth, endDay, todayIso);
+  else if (endDay) end = parseKoMonthDay(String(start.getUTCMonth() + 1), endDay, start.getUTCFullYear());
+  if (end && end < start) end = endMonth && !endYear ? parseKoMonthDay(endMonth, endDay, start.getUTCFullYear() + 1) : start;
   const iso = (d) => (d ? d.toISOString().slice(0, 10) : null);
   return { festivalStart: iso(start), festivalEnd: iso(end) };
 }

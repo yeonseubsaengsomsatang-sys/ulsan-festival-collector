@@ -1,17 +1,5 @@
 [
   {
-    "at": "2026-11-20T05:30:41.157Z",
-    "runId": "local",
-    "event": "local",
-    "retryOf": null,
-    "retryReason": null,
-    "govAllFailed": false,
-    "retryResult": null,
-    "okOrgs": 3,
-    "failedOrgs": [],
-    "newItems": 0
-  },
-  {
     "at": "2026-11-20T13:56:05.050Z",
     "runId": "44748056867",
     "event": "schedule",
@@ -833,6 +821,18 @@
     "at": "2026-12-02T18:37:33.630Z",
     "runId": "46940363990",
     "event": "workflow_dispatch",
+    "retryOf": null,
+    "retryReason": null,
+    "govAllFailed": false,
+    "retryResult": null,
+    "okOrgs": 34,
+    "failedOrgs": [],
+    "newItems": 0
+  },
+  {
+    "at": "2026-12-03T05:29:15.107Z",
+    "runId": "47041906519",
+    "event": "schedule",
     "retryOf": null,
     "retryReason": null,
     "govAllFailed": false,

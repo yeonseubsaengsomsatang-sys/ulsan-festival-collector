@@ -67,8 +67,9 @@ const ULSAN_GOV_ORGS = [
 // 모집공고도 놓치지 않도록 추가. "아파트"·"행정복지센터"는 단독으로는 무관한 공지에도
 // 흔히 등장하는 일반 명사라(예: "OO행정복지센터 민원 안내"), 뒤에 장터/체험/모집 등
 // 실제 행사성 단어가 붙은 조합만 매치하도록 좁혀서 오탐을 막는다.
+// 2026-12-03: "입점업체·입점자 모집"(수집 대상 — 판매부스 및 입점업체 모집) 추가. 실측: 문경 "가은아자개장터 외식 테마파크 입점자 모집 공고"가 키워드에 안 걸려 빠졌음.
 const KEYWORD_RE =
-  /(축제|체험\s*부스|판매\s*부스|먹거리\s*부스|식음료\s*부스|먹거리\s*장터|프리마켓|플리마켓|나눔장터|주말장터|벼룩시장|셀러\s*모집|셀러모집|부스\s*모집|부스운영|부스\s*참가|판매자\s*모집|참여상인\s*모집|운영자\s*모집|참가업체\s*모집|참가자\s*모집|푸드트럭(\s*모집)?|아파트\s*(축제|행사|나눔장터|플리마켓|장터)|행정복지센터[^.\n]{0,15}(모집|장터|체험|부스|축제))/;
+  /(축제|체험\s*부스|판매\s*부스|먹거리\s*부스|식음료\s*부스|먹거리\s*장터|프리마켓|플리마켓|나눔장터|주말장터|벼룩시장|셀러\s*모집|셀러모집|부스\s*모집|부스운영|부스\s*참가|판매자\s*모집|참여상인\s*모집|운영자\s*모집|참가업체\s*모집|참가자\s*모집|입점\s*(?:업체|자|셀러)\s*모집|푸드트럭(\s*모집)?|아파트\s*(축제|행사|나눔장터|플리마켓|장터)|행정복지센터[^.\n]{0,15}(모집|장터|체험|부스|축제))/;
 
 // Titles that structurally match the keyword regex but are almost never a
 // real recruitment notice (menu labels, past-tense wrap-up articles, etc.)
@@ -315,6 +316,17 @@ const EMINWON_PLAYWRIGHT_BOARDS = [
     ["경상북도 고령군청", "고령군청", "eminwon.goryeong.go.kr", "고령"],
     ["경상북도 칠곡군청", "칠곡군청", "eminwon.chilgok.go.kr", "칠곡"],
     ["경상북도 울진군청", "울진군청", "eminwon.uljin.go.kr", "울진"],
+    // 2026-12-03 추가: 경북에서 아예 수집하지 않던 시·군(같은 경북 지역 — 지역 확대 아님). 3쪽 읽기 실측 확인.
+    // SKIPPED: 포항·영덕(eminwon HTTP 400), 예천(접속 안 됨).
+    ["경상북도 안동시청", "안동시청", "eminwon.andong.go.kr", "안동"],
+    ["경상북도 구미시청", "구미시청", "eminwon.gumi.go.kr", "구미"],
+    ["경상북도 영천시청", "영천시청", "eminwon.yc.go.kr", "영천"],
+    ["경상북도 상주시청", "상주시청", "eminwon.sangju.go.kr", "상주"],
+    ["경상북도 문경시청", "문경시청", "eminwon.gbmg.go.kr", "문경"],
+    ["경상북도 청도군청", "청도군청", "eminwon.cheongdo.go.kr", "청도"],
+    ["경상북도 봉화군청", "봉화군청", "eminwon.bonghwa.go.kr", "봉화"],
+    ["경상북도 영양군청", "영양군청", "eminwon.yyg.go.kr", "영양"],
+    ["경상북도 울릉군청", "울릉군청", "eminwon.ulleung.go.kr", "울릉"],
   ].map(([org, short, host, city]) => ({
     org, sourceOrg: `${short} 고시공고(eminwon)`, host, city, region: "경북", query: "?list_gubun=A&not_ancmt_se_code=01,02,04", pages: 3,
   })),
@@ -2788,6 +2800,7 @@ const NUMERIC_MONTH_DAY_RANGE_RE =
 // 마감일만 언급된 경우(시작일 없음). 2026-10-22 수정: "모집기간 : 2026. 8. 30.(일) 까지"
 // 처럼 날짜와 "까지" 사이에 요일 괄호가 끼는 표현(덕신온마켓 셀러모집 실측 사례)을
 // 날짜 끝의 "."과 "(요일)"을 선택적으로 허용해 잡는다.
+const NON_APPLY_PERIOD_BEFORE_RE = /(허가|사용|수익|영업|운영|행사|축제|개최|계약|임대|대부|공사|사업|운행)\s*기간/;
 const DATE_DEADLINE_ONLY_RE =
   /(?:신청|접수|모집)\s*(?:기간|기한)?\s*\)?\s*(?:마감|종료)\s*[:：]?\s*(\d{4}[.\-/]\s?\d{1,2}[.\-/]\s?\d{1,2})|(\d{4}[.\-/]\s?\d{1,2}[.\-/]\s?\d{1,2})\.?\s*(?:\([^)]{1,4}\))?\s*까지/;
 // 2026-10-22 신설: "모집기간 : ~5월 31일까지"처럼 연도 없이 한글 월/일로만 마감일을
@@ -3161,7 +3174,7 @@ const GENERAL_ENTRANT_TITLE_RE = /(참가자|참여자)\s*(?:공개\s*)?모집/;
 const ONLINE_ONLY_TITLE_RE = /(온라인|쇼핑몰|복지몰|소셜몰|라이브\s*커머스|홈쇼핑)/;
 const OFFLINE_SALES_TITLE_RE = /(오프라인|팝업|부스|현장|박람회|장터|마켓|축제|행사)/;
 const EXPLICIT_BOOTH_RECRUIT_TITLE_RE =
-  /(셀러|판매자|입점\s*업체|참여\s*상인|플리마켓|프리마켓|벼룩시장|푸드\s*트럭|부스|판매\s*기획전|팝업\s*(?:스토어|빌리지|마켓)|(?:장터|마켓|매대|판매대|야시장)[^\n]{0,8}(?:운영|판매|참가|참여|입점)|(?:축제|행사|박람회|전시회?|장터|마켓)[^\n]{0,15}참[가여]\s*업체)[^\n]{0,20}(모집|공모|신청|접수)/;
+  /(셀러|판매자|입점\s*(?:업체|자)|참여\s*상인|플리마켓|프리마켓|벼룩시장|푸드\s*트럭|부스|판매\s*기획전|팝업\s*(?:스토어|빌리지|마켓)|(?:장터|마켓|매대|판매대|야시장)[^\n]{0,8}(?:운영|판매|참가|참여|입점)|(?:축제|행사|박람회|전시회?|장터|마켓)[^\n]{0,15}참[가여]\s*업체)[^\n]{0,20}(모집|공모|신청|접수)/;
 function checkCollectTarget(item) {
   const title = item.name || "";
   if (EXCLUDE_JOB_TITLE_RE.test(title)) return "일자리 모집";
@@ -4297,7 +4310,17 @@ function extractDateRange(bodyText, postedDate) {
     return out;
   }
 
-  const deadlineMatch = bodyText.match(DATE_DEADLINE_ONLY_RE);
+  // 2026-12-03 수정(상주 경천섬 푸드트럭 존 실측 — "사용수익 허가 기간: 2027. 1. 1. ~ 2027. 11. 30.까지"를 신청 마감으로
+  // 읽어 내년 11월까지 모집중으로 보였음): 라벨 없이 "날짜+까지"만으로 잡힌 후보는 바로 앞에 신청·접수가 아닌 기간
+  // 이름(허가·사용·영업·운영·행사·계약·임대 등 기간)이 있으면 건너뛰고 다음 후보를 본다. 라벨 붙은 "접수 마감"은 그대로.
+  // 기간 이름 뒤에 접수·신청 등의 말이 다시 나오면("운영기간 …까지 운영하며 접수는 2026.12.20.까지") 그 날짜는 신청 마감이다.
+  const isOtherPeriodDate = (m) => {
+    if (!m[2]) return false;
+    const before = bodyText.slice(Math.max(0, m.index - 40), m.index);
+    const label = [...before.matchAll(new RegExp(NON_APPLY_PERIOD_BEFORE_RE.source, "g"))].pop();
+    return Boolean(label) && !/(접수|신청|모집|제출|마감)/.test(before.slice(label.index + label[0].length));
+  };
+  const deadlineMatch = [...bodyText.matchAll(new RegExp(DATE_DEADLINE_ONLY_RE.source, "g"))].find((m) => !isOtherPeriodDate(m));
   if (deadlineMatch) {
     const raw = deadlineMatch[1] || deadlineMatch[2];
     const end = parseKoDate(raw);

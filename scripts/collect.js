@@ -269,11 +269,18 @@ const EMINWON_PLAYWRIGHT_BOARDS = [
     ["금정구청", "eminwon.geumjeong.go.kr", "금정구"],
     ["사상구청", "eminwon.sasang.go.kr", "사상구"],
     // 2026-12-03 재실측: 영도는 조건 없는 주소만 400이고 고시+공고 조건 주소는 정상(3쪽 30건, GET 상세 200).
-    // 동구 eminwon은 국내 IP에선 열리지만 예전 실측에서 웹 방화벽 차단(부산은 GitHub Actions에서 수집) — 계속 제외.
+    // 동구 eminwon은 국내 IP에선 열리지만 해외 IP에선 웹 방화벽 차단 — 아래에 PC 전용(krIpOnly)으로 따로 등록.
     ["영도구청", "eminwon.yeongdo.go.kr", "영도구"],
   ].map(([name, host, city]) => ({
     org: `부산광역시 ${name}`, sourceOrg: `부산 ${name} 고시공고(eminwon)`, host, city, region: "부산", query: "?list_gubun=A&not_ancmt_se_code=01,02,04",
   })),
+  // 2026-12-03 추가(요청사항 — 부산 동구 고시공고를 국내 PC 수집 대상에): 국내 IP에선 목록 3쪽·GET 상세 정상(실측),
+  // 해외 IP(Actions)에선 웹 방화벽 차단이라 이 게시판만 krIpOnly — Actions는 건너뛰고 PC(kr-local·ulsan-busan)만 수집.
+  // 동구청 홈페이지 게시판 2개는 Actions에서도 정상이라 기관 전체(KR_IP_ONLY_ORGS)로 묶지 않았다.
+  {
+    org: "부산광역시 동구청", sourceOrg: "부산 동구청 고시공고(eminwon)", host: "eminwon.bsdonggu.go.kr", city: "동구", region: "부산",
+    query: "?list_gubun=A&not_ancmt_se_code=01,02,04", krIpOnly: true,
+  },
   // 2026-12-02 추가(요청사항 — 대구 구·군 추가): 홈페이지 고시/공고 메뉴가 eminwon iframe인 곳(DAEGU_BOARDS 주석 참고).
   // 중구는 홈페이지 게시판을 못 쓰는 대신 eminwon 고시공고로 수집. 동구는 홈페이지 공고/고시로 수집.
   // (예전 SKIPPED였던 남구·군위군 eminwon은 표 칸 읽기 추가로 2026-12-03 등록 — 아래 목록 끝 참고.)
@@ -5650,9 +5657,11 @@ const KR_IP_ONLY_ORGS = new Set([
 ]);
 const KR_LOCAL_ONLY = process.env.COLLECT_SCOPE === "kr-local";
 const ON_GITHUB_ACTIONS = process.env.GITHUB_ACTIONS === "true";
+// 2026-12-03: 기관 전체가 아니라 게시판 하나만 해외 IP에서 막히는 경우(부산 동구 고시공고)는 board.krIpOnly로 표시한다.
+const isKrIpOnly = (board) => KR_IP_ONLY_ORGS.has(board.org) || board.krIpOnly === true;
 function inScope(board) {
-  if (KR_LOCAL_ONLY) return KR_IP_ONLY_ORGS.has(board.org);
-  if (ON_GITHUB_ACTIONS && KR_IP_ONLY_ORGS.has(board.org)) return false;
+  if (KR_LOCAL_ONLY) return isKrIpOnly(board);
+  if (ON_GITHUB_ACTIONS && isKrIpOnly(board)) return false;
   if (BUKGU_ONLY) return isBukguRelatedBoard(board);
   if (ULSAN_ONLY) return (board.region || "울산") === "울산";
   if (ULSAN_BUSAN) return ["울산", "부산"].includes(board.region || "울산");

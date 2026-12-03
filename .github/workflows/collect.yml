@@ -91,8 +91,19 @@ jobs:
           # 2026-12-01: data/tracked.json — 공개하지 않는 추적 대상 기록(collect.js TRACK_TARGETS). 홈페이지 배포 대상 아님.
           git add data/seen.json data/collected.json data/board_status.json data/run_history.json data/tracked.json
           git diff --cached --quiet || git commit -m "chore: daily collection $(date -u +%Y-%m-%d)"
-          git pull --rebase origin main
-          git push
+          # 2026-12-03 수정(요청사항 — PC 예약작업도 울산·부산을 수집하게 되어 같은 시간대 push가 겹칠 수 있음):
+          # rebase(글자 단위) 대신 merge로 합치고, data/*.json 충돌은 scripts/merge-data.js가 JSON 구조 단위로 병합.
+          # 체크아웃이 얕은 복제(depth 1)라 공통 조상을 찾도록 히스토리를 먼저 받는다. push가 또 밀리면 한 번 더 합쳐 재시도.
+          git fetch --unshallow origin main || git fetch origin main
+          for attempt in 1 2; do
+            git fetch origin main
+            if ! git merge --no-edit origin/main; then
+              node scripts/merge-data.js || { git merge --abort; exit 1; }
+              git commit --no-edit
+            fi
+            git push origin HEAD:main && break
+            [ "$attempt" = 2 ] && exit 1
+          done
 
       # 2026-11-09 신설(요청사항): 울산 관공서 6곳이 모두 실패했을 때만 새 서버에서 1회 재실행 요청.
       # 재실행된 실행은 다시 요청하지 않고, 다른 수집 작업이 대기·실행 중이면 생략한다(scripts/retry-on-gov-failure.sh).

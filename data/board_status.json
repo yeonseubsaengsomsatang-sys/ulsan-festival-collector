@@ -841,7 +841,7 @@
     "okBoards": 1,
     "failedBoards": 0,
     "lastError": null,
-    "checkedAt": "2026-12-03T11:26:31.749Z",
+    "checkedAt": "2026-12-03T12:54:48.109Z",
     "collectedBy": "local"
   },
   {
@@ -852,7 +852,7 @@
     "okBoards": 1,
     "failedBoards": 0,
     "lastError": null,
-    "checkedAt": "2026-12-03T11:26:31.749Z",
+    "checkedAt": "2026-12-03T12:54:48.109Z",
     "collectedBy": "local"
   },
   {
@@ -863,7 +863,7 @@
     "okBoards": 2,
     "failedBoards": 0,
     "lastError": null,
-    "checkedAt": "2026-12-03T11:26:31.749Z",
+    "checkedAt": "2026-12-03T12:54:48.109Z",
     "collectedBy": "local"
   },
   {
@@ -892,11 +892,11 @@
     "org": "부산광역시 동구청",
     "region": "부산",
     "status": "ok",
-    "boards": 2,
-    "okBoards": 2,
+    "boards": 1,
+    "okBoards": 1,
     "failedBoards": 0,
     "lastError": null,
-    "checkedAt": "2026-12-03T11:26:31.749Z",
+    "checkedAt": "2026-12-03T12:54:48.109Z",
     "collectedBy": "local"
   },
   {
@@ -1209,7 +1209,7 @@
     "okBoards": 2,
     "failedBoards": 0,
     "lastError": null,
-    "checkedAt": "2026-12-03T09:41:33.742Z",
+    "checkedAt": "2026-12-03T12:54:48.109Z",
     "collectedBy": "local"
   },
   {
@@ -1220,7 +1220,7 @@
     "okBoards": 2,
     "failedBoards": 0,
     "lastError": null,
-    "checkedAt": "2026-12-03T09:41:33.742Z",
+    "checkedAt": "2026-12-03T12:54:48.109Z",
     "collectedBy": "local"
   },
   {
@@ -1231,7 +1231,7 @@
     "okBoards": 1,
     "failedBoards": 0,
     "lastError": null,
-    "checkedAt": "2026-12-03T09:41:33.743Z",
+    "checkedAt": "2026-12-03T12:54:48.109Z",
     "collectedBy": "local"
   },
   {

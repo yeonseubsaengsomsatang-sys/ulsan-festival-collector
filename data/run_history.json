@@ -1,17 +1,5 @@
 [
   {
-    "at": "2026-12-02T11:47:16.910Z",
-    "runId": "local",
-    "event": "local",
-    "retryOf": null,
-    "retryReason": null,
-    "govAllFailed": false,
-    "retryResult": null,
-    "okOrgs": 2,
-    "failedOrgs": [],
-    "newItems": 0
-  },
-  {
     "at": "2026-12-02T11:57:29.120Z",
     "runId": "local",
     "event": "local",
@@ -784,6 +772,18 @@
         "cause": "페이지 구조 변경 의심"
       }
     ],
+    "newItems": 0
+  },
+  {
+    "at": "2026-12-03T12:54:48.160Z",
+    "runId": "local",
+    "event": "local",
+    "retryOf": null,
+    "retryReason": null,
+    "govAllFailed": false,
+    "retryResult": null,
+    "okOrgs": 7,
+    "failedOrgs": [],
     "newItems": 0
   }
 ]

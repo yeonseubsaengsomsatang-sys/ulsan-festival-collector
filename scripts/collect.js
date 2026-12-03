@@ -4100,6 +4100,246 @@ function buildPintlItem(row, detail, nowIso = new Date().toISOString(), board = 
   };
 }
 
+// ---- 2026-12-03 신설(요청사항 — 민간 플리마켓 수집 확대): 플릿(FLIT, app.flitunion.com) ----
+// 플리마켓·팝업·푸드트럭 셀러 모집공고 모음 사이트. 지역 화면(/regions/{slug})의 "모집중 공고"에 있는 글만
+// 상세(/recruitments/{uuid})로 읽는다. 둘 다 서버에서 글자로 내려오는 공개 화면(robots.txt는 /api/만 막음 — API는
+// 쓰지 않음). 상세의 Event JSON-LD(행사명·일정·장소)와 화면 칸(참가비·모집 규모·모집 마감)을 쓴다. 원문 링크를 따로
+// 주지 않는 사이트라 항상 관리자 검토 대기(자동 승인 없음).
+const FLIT_BOARDS = [
+  ["울산", "ulsan"],
+  ["부산", "busan"],
+  ["경남", "gyeongnam"],
+  ["경북", "gyeongbuk"],
+  ["대구", "daegu"],
+].map(([region, slug]) => ({
+  org: `플릿(${region})`,
+  sourceOrg: `플릿 셀러 모집(${region})`,
+  region,
+  city: null,
+  sourceCategory: "aggregator",
+  url: `https://app.flitunion.com/regions/${slug}`,
+}));
+// "모집중 공고" 칸의 글 링크만 — 같은 화면 아래의 지난 행사·주최사 목록은 제외.
+function extractFlitLinks(html) {
+  const start = html.indexOf("모집중 공고");
+  const end = html.indexOf("예정 행사 일정", start);
+  const part = start < 0 ? "" : html.slice(start, end > start ? end : undefined);
+  return [...new Set([...part.matchAll(/href="(\/recruitments\/[0-9a-f-]{36})"/g)].map((m) => `https://app.flitunion.com${m[1]}`))];
+}
+function parseFlitDetail(html) {
+  let event = null;
+  for (const m of html.matchAll(/<script type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/g)) {
+    try {
+      const j = JSON.parse(m[1]);
+      event = (Array.isArray(j) ? j : [j]).find((x) => x && x["@type"] === "Event") || event;
+    } catch {
+      /* 다른 JSON-LD */
+    }
+  }
+  const lines = html.replace(/<script[\s\S]*?<\/script>/g, "").replace(/<[^>]+>/g, "\n")
+    .split("\n").map((s) => decodeEntities(s).trim()).filter(Boolean);
+  const after = (label) => {
+    const i = lines.indexOf(label);
+    return i < 0 ? null : lines[i + 1] || null;
+  };
+  const bodyAt = lines.indexOf("공고 내용");
+  const bodyEnd = lines.indexOf("관심 있으면 저장해 두세요", bodyAt);
+  const body = bodyAt < 0 ? [] : lines.slice(bodyAt + 1, bodyEnd > bodyAt ? bodyEnd : bodyAt + 30);
+  // JSON-LD 설명: "행사명 · 장소: … · 참가비: … · 모집 품목: …" — 화면 칸보다 길게(잘리지 않게) 적혀 있다.
+  const desc = (event && event.description) || "";
+  // 항목 구분은 " · "(앞뒤 공백) — 값 안의 "금토일·공휴일" 같은 가운뎃점에서 끊지 않는다.
+  const part = (label) => ((desc.match(new RegExp(`${label}:\\s*(.+?)(?:\\s·\\s|$)`)) || [])[1] || "").trim() || null;
+  return {
+    event,
+    title: lines[0] ? lines[0].replace(/\s*\|\s*플릿.*$/, "") : null,
+    fee: part("참가비") || after("참가비"),
+    items: part("모집 품목"),
+    boothCount: after("모집 규모"),
+    deadline: after("모집 마감"),
+    body,
+  };
+}
+// 플릿 제목은 이름이 길고(주최사·"12월 셀러 상시 모집" 등) 끝에 요약 괄호가 붙어 다른 사이트 이름을 포함하지 못한다
+// (실측: "엘시티(LCT)몰 마켓이야기 앞 플리마켓 12월 셀러 상시 모집 (매일, 최대 6팀…)" ↔ 플리모아 "해운대 엘시티몰 마켓이야기
+// 플리마켓"). 그래서 같은 지역에서 ① 행사 시작·끝 날짜가 같고 이름 핵심어(3자 이상)가 겹치거나 ② 도로명 주소가 같으면
+// 같은 행사로 본다(지난 회차는 제외).
+function flitAddressKey(venue) {
+  const m = (venue || "").match(/([가-힣0-9]+(?:로|길))\s*(\d+(?:번길\s*\d+)?)/);
+  return m ? `${m[1]}${m[2]}`.replace(/\s+/g, "") : null;
+}
+function flitNameTokens(name) {
+  return (name || "")
+    .replace(/\([^)]*\)/g, "")
+    .split(/[^가-힣A-Za-z0-9]+/)
+    .map((t) => t.replace(/플리마켓|프리마켓|셀러|모집|상시|참가|판매/g, ""))
+    .filter((t) => t.length >= 3 && !/^\d+월$|^20\d\d$/.test(t));
+}
+// 같은 장소에 운영사가 다른 마켓이 함께 있을 수 있어(실측: 미포정거장 — 문화상점 팝업 프리마켓·마켓이야기) 이름 핵심어가
+// 하나 이상 겹쳐야 하고, 후보가 여럿이면 가장 많이 겹치는 쪽을 고른다.
+function findFlitDuplicate(item, others) {
+  const addr = flitAddressKey(item.venue);
+  const tokens = flitNameTokens(item.name);
+  let best = null;
+  let bestScore = 0;
+  for (const o of others) {
+    if (o.id === item.id || o.region !== item.region || isPintlPastRound(o, item)) continue;
+    const sameAddr = addr && flitAddressKey(o.venue) === addr;
+    const sameDates = item.festivalStart && o.festivalStart === item.festivalStart && o.festivalEnd === item.festivalEnd;
+    if (!sameAddr && !sameDates) continue;
+    const ot = flitNameTokens(o.name);
+    const score = tokens.filter((t) => ot.some((x) => x.includes(t) || t.includes(x))).length;
+    if (score > bestScore) {
+      best = o;
+      bestScore = score;
+    }
+  }
+  return best;
+}
+function buildFlitItem(url, detail, board, nowIso = new Date().toISOString()) {
+  const ev = detail.event || {};
+  const loc = ev.location || {};
+  const addr = (loc.address && loc.address.streetAddress) || null;
+  const venue = [loc.name, addr && addr !== loc.name ? `(${addr})` : null].filter(Boolean).join(" ") || null;
+  const today = nowIso.slice(0, 10);
+  const dl = (detail.deadline || "").match(/^(\d{1,2})\/(\d{1,2})/);
+  const dlDate = dl ? resolveYearlessMonthDay(dl[1], dl[2], today) : null;
+  const applyEnd = dlDate ? dlDate.toISOString().slice(0, 10) : null;
+  const untilFilled = /마감\s*시까지/.test(detail.deadline || "");
+  const bodyText = detail.body.join(" ");
+  const food = /(디저트|식품|먹거리|음식|푸드)[^.]{0,20}가능/.test(bodyText) ? " 본문에 식품·디저트 판매 가능 안내 있음." : "";
+  // 앞의 "[부산 해운대]"·"12/18~27 " 표시와 끝의 요약 괄호("(10일, 50팀, 수수료)")는 이름에서 뺀다(값은 다른 칸에 있음).
+  const name = cleanTitle(
+    (ev.name || detail.title || "").replace(/^\[[^\]]+\]\s*/, "").replace(/^\d{1,2}\/\d{1,2}~\d{1,2}(?:\/\d{1,2})?\s+/, "").replace(/\s*\([^()]*\)\s*$/, "")
+  );
+  return {
+    id: `gh-${require("crypto").createHash("sha256").update(url).digest("base64url").slice(0, 16)}`,
+    name,
+    region: board.region,
+    city: null,
+    sourceOrg: board.sourceOrg,
+    sourceCategory: board.sourceCategory,
+    sourceUrl: url,
+    originalUrl: null,
+    postedDate: null,
+    applyStart: null,
+    applyEnd,
+    festivalStart: ev.startDate || null,
+    festivalEnd: ev.endDate || ev.startDate || null,
+    applyLink: url,
+    venue,
+    boothCount: detail.boothCount && !/^(다수|미정)$/.test(detail.boothCount) ? detail.boothCount : null,
+    fee: detail.fee,
+    facilities: null,
+    applyMethod: null,
+    boothType: /푸드\s*트럭/.test(name) ? "푸드트럭" : null,
+    eligibility: null,
+    ulsanEligible: "unknown",
+    eligibilityCategory: "unknown",
+    restrictedRegion: null,
+    attachmentParsed: false,
+    linkStatus: "ok",
+    linkCheckedAt: nowIso,
+    linkCheckDetail: null,
+    collectedAt: nowIso,
+    status: "pending",
+    organizerType: "private",
+    noticeType: "review",
+    // 플릿 "모집중 공고"에 있는 글만 읽으므로 open — 마감일이 이미 지났으면 closed.
+    recruitStatus: applyEnd && applyEnd < today ? "closed" : "open",
+    memo:
+      `자동수집(플릿 — 셀러 모집 모음 사이트). 플릿 "모집중 공고"에서 확인. 원문 링크를 주지 않는 사이트라 관리자 검토 대기. ` +
+      `플릿 표시값: 일정 ${ev.startDate || "미정"}~${ev.endDate || ""}, 마감 ${applyEnd || (untilFilled ? "모집 마감시까지" : "미정")}` +
+      `${detail.items ? `, 모집 품목 ${detail.items}` : ""}.${food} 공고 요약: ${bodyText.slice(0, 300)}`,
+  };
+}
+
+// ---- 2026-12-03 신설(요청사항 — 민간 주최자·운영자 채널): 네이버 블로그 공개 RSS ----
+// rss.blog.naver.com/{블로그}.xml은 로그인 없이 열리는 공개 피드(최근 글 제목·분류·요약). 셀러 모집을 꾸준히 올리는
+// 블로그만 등록하고, 제목(+분류)이 셀러·부스 모집인 글만 담는다. 블로그 글은 주최 측 원문인지 자동 확인이 안 되므로
+// 항상 관리자 검토 대기(verifyPrivateOriginal과 같은 원칙).
+//   무수비(musubimusuvi): 전국 플리마켓 셀러 모집을 "[지역] 제목"으로 정리 — 제목 앞 [지역]이 5개 지역일 때만 담는다
+//     (실측 12/3: "[울산] 2026 그라운드30 플리마켓 셀러모집", "[부산] 부산근현대역사관 플리마켓", "[구미] … 크리스마스 마켓").
+//   지니어스진(jinunjin): 울산 웰컴시티상인회 분류에 성남 골목마켓 셀러 모집을 올림 — 지역 표기가 없어 울산으로 고정.
+const RSS_REGION_PREFIX = [
+  ["울산", /^(울산|울주)/],
+  ["부산", /^(부산|기장|해운대)/],
+  ["대구", /^(대구|달성|군위)/],
+  ["경남", /^(경남|경상남도|창원|진주|통영|사천|김해|밀양|거제|양산|의령|함안|창녕|남해|하동|산청|함양|거창|합천)/], // 고성은 강원과 겹쳐 제외
+  ["경북", /^(경북|경상북도|포항|경주|김천|안동|구미|영주|영천|상주|문경|경산|의성|청송|영양|영덕|청도|고령|성주|칠곡|예천|봉화|울진|울릉)/],
+];
+const NAVER_BLOG_RSS_BOARDS = [
+  // region: 기관 상태 표시용(무수비는 부산 기반). 글의 지역은 제목으로 정하고, 실행 범위(COLLECT_SCOPE)에 든 지역 글만 담는다.
+  { blogId: "musubimusuvi", org: "무수비 블로그", sourceOrg: "무수비 블로그 플리마켓정보", region: "부산", regionFromTitle: true },
+  { blogId: "jinunjin", org: "웰컴시티상인회 블로그", sourceOrg: "웰컴시티상인회(지니어스진) 블로그", region: "울산", categoryRe: /웰컴시티상인회/ },
+].map((b) => ({ ...b, city: null, sourceCategory: "aggregator", url: `https://rss.blog.naver.com/${b.blogId}.xml` }));
+const RSS_RECRUIT_TITLE_RE = /(셀러|판매자|참여\s*업체|참가자|부스|푸드\s*트럭|상인|입점).{0,12}(모집|구함|신청)|모집.{0,6}(셀러|부스)/;
+function rssField(xml, tag) {
+  const i = xml.indexOf(`<${tag}>`);
+  if (i < 0) return "";
+  const j = xml.indexOf(`</${tag}>`, i);
+  return xml.slice(i + tag.length + 2, j).replace(/^<!\[CDATA\[/, "").replace(/\]\]>$/, "").trim();
+}
+function parseNaverBlogRss(xml) {
+  return [...xml.matchAll(/<item>([\s\S]*?)<\/item>/g)].map((m) => ({
+    title: decodeEntities(rssField(m[1], "title")),
+    category: decodeEntities(rssField(m[1], "category")),
+    url: rssField(m[1], "guid") || rssField(m[1], "link").replace(/\?.*$/, ""),
+    pubDate: rssField(m[1], "pubDate"),
+    summary: decodeEntities(rssField(m[1], "description").replace(/<[^>]+>/g, " ")).replace(/\s+/g, " ").trim(),
+  }));
+}
+// 등록할 글이면 { region, name }, 아니면 null(모집글 아님·5개 지역 아님).
+function classifyBlogRssPost(post, board) {
+  if (board.categoryRe && !board.categoryRe.test(post.category)) return null;
+  if (!RSS_RECRUIT_TITLE_RE.test(post.title) || /결과|선정\s*발표|합격/.test(post.title)) return null;
+  if (!board.regionFromTitle) return { region: board.region, name: cleanTitle(post.title) };
+  const m = post.title.match(/^\s*\[([^\]]+)\]\s*(.+)$/);
+  if (!m) return null;
+  const hit = RSS_REGION_PREFIX.find(([, re]) => re.test(m[1].trim()));
+  return hit ? { region: hit[0], name: cleanTitle(m[2]) } : null;
+}
+function buildBlogRssItem(post, board, region, name, nowIso = new Date().toISOString()) {
+  const posted = post.pubDate ? new Date(post.pubDate) : null;
+  return {
+    id: `gh-${require("crypto").createHash("sha256").update(post.url).digest("base64url").slice(0, 16)}`,
+    name,
+    region,
+    city: null,
+    sourceOrg: board.sourceOrg,
+    sourceCategory: board.sourceCategory,
+    sourceUrl: post.url,
+    originalUrl: post.url,
+    postedDate: posted && !isNaN(posted) ? new Date(posted.getTime() + 9 * 3600 * 1000).toISOString().slice(0, 10) : null,
+    applyStart: null,
+    applyEnd: null,
+    festivalStart: null,
+    festivalEnd: null,
+    applyLink: post.url,
+    venue: null,
+    boothCount: null,
+    fee: null,
+    facilities: null,
+    applyMethod: null,
+    boothType: /푸드\s*트럭/.test(name) ? "푸드트럭" : null,
+    eligibility: null,
+    ulsanEligible: "unknown",
+    eligibilityCategory: "unknown",
+    restrictedRegion: null,
+    attachmentParsed: false,
+    linkStatus: "ok",
+    linkCheckedAt: nowIso,
+    linkCheckDetail: null,
+    collectedAt: nowIso,
+    status: "pending",
+    organizerType: "private",
+    noticeType: "review",
+    recruitStatus: "unknown",
+    memo:
+      `자동수집(네이버 블로그 RSS — ${board.org}). 블로그 글이라 주최 측 원문인지 자동 확인이 안 돼 관리자 검토 대기. ` +
+      `모집기간·참가비·신청방법은 원문에서 확인하세요. 글 요약: ${post.summary.slice(0, 300)}`,
+  };
+}
+
 // ---- 2026-11-08 신설(민간 수집 4차): 센트럴 플랫폼(ucentral.co.kr, 울산 중구 관광 플랫폼) ----
 // 이벤트 목록(find-event.do, 최신순)과 상세(/event/N)는 서버에서 글자로 내려오고 robots.txt가
 // 전체 허용이다. 공방 수업·공연·대관 안내가 대부분이라, 제목에 부스·셀러 표현과 "모집"이 함께
@@ -6341,6 +6581,98 @@ async function main() {
     }
   }
 
+  // ---- 2026-12-03 신설(요청사항 — 민간 플리마켓 수집 확대): 플릿(FLIT) 지역별 "모집중 공고" ----
+  // 이미 있는 플릿 항목은 비어 있는 마감일만 채운다. 다른 모음 사이트(플리모아·핀틀)와 겹치는 글은 핀틀과 같은 기준으로 건너뜀.
+  for (const board of FLIT_BOARDS.filter(inScope)) {
+    try {
+      const links = extractFlitLinks(await fetchText(board.url));
+      let added = 0;
+      let dup = 0;
+      let refreshed = 0;
+      let outside = 0;
+      for (const url of links) {
+        const existing = existingCollected.find((i) => i.sourceUrl === url);
+        if (existing && existing.applyEnd) continue;
+        if (!existing && seen[url]) continue;
+        const detail = parseFlitDetail(await fetchText(url));
+        const item = buildFlitItem(url, detail, board);
+        if (existing) {
+          if (item.applyEnd) {
+            existing.applyEnd = item.applyEnd;
+            existing.memo = `${existing.memo || ""} [${item.collectedAt.slice(0, 10)} 플릿 재확인: applyEnd]`;
+            refreshed++;
+          }
+          continue;
+        }
+        seen[url] = { firstSeen: new Date().toISOString(), org: board.org };
+        // 지역 화면에 다른 지역 글이 섞이면 담지 않는다(제목 앞 "[경북 경주]"·주소의 지역 표기로 확인).
+        const regionText = `${detail.title || ""} ${(detail.event && detail.event.location && JSON.stringify(detail.event.location)) || ""}`;
+        const regionAlias = { 울산: /울산/, 부산: /부산/, 대구: /대구/, 경남: /경남|경상남도/, 경북: /경북|경상북도/ }[board.region];
+        if (!regionAlias.test(regionText)) {
+          outside++;
+          console.log(`  [지역 불명확 제외] 플릿 "${item.name}"`);
+          continue;
+        }
+        const pool = [...existingCollected, ...newItems];
+        const d =
+          findCrossSourceDuplicate(item, pool.filter((o) => !isPintlPastRound(o, item))) || findPintlDuplicate(item, null, pool) || findFlitDuplicate(item, pool);
+        if (d) {
+          dup++;
+          console.log(`  [중복 건너뜀] 플릿 "${item.name}" = 기존 "${d.name}" (${d.sourceOrg})`);
+          continue;
+        }
+        newItems.push(item);
+        added++;
+        await sleep(300);
+      }
+      perBoardCounts.push(`${board.sourceOrg}: 모집중 ${links.length}건 → 신규 ${added}건, 기존 갱신 ${refreshed}건, 타사이트 중복 ${dup}건, 지역 불명확 제외 ${outside}건`);
+      recordBoardResult(board, true);
+    } catch (err) {
+      perBoardCounts.push(`${board.sourceOrg}: FETCH FAILED — ${describeFetchError(err)}`);
+      recordBoardResult(board, false, describeFetchError(err));
+    }
+  }
+
+  // ---- 2026-12-03 신설(요청사항 — 민간 주최자·운영자 채널): 네이버 블로그 공개 RSS ----
+  // 글의 지역(제목 [지역])이 이번 실행 범위에 들 때만 처리하고 seen에 넣는다 — 다른 범위 실행에서 다시 볼 수 있게.
+  for (const board of NAVER_BLOG_RSS_BOARDS) {
+    const regionsInRun = ["울산", "부산", "대구", "경남", "경북"].filter((r) => inScope({ org: board.org, region: r }));
+    if (!(board.regionFromTitle ? regionsInRun.length : regionsInRun.includes(board.region))) continue;
+    try {
+      const posts = parseNaverBlogRss(await fetchText(board.url));
+      if (!posts.length) throw new Error("RSS 글 0건(피드 구조 변경 의심)");
+      let added = 0;
+      let dup = 0;
+      for (const post of posts) {
+        if (!post.url || seen[post.url]) continue;
+        // 피드에는 최근 50개 글이 다 들어 있다 — 지난 회차가 대량으로 들어오지 않게 게시 30일 이내 글만.
+        const postedAt = Date.parse(post.pubDate);
+        if (!(postedAt > Date.now() - 30 * 24 * 3600 * 1000)) continue;
+        const hit = classifyBlogRssPost(post, board);
+        if (!hit || !regionsInRun.includes(hit.region)) continue;
+        seen[post.url] = { firstSeen: new Date().toISOString(), org: board.org };
+        const item = buildBlogRssItem(post, board, hit.region, hit.name);
+        const pool = [...existingCollected, ...newItems];
+        const d =
+          pool.find((o) => normalizeLink(o.sourceUrl) === normalizeLink(post.url) || normalizeLink(o.originalUrl) === normalizeLink(post.url)) ||
+          findCrossSourceDuplicate(item, pool.filter((o) => !isPintlPastRound(o, item))) ||
+          findPintlDuplicate(item, null, pool.filter((o) => !isPintlPastRound(o, item)));
+        if (d) {
+          dup++;
+          console.log(`  [중복 건너뜀] ${board.org} "${item.name}" = 기존 "${d.name}" (${d.sourceOrg})`);
+          continue;
+        }
+        newItems.push(item);
+        added++;
+      }
+      perBoardCounts.push(`${board.sourceOrg}: RSS ${posts.length}건 → 신규 ${added}건, 중복 ${dup}건`);
+      recordBoardResult(board, true);
+    } catch (err) {
+      perBoardCounts.push(`${board.sourceOrg}: FETCH FAILED — ${describeFetchError(err)}`);
+      recordBoardResult(board, false, describeFetchError(err));
+    }
+  }
+
   // ---- 2026-11-08 신설(신규 수집처 3단계): 울산대공원 장미축제 홈페이지의 공고문 파일 ----
   // 다른 수집처와 독립된 try/catch — 접속 실패해도 실패로 기록만 하고 다음 수집처로 넘어간다.
   if (inScope(ROSE_FESTIVAL_BOARD)) {
@@ -6795,6 +7127,14 @@ const ALL_BOARDS = [
 ];
 
 module.exports = {
+  extractFlitLinks,
+  findFlitDuplicate,
+  parseNaverBlogRss,
+  classifyBlogRssPost,
+  buildBlogRssItem,
+  NAVER_BLOG_RSS_BOARDS,
+  parseFlitDetail,
+  buildFlitItem,
   verifyPrivateOriginal,
   TRACK_TARGETS,
   matchesTrackTarget,

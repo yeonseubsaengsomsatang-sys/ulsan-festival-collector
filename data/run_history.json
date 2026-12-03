@@ -1,65 +1,5 @@
 [
   {
-    "at": "2026-12-02T12:47:16.010Z",
-    "runId": "local",
-    "event": "local",
-    "retryOf": null,
-    "retryReason": null,
-    "govAllFailed": false,
-    "retryResult": null,
-    "okOrgs": 9,
-    "failedOrgs": [],
-    "newItems": 0
-  },
-  {
-    "at": "2026-12-02T14:14:49.664Z",
-    "runId": "local",
-    "event": "local",
-    "retryOf": null,
-    "retryReason": null,
-    "govAllFailed": false,
-    "retryResult": null,
-    "okOrgs": 11,
-    "failedOrgs": [],
-    "newItems": 0
-  },
-  {
-    "at": "2026-12-02T14:49:16.907Z",
-    "runId": "local",
-    "event": "local",
-    "retryOf": null,
-    "retryReason": null,
-    "govAllFailed": false,
-    "retryResult": null,
-    "okOrgs": 20,
-    "failedOrgs": [],
-    "newItems": 29
-  },
-  {
-    "at": "2026-12-02T14:50:54.624Z",
-    "runId": "local",
-    "event": "local",
-    "retryOf": null,
-    "retryReason": null,
-    "govAllFailed": false,
-    "retryResult": null,
-    "okOrgs": 13,
-    "failedOrgs": [],
-    "newItems": 17
-  },
-  {
-    "at": "2026-12-02T14:56:47.684Z",
-    "runId": "local",
-    "event": "local",
-    "retryOf": null,
-    "retryReason": null,
-    "govAllFailed": false,
-    "retryResult": null,
-    "okOrgs": 20,
-    "failedOrgs": [],
-    "newItems": 38
-  },
-  {
     "at": "2026-12-02T15:00:34.631Z",
     "runId": "local",
     "event": "local",
@@ -773,6 +713,66 @@
     "govAllFailed": false,
     "retryResult": null,
     "okOrgs": 13,
+    "failedOrgs": [],
+    "newItems": 0
+  },
+  {
+    "at": "2026-12-03T13:49:56.001Z",
+    "runId": "local",
+    "event": "local",
+    "retryOf": null,
+    "retryReason": null,
+    "govAllFailed": false,
+    "retryResult": null,
+    "okOrgs": 14,
+    "failedOrgs": [],
+    "newItems": 1
+  },
+  {
+    "at": "2026-12-03T13:58:13.738Z",
+    "runId": "local",
+    "event": "local",
+    "retryOf": null,
+    "retryReason": null,
+    "govAllFailed": false,
+    "retryResult": null,
+    "okOrgs": 28,
+    "failedOrgs": [],
+    "newItems": 1
+  },
+  {
+    "at": "2026-12-03T14:10:38.012Z",
+    "runId": "local",
+    "event": "local",
+    "retryOf": null,
+    "retryReason": null,
+    "govAllFailed": false,
+    "retryResult": null,
+    "okOrgs": 25,
+    "failedOrgs": [],
+    "newItems": 0
+  },
+  {
+    "at": "2026-12-03T14:25:35.195Z",
+    "runId": "local",
+    "event": "local",
+    "retryOf": null,
+    "retryReason": null,
+    "govAllFailed": false,
+    "retryResult": null,
+    "okOrgs": 46,
+    "failedOrgs": [],
+    "newItems": 4
+  },
+  {
+    "at": "2026-12-03T14:31:01.590Z",
+    "runId": "local",
+    "event": "local",
+    "retryOf": null,
+    "retryReason": null,
+    "govAllFailed": false,
+    "retryResult": null,
+    "okOrgs": 15,
     "failedOrgs": [],
     "newItems": 0
   }

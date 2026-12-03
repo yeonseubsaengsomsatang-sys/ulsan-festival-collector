@@ -2058,5 +2058,49 @@
   "https://eminwon.hc.go.kr/emwp/gov/mogaha/ntis/web/ofr/action/OfrAction.do?pageIndex=&jndinm=OfrNotAncmtEJB&context=NTIS&method=selectOfrNotAncmt&methodnm=selectOfrNotAncmtRegst&not_ancmt_mgt_no=45112&homepage_pbs_yn=Y&subCheck=Y&ofr_pageSize=10&not_ancmt_se_code=&title=&cha_dep_code_nm=&initValue=Y&countYn=Y&list_gubun=&not_ancmt_sj=": {
     "firstSeen": "2026-12-03T11:39:35.644Z",
     "org": "경상남도 합천군청"
+  },
+  "https://app.flitunion.com/recruitments/72f62965-3181-4dc8-82ad-694548d51ab2": {
+    "firstSeen": "2026-12-03T13:49:55.648Z",
+    "org": "플릿(대구)"
+  },
+  "https://app.flitunion.com/recruitments/fb524c36-e86e-43a5-9c92-a00b208585d7": {
+    "firstSeen": "2026-12-03T13:58:13.497Z",
+    "org": "플릿(경북)"
+  },
+  "https://app.flitunion.com/recruitments/1691034e-abb0-4958-b16e-9da3ab93512f": {
+    "firstSeen": "2026-12-03T13:58:13.573Z",
+    "org": "플릿(경북)"
+  },
+  "https://blog.naver.com/musubimusuvi/224482314564": {
+    "firstSeen": "2026-12-03T13:58:13.691Z",
+    "org": "무수비 블로그"
+  },
+  "https://app.flitunion.com/recruitments/aa4dbfd6-2577-4df3-b602-4d236a937b77": {
+    "firstSeen": "2026-12-03T14:10:37.850Z",
+    "org": "플릿(경남)"
+  },
+  "https://app.flitunion.com/recruitments/149baa27-9c35-4b90-83d2-4eb434fa137d": {
+    "firstSeen": "2026-12-03T14:25:31.576Z",
+    "org": "플릿(부산)"
+  },
+  "https://app.flitunion.com/recruitments/78342cc6-94ac-4756-b11c-3e63c4ae7aae": {
+    "firstSeen": "2026-12-03T14:25:31.983Z",
+    "org": "플릿(부산)"
+  },
+  "https://app.flitunion.com/recruitments/e2899276-7002-4fbf-a424-ebca858b4ac0": {
+    "firstSeen": "2026-12-03T14:25:32.374Z",
+    "org": "플릿(부산)"
+  },
+  "https://blog.naver.com/musubimusuvi/224503033595": {
+    "firstSeen": "2026-12-03T14:25:32.792Z",
+    "org": "무수비 블로그"
+  },
+  "https://blog.naver.com/jinunjin/224477159869": {
+    "firstSeen": "2026-12-03T14:25:32.906Z",
+    "org": "웰컴시티상인회 블로그"
+  },
+  "https://blog.naver.com/jinunjin/224466296032": {
+    "firstSeen": "2026-12-03T14:25:32.907Z",
+    "org": "웰컴시티상인회 블로그"
   }
 }

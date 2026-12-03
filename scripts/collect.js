@@ -330,7 +330,14 @@ const EMINWON_PLAYWRIGHT_BOARDS = [
   ].map(([org, short, host, city]) => ({
     org, sourceOrg: `${short} 고시공고(eminwon)`, host, city, region: "경북", query: "?list_gubun=A&not_ancmt_se_code=01,02,04", pages: 3,
   })),
-].map((b) => ({ ...b, region: b.region || "울산", listUrl: `https://${b.host}/emwp/jsp/ofr/OfrNotAncmtLSub.jsp${b.query || ""}` }));
+  // 2026-12-03: 기존 울산·부산·대구 고시공고도 여러 쪽을 읽는다 — 1쪽 10건이 하루치도 안 됨(실측 12/3: 울산 북구·중구,
+  // 대구 달서구·북구는 1쪽 10건이 모두 당일 글). GitHub 예약 실행이 하루 이상 밀리기도 해 울산(핵심 지역)은 5쪽.
+].map((b) => ({
+  ...b,
+  region: b.region || "울산",
+  pages: b.pages || ((b.region || "울산") === "울산" ? 5 : 3),
+  listUrl: `https://${b.host}/emwp/jsp/ofr/OfrNotAncmtLSub.jsp${b.query || ""}`,
+}));
 
 // 2026-10-23 신설: 북구청 산하 행사 주관기관(울산쇠부리축제추진위원회) 공식 공지사항 —
 // 순수 HTTP로 서버 렌더링되는 일반 게시판이라(extractSoeburiCandidates 참고) 아래
@@ -3835,7 +3842,18 @@ function parseTruckgonggoDetail(html) {
 }
 function buildTruckgonggoItem(row, detail, nowIso = new Date().toISOString(), board = TRUCKGONGGO_BOARD) {
   const f = detail.fields;
-  const dates = parseFleamoaDates(detail.og || row.sub, nowIso.slice(0, 10)); // "11/29(일)" 형식·요일 확인 재사용
+  // 2026-12-03 수정: 관공서 공고는 목록 부제·설명이 "창녕군 · 마감 12/4 · 원문 확인하고 바로 신청 · 창녕군 관내 주민등록자"
+  // 형식(실측 — 창녕·의령·상주)이라 그 날짜는 행사일이 아니라 신청 마감일이다(예전엔 행사일로 저장돼 마감일이 비고,
+  // 다음 날 행사 종료로 처리됐음). 마지막 "바로 신청 ·" 뒤 문구는 신청 조건이라 참가자격으로 쓴다.
+  const src = detail.og || row.sub || "";
+  // 단톡 모집글의 "마감"은 행사 당일 마감(실측: 영덕 케이터링 — 일시 12월18일, 설명 "마감 12/18")이라 그대로 행사일로 둔다.
+  const due = /단톡/.test(detail.kind || "") ? null : src.match(/마감\s*(\d{1,2})\/(\d{1,2})/);
+  const today = nowIso.slice(0, 10);
+  const dueDate = due ? resolveYearlessMonthDay(due[1], due[2], today) : null;
+  const applyEnd = dueDate ? dueDate.toISOString().slice(0, 10) : null;
+  const conditionRaw = due ? cleanValue((src.match(/바로\s*신청\s*·\s*(.+)$/) || [])[1] || "") : null;
+  const condition = conditionRaw && !/못 찾|원문 확인/.test(conditionRaw) ? conditionRaw : null; // 사이트 안내 문구 제외
+  const dates = due ? { festivalStart: null, festivalEnd: null } : parseFleamoaDates(src, today); // "11/29(일)" 형식·요일 확인 재사용
   const feeParts = [
     f["입점비"] && `입점비 ${f["입점비"]}`,
     f["수수료(오더자)"] && `수수료 ${f["수수료(오더자)"]}`,
@@ -3854,7 +3872,7 @@ function buildTruckgonggoItem(row, detail, nowIso = new Date().toISOString(), bo
     originalUrl: null,
     postedDate: null,
     applyStart: null,
-    applyEnd: null,
+    applyEnd,
     festivalStart: dates.festivalStart,
     festivalEnd: dates.festivalEnd,
     applyLink: row.url,
@@ -3864,7 +3882,7 @@ function buildTruckgonggoItem(row, detail, nowIso = new Date().toISOString(), bo
     facilities: null,
     applyMethod: null,
     boothType: "푸드트럭",
-    eligibility: null,
+    eligibility: condition || null,
     ulsanEligible: "unknown",
     eligibilityCategory: "unknown",
     restrictedRegion: null,
@@ -3876,7 +3894,7 @@ function buildTruckgonggoItem(row, detail, nowIso = new Date().toISOString(), bo
     status: "pending",
     organizerType: "private", // 홈페이지 isOfficial() 기준값(민간). 모음 사이트 구분은 sourceCategory로.
     noticeType: "review",
-    recruitStatus: "unknown",
+    recruitStatus: applyEnd && applyEnd < today ? "closed" : "unknown", // 마감일만 알고 시작일은 몰라 열림을 단정하지 않음
     memo:
       `자동수집(트럭공고 — 푸드트럭 모집 모음 사이트${detail.kind ? `, ${detail.kind}` : ""}). ` +
       `원문(단체 대화방 등)을 사람이 확인하기 전이라 자동 승인하지 않고 관리자 검토 대기로 둠. 연락처는 사이트 로그인 필요(수집 안 함). ` +
@@ -5202,7 +5220,10 @@ async function fetchAndClassifyDetail(detailUrl, title, region, postedDate, prel
   // 승인하므로 review는 그대로 검토 대기(pending)로 남는다.
   // 2026-12-01 확대(요청사항 — 부산 공고 마감일·신청방법 미추출): 부산 게시판의 "review"도 같은 방식으로
   // 추출한다(울산 전용인 첨부 기반 review 승격 — opts.attachmentReview — 은 그대로 울산만).
-  const extractReviewFields = opts.attachmentReview || region === "부산";
+  // 2026-12-03 확대(요청사항 — 신청기간·방법·자격 확인): 경남·경북·대구 review도 같은 방식으로 추출한다(실측: 문경
+  // "가은아자개장터 입점자 모집" 본문에 "접수기간 : 2026. 12. 03.(목) ~ 12. 14.(월)"이 있는데 비어 있었음). 값만 채우고
+  // 승인 판정은 그대로(decideAutoPublishStatus는 recruit만 승인, 첨부 기반 review 승격은 울산만).
+  const extractReviewFields = opts.attachmentReview || ["부산", "경남", "경북", "대구"].includes(region);
   // 2026-12-03 신설(요청사항 — 수집 대상 변경): 본문·첨부에 판매자·부스 운영자를 "모집·신청·접수"하는 문맥이
   // 있는지 — 저장 직전 checkCollectTarget()이 이 값으로 수집 여부를 정한다. general은 본문에 부스 표현조차 없어
   // (classifyNotice) 첨부를 열지 않고 false.
@@ -5266,7 +5287,10 @@ async function fetchAndClassifyDetail(detailUrl, title, region, postedDate, prel
   // 모집(자원봉사·수강생 등), 행사 소식·인력/용역 모집(refineNoticeByTitle 기준)이 아닌 것만 자동 승인 대상으로
   // 표시한다(decideAutoPublishStatus). 모집기간을 못 찾은 공고는 행사 소식일 수 있어 계속 검토 대기.
   const evidenceText = pdfText ? `${boothText}\n${pdfText}` : boothText;
+  // 2026-12-03: 위 extractReviewFields를 경남·경북·대구로 넓혔지만 본문 기반 자동 승인(승격)은 지금까지처럼 울산·부산만
+  // (그 외 지역 review는 신청기간·방법만 채워 검토 대기로 둔다 — 자동 승인 범위는 사용자 결정 사항).
   if (
+    (opts.attachmentReview || region === "부산") &&
     result.noticeType === "review" &&
     result.applyEnd &&
     !RESULT_TITLE_RE.test(title) &&

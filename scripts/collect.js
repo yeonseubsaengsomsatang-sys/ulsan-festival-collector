@@ -3825,6 +3825,163 @@ function buildTruckgonggoItem(row, detail, nowIso = new Date().toISOString(), bo
   };
 }
 
+// ---- 2026-12-03 신설(요청사항 — 핀틀 자동 수집): 핀틀(pintl.so) 지역별 "모집 중" 셀러 모집 목록 ----
+// robots.txt 전체 허용. 화면은 브라우저에서 그려지지만 같은 주소를 Inertia 요청(X-Inertia 헤더)으로 부르면
+// 화면에 쓰는 공개 데이터가 JSON으로 온다 — 목록 props.items.data(행사명·일정·마감일), 상세
+// props.recruitment.detail.body(본문)·props.sources(주최 측 원문). 원문 대부분이 인스타그램·카페라
+// 항상 관리자 검토 대기(review)로 둔다. 2026-12-03 실측: 5개 지역 19건, 그중 15건은 이미 수집돼 있었음.
+const PINTL_BOARDS = [
+  ["울산", "ulsan"],
+  ["부산", "busan"],
+  ["경남", "gyeongnam"],
+  ["경북", "gyeongbuk"],
+  ["대구", "daegu"],
+].map(([region, slug]) => ({
+  org: region === "울산" ? "핀틀" : `핀틀(${region})`,
+  sourceOrg: `핀틀 행사 모집(${region})`, // 2026-12-02~03 수동 등록 항목과 같은 이름
+  region,
+  city: null,
+  sourceCategory: "aggregator",
+  url: `https://pintl.so/recruitments/regions/${slug}`,
+}));
+// Inertia는 화면 버전이 다르면 409를 주므로, 먼저 HTML에서 현재 버전을 읽어 함께 보낸다.
+async function fetchPintlPage(url, version) {
+  let lastErr;
+  for (let attempt = 1; attempt <= FETCH_MAX_RETRIES + 1; attempt++) {
+    try {
+      const res = await fetch(url, {
+        headers: { "User-Agent": BROWSER_UA, "X-Inertia": "true", "X-Inertia-Version": version, "X-Requested-With": "XMLHttpRequest" },
+        signal: AbortSignal.timeout(FETCH_TIMEOUT_MS),
+      });
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      return (await res.json()).props || {};
+    } catch (err) {
+      lastErr = err;
+      if (/HTTP 4\d\d/.test(err.message)) break;
+      if (attempt <= FETCH_MAX_RETRIES) await sleep(FETCH_RETRY_DELAY_MS);
+    }
+  }
+  throw lastErr;
+}
+function extractPintlVersion(html) {
+  return ((html || "").match(/version(?:"|&quot;):(?:"|&quot;)([0-9a-f]{16,})/) || [])[1] || null;
+}
+// 본문(ProseMirror 문서)을 [제목, 줄] 목록으로 — "참가 자격" 같은 소제목 아래 줄만 골라 쓰기 위해.
+function pintlBodyLines(doc) {
+  const out = [];
+  let heading = "";
+  const text = (n) => (n.type === "text" ? n.text : (n.content || []).map(text).join(""));
+  const walk = (n) => {
+    if (!n) return;
+    if (n.type === "heading") heading = text(n).trim();
+    else if (n.type === "paragraph") {
+      const t = text(n).trim();
+      if (t) out.push({ heading, text: t });
+    } else (n.content || []).forEach(walk);
+  };
+  walk(doc);
+  return out;
+}
+// 핀틀은 같은 행사를 다른 이름으로 싣는 경우가 많아 findCrossSourceDuplicate만으로는 못 거른다(2026-12-03 실측):
+//   ① 주최자명만 같은 경우: 플리모아 "지니컴퍼니 라이프마켓 (롯데프리미엄아울렛 김해점)" = 핀틀 "롯데프리미엄아울렛 김해점
+//      크리스마스 마켓"(주최 지니컴퍼니) → 같은 지역·같은 행사 기간이고 기존 제목에 주최자명이 있으면 같은 행사.
+//   ② 표기만 다른 경우: "Christmas Garage Market (크리스마스 개러지 마켓)" = "크리스마스 개러지 마켓"(괄호 안 한글명),
+//      "황리단길 마켓이야기 플리마켓" = "황리단길 X 마켓이야기"(협업 표시 X·"플리마켓") → 괄호 안팎을 따로 보고 X와
+//      일반 낱말을 뺀 이름이 서로 포함 관계(6글자 이상)이며 행사 시작일이 같거나 한쪽이 비어 있으면 같은 행사.
+function pintlNameKeys(s) {
+  const base = (s || "").replace(/\s[xX×]\s/g, " ");
+  const inner = (base.match(/\(([^)]*)\)/g) || []).map((p) => p.slice(1, -1));
+  const outer = base.replace(/\([^)]*\)/g, " ");
+  return [base, outer, ...inner]
+    .map((k) => k.replace(/20\d\d년?|제\s*\d+\s*회/g, "").replace(/[^가-힣a-zA-Z0-9]/g, "").replace(/플리마켓|프리마켓|셀러|모집|판매부스/g, ""))
+    .filter((k) => k.length >= 6);
+}
+// 매달 열리는 시장은 이름이 같으므로, 이름으로 비교할 때는 마감된 지난 회차를 빼고 본다
+// (실측: 핀틀 "동천은행나무길 아트프리마켓"(12월) ≠ 플리모아 "동천은행나무길 아트프리마켓 (9월)", 마감).
+function isPintlPastRound(o, item) {
+  const today = (item.collectedAt || new Date().toISOString()).slice(0, 10);
+  return o.recruitStatus === "closed" || Boolean(o.applyEnd && o.applyEnd < today) || Boolean(o.festivalEnd && o.festivalEnd < today);
+}
+function findPintlDuplicate(item, hostName, others) {
+  const host = (hostName || "").replace(/[^가-힣a-zA-Z0-9]/g, "");
+  const keys = pintlNameKeys(item.name);
+  return (
+    others.find((o) => {
+      if (o.id === item.id || o.region !== item.region) return false;
+      if (
+        host.length >= 3 &&
+        item.festivalStart &&
+        item.festivalEnd &&
+        o.festivalStart === item.festivalStart &&
+        o.festivalEnd === item.festivalEnd &&
+        (o.name || "").replace(/[^가-힣a-zA-Z0-9]/g, "").includes(host)
+      )
+        return true;
+      if (item.festivalStart && o.festivalStart && item.festivalStart !== o.festivalStart) return false;
+      if (isPintlPastRound(o, item)) return false;
+      const okeys = pintlNameKeys(o.name);
+      return keys.some((k) => okeys.some((ok) => k.includes(ok) || ok.includes(k)));
+    }) || null
+  );
+}
+function buildPintlItem(row, detail, nowIso = new Date().toISOString(), board = PINTL_BOARDS[0]) {
+  const url = new URL(row.href, "https://pintl.so").href;
+  const lines = pintlBodyLines(detail.recruitment && detail.recruitment.detail && detail.recruitment.detail.body);
+  const labeled = (re) => {
+    const l = lines.find((x) => re.test(x.text));
+    return l ? cleanValue(l.text.replace(re, "")) : null;
+  };
+  const original = (detail.sources && detail.sources[0] && detail.sources[0].url) || null;
+  const venueObj = (detail.event && detail.event.venue) || {};
+  const venue = [venueObj.name, venueObj.address && `(${venueObj.address})`].filter(Boolean).join(" ") || null;
+  const channel = ((row.tags || []).find((t) => t.key === "channel") || {}).label || null;
+  const eligibility = lines.filter((l) => l.heading === "참가 자격").map((l) => l.text).join(" / ") || null;
+  const today = nowIso.slice(0, 10);
+  const applyEnd = row.deadline_on || null;
+  const count = (row.seats && row.seats.recruited) || labeled(/^모집 (규모|팀 수):\s*/);
+  return {
+    id: `gh-${require("crypto").createHash("sha256").update(url).digest("base64url").slice(0, 16)}`,
+    name: cleanTitle(row.event_title || row.title),
+    region: board.region,
+    city: null,
+    sourceOrg: board.sourceOrg,
+    sourceCategory: board.sourceCategory,
+    sourceUrl: url,
+    originalUrl: original,
+    postedDate: row.registered_at ? row.registered_at.slice(0, 10) : null,
+    applyStart: null,
+    applyEnd,
+    festivalStart: row.starts_on || null,
+    festivalEnd: row.ends_on || row.starts_on || null,
+    applyLink: original || url,
+    venue,
+    boothCount: count || null,
+    fee: row.fee_label || labeled(/^참가비:\s*/),
+    facilities: null,
+    applyMethod: labeled(/^(신청|접수) 방법:\s*/) || (channel ? `${channel} 접수(주최 측 안내)` : null),
+    boothType: row.kind && row.kind.value === "food_truck" ? "푸드트럭" : null,
+    eligibility,
+    ulsanEligible: "unknown",
+    eligibilityCategory: "unknown",
+    restrictedRegion: null,
+    attachmentParsed: false,
+    linkStatus: "ok",
+    linkCheckedAt: nowIso,
+    linkCheckDetail: null,
+    collectedAt: nowIso,
+    status: "pending",
+    organizerType: "private",
+    noticeType: "review",
+    // 핀틀 "모집 중" 탭에 있는 글만 읽으므로 open — 마감일이 이미 지났으면 closed.
+    recruitStatus: applyEnd && applyEnd < today ? "closed" : "open",
+    memo:
+      `자동수집(핀틀 — 셀러 모집 모음 사이트, 주최 ${row.host_name || "미상"}). 핀틀 "모집 중" 목록에서 확인. ` +
+      `주최 측 원문(${original ? new URL(original).hostname : "없음"})을 사람이 확인하기 전이라 관리자 검토 대기로 둠. ` +
+      `핀틀 표시값: 일정 ${row.starts_on || "미정"}~${row.ends_on || ""}, 마감 ${applyEnd || (row.until_filled ? "모집 마감시까지" : "미정")}` +
+      `${channel ? `, 접수 ${channel}` : ""}.${original ? ` 원문 링크: ${original}` : ""}`,
+  };
+}
+
 // ---- 2026-11-08 신설(민간 수집 4차): 센트럴 플랫폼(ucentral.co.kr, 울산 중구 관광 플랫폼) ----
 // 이벤트 목록(find-event.do, 최신순)과 상세(/event/N)는 서버에서 글자로 내려오고 robots.txt가
 // 전체 허용이다. 공방 수업·공연·대관 안내가 대부분이라, 제목에 부스·셀러 표현과 "모집"이 함께
@@ -5949,6 +6106,67 @@ async function main() {
     }
   }
 
+  // ---- 2026-12-03 신설(요청사항 — 핀틀 자동 수집): 지역별 "모집 중" 목록(공개 JSON) ----
+  // 이미 있는 핀틀 항목(수동 등록분은 /events/{slug} 주소)은 비어 있는 마감일만 채운다 — 사람이 정한 값은 그대로.
+  for (const board of PINTL_BOARDS.filter(inScope)) {
+    try {
+      const version = extractPintlVersion(await fetchText(board.url));
+      if (!version) throw new Error("화면 버전을 찾지 못함(페이지 구조 변경 의심)");
+      const list = await fetchPintlPage(board.url, version);
+      const rows = (list.items && list.items.data) || [];
+      const regionLabel = board.region;
+      let added = 0;
+      let dup = 0;
+      let refreshed = 0;
+      let outside = 0;
+      for (const row of rows) {
+        const url = new URL(row.href, "https://pintl.so").href;
+        const slug = url.split("/").pop();
+        const existing = existingCollected.find((i) => /^https:\/\/pintl\.so\/(events|recruitments)\//.test(i.sourceUrl || "") && i.sourceUrl.split("/").pop() === slug);
+        if (existing) {
+          if (!existing.applyEnd && row.deadline_on) {
+            existing.applyEnd = row.deadline_on;
+            existing.memo = `${existing.memo || ""} [${new Date().toISOString().slice(0, 10)} 핀틀 재확인: applyEnd]`;
+            refreshed++;
+          }
+          seen[url] = seen[url] || { firstSeen: new Date().toISOString(), org: board.org };
+          continue;
+        }
+        if (seen[url]) continue;
+        if (!(row.area_label || "").startsWith(regionLabel)) {
+          outside++;
+          console.log(`  [지역 불명확 제외] 핀틀 "${row.title}" — 지역: ${row.area_label}`);
+          seen[url] = { firstSeen: new Date().toISOString(), org: board.org };
+          continue;
+        }
+        const detail = await fetchPintlPage(url, version);
+        const item = buildPintlItem(row, detail, undefined, board);
+        seen[url] = { firstSeen: new Date().toISOString(), org: board.org };
+        // 원문 링크가 같으면 마감 여부와 관계없이 같은 글. 이름 비교는 지난 회차(마감)를 뺀 목록으로만.
+        const pool = [...existingCollected, ...newItems];
+        const origLink = normalizeLink(item.originalUrl);
+        const d =
+          (origLink && pool.find((o) => normalizeLink(o.sourceUrl) === origLink || normalizeLink(o.applyLink) === origLink)) ||
+          findCrossSourceDuplicate(item, pool.filter((o) => !isPintlPastRound(o, item))) ||
+          findPintlDuplicate(item, row.host_name, pool);
+        if (d) {
+          dup++;
+          console.log(`  [중복 건너뜀] 핀틀 "${item.name}" = 기존 "${d.name}" (${d.sourceOrg})`);
+          continue;
+        }
+        await verifyPrivateOriginal(item); // 플리모아와 같은 규칙: 주최 측 원문으로 기간·신청방법이 확인될 때만 자동 승인
+        newItems.push(item);
+        added++;
+        await sleep(300);
+      }
+      perBoardCounts.push(`${board.sourceOrg}: 모집 중 ${rows.length}건 → 신규 ${added}건, 기존 갱신 ${refreshed}건, 타사이트 중복 ${dup}건, 지역 불명확 제외 ${outside}건`);
+      recordBoardResult(board, true);
+    } catch (err) {
+      perBoardCounts.push(`${board.sourceOrg}: FETCH FAILED — ${describeFetchError(err)}`);
+      recordBoardResult(board, false, describeFetchError(err));
+    }
+  }
+
   // ---- 2026-11-08 신설(신규 수집처 3단계): 울산대공원 장미축제 홈페이지의 공고문 파일 ----
   // 다른 수집처와 독립된 try/catch — 접속 실패해도 실패로 기록만 하고 다음 수집처로 넘어간다.
   if (inScope(ROSE_FESTIVAL_BOARD)) {
@@ -6426,6 +6644,10 @@ module.exports = {
   extractTruckgonggoRows,
   parseTruckgonggoDetail,
   buildTruckgonggoItem,
+  extractPintlVersion,
+  pintlBodyLines,
+  buildPintlItem,
+  findPintlDuplicate,
   extractUcentralCards,
   isUcentralSellerRecruit,
   parseUcentralDetail,

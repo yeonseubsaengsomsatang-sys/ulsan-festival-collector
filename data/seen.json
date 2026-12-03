@@ -1894,5 +1894,81 @@
   "https://sj.go.kr/page.do?srchEnable=1&srchSDate=&srchKwd=&srchColumn=&srchEDate=&mnu_uid=1044&&srchBgpUid=&srchDept=&bod_uid=628466&pageNo=1&cmd=2": {
     "firstSeen": "2026-12-03T05:38:38.363Z",
     "org": "경상북도 성주군청"
+  },
+  "https://pintl.so/recruitments/daegu-junggu-20261201": {
+    "firstSeen": "2026-12-03T06:09:26.613Z",
+    "org": "핀틀(대구)"
+  },
+  "https://pintl.so/recruitments/daegu-donggu-20261218": {
+    "firstSeen": "2026-12-03T06:09:26.613Z",
+    "org": "핀틀(대구)"
+  },
+  "https://pintl.so/recruitments/daegu-bukgu-20261212": {
+    "firstSeen": "2026-12-03T06:09:26.613Z",
+    "org": "핀틀(대구)"
+  },
+  "https://pintl.so/recruitments/daegu-junggu-20261212": {
+    "firstSeen": "2026-12-03T06:09:26.613Z",
+    "org": "핀틀(대구)"
+  },
+  "https://pintl.so/recruitments/gyeongnam-tongyeongsi-20261217": {
+    "firstSeen": "2026-12-03T06:12:34.617Z",
+    "org": "핀틀(경남)"
+  },
+  "https://pintl.so/recruitments/gyeongnam-gimhaesi-20261220": {
+    "firstSeen": "2026-12-03T06:12:34.729Z",
+    "org": "핀틀(경남)"
+  },
+  "https://pintl.so/recruitments/gyeongnam-namhaegun-20261218-3": {
+    "firstSeen": "2026-12-03T06:12:35.285Z",
+    "org": "핀틀(경남)"
+  },
+  "https://pintl.so/recruitments/gyeongnam-jinjusi-20261206": {
+    "firstSeen": "2026-12-03T06:12:35.286Z",
+    "org": "핀틀(경남)"
+  },
+  "https://pintl.so/recruitments/gyeongnam-tongyeongsi": {
+    "firstSeen": "2026-12-03T06:12:35.398Z",
+    "org": "핀틀(경남)"
+  },
+  "https://pintl.so/recruitments/gyeongnam-gimhaesi-20261218-2": {
+    "firstSeen": "2026-12-03T06:16:19.853Z",
+    "org": "핀틀(경남)"
+  },
+  "https://pintl.so/recruitments/gyeongbuk-gyeongjusi-20231224": {
+    "firstSeen": "2026-12-03T06:19:33.305Z",
+    "org": "핀틀(경북)"
+  },
+  "https://pintl.so/recruitments/gyeongbuk-gyeongjusi-20261204": {
+    "firstSeen": "2026-12-03T06:19:33.442Z",
+    "org": "핀틀(경북)"
+  },
+  "https://pintl.so/recruitments/gyeongbuk-chilgokgun-20261218": {
+    "firstSeen": "2026-12-03T06:19:33.445Z",
+    "org": "핀틀(경북)"
+  },
+  "https://pintl.so/recruitments/gyeongbuk-gyeongjusi-20261224": {
+    "firstSeen": "2026-12-03T06:19:33.445Z",
+    "org": "핀틀(경북)"
+  },
+  "https://pintl.so/recruitments/busan-gijanggun-20261127-2": {
+    "firstSeen": "2026-12-03T06:24:33.943Z",
+    "org": "핀틀(부산)"
+  },
+  "https://pintl.so/recruitments/busan-haeundaegu": {
+    "firstSeen": "2026-12-03T06:24:34.263Z",
+    "org": "핀틀(부산)"
+  },
+  "https://pintl.so/recruitments/busan-haeundaegu-20261201": {
+    "firstSeen": "2026-12-03T06:24:34.393Z",
+    "org": "핀틀(부산)"
+  },
+  "https://pintl.so/recruitments/busan-busanjingu-20261201": {
+    "firstSeen": "2026-12-03T06:24:34.409Z",
+    "org": "핀틀(부산)"
+  },
+  "https://pintl.so/recruitments/ulsan-20261205": {
+    "firstSeen": "2026-12-03T06:26:54.666Z",
+    "org": "핀틀"
   }
 }

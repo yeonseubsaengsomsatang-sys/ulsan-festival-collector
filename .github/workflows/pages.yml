@@ -32,7 +32,7 @@ jobs:
     runs-on: ubuntu-latest
     environment:
       name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
+      url: ${{ steps.deployment.outputs.page_url || steps.deployment_retry.outputs.page_url }}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -60,5 +60,17 @@ jobs:
         with:
           path: _site
 
+      # 2026-12-03: GitHub 쪽 일시 장애로 배포가 "Fetching artifact metadata failed / No artifacts named
+      # github-pages"로 실패하는 일이 있었다(2026-12-02 18:59Z, 2026-12-03 07:39Z — 같은 실행을 다시 돌리면 성공).
+      # 실패하면 다음 push 전까지 홈페이지가 예전 데이터로 남으므로, 1분 뒤 한 번만 다시 배포한다.
       - id: deployment
+        uses: actions/deploy-pages@v4
+        continue-on-error: true
+
+      - name: Wait before retrying deploy
+        if: steps.deployment.outcome == 'failure'
+        run: sleep 60
+
+      - id: deployment_retry
+        if: steps.deployment.outcome == 'failure'
         uses: actions/deploy-pages@v4

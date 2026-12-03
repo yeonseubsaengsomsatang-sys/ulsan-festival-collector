@@ -1,22 +1,5 @@
 [
   {
-    "at": "2026-12-02T11:45:57.407Z",
-    "runId": "local",
-    "event": "local",
-    "retryOf": null,
-    "retryReason": null,
-    "govAllFailed": false,
-    "retryResult": null,
-    "okOrgs": 10,
-    "failedOrgs": [
-      {
-        "org": "경상북도 칠곡군청",
-        "cause": "인증서 오류"
-      }
-    ],
-    "newItems": 3
-  },
-  {
     "at": "2026-12-02T11:47:16.910Z",
     "runId": "local",
     "event": "local",
@@ -784,6 +767,23 @@
     "retryResult": null,
     "okOrgs": 13,
     "failedOrgs": [],
+    "newItems": 0
+  },
+  {
+    "at": "2026-12-03T11:41:11.592Z",
+    "runId": "local",
+    "event": "local",
+    "retryOf": null,
+    "retryReason": null,
+    "govAllFailed": false,
+    "retryResult": null,
+    "okOrgs": 22,
+    "failedOrgs": [
+      {
+        "org": "플리모아(경남)",
+        "cause": "페이지 구조 변경 의심"
+      }
+    ],
     "newItems": 0
   }
 ]

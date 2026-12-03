@@ -297,7 +297,7 @@ const EMINWON_PLAYWRIGHT_BOARDS = [
   // 올라오는 고시공고가 빠져 있었다. 같은 eminwon 화면을 헤드리스 브라우저로 실측해 목록이 읽히는 곳만 등록
   // (창원·통영 등은 글 링크 대신 표 칸에 searchDetail이 걸린 화면 — collect-playwright.js에서 칸도 읽도록 수정).
   // 기관 이름(org)은 기존 보도자료 게시판과 같게 써서 기관 상태가 한 줄로 합쳐지게 했다. 양산·의령은 신규 기관.
-  // SKIPPED: 합천(접속 시간 초과)·의성(인증서 이름 불일치 — 우회 안 함),
+  // SKIPPED: 의성(인증서 이름 불일치 — 우회 안 함),
   // 경주(홈페이지 고시공고 게시판을 이미 읽어 같은 글이 다른 주소로 두 번 들어옴)·경산·성주(고시공고 이미 수집).
   ...[
     ["경상남도 창원특례시청", "창원시청", "eminwon.changwon.go.kr", "창원"],
@@ -317,6 +317,9 @@ const EMINWON_PLAYWRIGHT_BOARDS = [
     ["경상남도 거창군청", "거창군청", "eminwon.geochang.go.kr", "거창"],
     // 2026-12-03 재실측: 진주는 조건 없는 주소만 400이고 고시+공고 조건 주소는 정상(3쪽 30건, GET 상세 200).
     ["경상남도 진주시청", "진주시청", "eminwon.jinju.go.kr", "진주"],
+    // 2026-12-03 재실측: 합천은 목록 조회(POST) 응답이 가끔 40초를 넘지만(3회 중 1~2회는 4초 내 정상, 3쪽·50칸 확인)
+    // 수집기의 3회 재시도로 충분해 추가. 실패해도 기존 합천 홈페이지 게시판은 그대로 수집됨.
+    ["경상남도 합천군청", "합천군청", "eminwon.hc.go.kr", "합천"],
   ].map(([org, short, host, city]) => ({
     org, sourceOrg: `${short} 고시공고(eminwon)`, host, city, region: "경남", query: "?list_gubun=A&not_ancmt_se_code=01,02,04", pages: 3,
   })),

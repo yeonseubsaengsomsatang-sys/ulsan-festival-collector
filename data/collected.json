@@ -15373,10 +15373,10 @@
     "facilities": null,
     "applyMethod": "방문 또는 우편(우편접수는 접수마감일 도착분까지만 유효)",
     "boothType": "푸드트럭",
-    "eligibility": null,
+    "eligibility": "의령군에 주민등록이 되어있는 자",
     "ulsanEligible": "unknown",
-    "eligibilityCategory": "unknown",
-    "restrictedRegion": null,
+    "eligibilityCategory": "local_only",
+    "restrictedRegion": "의령군",
     "attachmentParsed": true,
     "linkStatus": "ok",
     "linkCheckedAt": "2026-12-03T07:26:26.072Z",
@@ -15387,7 +15387,7 @@
     "noticeType": "recruit",
     "boothEvidence": true,
     "recruitStatus": "open",
-    "memo": "자동수집(GitHub Actions, 경상남도 의령군청 — 헤드리스 브라우저로 목록 발견). 제목에 판매부스/체험부스/프리마켓/셀러 등 부스 모집 키워드가 명확히 포함됨 — 우선 검토 대상. 모집기간(2026-12-01~2026-12-14) 확인됨. 첨부 PDF·HWPX·HWP 공고문에서 세부정보를 추가로 확인함."
+    "memo": "자동수집(GitHub Actions, 경상남도 의령군청 — 헤드리스 브라우저로 목록 발견). 제목에 판매부스/체험부스/프리마켓/셀러 등 부스 모집 키워드가 명확히 포함됨 — 우선 검토 대상. 모집기간(2026-12-01~2026-12-14) 확인됨. 첨부 PDF·HWPX·HWP 공고문에서 세부정보를 추가로 확인함. [2026-12-03 참가자격 보충: 첨부 공고문 \"공고일 현재 의령군에 주민등록이 되어있는 자\"]"
   },
   {
     "id": "gh-sbKBjS-zBesdCnR8",

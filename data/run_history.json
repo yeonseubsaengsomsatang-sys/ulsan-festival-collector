@@ -1,42 +1,5 @@
 [
   {
-    "at": "2026-12-01T11:32:36.448Z",
-    "runId": "46635694596",
-    "event": "workflow_dispatch",
-    "retryOf": null,
-    "retryReason": null,
-    "govAllFailed": false,
-    "retryResult": null,
-    "okOrgs": 31,
-    "failedOrgs": [
-      {
-        "org": "부산광역시청",
-        "cause": "접속 시간 초과"
-      },
-      {
-        "org": "부산광역시 중구청",
-        "cause": "기타"
-      },
-      {
-        "org": "부산광역시 부산진구청",
-        "cause": "기타"
-      }
-    ],
-    "newItems": 0
-  },
-  {
-    "at": "2026-12-01T11:34:09.095Z",
-    "runId": "local",
-    "event": "local",
-    "retryOf": null,
-    "retryReason": null,
-    "govAllFailed": false,
-    "retryResult": null,
-    "okOrgs": 6,
-    "failedOrgs": [],
-    "newItems": 0
-  },
-  {
     "at": "2026-12-02T11:10:21.333Z",
     "runId": "local",
     "event": "local",
@@ -796,6 +759,30 @@
     "govAllFailed": false,
     "retryResult": null,
     "okOrgs": 22,
+    "failedOrgs": [],
+    "newItems": 0
+  },
+  {
+    "at": "2026-12-03T09:41:33.774Z",
+    "runId": "local",
+    "event": "local",
+    "retryOf": null,
+    "retryReason": null,
+    "govAllFailed": false,
+    "retryResult": null,
+    "okOrgs": 20,
+    "failedOrgs": [],
+    "newItems": 0
+  },
+  {
+    "at": "2026-12-03T09:47:50.035Z",
+    "runId": "local",
+    "event": "local",
+    "retryOf": null,
+    "retryReason": null,
+    "govAllFailed": false,
+    "retryResult": null,
+    "okOrgs": 23,
     "failedOrgs": [],
     "newItems": 0
   }

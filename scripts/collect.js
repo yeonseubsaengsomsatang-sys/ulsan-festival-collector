@@ -251,7 +251,7 @@ const EMINWON_PLAYWRIGHT_BOARDS = [
   { org: "울산광역시 울주군청", sourceOrg: "울주군청 고시공고(eminwon)", host: "eminwon.ulju.ulsan.kr", city: "울주", query: "?list_gubun=A&not_ancmt_se_code=01,02,04" },
   // 2026-12-01 추가(요청사항 — 부산 수집): 부산 구·군도 같은 eminwon 화면. 16곳을 실측해 헤드리스
   // 브라우저로 목록이 읽히는 11곳만 등록(고시+공고 전체 조건 — 동래·기장은 기본 목록이 안 읽힘).
-  // SKIPPED: 중구(상세가 POST로만 열림)·동구(웹 방화벽 차단), 영도(eminwon 주소가 HTTP 400). 금정·사상은 2026-12-03 추가(아래).
+  // SKIPPED: 중구(상세가 POST로만 열림)·동구(웹 방화벽 차단). 금정·사상·영도는 2026-12-03 추가(아래).
   ...[
     ["서구청", "eminwon.bsseogu.go.kr", "서구"],
     ["부산진구청", "eminwon.busanjin.go.kr", "부산진구"],
@@ -268,19 +268,28 @@ const EMINWON_PLAYWRIGHT_BOARDS = [
     // 넓힌 뒤 목록·GET 상세 본문 실측 확인. 중구(상세가 POST로만 열림)·동구(웹 방화벽 차단)·영도(400)는 계속 제외.
     ["금정구청", "eminwon.geumjeong.go.kr", "금정구"],
     ["사상구청", "eminwon.sasang.go.kr", "사상구"],
+    // 2026-12-03 재실측: 영도는 조건 없는 주소만 400이고 고시+공고 조건 주소는 정상(3쪽 30건, GET 상세 200).
+    // 동구 eminwon은 국내 IP에선 열리지만 예전 실측에서 웹 방화벽 차단(부산은 GitHub Actions에서 수집) — 계속 제외.
+    ["영도구청", "eminwon.yeongdo.go.kr", "영도구"],
   ].map(([name, host, city]) => ({
     org: `부산광역시 ${name}`, sourceOrg: `부산 ${name} 고시공고(eminwon)`, host, city, region: "부산", query: "?list_gubun=A&not_ancmt_se_code=01,02,04",
   })),
   // 2026-12-02 추가(요청사항 — 대구 구·군 추가): 홈페이지 고시/공고 메뉴가 eminwon iframe인 곳(DAEGU_BOARDS 주석 참고).
   // 중구는 홈페이지 게시판을 못 쓰는 대신 eminwon 고시공고로 수집. 동구는 홈페이지 공고/고시로 수집.
-  // SKIPPED: 남구·군위군 eminwon(목록 화면은 열리지만 searchDetail 글 링크가 없는 다른 화면 — 기본·01,04·list_gubun=A
-  // 조건 모두 실측 실패). 남구는 홈페이지 공지사항으로만 수집, 군위군은 현재 수집 경로 없음.
+  // (예전 SKIPPED였던 남구·군위군 eminwon은 표 칸 읽기 추가로 2026-12-03 등록 — 아래 목록 끝 참고.)
   ...[
     ["중구청", "eminwon.jung.daegu.kr", "중구"],
     ["서구청", "eminwon.dgs.go.kr", "서구"],
     ["북구청", "eminwon.buk.daegu.kr", "북구"],
     ["달서구청", "eminwon.dalseo.daegu.kr", "달서구"],
     ["달성군청", "eminwon.dalseong.daegu.kr", "달성군"],
+    // 2026-12-03 추가: 수성구는 홈페이지 공지사항만 읽고 있었음 — eminwon 고시공고 목록·GET 상세 실측 확인(3쪽 30건).
+    // 동구 eminwon도 읽히지만 홈페이지 공고/고시로 같은 글을 이미 수집해 중복이 생겨 넣지 않음.
+    ["수성구청", "eminwon.suseong.kr", "수성구"],
+    // 2026-12-03 재실측: 남구·군위군은 글 링크 대신 표 칸에 searchDetail이 걸린 화면이었음 — 칸 읽기 추가 후 3쪽 30건,
+    // GET 상세 200 확인. 군위군은 이번이 첫 수집 경로.
+    ["남구청", "eminwon.nam.daegu.kr", "남구"],
+    ["군위군청", "eminwon.gunwi.go.kr", "군위군"],
   ].map(([name, host, city]) => ({
     org: `대구광역시 ${name}`, sourceOrg: `대구 ${name} 고시공고(eminwon)`, host, city, region: "대구", query: "?list_gubun=A&not_ancmt_se_code=01,02,04",
   })),
@@ -288,7 +297,7 @@ const EMINWON_PLAYWRIGHT_BOARDS = [
   // 올라오는 고시공고가 빠져 있었다. 같은 eminwon 화면을 헤드리스 브라우저로 실측해 목록이 읽히는 곳만 등록
   // (창원·통영 등은 글 링크 대신 표 칸에 searchDetail이 걸린 화면 — collect-playwright.js에서 칸도 읽도록 수정).
   // 기관 이름(org)은 기존 보도자료 게시판과 같게 써서 기관 상태가 한 줄로 합쳐지게 했다. 양산·의령은 신규 기관.
-  // SKIPPED: 진주(eminwon HTTP 400)·합천(접속 시간 초과)·밀양(목록 40초 내 미응답)·의성(인증서 이름 불일치 — 우회 안 함),
+  // SKIPPED: 합천(접속 시간 초과)·밀양(목록 40초 내 미응답)·의성(인증서 이름 불일치 — 우회 안 함),
   // 경주(홈페이지 고시공고 게시판을 이미 읽어 같은 글이 다른 주소로 두 번 들어옴)·경산·성주(고시공고 이미 수집).
   ...[
     ["경상남도 창원특례시청", "창원시청", "eminwon.changwon.go.kr", "창원"],
@@ -306,6 +315,8 @@ const EMINWON_PLAYWRIGHT_BOARDS = [
     ["경상남도 산청군청", "산청군청", "eminwon.sancheong.go.kr", "산청"],
     ["경상남도 함양군청", "함양군청", "eminwon.hygn.go.kr", "함양"],
     ["경상남도 거창군청", "거창군청", "eminwon.geochang.go.kr", "거창"],
+    // 2026-12-03 재실측: 진주는 조건 없는 주소만 400이고 고시+공고 조건 주소는 정상(3쪽 30건, GET 상세 200).
+    ["경상남도 진주시청", "진주시청", "eminwon.jinju.go.kr", "진주"],
   ].map(([org, short, host, city]) => ({
     org, sourceOrg: `${short} 고시공고(eminwon)`, host, city, region: "경남", query: "?list_gubun=A&not_ancmt_se_code=01,02,04", pages: 3,
   })),
@@ -317,7 +328,7 @@ const EMINWON_PLAYWRIGHT_BOARDS = [
     ["경상북도 칠곡군청", "칠곡군청", "eminwon.chilgok.go.kr", "칠곡"],
     ["경상북도 울진군청", "울진군청", "eminwon.uljin.go.kr", "울진"],
     // 2026-12-03 추가: 경북에서 아예 수집하지 않던 시·군(같은 경북 지역 — 지역 확대 아님). 3쪽 읽기 실측 확인.
-    // SKIPPED: 포항·영덕(eminwon HTTP 400), 예천(접속 안 됨).
+    // SKIPPED: 포항(목록 화면 다름), 예천(접속 안 됨). 영덕은 아래에서 재실측 후 추가.
     ["경상북도 안동시청", "안동시청", "eminwon.andong.go.kr", "안동"],
     ["경상북도 구미시청", "구미시청", "eminwon.gumi.go.kr", "구미"],
     ["경상북도 영천시청", "영천시청", "eminwon.yc.go.kr", "영천"],
@@ -327,6 +338,8 @@ const EMINWON_PLAYWRIGHT_BOARDS = [
     ["경상북도 봉화군청", "봉화군청", "eminwon.bonghwa.go.kr", "봉화"],
     ["경상북도 영양군청", "영양군청", "eminwon.yyg.go.kr", "영양"],
     ["경상북도 울릉군청", "울릉군청", "eminwon.ulleung.go.kr", "울릉"],
+    // 2026-12-03 재실측: 영덕도 조건 붙인 주소는 정상(3쪽 30건, GET 상세 200). 포항은 목록 화면이 달라 계속 제외.
+    ["경상북도 영덕군청", "영덕군청", "eminwon.yd.go.kr", "영덕"],
   ].map(([org, short, host, city]) => ({
     org, sourceOrg: `${short} 고시공고(eminwon)`, host, city, region: "경북", query: "?list_gubun=A&not_ancmt_se_code=01,02,04", pages: 3,
   })),

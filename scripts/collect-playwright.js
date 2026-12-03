@@ -69,11 +69,18 @@ async function fetchEminwonCandidatesOnce(listUrl, keywordRe, noiseRe) {
     // 그래도 안 나타나면 "목록 0건"이 아니라 실패로 처리해 board_status에 드러나게 한다.
     // 2026-12-03 수정(부산 사상구 실측): 글 링크가 onclick이 아니라 href="javascript:searchDetail('N')"인 곳도 있다.
     const LINK_SELECTOR = "a[onclick*='searchDetail'], a[href*='searchDetail']";
-    await page.waitForSelector(LINK_SELECTOR, { timeout: 15000 });
+    // 2026-12-03 추가(경남 창원·통영 등 실측): 글 링크 없이 표 칸에 onclick="javaScript:searchDetail('N')"이 걸린
+    // 화면도 있다 — 글 링크가 하나도 없을 때만 칸을 읽는다(링크가 있는 기존 기관은 예전과 똑같이 동작).
+    const CELL_SELECTOR = "td[onclick*='searchdetail' i]";
+    await page.waitForSelector(`${LINK_SELECTOR}, ${CELL_SELECTOR}`, { timeout: 15000 });
     await page.waitForTimeout(500);
-    const rows = await page.$$eval(LINK_SELECTOR, (els) =>
-      els.map((e) => ({ text: e.textContent.trim(), onclick: `${e.getAttribute("onclick") || ""} ${e.getAttribute("href") || ""}` }))
-    );
+    const readRows = (sel) =>
+      page.$$eval(sel, (els) =>
+        els.map((e) => ({ text: e.textContent.replace(/\s+/g, " ").trim(), onclick: `${e.getAttribute("onclick") || ""} ${e.getAttribute("href") || ""}` }))
+      );
+    let rows = await readRows(LINK_SELECTOR);
+    const fromCells = rows.length === 0;
+    if (fromCells) rows = await readRows(CELL_SELECTOR);
     const out = [];
     for (const r of rows) {
       if (!isRealTitle(r.text)) continue;
@@ -81,6 +88,12 @@ async function fetchEminwonCandidatesOnce(listUrl, keywordRe, noiseRe) {
       if (noiseRe && noiseRe.test(r.text)) continue;
       const m = r.onclick.match(/searchDetail\('([^']+)'\)/);
       if (!m) continue;
+      // 칸 방식은 한 행의 번호·고시번호·제목·부서 칸이 같은 글 ID를 가진다 — 가장 긴 글자(제목 칸)만 남긴다.
+      const prev = fromCells && out.find((o) => o.id === m[1]);
+      if (prev) {
+        if (r.text.length > prev.title.length) prev.title = r.text;
+        continue;
+      }
       out.push({ id: m[1], title: r.text });
     }
     return out;

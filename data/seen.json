@@ -1970,5 +1970,17 @@
   "https://pintl.so/recruitments/ulsan-20261205": {
     "firstSeen": "2026-12-03T06:26:54.666Z",
     "org": "핀틀"
+  },
+  "https://www.namhae.go.kr/socialm/board/View.do?gcode=1131&idx=280164&pageCd=SM010101000&siteGubun=socialm": {
+    "firstSeen": "2026-12-03T06:55:34.700Z",
+    "org": "경상남도 남해군청"
+  },
+  "https://eminwon.hadong.go.kr/emwp/gov/mogaha/ntis/web/ofr/action/OfrAction.do?pageIndex=&jndinm=OfrNotAncmtEJB&context=NTIS&method=selectOfrNotAncmt&methodnm=selectOfrNotAncmtRegst&not_ancmt_mgt_no=45714&homepage_pbs_yn=Y&subCheck=Y&ofr_pageSize=10&not_ancmt_se_code=&title=&cha_dep_code_nm=&initValue=Y&countYn=Y&list_gubun=&not_ancmt_sj=": {
+    "firstSeen": "2026-12-03T06:57:33.815Z",
+    "org": "경상남도 하동군청"
+  },
+  "https://eminwon.sancheong.go.kr/emwp/gov/mogaha/ntis/web/ofr/action/OfrAction.do?pageIndex=&jndinm=OfrNotAncmtEJB&context=NTIS&method=selectOfrNotAncmt&methodnm=selectOfrNotAncmtRegst&not_ancmt_mgt_no=35082&homepage_pbs_yn=Y&subCheck=Y&ofr_pageSize=10&not_ancmt_se_code=&title=&cha_dep_code_nm=&initValue=Y&countYn=Y&list_gubun=&not_ancmt_sj=": {
+    "firstSeen": "2026-12-03T06:57:38.705Z",
+    "org": "경상남도 산청군청"
   }
 }

@@ -10,18 +10,6 @@
     "checkedAt": "2026-10-24T05:57:56.587Z"
   },
   {
-    "org": "경상남도 합천군청",
-    "region": "경남",
-    "status": "fetch_failed",
-    "boards": 1,
-    "okBoards": 0,
-    "failedBoards": 1,
-    "lastError": "The operation was aborted due to timeout",
-    "failureType": "접속 시간 초과",
-    "checkedAt": "2026-12-03T06:16:19.871Z",
-    "collectedBy": "local"
-  },
-  {
     "org": "광주광역시 광산구청",
     "region": "광주",
     "status": "fetch_failed",
@@ -132,6 +120,17 @@
     "checkedAt": "2026-10-24T05:57:56.587Z"
   },
   {
+    "org": "경상남도 합천군청",
+    "region": "경남",
+    "status": "ok",
+    "boards": 1,
+    "okBoards": 1,
+    "failedBoards": 0,
+    "lastError": null,
+    "checkedAt": "2026-12-03T07:10:23.692Z",
+    "collectedBy": "local"
+  },
+  {
     "org": "플리모아(경남)",
     "region": "경남",
     "status": "ok",
@@ -139,18 +138,18 @@
     "okBoards": 1,
     "failedBoards": 0,
     "lastError": null,
-    "checkedAt": "2026-12-03T06:16:19.871Z",
+    "checkedAt": "2026-12-03T07:10:23.692Z",
     "collectedBy": "local"
   },
   {
     "org": "김해시청",
     "region": "경남",
     "status": "ok",
-    "boards": 1,
-    "okBoards": 1,
+    "boards": 2,
+    "okBoards": 2,
     "failedBoards": 0,
     "lastError": null,
-    "checkedAt": "2026-12-03T06:16:19.870Z",
+    "checkedAt": "2026-12-03T07:10:23.692Z",
     "collectedBy": "local"
   },
   {
@@ -161,18 +160,18 @@
     "okBoards": 3,
     "failedBoards": 0,
     "lastError": null,
-    "checkedAt": "2026-12-03T06:16:19.870Z",
+    "checkedAt": "2026-12-03T07:10:23.692Z",
     "collectedBy": "local"
   },
   {
     "org": "경상남도 창원특례시청",
     "region": "경남",
     "status": "ok",
-    "boards": 1,
-    "okBoards": 1,
+    "boards": 2,
+    "okBoards": 2,
     "failedBoards": 0,
     "lastError": null,
-    "checkedAt": "2026-12-03T06:16:19.870Z",
+    "checkedAt": "2026-12-03T07:10:23.692Z",
     "collectedBy": "local"
   },
   {
@@ -183,84 +182,84 @@
     "okBoards": 1,
     "failedBoards": 0,
     "lastError": null,
-    "checkedAt": "2026-12-03T06:16:19.870Z",
+    "checkedAt": "2026-12-03T07:10:23.692Z",
     "collectedBy": "local"
   },
   {
     "org": "경상남도 통영시청",
     "region": "경남",
     "status": "ok",
-    "boards": 1,
-    "okBoards": 1,
+    "boards": 2,
+    "okBoards": 2,
     "failedBoards": 0,
     "lastError": null,
-    "checkedAt": "2026-12-03T06:16:19.870Z",
+    "checkedAt": "2026-12-03T07:10:23.692Z",
     "collectedBy": "local"
   },
   {
     "org": "경상남도 사천시청",
     "region": "경남",
     "status": "ok",
-    "boards": 1,
-    "okBoards": 1,
+    "boards": 2,
+    "okBoards": 2,
     "failedBoards": 0,
     "lastError": null,
-    "checkedAt": "2026-12-03T06:16:19.870Z",
+    "checkedAt": "2026-12-03T07:10:23.692Z",
     "collectedBy": "local"
   },
   {
     "org": "경상남도 함안군청",
     "region": "경남",
     "status": "ok",
-    "boards": 1,
-    "okBoards": 1,
+    "boards": 2,
+    "okBoards": 2,
     "failedBoards": 0,
     "lastError": null,
-    "checkedAt": "2026-12-03T06:16:19.870Z",
+    "checkedAt": "2026-12-03T07:10:23.692Z",
     "collectedBy": "local"
   },
   {
     "org": "경상남도 함양군청",
     "region": "경남",
     "status": "ok",
-    "boards": 1,
-    "okBoards": 1,
+    "boards": 2,
+    "okBoards": 2,
     "failedBoards": 0,
     "lastError": null,
-    "checkedAt": "2026-12-03T06:16:19.870Z",
+    "checkedAt": "2026-12-03T07:10:23.692Z",
     "collectedBy": "local"
   },
   {
     "org": "경상남도 하동군청",
     "region": "경남",
     "status": "ok",
-    "boards": 1,
-    "okBoards": 1,
+    "boards": 2,
+    "okBoards": 2,
     "failedBoards": 0,
     "lastError": null,
-    "checkedAt": "2026-12-03T06:16:19.871Z",
+    "checkedAt": "2026-12-03T07:10:23.692Z",
     "collectedBy": "local"
   },
   {
     "org": "경상남도 거제시청",
     "region": "경남",
     "status": "ok",
-    "boards": 1,
-    "okBoards": 1,
+    "boards": 2,
+    "okBoards": 2,
     "failedBoards": 0,
     "lastError": null,
-    "checkedAt": "2026-12-03T06:16:19.871Z",
+    "checkedAt": "2026-12-03T07:10:23.692Z",
     "collectedBy": "local"
   },
   {
     "org": "경상남도 고성군청",
     "region": "경남",
     "status": "ok",
-    "boards": 1,
-    "okBoards": 1,
+    "boards": 2,
+    "okBoards": 2,
     "failedBoards": 0,
     "lastError": null,
-    "checkedAt": "2026-12-03T06:16:19.871Z",
+    "checkedAt": "2026-12-03T07:10:23.692Z",
     "collectedBy": "local"
   },
   {
@@ -271,51 +270,51 @@
     "okBoards": 1,
     "failedBoards": 0,
     "lastError": null,
-    "checkedAt": "2026-12-03T06:16:19.871Z",
+    "checkedAt": "2026-12-03T07:10:23.692Z",
     "collectedBy": "local"
   },
   {
     "org": "경상남도 산청군청",
     "region": "경남",
     "status": "ok",
-    "boards": 1,
-    "okBoards": 1,
+    "boards": 2,
+    "okBoards": 2,
     "failedBoards": 0,
     "lastError": null,
-    "checkedAt": "2026-12-03T06:16:19.871Z",
+    "checkedAt": "2026-12-03T07:10:23.692Z",
     "collectedBy": "local"
   },
   {
     "org": "경상남도 남해군청",
     "region": "경남",
     "status": "ok",
-    "boards": 1,
-    "okBoards": 1,
+    "boards": 3,
+    "okBoards": 3,
     "failedBoards": 0,
     "lastError": null,
-    "checkedAt": "2026-12-03T06:16:19.871Z",
+    "checkedAt": "2026-12-03T07:10:23.692Z",
     "collectedBy": "local"
   },
   {
     "org": "경상남도 거창군청",
     "region": "경남",
     "status": "ok",
-    "boards": 1,
-    "okBoards": 1,
+    "boards": 2,
+    "okBoards": 2,
     "failedBoards": 0,
     "lastError": null,
-    "checkedAt": "2026-12-03T06:16:19.871Z",
+    "checkedAt": "2026-12-03T07:10:23.692Z",
     "collectedBy": "local"
   },
   {
     "org": "경상남도 창녕군청",
     "region": "경남",
     "status": "ok",
-    "boards": 1,
-    "okBoards": 1,
+    "boards": 2,
+    "okBoards": 2,
     "failedBoards": 0,
     "lastError": null,
-    "checkedAt": "2026-12-03T06:16:19.871Z",
+    "checkedAt": "2026-12-03T07:10:23.692Z",
     "collectedBy": "local"
   },
   {
@@ -326,7 +325,7 @@
     "okBoards": 2,
     "failedBoards": 0,
     "lastError": null,
-    "checkedAt": "2026-12-03T06:16:19.871Z",
+    "checkedAt": "2026-12-03T07:10:23.692Z",
     "collectedBy": "local"
   },
   {
@@ -337,7 +336,7 @@
     "okBoards": 1,
     "failedBoards": 0,
     "lastError": null,
-    "checkedAt": "2026-12-03T06:16:19.871Z",
+    "checkedAt": "2026-12-03T07:10:23.692Z",
     "collectedBy": "local"
   },
   {
@@ -348,51 +347,73 @@
     "okBoards": 1,
     "failedBoards": 0,
     "lastError": null,
-    "checkedAt": "2026-12-03T06:16:19.871Z",
+    "checkedAt": "2026-12-03T07:10:23.692Z",
+    "collectedBy": "local"
+  },
+  {
+    "org": "경상남도 양산시청",
+    "region": "경남",
+    "status": "ok",
+    "boards": 1,
+    "okBoards": 1,
+    "failedBoards": 0,
+    "lastError": null,
+    "checkedAt": "2026-12-03T07:10:23.692Z",
+    "collectedBy": "local"
+  },
+  {
+    "org": "경상남도 의령군청",
+    "region": "경남",
+    "status": "ok",
+    "boards": 1,
+    "okBoards": 1,
+    "failedBoards": 0,
+    "lastError": null,
+    "checkedAt": "2026-12-03T07:10:23.692Z",
     "collectedBy": "local"
   },
   {
     "org": "경상북도 칠곡군청",
     "region": "경북",
     "status": "ok",
-    "boards": 1,
-    "okBoards": 1,
+    "boards": 2,
+    "okBoards": 2,
     "failedBoards": 0,
     "lastError": null,
-    "checkedAt": "2026-12-03T06:19:33.458Z",
+    "checkedAt": "2026-12-03T07:01:58.135Z",
     "collectedBy": "local"
   },
   {
     "org": "경상북도 고령군청",
     "region": "경북",
     "status": "ok",
-    "boards": 1,
-    "okBoards": 1,
+    "boards": 2,
+    "okBoards": 2,
     "failedBoards": 0,
     "lastError": null,
-    "checkedAt": "2026-12-03T06:19:33.458Z",
+    "checkedAt": "2026-12-03T07:01:58.135Z",
     "collectedBy": "local"
   },
   {
     "org": "경상북도 김천시청",
     "region": "경북",
     "status": "ok",
-    "boards": 1,
-    "okBoards": 1,
+    "boards": 2,
+    "okBoards": 2,
     "failedBoards": 0,
     "lastError": null,
-    "checkedAt": "2026-12-03T06:19:33.458Z",
+    "checkedAt": "2026-12-03T07:01:58.135Z",
     "collectedBy": "local"
   },
   {
     "org": "경상북도 청송군청",
     "region": "경북",
     "status": "ok",
-    "boards": 1,
-    "okBoards": 1,
+    "boards": 2,
+    "okBoards": 2,
     "failedBoards": 0,
     "lastError": null,
-    "checkedAt": "2026-12-03T06:19:33.458Z",
+    "checkedAt": "2026-12-03T07:01:58.135Z",
     "collectedBy": "local"
   },
   {
@@ -403,7 +424,7 @@
     "okBoards": 2,
     "failedBoards": 0,
     "lastError": null,
-    "checkedAt": "2026-12-03T06:19:33.458Z",
+    "checkedAt": "2026-12-03T07:01:58.135Z",
     "collectedBy": "local"
   },
   {
@@ -414,18 +435,18 @@
     "okBoards": 1,
     "failedBoards": 0,
     "lastError": null,
-    "checkedAt": "2026-12-03T06:19:33.458Z",
+    "checkedAt": "2026-12-03T07:01:58.135Z",
     "collectedBy": "local"
   },
   {
     "org": "경상북도 영주시청",
     "region": "경북",
     "status": "ok",
-    "boards": 1,
-    "okBoards": 1,
+    "boards": 2,
+    "okBoards": 2,
     "failedBoards": 0,
     "lastError": null,
-    "checkedAt": "2026-12-03T06:19:33.458Z",
+    "checkedAt": "2026-12-03T07:01:58.135Z",
     "collectedBy": "local"
   },
   {
@@ -436,7 +457,7 @@
     "okBoards": 1,
     "failedBoards": 0,
     "lastError": null,
-    "checkedAt": "2026-12-03T06:19:33.458Z",
+    "checkedAt": "2026-12-03T07:01:58.135Z",
     "collectedBy": "local"
   },
   {
@@ -447,18 +468,18 @@
     "okBoards": 1,
     "failedBoards": 0,
     "lastError": null,
-    "checkedAt": "2026-12-03T06:19:33.458Z",
+    "checkedAt": "2026-12-03T07:01:58.135Z",
     "collectedBy": "local"
   },
   {
     "org": "경상북도 울진군청",
     "region": "경북",
     "status": "ok",
-    "boards": 1,
-    "okBoards": 1,
+    "boards": 2,
+    "okBoards": 2,
     "failedBoards": 0,
     "lastError": null,
-    "checkedAt": "2026-12-03T06:19:33.458Z",
+    "checkedAt": "2026-12-03T07:01:58.135Z",
     "collectedBy": "local"
   },
   {
@@ -469,7 +490,7 @@
     "okBoards": 1,
     "failedBoards": 0,
     "lastError": null,
-    "checkedAt": "2026-12-03T06:19:33.458Z",
+    "checkedAt": "2026-12-03T07:01:58.135Z",
     "collectedBy": "local"
   },
   {
@@ -480,7 +501,7 @@
     "okBoards": 1,
     "failedBoards": 0,
     "lastError": null,
-    "checkedAt": "2026-12-03T06:19:33.458Z",
+    "checkedAt": "2026-12-03T07:01:58.135Z",
     "collectedBy": "local"
   },
   {
@@ -491,7 +512,7 @@
     "okBoards": 1,
     "failedBoards": 0,
     "lastError": null,
-    "checkedAt": "2026-12-03T06:19:33.458Z",
+    "checkedAt": "2026-12-03T07:01:58.135Z",
     "collectedBy": "local"
   },
   {
@@ -502,7 +523,7 @@
     "okBoards": 1,
     "failedBoards": 0,
     "lastError": null,
-    "checkedAt": "2026-12-03T06:19:33.458Z",
+    "checkedAt": "2026-12-03T07:01:58.135Z",
     "collectedBy": "local"
   },
   {

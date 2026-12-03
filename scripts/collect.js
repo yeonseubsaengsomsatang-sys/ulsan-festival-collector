@@ -283,6 +283,41 @@ const EMINWON_PLAYWRIGHT_BOARDS = [
   ].map(([name, host, city]) => ({
     org: `대구광역시 ${name}`, sourceOrg: `대구 ${name} 고시공고(eminwon)`, host, city, region: "대구", query: "?list_gubun=A&not_ancmt_se_code=01,02,04",
   })),
+  // 2026-12-03 추가(요청사항 — 기존 기관 누락 개선): 경남·경북 시·군청은 보도자료·소식만 읽어 판매부스 모집이 주로
+  // 올라오는 고시공고가 빠져 있었다. 같은 eminwon 화면을 헤드리스 브라우저로 실측해 목록이 읽히는 곳만 등록
+  // (창원·통영 등은 글 링크 대신 표 칸에 searchDetail이 걸린 화면 — collect-playwright.js에서 칸도 읽도록 수정).
+  // 기관 이름(org)은 기존 보도자료 게시판과 같게 써서 기관 상태가 한 줄로 합쳐지게 했다. 양산·의령은 신규 기관.
+  // SKIPPED: 진주(eminwon HTTP 400)·합천(접속 시간 초과)·밀양(목록 40초 내 미응답)·의성(인증서 이름 불일치 — 우회 안 함),
+  // 경주(홈페이지 고시공고 게시판을 이미 읽어 같은 글이 다른 주소로 두 번 들어옴)·경산·성주(고시공고 이미 수집).
+  ...[
+    ["경상남도 창원특례시청", "창원시청", "eminwon.changwon.go.kr", "창원"],
+    ["경상남도 통영시청", "통영시청", "eminwon.tongyeong.go.kr", "통영"],
+    ["경상남도 사천시청", "사천시청", "eminwon.sacheon.go.kr", "사천"],
+    ["김해시청", "김해시청", "eminwon.gimhae.go.kr", "김해"],
+    ["경상남도 거제시청", "거제시청", "eminwon.geoje.go.kr", "거제"],
+    ["경상남도 양산시청", "양산시청", "eminwon.yangsan.go.kr", "양산"],
+    ["경상남도 의령군청", "의령군청", "eminwon.uiryeong.go.kr", "의령"],
+    ["경상남도 함안군청", "함안군청", "eminwon.haman.go.kr", "함안"],
+    ["경상남도 창녕군청", "창녕군청", "eminwon.cng.go.kr", "창녕"],
+    ["경상남도 고성군청", "고성군청", "eminwon.goseong.go.kr", "고성"],
+    ["경상남도 남해군청", "남해군청", "eminwon.namhae.go.kr", "남해"],
+    ["경상남도 하동군청", "하동군청", "eminwon.hadong.go.kr", "하동"],
+    ["경상남도 산청군청", "산청군청", "eminwon.sancheong.go.kr", "산청"],
+    ["경상남도 함양군청", "함양군청", "eminwon.hygn.go.kr", "함양"],
+    ["경상남도 거창군청", "거창군청", "eminwon.geochang.go.kr", "거창"],
+  ].map(([org, short, host, city]) => ({
+    org, sourceOrg: `${short} 고시공고(eminwon)`, host, city, region: "경남", query: "?list_gubun=A&not_ancmt_se_code=01,02,04",
+  })),
+  ...[
+    ["경상북도 김천시청", "김천시청", "eminwon.gc.go.kr", "김천"],
+    ["경상북도 영주시청", "영주시청", "eminwon.yeongju.go.kr", "영주"],
+    ["경상북도 청송군청", "청송군청", "eminwon.cs.go.kr", "청송"],
+    ["경상북도 고령군청", "고령군청", "eminwon.goryeong.go.kr", "고령"],
+    ["경상북도 칠곡군청", "칠곡군청", "eminwon.chilgok.go.kr", "칠곡"],
+    ["경상북도 울진군청", "울진군청", "eminwon.uljin.go.kr", "울진"],
+  ].map(([org, short, host, city]) => ({
+    org, sourceOrg: `${short} 고시공고(eminwon)`, host, city, region: "경북", query: "?list_gubun=A&not_ancmt_se_code=01,02,04",
+  })),
 ].map((b) => ({ ...b, region: b.region || "울산", listUrl: `https://${b.host}/emwp/jsp/ofr/OfrNotAncmtLSub.jsp${b.query || ""}` }));
 
 // 2026-10-23 신설: 북구청 산하 행사 주관기관(울산쇠부리축제추진위원회) 공식 공지사항 —
@@ -2353,7 +2388,18 @@ const NATIONWIDE_PHASE8_BOARDS = [
   {
     org: "경상남도 남해군청",
     sourceOrg: "남해군청 보도자료",
-    url: "https://www.namhae.go.kr/news/pgnews/List.do?pageCd=NW0201000000&orderBy=wdate+desc",
+    // 2026-12-03: 옛 주소(pageCd=NW0201000000)가 "잘 못된 접근입니다" 화면만 돌려줘(앵커 0개) 소셜뉴스미디어 쪽
+    // 새 주소로 교체 — 기본 정렬이 최신순이고 목록 마크업은 같다(실측 10건, 2026-12-03 글부터).
+    url: "https://www.namhae.go.kr/news/pgnews/List.do?pCate1=1000&pageCd=SM0102010000&siteGubun=socialm",
+    region: "경남",
+    city: "남해",
+    extractor: extractNamhaeCandidates,
+  },
+  {
+    // 2026-12-03 추가: 군 알림·행사 안내가 올라오는 새소식 게시판(보도자료와 같은 목록 마크업, 실측 8건·최신순).
+    org: "경상남도 남해군청",
+    sourceOrg: "남해군청 새소식",
+    url: "https://www.namhae.go.kr/socialm/board/List.do?gcode=1131&pageCd=SM010101000&siteGubun=socialm",
     region: "경남",
     city: "남해",
     extractor: extractNamhaeCandidates,
@@ -3919,6 +3965,7 @@ function findPintlDuplicate(item, hostName, others) {
         return true;
       if (item.festivalStart && o.festivalStart && item.festivalStart !== o.festivalStart) return false;
       if (isPintlPastRound(o, item)) return false;
+      if (hasRoundConflict(item.name, o.name) || hasVenueConflict(item.venue, o.venue)) return false;
       const okeys = pintlNameKeys(o.name);
       return keys.some((k) => okeys.some((ok) => k.includes(ok) || ok.includes(k)));
     }) || null
@@ -4110,6 +4157,41 @@ function normalizeEventName(s) {
 function normalizeLink(u) {
   return (u || "").replace(/^https?:\/\/(m\.|www\.)?/, "").replace(/\/+$/, "");
 }
+// 2026-12-03 추가(요청사항 — 중복 판정에 회차·장소 비교): 이름이 겹쳐도 회차 표시("5차"/"6차", "(9월)"/"12월",
+// "제2회"/"제3회")가 서로 다르거나 두 장소가 전혀 겹치지 않으면 다른 행사다. 이름 비교로 찾은 후보에만 쓴다
+// (원문 링크가 같으면 같은 글이므로 그대로 중복).
+function eventRoundMarkers(name) {
+  const s = name || "";
+  const out = {};
+  const month = s.match(/(\d{1,2})\s*월(?!\s*\d{1,2}\s*일)/);
+  const cha = s.match(/(\d{1,3})\s*차(?![가-힣])/);
+  const hoe = s.match(/제\s*(\d{1,3})\s*회/);
+  if (month) out.month = +month[1];
+  if (cha) out.cha = +cha[1];
+  if (hoe) out.hoe = +hoe[1];
+  return out;
+}
+function hasRoundConflict(a, b) {
+  const ra = eventRoundMarkers(a);
+  const rb = eventRoundMarkers(b);
+  return ["month", "cha", "hoe"].some((k) => ra[k] != null && rb[k] != null && ra[k] !== rb[k]);
+}
+const VENUE_STOPWORD_RE = /^(부산|울산|대구|경남|경북|경상남도|경상북도|광역시|특별시|일원|일대|광장|야외|실내|앞|내|및)$/;
+function hasVenueConflict(a, b) {
+  if (!a || !b) return false;
+  const tokens = (s) =>
+    s
+      .replace(/\([^)]*\)/g, " ")
+      .split(/[^가-힣a-zA-Z0-9]+/)
+      .map((t) => t.replace(/(시|군|구|동|읍|면)$/, ""))
+      .filter((t) => t.length >= 2 && !VENUE_STOPWORD_RE.test(t) && !/^\d+$/.test(t));
+  const ca = a.replace(/[^가-힣a-zA-Z0-9]/g, "");
+  const cb = b.replace(/[^가-힣a-zA-Z0-9]/g, "");
+  const ta = tokens(a);
+  const tb = tokens(b);
+  if (!ta.length || !tb.length) return false;
+  return !ta.some((t) => cb.includes(t)) && !tb.some((t) => ca.includes(t));
+}
 function findCrossSourceDuplicate(item, others) {
   const link = normalizeLink(item.originalUrl);
   const name = normalizeEventName(item.name);
@@ -4119,6 +4201,7 @@ function findCrossSourceDuplicate(item, others) {
     if (o.region !== item.region) continue;
     const on = normalizeEventName(o.name);
     if (name.length >= 8 && on.length >= 8 && (name.includes(on) || on.includes(name))) {
+      if (hasRoundConflict(item.name, o.name) || hasVenueConflict(item.venue, o.venue)) continue;
       if (!item.festivalStart || !o.festivalStart || item.festivalStart === o.festivalStart) return o;
     }
   }
@@ -5274,6 +5357,8 @@ function fetchTextLenient(url) {
 // Root G2까지 확인됨(실측). 중간 인증서 만료: 2027-11-02 — 그 전에 서버가 바뀌지 않으면 새 중간 인증서로 교체.
 const EXTRA_INTERMEDIATE_CA = {
   "www.chilgok.go.kr": "thawte-tls-rsa-ca-g1.pem",
+  // 2026-12-03: 산청군 eminwon도 같은 중간 인증서를 빼먹음(openssl 실측: 발급자 Thawte TLS RSA CA G1, verify 21).
+  "eminwon.sancheong.go.kr": "thawte-tls-rsa-ca-g1.pem",
 };
 function extraCaFor(url) {
   let host;
@@ -6648,6 +6733,8 @@ module.exports = {
   pintlBodyLines,
   buildPintlItem,
   findPintlDuplicate,
+  hasRoundConflict,
+  hasVenueConflict,
   extractUcentralCards,
   isUcentralSellerRecruit,
   parseUcentralDetail,

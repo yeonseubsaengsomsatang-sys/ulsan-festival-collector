@@ -60,12 +60,29 @@ async function fetchEminwonCandidatesOnce(listUrl, keywordRe, noiseRe, options =
   const browser = await chromium.launch();
   try {
     const page = await browser.newPage();
+    // options.abort: 서버에서 응답이 오지 않아 화면을 멈추게 하는 부속 파일 주소(밀양 /emwp/js/common.js) — 기다리지 않는다.
+    for (const pattern of options.abort || []) await page.route(pattern, (route) => route.abort());
     const res = await page.goto(listUrl, { waitUntil: "networkidle", timeout: LIST_WAIT_TIMEOUT_MS });
     if (res && res.status() >= 400) throw new Error(`eminwon 목록 HTTP ${res.status()} 오류 화면`);
     // 400 화면은 첫 응답(200)이 아니라 페이지가 목록을 채우려고 보내는 자동 요청에서 나온다(실측: 기장·영도) —
     // 화면 글자로 확인한다.
     const head = await page.evaluate(() => (document.body ? document.body.innerText.slice(0, 200) : ""));
     if (/Bad Request/i.test(head)) throw new Error("eminwon 목록 400 Bad Request 오류 화면");
+    // options.formSubmit: 화면 스크립트에 문법 오류가 있어(포항 실측: "Unexpected string" → init·goPage 정의 안 됨)
+    // 목록 자동 조회가 실행되지 않는 곳 — 화면의 조회 폼을 화면 함수(srchList·goPage)와 같은 값으로 직접 제출한다.
+    const submitListForm = (n) =>
+      Promise.all([
+        page.waitForNavigation({ waitUntil: "networkidle", timeout: LIST_WAIT_TIMEOUT_MS }),
+        page.evaluate((n) => {
+          const f = document.querySelector("input[name=pageIndex]").form;
+          f.action = "/emwp/gov/mogaha/ntis/web/ofr/action/OfrAction.do";
+          f.method.value = "selectListOfrNotAncmt";
+          f.methodnm.value = "selectListOfrNotAncmtHomepage";
+          f.pageIndex.value = n;
+          f.submit();
+        }, n),
+      ]);
+    if (options.formSubmit) await submitListForm(1);
     // 2026-11-03 수정(버그 — 점검 요청으로 발견): 목록은 페이지 로드 1~2초 뒤에 JS가
     // 그린다. 예전엔 0.5초만 기다려 북구 목록을 항상 0건으로 읽었음(로그상 "0건 매칭"이라
     // 공고가 없는 것처럼 보였음). 글 링크가 실제로 나타날 때까지 최대 15초 기다리고,
@@ -87,7 +104,8 @@ async function fetchEminwonCandidatesOnce(listUrl, keywordRe, noiseRe, options =
     for (let pageNo = 2; pageNo <= (options.pages || 1); pageNo++) {
       try {
         // 폼 이름이 화면마다 다르다(창원·거제 form1, 통영·김천 등 form — 실측) — pageIndex 칸이 든 폼을 쓴다.
-        await page.evaluate((n) => {
+        if (options.formSubmit) await submitListForm(pageNo);
+        else await page.evaluate((n) => {
           document.querySelector("input[name=pageIndex]").value = n;
           goPage(); // eslint-disable-line no-undef — 목록 화면 자체 함수
         }, pageNo);

@@ -297,7 +297,7 @@ const EMINWON_PLAYWRIGHT_BOARDS = [
   // 올라오는 고시공고가 빠져 있었다. 같은 eminwon 화면을 헤드리스 브라우저로 실측해 목록이 읽히는 곳만 등록
   // (창원·통영 등은 글 링크 대신 표 칸에 searchDetail이 걸린 화면 — collect-playwright.js에서 칸도 읽도록 수정).
   // 기관 이름(org)은 기존 보도자료 게시판과 같게 써서 기관 상태가 한 줄로 합쳐지게 했다. 양산·의령은 신규 기관.
-  // SKIPPED: 합천(접속 시간 초과)·밀양(목록 40초 내 미응답)·의성(인증서 이름 불일치 — 우회 안 함),
+  // SKIPPED: 합천(접속 시간 초과)·의성(인증서 이름 불일치 — 우회 안 함),
   // 경주(홈페이지 고시공고 게시판을 이미 읽어 같은 글이 다른 주소로 두 번 들어옴)·경산·성주(고시공고 이미 수집).
   ...[
     ["경상남도 창원특례시청", "창원시청", "eminwon.changwon.go.kr", "창원"],
@@ -320,6 +320,13 @@ const EMINWON_PLAYWRIGHT_BOARDS = [
   ].map(([org, short, host, city]) => ({
     org, sourceOrg: `${short} 고시공고(eminwon)`, host, city, region: "경남", query: "?list_gubun=A&not_ancmt_se_code=01,02,04", pages: 3,
   })),
+  // 2026-12-03 재실측(밀양 "40초 내 미응답" 원인): 목록 화면이 불러오는 /emwp/js/common.js 한 파일만 서버에서 응답이
+  // 오지 않아(curl로도 20초 0바이트, 같은 화면의 /emwp/js/cmm/jsp/common.js는 0.2초) 화면 전체가 멈춘다. 목록·쪽 이동에
+  // 쓰이지 않는 파일이라 그 요청만 기다리지 않게 하면 3.6초에 목록이 열린다(3쪽 이동·GET 상세 200 확인). 접근 제한과는 무관.
+  {
+    org: "경상남도 밀양시청", sourceOrg: "밀양시청 고시공고(eminwon)", host: "eminwon.miryang.go.kr", city: "밀양", region: "경남",
+    query: "?list_gubun=A&not_ancmt_se_code=01,02,04", pages: 3, abort: ["**/emwp/js/common.js"],
+  },
   ...[
     ["경상북도 김천시청", "김천시청", "eminwon.gc.go.kr", "김천"],
     ["경상북도 영주시청", "영주시청", "eminwon.yeongju.go.kr", "영주"],
@@ -328,7 +335,7 @@ const EMINWON_PLAYWRIGHT_BOARDS = [
     ["경상북도 칠곡군청", "칠곡군청", "eminwon.chilgok.go.kr", "칠곡"],
     ["경상북도 울진군청", "울진군청", "eminwon.uljin.go.kr", "울진"],
     // 2026-12-03 추가: 경북에서 아예 수집하지 않던 시·군(같은 경북 지역 — 지역 확대 아님). 3쪽 읽기 실측 확인.
-    // SKIPPED: 포항(목록 화면 다름), 예천(접속 안 됨). 영덕은 아래에서 재실측 후 추가.
+    // 영덕·예천·포항은 아래에서 재실측 후 추가.
     ["경상북도 안동시청", "안동시청", "eminwon.andong.go.kr", "안동"],
     ["경상북도 구미시청", "구미시청", "eminwon.gumi.go.kr", "구미"],
     ["경상북도 영천시청", "영천시청", "eminwon.yc.go.kr", "영천"],
@@ -338,11 +345,20 @@ const EMINWON_PLAYWRIGHT_BOARDS = [
     ["경상북도 봉화군청", "봉화군청", "eminwon.bonghwa.go.kr", "봉화"],
     ["경상북도 영양군청", "영양군청", "eminwon.yyg.go.kr", "영양"],
     ["경상북도 울릉군청", "울릉군청", "eminwon.ulleung.go.kr", "울릉"],
-    // 2026-12-03 재실측: 영덕도 조건 붙인 주소는 정상(3쪽 30건, GET 상세 200). 포항은 목록 화면이 달라 계속 제외.
+    // 2026-12-03 재실측: 영덕도 조건 붙인 주소는 정상(3쪽 30건, GET 상세 200). 포항은 아래에 별도 추가(폼 직접 제출).
     ["경상북도 영덕군청", "영덕군청", "eminwon.yd.go.kr", "영덕"],
+    // 2026-12-03 재실측: 예천은 eminwon.yecheon이 아니라 eminwon.ycg.kr(군 홈페이지 주소와 같은 계열) — 목록 3쪽·GET 상세 200 확인.
+    // 예천은 이번이 첫 수집 경로.
+    ["경상북도 예천군청", "예천군청", "eminwon.ycg.kr", "예천"],
   ].map(([org, short, host, city]) => ({
     org, sourceOrg: `${short} 고시공고(eminwon)`, host, city, region: "경북", query: "?list_gubun=A&not_ancmt_se_code=01,02,04", pages: 3,
   })),
+  // 2026-12-03 재실측(포항 "목록 0건" 원인): 목록 화면 스크립트에 문법 오류가 있어 브라우저에서 자동 조회가 안 된다.
+  // 조회 폼을 직접 제출하면 1~3쪽 각 10건이 읽히고 GET 상세도 200(curl·헤드리스 확인). 포항은 이번이 첫 수집 경로.
+  {
+    org: "경상북도 포항시청", sourceOrg: "포항시청 고시공고(eminwon)", host: "eminwon.pohang.go.kr", city: "포항", region: "경북",
+    query: "?list_gubun=A&not_ancmt_se_code=01,02,04", pages: 3, formSubmit: true,
+  },
   // 2026-12-03: 기존 울산·부산·대구 고시공고도 여러 쪽을 읽는다 — 1쪽 10건이 하루치도 안 됨(실측 12/3: 울산 북구·중구,
   // 대구 달서구·북구는 1쪽 10건이 모두 당일 글). GitHub 예약 실행이 하루 이상 밀리기도 해 울산(핵심 지역)은 5쪽.
 ].map((b) => ({
@@ -6076,7 +6092,7 @@ async function main() {
   // 나머지 수집은 그대로 진행되도록 기관별 try/catch로 감싼다.
   // 2026-10-24 리팩터: 표준 보드와 동일한 이유로 함수화 — 맨 뒤 지연 재시도 패스에서 재사용.
   async function processEminwonBoard(board) {
-    const candidates = await fetchEminwonCandidates(board.listUrl, NEW_SITE_KEYWORD_RE, NOISE_RE, { pages: board.pages });
+    const candidates = await fetchEminwonCandidates(board.listUrl, NEW_SITE_KEYWORD_RE, NOISE_RE, { pages: board.pages, abort: board.abort, formSubmit: board.formSubmit });
     recordBoardResult(board, true);
 
       // 2026-10-24 신설: 다른 두 반복문과 동일하게 신규/중복 건수를 구분해 로그에 남김.

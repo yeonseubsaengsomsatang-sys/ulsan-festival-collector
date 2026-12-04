@@ -2118,5 +2118,29 @@
   "https://www.truckgonggo.com/notice/busanapateu-peulma-jangteo-pudeuteureok-1213/": {
     "firstSeen": "2026-12-04T06:26:17.810Z",
     "org": "트럭공고(부산)"
+  },
+  "https://www.junggu.ulsan.kr/board/view.ulsan?boardId=BBS_0000090&menuCd=DOM_000000102003002000&orderBy=TMP_FIELD4%20DESC,REGISTER_DATE%20DESC&paging=ok&startPage=2&dataSid=728509": {
+    "firstSeen": "2026-12-04T19:52:32.392Z",
+    "org": "울산광역시 중구청"
+  },
+  "https://www.junggu.ulsan.kr/board/view.ulsan?boardId=BBS_0000090&menuCd=DOM_000000102003002000&orderBy=TMP_FIELD4%20DESC,REGISTER_DATE%20DESC&paging=ok&startPage=2&dataSid=728508": {
+    "firstSeen": "2026-12-04T19:52:34.195Z",
+    "org": "울산광역시 중구청"
+  },
+  "https://www.yeongdo.go.kr/00000/00007/00008.web?gcode=1136&idx=334990&amode=view&": {
+    "firstSeen": "2026-12-04T19:54:18.115Z",
+    "org": "부산광역시 영도구청"
+  },
+  "https://www.dongnae.go.kr/board/view.dongnae?boardId=BBS_0000012&menuCd=DOM_000000103001001000&startPage=1&dataSid=901214": {
+    "firstSeen": "2026-12-04T19:54:24.961Z",
+    "org": "부산광역시 동래구청"
+  },
+  "https://eminwon.gijang.go.kr/emwp/gov/mogaha/ntis/web/ofr/action/OfrAction.do?pageIndex=&jndinm=OfrNotAncmtEJB&context=NTIS&method=selectOfrNotAncmt&methodnm=selectOfrNotAncmtRegst&not_ancmt_mgt_no=53392&homepage_pbs_yn=Y&subCheck=Y&ofr_pageSize=10&not_ancmt_se_code=&title=&cha_dep_code_nm=&initValue=Y&countYn=Y&list_gubun=&not_ancmt_sj=": {
+    "firstSeen": "2026-12-04T20:03:19.205Z",
+    "org": "부산광역시 기장군청"
+  },
+  "https://pintl.so/recruitments/busan-suyeonggu-20261218": {
+    "firstSeen": "2026-12-04T20:06:47.050Z",
+    "org": "핀틀(부산)"
   }
 }

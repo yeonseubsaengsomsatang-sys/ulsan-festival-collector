@@ -1,26 +1,5 @@
 [
   {
-    "at": "2026-12-02T17:53:45.837Z",
-    "runId": "local",
-    "event": "local",
-    "retryOf": null,
-    "retryReason": null,
-    "govAllFailed": false,
-    "retryResult": null,
-    "okOrgs": 37,
-    "failedOrgs": [
-      {
-        "org": "울산광역시 중구청",
-        "cause": "기타"
-      },
-      {
-        "org": "울산광역시 동구청",
-        "cause": "기타"
-      }
-    ],
-    "newItems": 0
-  },
-  {
     "at": "2026-12-02T18:09:42.934Z",
     "runId": "local",
     "event": "local",
@@ -767,6 +746,23 @@
   {
     "at": "2026-12-04T06:26:37.490Z",
     "runId": "47279410799",
+    "event": "schedule",
+    "retryOf": null,
+    "retryReason": null,
+    "govAllFailed": false,
+    "retryResult": null,
+    "okOrgs": 39,
+    "failedOrgs": [
+      {
+        "org": "부산광역시 수영구청",
+        "cause": "기타"
+      }
+    ],
+    "newItems": 1
+  },
+  {
+    "at": "2026-12-04T20:07:03.278Z",
+    "runId": "47412659928",
     "event": "schedule",
     "retryOf": null,
     "retryReason": null,

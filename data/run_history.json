@@ -1,17 +1,5 @@
 [
   {
-    "at": "2026-12-02T16:02:05.446Z",
-    "runId": "local",
-    "event": "local",
-    "retryOf": null,
-    "retryReason": null,
-    "govAllFailed": false,
-    "retryResult": null,
-    "okOrgs": 11,
-    "failedOrgs": [],
-    "newItems": 6
-  },
-  {
     "at": "2026-12-02T17:53:45.837Z",
     "runId": "local",
     "event": "local",
@@ -775,5 +763,22 @@
     "okOrgs": 15,
     "failedOrgs": [],
     "newItems": 0
+  },
+  {
+    "at": "2026-12-04T06:26:37.490Z",
+    "runId": "47279410799",
+    "event": "schedule",
+    "retryOf": null,
+    "retryReason": null,
+    "govAllFailed": false,
+    "retryResult": null,
+    "okOrgs": 39,
+    "failedOrgs": [
+      {
+        "org": "부산광역시 수영구청",
+        "cause": "기타"
+      }
+    ],
+    "newItems": 1
   }
 ]

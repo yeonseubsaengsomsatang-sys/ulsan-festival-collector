@@ -1,30 +1,5 @@
 [
   {
-    "at": "2026-12-02T18:25:25.683Z",
-    "runId": "local",
-    "event": "local",
-    "retryOf": null,
-    "retryReason": null,
-    "govAllFailed": false,
-    "retryResult": null,
-    "okOrgs": 37,
-    "failedOrgs": [
-      {
-        "org": "울산광역시 중구청",
-        "cause": "기타"
-      },
-      {
-        "org": "울산광역시 동구청",
-        "cause": "기타"
-      },
-      {
-        "org": "부산광역시 사회적경제지원센터",
-        "cause": "접속 시간 초과"
-      }
-    ],
-    "newItems": 0
-  },
-  {
     "at": "2026-12-02T18:37:33.630Z",
     "runId": "46940363990",
     "event": "workflow_dispatch",
@@ -768,6 +743,27 @@
   {
     "at": "2026-12-05T14:51:37.523Z",
     "runId": "47531149732",
+    "event": "schedule",
+    "retryOf": null,
+    "retryReason": null,
+    "govAllFailed": false,
+    "retryResult": null,
+    "okOrgs": 38,
+    "failedOrgs": [
+      {
+        "org": "부산광역시 수영구청",
+        "cause": "기타"
+      },
+      {
+        "org": "부산광역시 사상구청",
+        "cause": "기타"
+      }
+    ],
+    "newItems": 0
+  },
+  {
+    "at": "2026-12-05T19:45:29.074Z",
+    "runId": "47559840887",
     "event": "schedule",
     "retryOf": null,
     "retryReason": null,

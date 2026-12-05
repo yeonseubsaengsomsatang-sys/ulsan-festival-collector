@@ -28,7 +28,19 @@
     "failedBoards": 3,
     "lastError": "page.goto: net::ERR_EMPTY_RESPONSE at https://eminwon.suyeong.go.kr/emwp/jsp/ofr/OfrNotAncmtLSub.jsp?list_gubun=A&not_ancmt_se_code=01,02,04\nCall log:\n  - navigating to \"https://eminwon.suyeong.go.kr/emwp/jsp/ofr/OfrNotAncmtLSub.jsp?list_gubun=A&not_ancmt_se_code=01,02,04\", waiting until \"networkidle\"\n",
     "failureType": "기타",
-    "checkedAt": "2026-12-04T20:06:57.707Z",
+    "checkedAt": "2026-12-05T14:51:33.642Z",
+    "collectedBy": "github"
+  },
+  {
+    "org": "부산광역시 사상구청",
+    "region": "부산",
+    "status": "fetch_failed",
+    "boards": 3,
+    "okBoards": 0,
+    "failedBoards": 3,
+    "lastError": "page.goto: net::ERR_NAME_NOT_RESOLVED at https://eminwon.sasang.go.kr/emwp/jsp/ofr/OfrNotAncmtLSub.jsp?list_gubun=A&not_ancmt_se_code=01,02,04\nCall log:\n  - navigating to \"https://eminwon.sasang.go.kr/emwp/jsp/ofr/OfrNotAncmtLSub.jsp?list_gubun=A&not_ancmt_se_code=01,02,04\", waiting until \"networkidle\"\n",
+    "failureType": "기타",
+    "checkedAt": "2026-12-05T14:51:33.642Z",
     "collectedBy": "github"
   },
   {
@@ -874,7 +886,7 @@
     "okBoards": 1,
     "failedBoards": 0,
     "lastError": null,
-    "checkedAt": "2026-12-04T20:06:57.707Z",
+    "checkedAt": "2026-12-05T14:51:33.642Z",
     "collectedBy": "github"
   },
   {
@@ -918,7 +930,7 @@
     "okBoards": 1,
     "failedBoards": 0,
     "lastError": null,
-    "checkedAt": "2026-12-04T20:06:57.707Z",
+    "checkedAt": "2026-12-05T14:51:33.642Z",
     "collectedBy": "github"
   },
   {
@@ -929,7 +941,7 @@
     "okBoards": 2,
     "failedBoards": 0,
     "lastError": null,
-    "checkedAt": "2026-12-04T20:06:57.707Z",
+    "checkedAt": "2026-12-05T14:51:33.642Z",
     "collectedBy": "github"
   },
   {
@@ -940,7 +952,7 @@
     "okBoards": 2,
     "failedBoards": 0,
     "lastError": null,
-    "checkedAt": "2026-12-04T20:06:57.707Z",
+    "checkedAt": "2026-12-05T14:51:33.642Z",
     "collectedBy": "github"
   },
   {
@@ -951,7 +963,7 @@
     "okBoards": 3,
     "failedBoards": 0,
     "lastError": null,
-    "checkedAt": "2026-12-04T20:06:57.707Z",
+    "checkedAt": "2026-12-05T14:51:33.642Z",
     "collectedBy": "github"
   },
   {
@@ -962,7 +974,7 @@
     "okBoards": 2,
     "failedBoards": 0,
     "lastError": null,
-    "checkedAt": "2026-12-04T20:06:57.707Z",
+    "checkedAt": "2026-12-05T14:51:33.642Z",
     "collectedBy": "github"
   },
   {
@@ -973,7 +985,7 @@
     "okBoards": 2,
     "failedBoards": 0,
     "lastError": null,
-    "checkedAt": "2026-12-04T20:06:57.707Z",
+    "checkedAt": "2026-12-05T14:51:33.642Z",
     "collectedBy": "github"
   },
   {
@@ -984,7 +996,7 @@
     "okBoards": 2,
     "failedBoards": 0,
     "lastError": null,
-    "checkedAt": "2026-12-04T20:06:57.707Z",
+    "checkedAt": "2026-12-05T14:51:33.642Z",
     "collectedBy": "github"
   },
   {
@@ -995,7 +1007,7 @@
     "okBoards": 2,
     "failedBoards": 0,
     "lastError": null,
-    "checkedAt": "2026-12-04T20:06:57.707Z",
+    "checkedAt": "2026-12-05T14:51:33.642Z",
     "collectedBy": "github"
   },
   {
@@ -1006,7 +1018,7 @@
     "okBoards": 2,
     "failedBoards": 0,
     "lastError": null,
-    "checkedAt": "2026-12-04T20:06:57.707Z",
+    "checkedAt": "2026-12-05T14:51:33.642Z",
     "collectedBy": "github"
   },
   {
@@ -1014,10 +1026,10 @@
     "region": "부산",
     "status": "ok",
     "boards": 2,
-    "okBoards": 1,
-    "failedBoards": 1,
+    "okBoards": 2,
+    "failedBoards": 0,
     "lastError": null,
-    "checkedAt": "2026-12-04T20:06:57.707Z",
+    "checkedAt": "2026-12-05T14:51:33.642Z",
     "collectedBy": "github"
   },
   {
@@ -1025,21 +1037,10 @@
     "region": "부산",
     "status": "ok",
     "boards": 3,
-    "okBoards": 2,
-    "failedBoards": 1,
-    "lastError": null,
-    "checkedAt": "2026-12-04T20:06:57.707Z",
-    "collectedBy": "github"
-  },
-  {
-    "org": "부산광역시 사상구청",
-    "region": "부산",
-    "status": "ok",
-    "boards": 3,
     "okBoards": 3,
     "failedBoards": 0,
     "lastError": null,
-    "checkedAt": "2026-12-04T20:06:57.707Z",
+    "checkedAt": "2026-12-05T14:51:33.642Z",
     "collectedBy": "github"
   },
   {
@@ -1050,7 +1051,7 @@
     "okBoards": 2,
     "failedBoards": 0,
     "lastError": null,
-    "checkedAt": "2026-12-04T20:06:57.707Z",
+    "checkedAt": "2026-12-05T14:51:33.642Z",
     "collectedBy": "github"
   },
   {
@@ -1061,7 +1062,7 @@
     "okBoards": 1,
     "failedBoards": 0,
     "lastError": null,
-    "checkedAt": "2026-12-04T20:06:57.707Z",
+    "checkedAt": "2026-12-05T14:51:33.642Z",
     "collectedBy": "github"
   },
   {
@@ -1072,7 +1073,7 @@
     "okBoards": 1,
     "failedBoards": 0,
     "lastError": null,
-    "checkedAt": "2026-12-04T20:06:57.707Z",
+    "checkedAt": "2026-12-05T14:51:33.642Z",
     "collectedBy": "github"
   },
   {
@@ -1083,7 +1084,7 @@
     "okBoards": 1,
     "failedBoards": 0,
     "lastError": null,
-    "checkedAt": "2026-12-04T20:06:57.707Z",
+    "checkedAt": "2026-12-05T14:51:33.642Z",
     "collectedBy": "github"
   },
   {
@@ -1094,7 +1095,7 @@
     "okBoards": 1,
     "failedBoards": 0,
     "lastError": null,
-    "checkedAt": "2026-12-04T20:06:57.707Z",
+    "checkedAt": "2026-12-05T14:51:33.642Z",
     "collectedBy": "github"
   },
   {
@@ -1105,7 +1106,7 @@
     "okBoards": 1,
     "failedBoards": 0,
     "lastError": null,
-    "checkedAt": "2026-12-04T20:06:57.707Z",
+    "checkedAt": "2026-12-05T14:51:33.642Z",
     "collectedBy": "github"
   },
   {
@@ -1116,7 +1117,7 @@
     "okBoards": 1,
     "failedBoards": 0,
     "lastError": null,
-    "checkedAt": "2026-12-04T20:06:57.707Z",
+    "checkedAt": "2026-12-05T14:51:33.642Z",
     "collectedBy": "github"
   },
   {
@@ -1163,15 +1164,15 @@
     "org": "울산광역시 중구청",
     "region": "울산",
     "status": "ok",
-    "boards": 15,
-    "okBoards": 15,
+    "boards": 14,
+    "okBoards": 14,
     "failedBoards": 0,
     "lastError": null,
-    "checkedAt": "2026-12-04T20:06:57.707Z",
+    "checkedAt": "2026-12-05T14:51:33.642Z",
     "collectedBy": "github",
     "coverage": [
       "중구청 새소식: 3쪽 읽음, 게시일 2026-10-23 ~ 2026-12-02",
-      "중구청 보도자료: 8쪽 읽음, 게시일 2026-11-27 ~ 2026-12-04",
+      "중구청 보도자료: 7쪽 읽음, 게시일 2026-11-28 ~ 2026-12-04",
       "중구청 타기관소식: 3쪽 읽음, 게시일 2026-10-07 ~ 2026-11-23"
     ]
   },
@@ -1183,7 +1184,7 @@
     "okBoards": 7,
     "failedBoards": 0,
     "lastError": null,
-    "checkedAt": "2026-12-04T20:06:57.707Z",
+    "checkedAt": "2026-12-05T14:51:33.642Z",
     "collectedBy": "github",
     "coverage": [
       "동구청 알림사항: 3쪽 읽음, 게시일 2026-11-05 ~ 2026-12-02",
@@ -1198,7 +1199,7 @@
     "okBoards": 4,
     "failedBoards": 0,
     "lastError": null,
-    "checkedAt": "2026-12-04T20:06:57.707Z",
+    "checkedAt": "2026-12-05T14:51:33.642Z",
     "collectedBy": "github",
     "coverage": [
       "남구청 보도자료: 3쪽 읽음, 게시일 2026-10-06 ~ 2026-12-03"
@@ -1212,7 +1213,7 @@
     "okBoards": 8,
     "failedBoards": 0,
     "lastError": null,
-    "checkedAt": "2026-12-04T20:06:57.707Z",
+    "checkedAt": "2026-12-05T14:51:33.642Z",
     "collectedBy": "github"
   },
   {
@@ -1223,7 +1224,7 @@
     "okBoards": 5,
     "failedBoards": 0,
     "lastError": null,
-    "checkedAt": "2026-12-04T20:06:57.707Z",
+    "checkedAt": "2026-12-05T14:51:33.642Z",
     "collectedBy": "github",
     "coverage": [
       "울산시청 울산소식: 5쪽 읽음, 게시일 2026-10-06 ~ 2026-12-02"
@@ -1237,7 +1238,7 @@
     "okBoards": 10,
     "failedBoards": 0,
     "lastError": null,
-    "checkedAt": "2026-12-04T20:06:57.707Z",
+    "checkedAt": "2026-12-05T14:51:33.642Z",
     "collectedBy": "github",
     "coverage": [
       "북구청 알림사항: 3쪽 읽음, 게시일 2026-10-30 ~ 2026-12-03",
@@ -1253,7 +1254,7 @@
     "okBoards": 1,
     "failedBoards": 0,
     "lastError": null,
-    "checkedAt": "2026-12-04T20:06:57.707Z",
+    "checkedAt": "2026-12-05T14:51:33.642Z",
     "collectedBy": "github"
   },
   {
@@ -1297,7 +1298,7 @@
     "okBoards": 1,
     "failedBoards": 0,
     "lastError": null,
-    "checkedAt": "2026-12-04T20:06:57.707Z",
+    "checkedAt": "2026-12-05T14:51:33.642Z",
     "collectedBy": "github"
   },
   {
@@ -1308,7 +1309,7 @@
     "okBoards": 3,
     "failedBoards": 0,
     "lastError": null,
-    "checkedAt": "2026-12-04T20:06:57.707Z",
+    "checkedAt": "2026-12-05T14:51:33.642Z",
     "collectedBy": "github"
   },
   {
@@ -1319,7 +1320,7 @@
     "okBoards": 2,
     "failedBoards": 0,
     "lastError": null,
-    "checkedAt": "2026-12-04T20:06:57.707Z",
+    "checkedAt": "2026-12-05T14:51:33.642Z",
     "collectedBy": "github"
   },
   {
@@ -1330,7 +1331,7 @@
     "okBoards": 1,
     "failedBoards": 0,
     "lastError": null,
-    "checkedAt": "2026-12-04T20:06:57.707Z",
+    "checkedAt": "2026-12-05T14:51:33.642Z",
     "collectedBy": "github"
   },
   {
@@ -1341,7 +1342,7 @@
     "okBoards": 1,
     "failedBoards": 0,
     "lastError": null,
-    "checkedAt": "2026-12-04T20:06:57.707Z",
+    "checkedAt": "2026-12-05T14:51:33.642Z",
     "collectedBy": "github"
   },
   {
@@ -1352,7 +1353,7 @@
     "okBoards": 1,
     "failedBoards": 0,
     "lastError": null,
-    "checkedAt": "2026-12-04T20:06:57.707Z",
+    "checkedAt": "2026-12-05T14:51:33.642Z",
     "collectedBy": "github"
   },
   {
@@ -1363,7 +1364,7 @@
     "okBoards": 1,
     "failedBoards": 0,
     "lastError": null,
-    "checkedAt": "2026-12-04T20:06:57.707Z",
+    "checkedAt": "2026-12-05T14:51:33.642Z",
     "collectedBy": "github"
   },
   {
@@ -1374,7 +1375,7 @@
     "okBoards": 2,
     "failedBoards": 0,
     "lastError": null,
-    "checkedAt": "2026-12-04T20:06:57.707Z",
+    "checkedAt": "2026-12-05T14:51:33.642Z",
     "collectedBy": "github"
   },
   {
@@ -1385,7 +1386,7 @@
     "okBoards": 2,
     "failedBoards": 0,
     "lastError": null,
-    "checkedAt": "2026-12-04T20:06:57.707Z",
+    "checkedAt": "2026-12-05T14:51:33.642Z",
     "collectedBy": "github"
   },
   {
@@ -1396,7 +1397,7 @@
     "okBoards": 1,
     "failedBoards": 0,
     "lastError": null,
-    "checkedAt": "2026-12-04T20:06:57.707Z",
+    "checkedAt": "2026-12-05T14:51:33.642Z",
     "collectedBy": "github"
   },
   {
@@ -1407,7 +1408,7 @@
     "okBoards": 1,
     "failedBoards": 0,
     "lastError": null,
-    "checkedAt": "2026-12-04T20:06:57.707Z",
+    "checkedAt": "2026-12-05T14:51:33.642Z",
     "collectedBy": "github"
   },
   {
@@ -1418,7 +1419,7 @@
     "okBoards": 1,
     "failedBoards": 0,
     "lastError": null,
-    "checkedAt": "2026-12-04T20:06:57.707Z",
+    "checkedAt": "2026-12-05T14:51:33.642Z",
     "collectedBy": "github"
   },
   {

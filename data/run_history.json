@@ -1,70 +1,5 @@
 [
   {
-    "at": "2026-12-03T05:30:23.759Z",
-    "runId": "local",
-    "event": "local",
-    "retryOf": null,
-    "retryReason": null,
-    "govAllFailed": false,
-    "retryResult": null,
-    "okOrgs": 6,
-    "failedOrgs": [],
-    "newItems": 0
-  },
-  {
-    "at": "2026-12-03T05:31:32.380Z",
-    "runId": "local",
-    "event": "local",
-    "retryOf": null,
-    "retryReason": null,
-    "govAllFailed": false,
-    "retryResult": null,
-    "okOrgs": 19,
-    "failedOrgs": [
-      {
-        "org": "플리모아(경남)",
-        "cause": "접속 시간 초과"
-      }
-    ],
-    "newItems": 0
-  },
-  {
-    "at": "2026-12-03T05:36:33.387Z",
-    "runId": "local",
-    "event": "local",
-    "retryOf": null,
-    "retryReason": null,
-    "govAllFailed": false,
-    "retryResult": null,
-    "okOrgs": 6,
-    "failedOrgs": [],
-    "newItems": 0
-  },
-  {
-    "at": "2026-12-03T05:38:29.702Z",
-    "runId": "local",
-    "event": "local",
-    "retryOf": null,
-    "retryReason": null,
-    "govAllFailed": false,
-    "retryResult": null,
-    "okOrgs": 20,
-    "failedOrgs": [],
-    "newItems": 0
-  },
-  {
-    "at": "2026-12-03T05:39:58.091Z",
-    "runId": "local",
-    "event": "local",
-    "retryOf": null,
-    "retryReason": null,
-    "govAllFailed": false,
-    "retryResult": null,
-    "okOrgs": 13,
-    "failedOrgs": [],
-    "newItems": 0
-  },
-  {
     "at": "2026-12-03T05:41:12.567Z",
     "runId": "local",
     "event": "local",
@@ -799,5 +734,65 @@
       }
     ],
     "newItems": 0
+  },
+  {
+    "at": "2026-12-07T08:42:43.261Z",
+    "runId": "local",
+    "event": "local",
+    "retryOf": null,
+    "retryReason": null,
+    "govAllFailed": false,
+    "retryResult": null,
+    "okOrgs": 7,
+    "failedOrgs": [],
+    "newItems": 0
+  },
+  {
+    "at": "2026-12-07T08:58:11.630Z",
+    "runId": "local",
+    "event": "local",
+    "retryOf": null,
+    "retryReason": null,
+    "govAllFailed": false,
+    "retryResult": null,
+    "okOrgs": 46,
+    "failedOrgs": [],
+    "newItems": 0
+  },
+  {
+    "at": "2026-12-07T09:06:40.979Z",
+    "runId": "local",
+    "event": "local",
+    "retryOf": null,
+    "retryReason": null,
+    "govAllFailed": false,
+    "retryResult": null,
+    "okOrgs": 25,
+    "failedOrgs": [],
+    "newItems": 4
+  },
+  {
+    "at": "2026-12-07T09:14:52.753Z",
+    "runId": "local",
+    "event": "local",
+    "retryOf": null,
+    "retryReason": null,
+    "govAllFailed": false,
+    "retryResult": null,
+    "okOrgs": 28,
+    "failedOrgs": [],
+    "newItems": 4
+  },
+  {
+    "at": "2026-12-07T09:17:35.788Z",
+    "runId": "local",
+    "event": "local",
+    "retryOf": null,
+    "retryReason": null,
+    "govAllFailed": false,
+    "retryResult": null,
+    "okOrgs": 15,
+    "failedOrgs": [],
+    "newItems": 1
   }
 ]

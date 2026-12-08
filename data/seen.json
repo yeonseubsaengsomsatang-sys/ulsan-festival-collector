@@ -2262,5 +2262,53 @@
   "https://fleamoa.com/market-detail.html?id=t7IDc6IOG3urwx6MRgUA": {
     "firstSeen": "2026-12-08T00:59:51.620Z",
     "org": "플리모아(부산)"
+  },
+  "https://www.busanjin.go.kr/board/view.busanjin?boardId=BBS_0000009&menuCd=DOM_000000110001001000&paging=ok&startPage=1&dataSid=3983240": {
+    "firstSeen": "2026-12-08T05:30:14.454Z",
+    "org": "부산광역시 부산진구청"
+  },
+  "https://www.yeongdo.go.kr/00000/00007/00008.web?gcode=1136&idx=335015&amode=view&": {
+    "firstSeen": "2026-12-08T05:32:08.749Z",
+    "org": "부산광역시 영도구청"
+  },
+  "https://pintl.so/recruitments/busan-bukgu-20261216": {
+    "firstSeen": "2026-12-08T05:43:24.734Z",
+    "org": "핀틀(부산)"
+  },
+  "https://pintl.so/recruitments/busan-bukgu-20261219": {
+    "firstSeen": "2026-12-08T05:43:25.186Z",
+    "org": "핀틀(부산)"
+  },
+  "https://www.miryang.go.kr/web/bbs/selectBoardDetail.do?mnNo=20100000000&owd=&bbsId=BBSMSTR_000000000356&nttId=201480&searchCnd=&searchWrd=": {
+    "firstSeen": "2026-12-08T05:43:32.960Z",
+    "org": "경상남도 밀양시청"
+  },
+  "https://www.tongyeong.go.kr/00852/00853/00859.web?gcode=9078&idx=664686&amode=view&": {
+    "firstSeen": "2026-12-08T05:43:38.460Z",
+    "org": "경상남도 통영시청"
+  },
+  "https://www.namhae.go.kr/news/pgnews/View.do?seq=35031&pCate1=1000&pageCd=SM0102010000&siteGubun=socialm": {
+    "firstSeen": "2026-12-08T05:44:15.159Z",
+    "org": "경상남도 남해군청"
+  },
+  "https://www.namhae.go.kr/news/pgnews/View.do?seq=35028&pCate1=1000&pageCd=SM0102010000&siteGubun=socialm": {
+    "firstSeen": "2026-12-08T05:44:15.725Z",
+    "org": "경상남도 남해군청"
+  },
+  "https://eminwon.hc.go.kr/emwp/gov/mogaha/ntis/web/ofr/action/OfrAction.do?pageIndex=&jndinm=OfrNotAncmtEJB&context=NTIS&method=selectOfrNotAncmt&methodnm=selectOfrNotAncmtRegst&not_ancmt_mgt_no=45137&homepage_pbs_yn=Y&subCheck=Y&ofr_pageSize=10&not_ancmt_se_code=&title=&cha_dep_code_nm=&initValue=Y&countYn=Y&list_gubun=&not_ancmt_sj=": {
+    "firstSeen": "2026-12-08T05:49:58.901Z",
+    "org": "경상남도 합천군청"
+  },
+  "https://eminwon.uljin.go.kr/emwp/gov/mogaha/ntis/web/ofr/action/OfrAction.do?pageIndex=&jndinm=OfrNotAncmtEJB&context=NTIS&method=selectOfrNotAncmt&methodnm=selectOfrNotAncmtRegst&not_ancmt_mgt_no=36638&homepage_pbs_yn=Y&subCheck=Y&ofr_pageSize=10&not_ancmt_se_code=&title=&cha_dep_code_nm=&initValue=Y&countYn=Y&list_gubun=&not_ancmt_sj=": {
+    "firstSeen": "2026-12-08T05:53:18.328Z",
+    "org": "경상북도 울진군청"
+  },
+  "https://eminwon.yd.go.kr/emwp/gov/mogaha/ntis/web/ofr/action/OfrAction.do?pageIndex=&jndinm=OfrNotAncmtEJB&context=NTIS&method=selectOfrNotAncmt&methodnm=selectOfrNotAncmtRegst&not_ancmt_mgt_no=36108&homepage_pbs_yn=Y&subCheck=Y&ofr_pageSize=10&not_ancmt_se_code=&title=&cha_dep_code_nm=&initValue=Y&countYn=Y&list_gubun=&not_ancmt_sj=": {
+    "firstSeen": "2026-12-08T05:55:32.032Z",
+    "org": "경상북도 영덕군청"
+  },
+  "https://pintl.so/recruitments/gyeongbuk-gumisi-20261225": {
+    "firstSeen": "2026-12-08T05:57:35.746Z",
+    "org": "핀틀(경북)"
   }
 }

@@ -1,75 +1,5 @@
 [
   {
-    "at": "2026-12-03T06:09:26.660Z",
-    "runId": "local",
-    "event": "local",
-    "retryOf": null,
-    "retryReason": null,
-    "govAllFailed": false,
-    "retryResult": null,
-    "okOrgs": 12,
-    "failedOrgs": [],
-    "newItems": 0
-  },
-  {
-    "at": "2026-12-03T06:12:35.750Z",
-    "runId": "local",
-    "event": "local",
-    "retryOf": null,
-    "retryReason": null,
-    "govAllFailed": false,
-    "retryResult": null,
-    "okOrgs": 20,
-    "failedOrgs": [
-      {
-        "org": "경상남도 합천군청",
-        "cause": "접속 시간 초과"
-      }
-    ],
-    "newItems": 2
-  },
-  {
-    "at": "2026-12-03T06:16:19.914Z",
-    "runId": "local",
-    "event": "local",
-    "retryOf": null,
-    "retryReason": null,
-    "govAllFailed": false,
-    "retryResult": null,
-    "okOrgs": 20,
-    "failedOrgs": [
-      {
-        "org": "경상남도 합천군청",
-        "cause": "접속 시간 초과"
-      }
-    ],
-    "newItems": 0
-  },
-  {
-    "at": "2026-12-03T06:19:33.488Z",
-    "runId": "local",
-    "event": "local",
-    "retryOf": null,
-    "retryReason": null,
-    "govAllFailed": false,
-    "retryResult": null,
-    "okOrgs": 14,
-    "failedOrgs": [],
-    "newItems": 0
-  },
-  {
-    "at": "2026-12-03T06:24:35.979Z",
-    "runId": "local",
-    "event": "local",
-    "retryOf": null,
-    "retryReason": null,
-    "govAllFailed": false,
-    "retryResult": null,
-    "okOrgs": 22,
-    "failedOrgs": [],
-    "newItems": 1
-  },
-  {
     "at": "2026-12-03T06:26:56.011Z",
     "runId": "local",
     "event": "local",
@@ -816,5 +746,70 @@
       }
     ],
     "newItems": 1
+  },
+  {
+    "at": "2026-12-08T05:30:46.963Z",
+    "runId": "local",
+    "event": "local",
+    "retryOf": null,
+    "retryReason": null,
+    "govAllFailed": false,
+    "retryResult": null,
+    "okOrgs": 7,
+    "failedOrgs": [],
+    "newItems": 0
+  },
+  {
+    "at": "2026-12-08T05:43:28.902Z",
+    "runId": "local",
+    "event": "local",
+    "retryOf": null,
+    "retryReason": null,
+    "govAllFailed": false,
+    "retryResult": null,
+    "okOrgs": 46,
+    "failedOrgs": [],
+    "newItems": 2
+  },
+  {
+    "at": "2026-12-08T05:51:54.800Z",
+    "runId": "local",
+    "event": "local",
+    "retryOf": null,
+    "retryReason": null,
+    "govAllFailed": false,
+    "retryResult": null,
+    "okOrgs": 24,
+    "failedOrgs": [
+      {
+        "org": "경상남도 양산시청",
+        "cause": "접속 시간 초과"
+      }
+    ],
+    "newItems": 0
+  },
+  {
+    "at": "2026-12-08T05:57:36.322Z",
+    "runId": "local",
+    "event": "local",
+    "retryOf": null,
+    "retryReason": null,
+    "govAllFailed": false,
+    "retryResult": null,
+    "okOrgs": 28,
+    "failedOrgs": [],
+    "newItems": 1
+  },
+  {
+    "at": "2026-12-08T06:00:21.963Z",
+    "runId": "local",
+    "event": "local",
+    "retryOf": null,
+    "retryReason": null,
+    "govAllFailed": false,
+    "retryResult": null,
+    "okOrgs": 15,
+    "failedOrgs": [],
+    "newItems": 0
   }
 ]

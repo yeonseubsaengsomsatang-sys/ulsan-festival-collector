@@ -1,17 +1,5 @@
 [
   {
-    "at": "2026-12-03T06:59:41.565Z",
-    "runId": "local",
-    "event": "local",
-    "retryOf": null,
-    "retryReason": null,
-    "govAllFailed": false,
-    "retryResult": null,
-    "okOrgs": 23,
-    "failedOrgs": [],
-    "newItems": 0
-  },
-  {
     "at": "2026-12-03T07:01:58.165Z",
     "runId": "local",
     "event": "local",
@@ -842,6 +830,27 @@
       {
         "org": "부산광역시 사상구청",
         "cause": "접속 시간 초과"
+      }
+    ],
+    "newItems": 0
+  },
+  {
+    "at": "2026-12-08T23:36:44.023Z",
+    "runId": "48185051422",
+    "event": "workflow_dispatch",
+    "retryOf": "48178134191",
+    "retryReason": "접속 시간 초과",
+    "govAllFailed": false,
+    "retryResult": "재실행 성공",
+    "okOrgs": 38,
+    "failedOrgs": [
+      {
+        "org": "부산광역시 해운대구청",
+        "cause": "접속 시간 초과"
+      },
+      {
+        "org": "부산광역시 사상구청",
+        "cause": "기타"
       }
     ],
     "newItems": 0

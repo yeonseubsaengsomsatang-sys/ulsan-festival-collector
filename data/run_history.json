@@ -1,17 +1,5 @@
 [
   {
-    "at": "2026-12-03T06:36:37.066Z",
-    "runId": "47050184809",
-    "event": "workflow_dispatch",
-    "retryOf": null,
-    "retryReason": null,
-    "govAllFailed": false,
-    "retryResult": null,
-    "okOrgs": 36,
-    "failedOrgs": [],
-    "newItems": 0
-  },
-  {
     "at": "2026-12-03T06:59:41.565Z",
     "runId": "local",
     "event": "local",
@@ -816,5 +804,46 @@
       }
     ],
     "newItems": 1
+  },
+  {
+    "at": "2026-12-08T23:16:21.432Z",
+    "runId": "48178134191",
+    "event": "schedule",
+    "retryOf": null,
+    "retryReason": null,
+    "govAllFailed": true,
+    "retryResult": null,
+    "okOrgs": 33,
+    "failedOrgs": [
+      {
+        "org": "울산광역시 북구청",
+        "cause": "접속 시간 초과"
+      },
+      {
+        "org": "울산광역시 중구청",
+        "cause": "접속 시간 초과"
+      },
+      {
+        "org": "울산광역시 동구청",
+        "cause": "접속 시간 초과"
+      },
+      {
+        "org": "울산광역시 남구청",
+        "cause": "접속 시간 초과"
+      },
+      {
+        "org": "울산광역시 울주군청",
+        "cause": "접속 시간 초과"
+      },
+      {
+        "org": "울산광역시청",
+        "cause": "접속 시간 초과"
+      },
+      {
+        "org": "부산광역시 사상구청",
+        "cause": "접속 시간 초과"
+      }
+    ],
+    "newItems": 0
   }
 ]

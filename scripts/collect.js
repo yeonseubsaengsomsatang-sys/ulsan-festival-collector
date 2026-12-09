@@ -2355,6 +2355,25 @@ const extractChilgokCandidates = makePortalBbsExtractor(
 // (page.do?...&bod_uid=NNN 계열) — 날짜는 <p class="date"><span>YYYY-MM-DD.
 const UISEONG_ITEM_RE =
   /<a title=" ?([^"]{4,200})" href="([^"]*bod_uid=\d+[^"]*)">[\s\S]{0,500}?<p class="date"><span>\s*(\d{4}-\d{2}-\d{2})/g;
+// 2026-12-10 신설(요청사항 — 접근 제한 기관의 공식 대체 경로): 의성군 eminwon은 인증서 이름 불일치로 수집하지 않는데(우회 안 함),
+// 군청 홈페이지(www.usc.go.kr, 인증서 정상)의 "고시/공고"(mnu_uid=157)가 같은 고시공고(not_ancmt_mgt_no)를 자체 표로 보여주고
+// 상세(cmd=2)와 첨부(download.do)도 GET으로 열린다(실측 12/10). "공지사항"(mnu_uid=156)도 같은 표 형식이다.
+// 행: <a href="?…mnu_uid=157&…&cmd=2" title="제목"> … 그 뒤 칸에 YYYY-MM-DD.
+const UISEONG_TABLE_ITEM_RE = /<a href="(\?[^"]*mnu_uid=15[67][^"]*cmd=2)" title="([^"]{4,200})"\s*>[\s\S]{0,700}?(\d{4}-\d{2}-\d{2})/g;
+function extractUiseongTableCandidates(html, pageUrl) {
+  const out = [];
+  for (const m of html.matchAll(UISEONG_TABLE_ITEM_RE)) {
+    const title = decodeEntities(m[2]).replace(/\s+/g, " ").trim();
+    if (!NEW_SITE_KEYWORD_RE.test(title) || NOISE_RE.test(title)) continue;
+    // 목록 링크엔 검색 조건 빈 값이 잔뜩 붙는다 — 글 번호와 메뉴만 남겨 같은 글이 다른 키로 저장되지 않게 한다.
+    const q = new URLSearchParams(decodeEntities(m[1]).slice(1));
+    const id = q.get("not_ancmt_mgt_no") ? `not_ancmt_mgt_no=${q.get("not_ancmt_mgt_no")}` : `bod_uid=${q.get("bod_uid")}`;
+    // 공지사항(bod_uid)은 cmd=2가 스크립트로 cmd=258 주소로 넘어가므로 처음부터 cmd=258로 연다(실측). 고시/공고는 cmd=2 그대로.
+    const cmd = q.get("not_ancmt_mgt_no") ? 2 : 258;
+    out.push({ title, url: `https://www.usc.go.kr/ko/page.do?mnu_uid=${q.get("mnu_uid")}&${id}&cmd=${cmd}`, postedDate: m[3] });
+  }
+  return out;
+}
 function extractUiseongCandidates(html, pageUrl) {
   const out = [];
   const re = new RegExp(UISEONG_ITEM_RE.source, "g");
@@ -2484,6 +2503,22 @@ const NATIONWIDE_PHASE8_BOARDS = [
     region: "경북",
     city: "의성",
     extractor: extractUiseongCandidates,
+  },
+  {
+    org: "경상북도 의성군청",
+    sourceOrg: "의성군청 고시/공고(홈페이지)",
+    url: "https://www.usc.go.kr/ko/page.do?mnu_uid=157&boardType=notice",
+    region: "경북",
+    city: "의성",
+    extractor: extractUiseongTableCandidates,
+  },
+  {
+    org: "경상북도 의성군청",
+    sourceOrg: "의성군청 공지사항",
+    url: "https://www.usc.go.kr/ko/page.do?mnu_uid=156",
+    region: "경북",
+    city: "의성",
+    extractor: extractUiseongTableCandidates,
   },
   {
     org: "경상북도 청송군청",

@@ -20,18 +20,6 @@
     "checkedAt": "2026-10-24T05:57:56.587Z"
   },
   {
-    "org": "부산광역시 사상구청",
-    "region": "부산",
-    "status": "fetch_failed",
-    "boards": 3,
-    "okBoards": 0,
-    "failedBoards": 3,
-    "lastError": "page.goto: Timeout 40000ms exceeded.\nCall log:\n  - navigating to \"https://eminwon.sasang.go.kr/emwp/jsp/ofr/OfrNotAncmtLSub.jsp?list_gubun=A&not_ancmt_se_code=01,02,04\", waiting until \"networkidle\"\n",
-    "failureType": "접속 시간 초과",
-    "checkedAt": "2026-12-09T16:32:00.034Z",
-    "collectedBy": "github"
-  },
-  {
     "org": "전라남도 목포시청",
     "region": "전남",
     "status": "fetch_failed",
@@ -414,7 +402,7 @@
     "okBoards": 2,
     "failedBoards": 0,
     "lastError": null,
-    "checkedAt": "2026-12-09T15:22:34.519Z",
+    "checkedAt": "2026-12-09T16:26:10.649Z",
     "collectedBy": "local"
   },
   {
@@ -425,7 +413,7 @@
     "okBoards": 2,
     "failedBoards": 0,
     "lastError": null,
-    "checkedAt": "2026-12-09T15:22:34.519Z",
+    "checkedAt": "2026-12-09T16:26:10.649Z",
     "collectedBy": "local"
   },
   {
@@ -436,7 +424,7 @@
     "okBoards": 2,
     "failedBoards": 0,
     "lastError": null,
-    "checkedAt": "2026-12-09T15:22:34.519Z",
+    "checkedAt": "2026-12-09T16:26:10.649Z",
     "collectedBy": "local"
   },
   {
@@ -447,7 +435,7 @@
     "okBoards": 2,
     "failedBoards": 0,
     "lastError": null,
-    "checkedAt": "2026-12-09T15:22:34.519Z",
+    "checkedAt": "2026-12-09T16:26:10.649Z",
     "collectedBy": "local"
   },
   {
@@ -458,7 +446,7 @@
     "okBoards": 2,
     "failedBoards": 0,
     "lastError": null,
-    "checkedAt": "2026-12-09T15:22:34.519Z",
+    "checkedAt": "2026-12-09T16:26:10.649Z",
     "collectedBy": "local"
   },
   {
@@ -469,7 +457,7 @@
     "okBoards": 1,
     "failedBoards": 0,
     "lastError": null,
-    "checkedAt": "2026-12-09T15:22:34.519Z",
+    "checkedAt": "2026-12-09T16:26:10.649Z",
     "collectedBy": "local"
   },
   {
@@ -480,7 +468,7 @@
     "okBoards": 2,
     "failedBoards": 0,
     "lastError": null,
-    "checkedAt": "2026-12-09T15:22:34.519Z",
+    "checkedAt": "2026-12-09T16:26:10.649Z",
     "collectedBy": "local"
   },
   {
@@ -491,7 +479,7 @@
     "okBoards": 1,
     "failedBoards": 0,
     "lastError": null,
-    "checkedAt": "2026-12-09T15:22:34.519Z",
+    "checkedAt": "2026-12-09T16:26:10.649Z",
     "collectedBy": "local"
   },
   {
@@ -502,7 +490,7 @@
     "okBoards": 1,
     "failedBoards": 0,
     "lastError": null,
-    "checkedAt": "2026-12-09T15:22:34.519Z",
+    "checkedAt": "2026-12-09T16:26:10.649Z",
     "collectedBy": "local"
   },
   {
@@ -513,18 +501,18 @@
     "okBoards": 2,
     "failedBoards": 0,
     "lastError": null,
-    "checkedAt": "2026-12-09T15:22:34.519Z",
+    "checkedAt": "2026-12-09T16:26:10.649Z",
     "collectedBy": "local"
   },
   {
     "org": "경상북도 의성군청",
     "region": "경북",
     "status": "ok",
-    "boards": 1,
-    "okBoards": 1,
+    "boards": 3,
+    "okBoards": 3,
     "failedBoards": 0,
     "lastError": null,
-    "checkedAt": "2026-12-09T15:22:34.519Z",
+    "checkedAt": "2026-12-09T16:26:10.649Z",
     "collectedBy": "local"
   },
   {
@@ -535,7 +523,7 @@
     "okBoards": 1,
     "failedBoards": 0,
     "lastError": null,
-    "checkedAt": "2026-12-09T15:22:34.519Z",
+    "checkedAt": "2026-12-09T16:26:10.649Z",
     "collectedBy": "local"
   },
   {
@@ -546,7 +534,7 @@
     "okBoards": 1,
     "failedBoards": 0,
     "lastError": null,
-    "checkedAt": "2026-12-09T15:22:34.519Z",
+    "checkedAt": "2026-12-09T16:26:10.649Z",
     "collectedBy": "local"
   },
   {
@@ -557,7 +545,7 @@
     "okBoards": 1,
     "failedBoards": 0,
     "lastError": null,
-    "checkedAt": "2026-12-09T15:22:34.519Z",
+    "checkedAt": "2026-12-09T16:26:10.649Z",
     "collectedBy": "local"
   },
   {
@@ -568,7 +556,7 @@
     "okBoards": 1,
     "failedBoards": 0,
     "lastError": null,
-    "checkedAt": "2026-12-09T15:22:34.519Z",
+    "checkedAt": "2026-12-09T16:26:10.649Z",
     "collectedBy": "local"
   },
   {
@@ -579,7 +567,7 @@
     "okBoards": 1,
     "failedBoards": 0,
     "lastError": null,
-    "checkedAt": "2026-12-09T15:22:34.519Z",
+    "checkedAt": "2026-12-09T16:26:10.649Z",
     "collectedBy": "local"
   },
   {
@@ -590,7 +578,7 @@
     "okBoards": 1,
     "failedBoards": 0,
     "lastError": null,
-    "checkedAt": "2026-12-09T15:22:34.519Z",
+    "checkedAt": "2026-12-09T16:26:10.649Z",
     "collectedBy": "local"
   },
   {
@@ -601,7 +589,7 @@
     "okBoards": 1,
     "failedBoards": 0,
     "lastError": null,
-    "checkedAt": "2026-12-09T15:22:34.519Z",
+    "checkedAt": "2026-12-09T16:26:10.649Z",
     "collectedBy": "local"
   },
   {
@@ -612,7 +600,7 @@
     "okBoards": 1,
     "failedBoards": 0,
     "lastError": null,
-    "checkedAt": "2026-12-09T15:22:34.519Z",
+    "checkedAt": "2026-12-09T16:26:10.649Z",
     "collectedBy": "local"
   },
   {
@@ -623,7 +611,7 @@
     "okBoards": 1,
     "failedBoards": 0,
     "lastError": null,
-    "checkedAt": "2026-12-09T15:22:34.519Z",
+    "checkedAt": "2026-12-09T16:26:10.649Z",
     "collectedBy": "local"
   },
   {
@@ -634,7 +622,7 @@
     "okBoards": 1,
     "failedBoards": 0,
     "lastError": null,
-    "checkedAt": "2026-12-09T15:22:34.519Z",
+    "checkedAt": "2026-12-09T16:26:10.649Z",
     "collectedBy": "local"
   },
   {
@@ -645,7 +633,7 @@
     "okBoards": 1,
     "failedBoards": 0,
     "lastError": null,
-    "checkedAt": "2026-12-09T15:22:34.519Z",
+    "checkedAt": "2026-12-09T16:26:10.649Z",
     "collectedBy": "local"
   },
   {
@@ -656,7 +644,7 @@
     "okBoards": 1,
     "failedBoards": 0,
     "lastError": null,
-    "checkedAt": "2026-12-09T15:22:34.519Z",
+    "checkedAt": "2026-12-09T16:26:10.649Z",
     "collectedBy": "local"
   },
   {
@@ -667,7 +655,7 @@
     "okBoards": 1,
     "failedBoards": 0,
     "lastError": null,
-    "checkedAt": "2026-12-09T15:22:34.519Z",
+    "checkedAt": "2026-12-09T16:26:10.649Z",
     "collectedBy": "local"
   },
   {
@@ -678,7 +666,7 @@
     "okBoards": 1,
     "failedBoards": 0,
     "lastError": null,
-    "checkedAt": "2026-12-09T15:22:34.519Z",
+    "checkedAt": "2026-12-09T16:26:10.649Z",
     "collectedBy": "local"
   },
   {
@@ -689,7 +677,7 @@
     "okBoards": 1,
     "failedBoards": 0,
     "lastError": null,
-    "checkedAt": "2026-12-09T15:22:34.519Z",
+    "checkedAt": "2026-12-09T16:26:10.649Z",
     "collectedBy": "local"
   },
   {
@@ -700,7 +688,7 @@
     "okBoards": 1,
     "failedBoards": 0,
     "lastError": null,
-    "checkedAt": "2026-12-09T15:22:34.519Z",
+    "checkedAt": "2026-12-09T16:26:10.649Z",
     "collectedBy": "local"
   },
   {
@@ -876,6 +864,18 @@
     "failedBoards": 0,
     "lastError": null,
     "checkedAt": "2026-10-24T05:57:56.587Z"
+  },
+  {
+    "org": "부산광역시 사상구청",
+    "region": "부산",
+    "status": "fetch_failed",
+    "boards": 3,
+    "okBoards": 0,
+    "failedBoards": 3,
+    "lastError": "page.goto: Timeout 40000ms exceeded.\nCall log:\n  - navigating to \"https://eminwon.sasang.go.kr/emwp/jsp/ofr/OfrNotAncmtLSub.jsp?list_gubun=A&not_ancmt_se_code=01,02,04\", waiting until \"networkidle\"\n",
+    "failureType": "접속 시간 초과",
+    "checkedAt": "2026-12-09T16:32:00.034Z",
+    "collectedBy": "github"
   },
   {
     "org": "부산광역시 해운대구청",

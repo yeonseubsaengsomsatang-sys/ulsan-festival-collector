@@ -1662,6 +1662,25 @@
   //   - 위치별 마지막 수집 시각, 정기 실행 간격보다 오래 수집되지 않았으면 "지연" 표시
   //   - 울산 실패 기관은 맨 위에 기관명·수집 위치·시각·원인을 한 줄씩
   //   - 과거 전국 수집 기록(울산 외)은 data/board_status.json에 그대로 두고, 접힌 칸에서 따로 확인
+  // 2026-12-10(요청사항 — 최신 수집 시각·데이터 갱신 여부를 공개 화면에서도 확인): 지금 수집하는 5개 지역 기관의
+  // board_status 기록으로 "마지막 수집 시각·정상 기관 수"를 한 줄로 보여준다. 서버(하루 2회) 14시간·PC(하루 1회) 30시간보다
+  // 오래 갱신되지 않았으면 "지연"을 붙인다(renderBoardStatusPanel과 같은 기준).
+  const ACTIVE_COLLECT_REGIONS = ["울산", "부산", "대구", "경남", "경북"];
+  function collectFreshnessLine() {
+    const active = boardStatusCache.filter(o => ACTIVE_COLLECT_REGIONS.includes(o.region));
+    if (active.length === 0) return "";
+    const lastOf = list => list.reduce((max, o) => (o.checkedAt || "") > max ? o.checkedAt : max, "");
+    const fmtAt = iso => iso ? new Date(iso).toLocaleString("ko-KR", { month: "numeric", day: "numeric", hour: "2-digit", minute: "2-digit" }) : "-";
+    const hoursAgo = iso => iso ? (Date.now() - new Date(iso).getTime()) / 3600000 : Infinity;
+    const last = lastOf(active);
+    const failed = active.filter(o => o.status === "fetch_failed").length;
+    const parts = [["github", "GitHub 서버", 14], ["local", "PC 보조수집", 30]].map(([key, label, staleH]) => {
+      const at = lastOf(active.filter(o => o.collectedBy === key));
+      return at ? `${label} ${fmtAt(at)}${hoursAgo(at) > staleH ? ` <span class="org-badge review" title="정기 수집 간격보다 오래 갱신되지 않았습니다">지연</span>` : ""}` : "";
+    }).filter(Boolean);
+    return `<p class="page-sub" style="margin-top:-4px;">🔄 마지막 수집 ${fmtAt(last)}${parts.length ? ` (${parts.join(" · ")})` : ""} — 5개 지역 ${active.length}개 기관 중 정상 ${active.length - failed}개${failed ? `, 실패 ${failed}개` : ""}</p>`;
+  }
+
   function renderBoardStatusPanel() {
     if (boardStatusCache.length === 0) return "";
     const lastAt = list => list.reduce((max, o) => (o.checkedAt || "") > max ? o.checkedAt : max, "");
@@ -1671,8 +1690,9 @@
     const runnerName = o => o.collectedBy === "github" ? "GitHub 서버" : o.collectedBy === "local" ? "PC 보조수집" : "수집 위치 기록 없음";
     const failColor = `style="color:var(--status-rejected-fg)"`;
 
-    const ulsan = boardStatusCache.filter(o => o.region === "울산");
-    const past = boardStatusCache.filter(o => o.region !== "울산");
+    // 2026-12-10: 울산만 수집하던 시절 문구 → 지금 수집하는 5개 지역(울산·부산·대구·경남·경북)을 현재 상태로, 나머지만 과거 기록으로.
+    const ulsan = boardStatusCache.filter(o => ACTIVE_COLLECT_REGIONS.includes(o.region));
+    const past = boardStatusCache.filter(o => !ACTIVE_COLLECT_REGIONS.includes(o.region));
     const ulsanFailed = ulsan.filter(o => o.status === "fetch_failed");
 
     // 지연 기준은 정기 실행 간격에 여유를 둔 값(서버 하루 2회 → 14시간, PC 하루 1회 → 30시간)
@@ -1690,8 +1710,8 @@
       return `<li><b>${r.label}</b> <span style="color:var(--ink-muted)">(${r.note})</span> — ${list.length}개 기관 · 정상 ${list.length - fails}${fails ? ` · <b ${failColor}>실패 ${fails}</b>` : ""} · 마지막 ${fmtAt(at)}${stale ? ` <span class="org-badge review" title="정기 수집 간격보다 오래 갱신되지 않았습니다">지연</span>` : ""}</li>`;
     }).join("");
 
-    const ulsanHtml = ulsan.length === 0 ? `<div>울산 기관 수집 기록이 없습니다.</div>` : `
-      <div><b>울산 수집 상태</b> — ${ulsan.length}개 기관 중 정상 ${ulsan.length - ulsanFailed.length}개${ulsanFailed.length ? `, <b ${failColor}>실패 ${ulsanFailed.length}개</b>` : ", 실패 없음"} (마지막 수집 ${fmtAt(lastAt(ulsan))})</div>
+    const ulsanHtml = ulsan.length === 0 ? `<div>5개 지역 기관 수집 기록이 없습니다.</div>` : `
+      <div><b>5개 지역(울산·부산·대구·경남·경북) 수집 상태</b> — ${ulsan.length}개 기관 중 정상 ${ulsan.length - ulsanFailed.length}개${ulsanFailed.length ? `, <b ${failColor}>실패 ${ulsanFailed.length}개</b>` : ", 실패 없음"} (마지막 수집 ${fmtAt(lastAt(ulsan))})</div>
       ${ulsanFailed.length ? `<ul style="margin:6px 0 0; padding-left:18px;">${ulsanFailed.map(o => `<li ${failColor}><b>${escapeHtml(o.org || "")}</b> · ${runnerName(o)} · ${fmtAt(o.checkedAt)}${o.lastError ? ` — ${escapeHtml(o.lastError)}` : ""}</li>`).join("")}</ul>` : ""}
       <ul style="margin:6px 0 0; padding-left:18px;">${runnerRows}</ul>`;
 
@@ -1699,8 +1719,8 @@
     const pastOk = past.filter(o => o.status !== "fetch_failed");
     const pastHtml = past.length === 0 ? "" : `
       <details style="margin-top:10px;">
-        <summary style="cursor:pointer;">과거 전국 수집 기록 보기 — 울산 외 ${past.length}개 기관 · 정상 ${pastOk.length} · 실패 ${pastFailed.length} (마지막 ${(lastAt(past) || "").slice(0, 10) || "-"}, 지금은 수집하지 않음)</summary>
-        <div style="margin-top:6px;">기록은 지우지 않고 그대로 보관합니다. 울산만 수집하도록 바꾼 뒤로는 갱신되지 않습니다.</div>
+        <summary style="cursor:pointer;">과거 전국 수집 기록 보기 — 5개 지역 외 ${past.length}개 기관 · 정상 ${pastOk.length} · 실패 ${pastFailed.length} (마지막 ${(lastAt(past) || "").slice(0, 10) || "-"}, 지금은 수집하지 않음)</summary>
+        <div style="margin-top:6px;">기록은 지우지 않고 그대로 보관합니다. 5개 지역만 수집하도록 바꾼 뒤로는 갱신되지 않습니다.</div>
         ${pastFailed.length ? `<div style="margin-top:6px;"><b>실패 ${pastFailed.length}개</b></div><ul style="margin:4px 0 0; padding-left:18px;">${pastFailed.map(o => `<li>${escapeHtml(o.region || "")} ${escapeHtml(o.org || "")}${o.lastError ? ` — ${escapeHtml(o.lastError)}` : ""}</li>`).join("")}</ul>` : ""}
         ${pastOk.length ? `<div style="margin-top:6px;"><b>정상 ${pastOk.length}개</b>: ${pastOk.map(o => escapeHtml(`${o.region || ""} ${o.org || ""}`)).join(", ")}</div>` : ""}
       </details>`;
@@ -2224,6 +2244,7 @@
         </div>
       </div>
       <p class="page-sub">실제로 신청 기간이 진행 중이고 모집공고로 확인된 축제만, 마감이 가까운 순으로 최대 8개 보여줍니다. 일반 축제 소식이나 아직 확인되지 않은 공고는 제외됩니다.</p>
+      ${collectFreshnessLine()}
       ${urgentSection}
       <div class="card-grid">${openCards}</div>
       ${upcomingSection}

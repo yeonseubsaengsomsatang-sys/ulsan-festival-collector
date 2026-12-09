@@ -1599,11 +1599,21 @@
   // approvedAutoCache/pendingAutoCache를 다시 계산한다. 오버레이가 없으면 JSON의
   // status(거의 전부 "pending")가 그대로 쓰인다 — 즉 아무도 승인하지 않은 공고를
   // 임의로 "모집중"/"승인됨"으로 바꾸지 않는다.
+  // 2026-12-10(점검에서 발견 — 시·군·구 필터에 "경주/경주시", "김해/김해시"가 따로 나오고 "부산"처럼 시·도 이름이
+  // 시·군·구 칸에 들어간 항목이 있음): 수집처마다 표기가 달라서이므로 화면에서만 "OO시/OO군"→"OO"로 맞추고
+  // 시·도 이름과 같은 값은 비운다(데이터 파일은 그대로). 구(區)는 그대로 둔다.
+  function normalizeCity(city, region) {
+    if (!city) return city;
+    const c = String(city).trim();
+    if (!c || c === region || /^(울산|부산|대구)(광역시)?$/.test(c)) return null;
+    return /^[가-힣]{2,}[시군]$/.test(c) ? c.slice(0, -1) : c;
+  }
+
   function recomputeAutoCaches() {
     const overrides = loadAdminOverrides();
     const merged = autoRawItems.map(item => {
       const ov = overrides[item.id];
-      const base = { ...item, source: item.source || "auto" };
+      const base = { ...item, source: item.source || "auto", city: normalizeCity(item.city, item.region) };
       return ov ? { ...base, ...ov } : base;
     });
     // 2026-10-22: duplicateOf가 있는 항목(같은 공고가 다른 id로 이미 등록된 경우)은
@@ -2243,19 +2253,34 @@
     const rest = [...cities].filter(c => !fixed.includes(c)).sort();
     return [...fixed, ...rest];
   }
+  // 2026-12-10: "전체 지역"에서는 울산·부산·대구에 같은 이름의 구(남구·중구·북구·동구·서구)가 있어 섞이므로
+  // 선택값을 "지역|시군구"로 만들고 "울산 남구"처럼 보여준다. 지역을 고른 뒤에는 기존처럼 시·군·구 이름만 쓴다.
   function citiesForRegion(region) {
+    if (region === "all") {
+      const set = new Set();
+      getAllFestivals().forEach(f => { if (f.region && f.city) set.add(f.region + "|" + f.city); });
+      return [...set].sort((a, b) => (ALL_REGIONS.indexOf(a.split("|")[0]) - ALL_REGIONS.indexOf(b.split("|")[0])) || a.localeCompare(b));
+    }
     const set = new Set(ALWAYS_SHOWN_CITIES[region] || []);
     getAllFestivals().forEach(f => {
-      if ((region === "all" || f.region === region) && f.city) set.add(f.city);
+      if (f.region === region && f.city) set.add(f.city);
     });
     return orderCities(region, set);
+  }
+  function cityOptionLabel(c) {
+    const [r, city] = c.includes("|") ? c.split("|") : [null, c];
+    return r ? r + " " + cityLabel(city) : cityLabel(city);
+  }
+  function cityMatches(f, sel) {
+    if (!sel || sel === "all") return true;
+    return sel.includes("|") ? (f.region + "|" + f.city) === sel : f.city === sel;
   }
 
   function applyListFilters(items, filters, dateField) {
     const q = filters.q.trim().toLowerCase();
     return items.filter(f => {
       if (filters.region !== "all" && f.region !== filters.region) return false;
-      if (filters.city && filters.city !== "all" && f.city !== filters.city) return false;
+      if (!cityMatches(f, filters.city)) return false;
       if (filters.booth !== "all") {
         const cat = boothCategory(f);
         if (!cat || cat.key !== filters.booth) return false;
@@ -2283,7 +2308,7 @@
     const cityHtml = showCity ? (() => {
       const cities = citiesForRegion(filters.region || "all");
       const cityOptions = `<option value="all" ${filters.city === "all" ? "selected" : ""}>전체 시·군·구</option>` +
-        cities.map(c => `<option value="${escapeHtml(c)}" ${c === filters.city ? "selected" : ""}>${escapeHtml(cityLabel(c))}</option>`).join("");
+        cities.map(c => `<option value="${escapeHtml(c)}" ${c === filters.city ? "selected" : ""}>${escapeHtml(cityOptionLabel(c))}</option>`).join("");
       return `
         <label for="${idPrefix}City">시·군·구</label>
         <select id="${idPrefix}City" ${cities.length === 0 ? "disabled" : ""}>${cityOptions}</select>
@@ -2439,7 +2464,7 @@
     DETAIL_LOOKUP = {};
     let items = getAllFestivals();
     if (browseFilters.region !== "all") items = items.filter(f => f.region === browseFilters.region);
-    if (browseFilters.city !== "all") items = items.filter(f => f.city === browseFilters.city);
+    if (browseFilters.city !== "all") items = items.filter(f => cityMatches(f, browseFilters.city));
     if (browseFilters.booth !== "all") {
       items = items.filter(f => {
         const cat = boothCategory(f);

@@ -917,6 +917,48 @@ const HADONG_BOARDS = [
   },
 ];
 
+// ---- 2026-12-10 신설(요청사항 — 축제 추진기관 확대): 진주남강유등축제(진주문화예술재단, yudeung.com) 공지사항 ----
+// 화면은 JS로 그려지고, 화면이 쓰는 공개 JSON(/API/board/list?type=notice, /API/board/get?id=N)이 제목·본문·첨부를
+// 그대로 준다(robots.txt 없음 — 실측 12/10). 해마다 8월 말 "먹거리 부스 모집", "푸드트럭 모집", "상품 판매 운영자 모집"
+// 공고가 올라온다. 공지가 전부 "…유등축제" 제목이라 판매·부스 모집 표현이 있는 제목만 후보로 넘긴다
+// (아르바이트·평가위원·기술요원 채용·포스터 공모 제외). 상세는 board.detailLoader로 본문 HTML을 만들어 분석기에 넘긴다.
+const YUDEUNG_SALES_TITLE_RE = /(부스|판매|푸드\s*트럭|셀러|플리\s*마켓|프리\s*마켓|입점|참가\s*업체|운영자).{0,15}(모집|공모)/;
+function extractYudeungCandidates(jsonText) {
+  let data;
+  try {
+    data = JSON.parse(jsonText);
+  } catch {
+    return [];
+  }
+  return ((data && data.data) || [])
+    .map((n) => ({
+      id: n.id,
+      title: cleanTitle(String(n.title || "").replace(/^\[[^\]]*\]\s*/, "").replace(/\s+/g, " ").trim()),
+      url: `https://yudeung.com/community/notice/${n.id}`,
+      postedDate: normalizePostedDate(String(n.date || "").replace(/\./g, "-")),
+    }))
+    // 지난해 공고까지 한 쪽에 나오므로 게시 1년 이내 글만(첫 수집 때 이미 끝난 2025년 공고가 대량으로 들어오지 않게).
+    .filter((c) => c.id && YUDEUNG_SALES_TITLE_RE.test(c.title) && !/선정자|결과|발표|아르바이트|채용|평가위원/.test(c.title))
+    .filter((c) => !c.postedDate || c.postedDate >= new Date(Date.now() - 365 * 86400e3).toISOString().slice(0, 10));
+}
+async function loadYudeungDetail(c) {
+  const j = JSON.parse(await fetchText(`https://yudeung.com/API/board/get?id=${c.id}`));
+  const d = (j && j.data) || {};
+  const files = (d.files || []).map((f) => `<a href="${encodeURI(f.path)}">${f.name}</a>`).join(" ");
+  return `<h1>${d.title || c.title}</h1>${d.content || ""}<div class="file">첨부파일 ${files}</div>`;
+}
+const YUDEUNG_BOARDS = [
+  {
+    org: "진주문화예술재단(진주남강유등축제)",
+    sourceOrg: "진주남강유등축제 공지사항",
+    url: "https://yudeung.com/API/board/list?type=notice&page=0&size=20",
+    region: "경남",
+    city: "진주",
+    extractor: extractYudeungCandidates,
+    detailLoader: loadYudeungDetail,
+  },
+];
+
 // 경주·김해 확대분 전용 키워드 — 기존 KEYWORD_RE는 그대로 두고(울산 보드 동작 불변),
 // 이 사이트들에서 실제로 관찰된 표현("버스킹 참여자 모집", "체험부스팀. 공연팀 모집안내")을
 // 추가로 포함한 더 넓은 정규식을 따로 둠.
@@ -1631,6 +1673,20 @@ function extractBsecCandidates(html, pageUrl) {
 }
 const extractYeongdoCandidates = makeBusanSimpleExtractor(YEONGDO_ITEM_RE);
 const extractBtoCandidates = makeBusanSimpleExtractor(BTO_ITEM_RE);
+// 2026-12-10 신설(요청사항 — 축제 추진기관 확대): 부산축제조직위원회(bfo.or.kr — 부산바다축제·부산항축제·부산 밀 페스티벌 주관).
+// 그누보드 목록: <a href="https://www.bfo.or.kr/{게시판}/N"> 제목 </a> … <div class="date">YYYY-MM-DD</div> (실측 12/10:
+// "『제19회 부산항축제』 입점부스(수제맥주) 모집 공고", "「2026 부산 밀 페스티벌」 '푸드트럭 운영단체' 모집 공고").
+const BFO_ITEM_RE =
+  /<a href="(https:\/\/www\.bfo\.or\.kr\/(?:notice|wheat_notice)\/\d+)">\s*([^<]{4,200}?)\s*<\/a>[\s\S]{0,600}?<div class="date">(\d{4}-\d{2}-\d{2})<\/div>/g;
+// 공지 대부분이 티켓·예약 안내라 "모집" + 판매·입점 대상 표현이 있는 제목만 넘긴다("참여 브랜드 공개 모집"처럼
+// 부스·셀러 낱말이 없는 판매 모집도 잡는다). 자원봉사·합격자 발표는 제외.
+const BFO_SALES_TITLE_RE = /모집/;
+const BFO_SALES_TARGET_RE = /부스|입점|브랜드|푸드\s*트럭|셀러|판매|업체|운영\s*단체|음식점|편집샵|마켓|장터/;
+function extractBfoCandidates(html, pageUrl) {
+  return [...html.matchAll(BFO_ITEM_RE)]
+    .map((m) => ({ title: cleanTitle(decodeEntities(m[2]).replace(/\s+/g, " ").trim()), url: new URL(m[1], pageUrl).href, postedDate: m[3] }))
+    .filter((x) => BFO_SALES_TITLE_RE.test(x.title) && BFO_SALES_TARGET_RE.test(x.title) && !/자원\s*봉사|합격|결과|발표/.test(x.title));
+}
 
 const BUSAN_BOARDS = [
   // [기관, 게시판 이름, 시·군·구, 목록 URL, 추출기]
@@ -1656,6 +1712,8 @@ const BUSAN_BOARDS = [
   ["부산관광공사", "부산관광공사 공고·행사", "부산", "https://bto.or.kr/kor/CMS/Board/Board.do?mCode=MN090", extractBtoCandidates],
   ["부산관광공사", "부산관광공사 공지사항", "부산", "https://bto.or.kr/kor/CMS/Board/Board.do?mCode=MN045", extractBtoCandidates],
   ["부산광역시 사회적경제지원센터", "부산 사회적경제지원센터 모집공고", "부산", "https://bsec.or.kr/business/recruitment.list", extractBsecCandidates],
+  ["부산축제조직위원회", "부산축제조직위원회 공지사항", "부산", "https://www.bfo.or.kr/notice", extractBfoCandidates],
+  ["부산축제조직위원회", "부산 밀 페스티벌 공지사항", "부산", "https://www.bfo.or.kr/wheat_notice", extractBfoCandidates],
 ].map(([org, sourceOrg, city, url, extractor]) => ({
   org,
   // 울산 게시판 이름(예: "북구청 고시공고")과 겹치지 않게 "부산 "을 붙인다.
@@ -3041,7 +3099,8 @@ function extractEventPeriod(text) {
   let m;
   while ((m = re.exec(text))) {
     const label = m[1].replace(/\s+/g, "");
-    if (/모집|접수|신청|제출/.test(label)) continue;
+    // 2026-12-10: "공고 기간"은 공고 게시 기간(모집 쪽)이지 행사 날짜가 아니다(진주남강유등축제 실측).
+    if (/모집|접수|신청|제출|공고/.test(label)) continue;
     const [, , y, mo, d, ey, emo, ed] = m;
     const endYear = ey || y;
     const endMonth = emo || mo;
@@ -3221,7 +3280,8 @@ const GENERAL_ENTRANT_TITLE_RE = /(참가자|참여자)\s*(?:공개\s*)?모집/;
 const ONLINE_ONLY_TITLE_RE = /(온라인|쇼핑몰|복지몰|소셜몰|라이브\s*커머스|홈쇼핑)/;
 const OFFLINE_SALES_TITLE_RE = /(오프라인|팝업|부스|현장|박람회|장터|마켓|축제|행사)/;
 const EXPLICIT_BOOTH_RECRUIT_TITLE_RE =
-  /(셀러|판매자|입점\s*(?:업체|자)|참여\s*상인|플리마켓|프리마켓|벼룩시장|푸드\s*트럭|부스|판매\s*기획전|팝업\s*(?:스토어|빌리지|마켓)|(?:장터|마켓|매대|판매대|야시장)[^\n]{0,8}(?:운영|판매|참가|참여|입점)|(?:축제|행사|박람회|전시회?|장터|마켓)[^\n]{0,15}참[가여]\s*업체)[^\n]{0,20}(모집|공모|신청|접수)/;
+  // 2026-12-10: "상품 판매 운영자 모집"(진주남강유등축제 — 3m×3m 기념품 판매 부스 3팀) 같은 판매 부스 운영자 모집도 명시 모집으로 본다.
+  /(셀러|판매자|상품\s*판매\s*(?:운영자|업체|사업자)|입점\s*(?:업체|자)|참여\s*상인|플리마켓|프리마켓|벼룩시장|푸드\s*트럭|부스|판매\s*기획전|팝업\s*(?:스토어|빌리지|마켓)|(?:장터|마켓|매대|판매대|야시장)[^\n]{0,8}(?:운영|판매|참가|참여|입점)|(?:축제|행사|박람회|전시회?|장터|마켓)[^\n]{0,15}참[가여]\s*업체)[^\n]{0,20}(모집|공모|신청|접수)/;
 function checkCollectTarget(item) {
   const title = item.name || "";
   if (EXCLUDE_JOB_TITLE_RE.test(title)) return "일자리 모집";
@@ -4271,6 +4331,12 @@ const NAVER_BLOG_RSS_BOARDS = [
   // region: 기관 상태 표시용(무수비는 부산 기반). 글의 지역은 제목으로 정하고, 실행 범위(COLLECT_SCOPE)에 든 지역 글만 담는다.
   { blogId: "musubimusuvi", org: "무수비 블로그", sourceOrg: "무수비 블로그 플리마켓정보", region: "부산", regionFromTitle: true },
   { blogId: "jinunjin", org: "웰컴시티상인회 블로그", sourceOrg: "웰컴시티상인회(지니어스진) 블로그", region: "울산", categoryRe: /웰컴시티상인회/ },
+  // 2026-12-10 추가(요청사항 — 민간·주최자 채널 자동 수집 확대): 홈페이지 "네이버·민간 모집처"(data/manual_sources.json)에
+  // 수동 확인용으로만 있던 울산 블로그 중 공개 RSS가 열리는 곳. 더맑음(dazzle62): 어울런 자원순환 바자회 주최·주관사
+  // (실측 "울산 플리마켓 셀러 모집｜2026 어울런 자원순환 바자회 참가 신청" 10/21). 울주군 공식 블로그(ulju_love): 키즈 셀러·
+  // 플리마켓 모집 글이 가끔 올라옴(최근 50건엔 없음 — 제목 기준으로만 담으므로 비용 없음). 둘 다 지역 표기 없이 울산 고정.
+  { blogId: "dazzle62", org: "더맑음 블로그", sourceOrg: "더맑음(어울런 주관사) 블로그", region: "울산" },
+  { blogId: "ulju_love", org: "울주군 공식 블로그", sourceOrg: "울주군 공식 블로그(울주愛)", region: "울산" },
 ].map((b) => ({ ...b, city: null, sourceCategory: "aggregator", url: `https://rss.blog.naver.com/${b.blogId}.xml` }));
 const RSS_RECRUIT_TITLE_RE = /(셀러|판매자|참여\s*업체|참가자|부스|푸드\s*트럭|상인|입점).{0,12}(모집|구함|신청)|모집.{0,6}(셀러|부스)/;
 function rssField(xml, tag) {
@@ -4337,6 +4403,155 @@ function buildBlogRssItem(post, board, region, name, nowIso = new Date().toISOSt
     memo:
       `자동수집(네이버 블로그 RSS — ${board.org}). 블로그 글이라 주최 측 원문인지 자동 확인이 안 돼 관리자 검토 대기. ` +
       `모집기간·참가비·신청방법은 원문에서 확인하세요. 글 요약: ${post.summary.slice(0, 300)}`,
+  };
+}
+
+// ---- 2026-12-10 신설(요청사항 — 민간 플리마켓 수집처 확대): 플리마켓 닷컴(플리마켓.com) 셀러 모집 게시판 ----
+// 전국 마켓 운영사가 셀러 모집 글을 올리는 공개 게시판(robots.txt: /forum 허용, 로그인 불필요). 첫 화면에 최신 글
+// 16개가 이스케이프된 HTML로 들어 있고(목록 다음 쪽은 화면 스크립트로만 열림), 글 화면(/forum/view/N)의 메타 정보
+// "description"에 본문 전체가 글자로 있다(실측 12/10: 도담마켓 "경주 황리단길 1월 셀러모집", "경주 크리스마스 페어 2팀
+// 추가모집"). 글 대부분이 수도권이라 제목(없으면 본문 "장소")에 5개 지역 지명이 있는 글만 담는다. 운영사가 직접 올린
+// 글이지만 원문 자동 확인이 안 되므로 항상 관리자 검토 대기(플릿·핀틀과 같은 원칙).
+const FLEAMARKET_COM_BOARD = {
+  org: "플리마켓 닷컴",
+  sourceOrg: "플리마켓 닷컴 셀러 모집 게시판",
+  region: "울산", // 기관 상태 표시용 — 글의 지역은 제목·장소로 정한다
+  city: null,
+  sourceCategory: "aggregator",
+  url: "https://xn--oy2b2b112gxof.com/",
+};
+const FLEAMARKET_COM_REGION_RE = RSS_REGION_PREFIX.map(([region, re]) => [region, new RegExp(re.source.replace(/^\^/, ""))]);
+// 제목에 5개 지역 밖 지명이 함께 있으면(예: "[수원 망포]") 지역 불명확으로 본다.
+const FLEAMARKET_COM_OTHER_AREA_RE =
+  /서울|경기|인천|수원|화성|부천|일산|고양|성남|용인|파주|김포|평택|안산|안양|송파|관악|강남|건대|홍대|상암|연남|대전|광주|세종|강원|춘천|원주|강릉|제주|충북|충남|청주|천안|전북|전남|전주|여수|순천|목포/;
+function decodeFleamarketComHtml(raw) {
+  return raw
+    .replace(/\\u([0-9a-fA-F]{4})/g, (_, x) => String.fromCharCode(parseInt(x, 16)))
+    .replace(/\\\//g, "/")
+    .replace(/&quot;/g, '"')
+    .replace(/&lt;/g, "<")
+    .replace(/&gt;/g, ">")
+    .replace(/&amp;/g, "&");
+}
+// 첫 화면 목록 → [{ id, url, title, ago }] ("5시간 전"·"3일 전"·"2주 전" 같은 상대 시각)
+function extractFleamarketComList(rawHtml) {
+  const h = decodeFleamarketComHtml(rawHtml);
+  const out = new Map();
+  for (const m of h.matchAll(/<div class="col-[^"]*item" data-id="(\d+)">([\s\S]*?)tpl-forum-list-hit/g)) {
+    const t = m[2].match(/href="\/forum\/view\/\d+"[^>]*>([^<]+)<\/a>/);
+    const d = m[2].match(/tpl-forum-list-date[^>]*>([^<]+)</);
+    if (t && !out.has(m[1])) {
+      out.set(m[1], { id: m[1], url: `https://xn--oy2b2b112gxof.com/forum/view/${m[1]}`, title: decodeEntities(t[1]).trim(), ago: d ? d[1].trim() : "" });
+    }
+  }
+  return [...out.values()];
+}
+// "N분/시간/일 전"만 날짜로 바꾼다("N주 전"은 범위가 넓어 비워 둠 — 추측 금지).
+function fleamarketComPostedDate(ago, now = Date.now()) {
+  const m = (ago || "").match(/^(\d+)\s*(분|시간|일)\s*전$/);
+  if (!m) return /^\d{4}[.-]\d{2}[.-]\d{2}/.test(ago || "") ? ago.slice(0, 10).replace(/\./g, "-") : null;
+  const ms = { 분: 60e3, 시간: 3600e3, 일: 86400e3 }[m[2]] * Number(m[1]);
+  return new Date(now - ms + 9 * 3600e3).toISOString().slice(0, 10);
+}
+function parseFleamarketComBody(rawHtml) {
+  const m = rawHtml.match(/"description":"((?:[^"\\]|\\.)*)"/);
+  if (!m) return "";
+  try {
+    return decodeEntities(JSON.parse(`"${m[1]}"`)).replace(/​/g, " ").replace(/\s+/g, " ").trim();
+  } catch {
+    return "";
+  }
+}
+// 글의 지역: 제목에서 먼저 찾고, 없으면 본문 "장소/위치" 뒤 60자에서 찾는다. 두 지역 이상이거나 지역 밖 지명이 섞이면 null.
+function detectFleamarketComRegion(title, body) {
+  const hits = (text) => FLEAMARKET_COM_REGION_RE.filter(([, re]) => re.test(text)).map(([r]) => r);
+  if (FLEAMARKET_COM_OTHER_AREA_RE.test(title)) return null;
+  let found = hits(title);
+  if (!found.length) {
+    const place = (body.match(/(?:장\s*소|위\s*치|행사\s*장소)\s*[:：]?\s*(.{0,60})/) || [])[1] || "";
+    if (FLEAMARKET_COM_OTHER_AREA_RE.test(place)) return null;
+    found = hits(place);
+  }
+  return found.length === 1 ? found[0] : null;
+}
+// 행사일: "일정/일시/기간" 라벨 바로 뒤의 "12월 24일(목) ~ 27일(일)"·"11/21(토)~11/22(일)"만 읽는다 — 요일이 적혀 있고
+// 계산한 요일과 맞을 때만(parseFleamoaDates). 매주 토·일 같은 상시 일정은 비워 둔다(추측 금지).
+function fleamarketComDates(body, todayIso) {
+  const m = body.match(/(?:일\s*정|일\s*시|기\s*간|운영\s*일|날\s*짜)\s*[:：]?\s*(.{0,40})/);
+  if (!m || !/\([일월화수목금토]\)/.test(m[1])) return { festivalStart: null, festivalEnd: null };
+  const seg = m[1]
+    .replace(/(\d{1,2})월\s*(\d{1,2})일\s*(\([일월화수목금토]\))?/g, "$1/$2$3")
+    .replace(/(\d{1,2})일\s*(\([일월화수목금토]\))/g, "$1$2");
+  return parseFleamoaDates(seg, todayIso);
+}
+// 같은 행사가 운영사의 다른 글(추가 모집 등)이나 다른 모음 사이트로 이미 들어와 있는지: 같은 지역 + 행사 시작·끝 날짜가
+// 같고 이름에 4자 이상 겹치는 낱말(예: "크리스마스")이 있으면 같은 행사로 본다(실측: 핀틀 "경주 크리스마스페어" 12/24~27 ↔
+// 플리마켓 닷컴 "경주 크리스마스마켓! 화백컨벤션센터… 2팀 더모집" 12/24~27).
+function findFleamarketComDuplicate(item, others) {
+  if (!item.festivalStart) return null;
+  const words = (s) => normalizeEventName(s).replace(/플리마켓|프리마켓|마켓|모집|추가|더/g, " ");
+  const mine = words(item.name);
+  return (
+    others.find((o) => {
+      if (o.id === item.id || o.region !== item.region || o.festivalStart !== item.festivalStart || o.festivalEnd !== item.festivalEnd) return false;
+      const theirs = words(o.name);
+      for (let i = 0; i + 4 <= mine.length; i++) if (theirs.includes(mine.slice(i, i + 4))) return true;
+      return false;
+    }) || null
+  );
+}
+const FLEAMARKET_COM_RECRUIT_RE =/(셀러|판매자|부스|입점|참가\s*팀|대표님).{0,20}(모집|구함|신청)|모집.{0,10}(셀러|부스|팀)|셀러\s*모집|\d+\s*팀.{0,6}모집|(추가|더)\s*모집/;
+// 본문이 줄바꿈 없이 이어 붙어 있어(메타 정보) 일반 추출기는 장소·링크 뒤 글자까지 끌고 온다 — 다음 항목 이름 앞에서 끊는다.
+const FLEAMARKET_COM_NEXT_LABEL = "(?=운영\\s*(?:일정|시간|기간)|일\\s*정|일\\s*시|모집|참가|신청|문의|행사\\s*(?:시간|기간)|📅|📢|⏰|👇|$)";
+function fleamarketComField(body, labelSrc) {
+  const m = body.match(new RegExp(`(?:${labelSrc})\\s*[:：]\\s*(.{2,60}?)${FLEAMARKET_COM_NEXT_LABEL}`));
+  return m ? cleanValue(m[1]) : null;
+}
+function buildFleamarketComItem(post, body, region, nowIso = new Date().toISOString()) {
+  const name = cleanTitle(post.title.replace(/[!?]{2,}/g, "!").replace(/[\u{1F300}-\u{1FAFF}☀-➿]/gu, "").trim());
+  const fee =
+    fleamarketComField(body, "참\\s*가\\s*비|부\\s*스\\s*비|입\\s*점\\s*비|출\\s*점\\s*비") ||
+    ((body.match(/참\s*가\s*비\s*((?:무료|\d+일에?\s*\d[\d,]*\s*만?\s*원|\d[\d,]*\s*만?\s*원)[^.!,(]{0,20})/) || [])[1] || null);
+  const link = (body.match(/https?:\/\/(?:forms\.gle|naver\.me|docs\.google\.com\/forms|form\.naver\.com|tally\.so)[A-Za-z0-9._~:/?#@!$&'*+,;=%-]*/) || [])[0] || null;
+  const phone = (body.match(/0\d{1,2}-?\d{3,4}-?\d{4}/) || [])[0] || null;
+  const food = /(디저트|식품|먹거리|음식|푸드|간식)[^.!]{0,20}(가능|환영)/.test(body) ? " 본문에 먹거리·디저트 가능 안내 있음." : /먹거리\s*(부스\s*)?(제외|불가)/.test(body) ? " 본문에 먹거리 제외 안내 있음." : "";
+  return {
+    id: `gh-${require("crypto").createHash("sha256").update(post.url).digest("base64url").slice(0, 16)}`,
+    name,
+    region,
+    city: null,
+    sourceOrg: FLEAMARKET_COM_BOARD.sourceOrg,
+    sourceCategory: FLEAMARKET_COM_BOARD.sourceCategory,
+    sourceUrl: post.url,
+    originalUrl: null,
+    postedDate: fleamarketComPostedDate(post.ago, Date.parse(nowIso)),
+    applyStart: null,
+    applyEnd: null,
+    ...fleamarketComDates(body, nowIso.slice(0, 10)),
+    applyLink: link || post.url,
+    venue: fleamarketComField(body, "장\\s*소|위\\s*치|행사\\s*장소"),
+    boothCount: null,
+    fee: fee ? cleanValue(fee) : null,
+    facilities: null,
+    applyMethod: link ? `신청서 링크(${link})` : phone ? `문자·전화 신청(${phone}) — 원문 확인` : null,
+    boothType: /푸드\s*트럭/.test(name) ? "푸드트럭" : null,
+    eligibility: null,
+    ulsanEligible: "unknown",
+    eligibilityCategory: "unknown",
+    restrictedRegion: null,
+    attachmentParsed: false,
+    linkStatus: "ok",
+    linkCheckedAt: nowIso,
+    linkCheckDetail: null,
+    collectedAt: nowIso,
+    status: "pending",
+    organizerType: "private",
+    noticeType: "review",
+    // 날짜가 자유 서식이라 자동으로 모집 중이라 확정하지 않는다(원문 확인 필요).
+    recruitStatus: "unknown",
+    memo:
+      `자동수집(플리마켓 닷컴 — 마켓 운영사들이 셀러 모집 글을 올리는 공개 게시판). 운영사 글이지만 원문 자동 확인이 안 돼 관리자 검토 대기. ` +
+      `모집기간·행사일은 본문 자유 서식이라 비워 둠 — 원문에서 확인하세요.${food} 글 요약: ${body.slice(0, 400)}`,
   };
 }
 
@@ -4523,6 +4738,12 @@ function findCrossSourceDuplicate(item, others) {
 // 쓴다. 1), 2)는 시작일·마감일이 둘 다 확정될 때만 open/upcoming/closed를 계산하고,
 // 3)은 마감일만 있으므로 "이미 지났는지"만 판정하며 그 전이면 "모집중"이라 단정하지
 // 않고 unknown으로 남긴다(2026-10-17 신설, 날짜 표현 다양화 개선).
+// 날짜 바로 앞(최대 25자, 같은 줄)에 "운영 기간"·"행사기간"·"개최 일시" 같은 행사 날짜 라벨이 있는지 — 연도 앞 "2026년 "도 허용.
+function isEventPeriodLabeledAt(text, index) {
+  const before = text.slice(Math.max(0, index - 25), index).split("\n").pop();
+  if (/모집|접수|신청|제출/.test(before)) return false;
+  return /(운영|행사|개최|축제|영업)\s*(기\s*간|일\s*시|일\s*정|일\s*자)\s*[:：)]?\s*(?:\d{4}\s*년\s*)?$/.test(before);
+}
 function extractDateRange(bodyText, postedDate) {
   const out = { applyStart: null, applyEnd: null, recruitStatus: "unknown" };
   const today = new Date();
@@ -4576,7 +4797,9 @@ function extractDateRange(bodyText, postedDate) {
     }
   }
 
-  const kmdMatch = bodyText.match(KOREAN_MONTH_DAY_RANGE_RE);
+  // 2026-12-10 수정(실측 — 진주남강유등축제 "운영 기간 : 2026년 10월 3일 ~ 10월 18일"이 모집기간으로 저장됨): 라벨 없는
+  // "O월 O일 ~ O월 O일"은 바로 앞에 운영·행사·개최 기간 라벨이 붙어 있으면 행사 날짜이므로 모집기간 후보에서 뺀다.
+  const kmdMatch = [...bodyText.matchAll(new RegExp(KOREAN_MONTH_DAY_RANGE_RE.source, "g"))].find((m) => !isEventPeriodLabeledAt(bodyText, m.index)) || null;
   if (kmdMatch) {
     const start = resolveYearlessMonthDay(kmdMatch[1], kmdMatch[2], referenceDate);
     const end = resolveYearlessMonthDay(kmdMatch[3], kmdMatch[4], referenceDate);
@@ -6239,6 +6462,7 @@ async function main() {
     ...YEONGJU_GYEONGSAN_BOARDS,
     ...CHANGWON_BOARDS,
     ...HADONG_BOARDS,
+    ...YUDEUNG_BOARDS,
     ...NATIONWIDE_PHASE1_BOARDS,
     ...NATIONWIDE_PHASE2_BOARDS,
     ...NATIONWIDE_PHASE3_BOARDS,
@@ -6274,7 +6498,9 @@ async function main() {
         seenCanonical.add(ckey);
         seen[c.url] = { firstSeen: new Date().toISOString(), org: board.org };
 
-        const cls = await fetchAndClassifyDetail(c.url, c.title, board.region, c.postedDate || null, c.detailHtml || null, {
+        // 2026-12-10: 목록이 JSON이라 상세 본문도 JSON으로 받아야 하는 게시판(진주남강유등축제)은 board.detailLoader로 본문 HTML을 만든다.
+        const detailHtml = c.detailHtml || (board.detailLoader ? await board.detailLoader(c) : null);
+        const cls = await fetchAndClassifyDetail(c.url, c.title, board.region, c.postedDate || null, detailHtml, {
           // 2026-11-08: 주최기관 한정 → 울산 게시판 전체로 확대. 2026-12-01: 부산 게시판도(본문·첨부 기반 자동 승인).
           attachmentReview: board.region === "울산" || board.region === "부산",
         });
@@ -6670,6 +6896,58 @@ async function main() {
     } catch (err) {
       perBoardCounts.push(`${board.sourceOrg}: FETCH FAILED — ${describeFetchError(err)}`);
       recordBoardResult(board, false, describeFetchError(err));
+    }
+  }
+
+  // ---- 2026-12-10 신설(요청사항 — 민간 수집처 확대): 플리마켓 닷컴 셀러 모집 게시판(전국 글 → 5개 지역 글만) ----
+  // 5개 지역 밖 글·모집글 아닌 글은 seen에 넣어 다시 읽지 않고, 이번 실행 범위 밖 지역 글은 다른 범위 실행에서 담도록 남긴다.
+  {
+    const board = FLEAMARKET_COM_BOARD;
+    const regionsInRun = ["울산", "부산", "대구", "경남", "경북"].filter((r) => inScope({ org: board.org, region: r }));
+    if (regionsInRun.length) {
+      try {
+        const posts = extractFleamarketComList(await fetchText(board.url));
+        if (!posts.length) throw new Error("목록 글 0건(화면 구조 변경 의심)");
+        let added = 0;
+        let dup = 0;
+        let outside = 0;
+        for (const post of posts) {
+          if (seen[post.url] || existingCollected.some((o) => o.sourceUrl === post.url)) continue;
+          if (FLEAMARKET_COM_OTHER_AREA_RE.test(post.title)) {
+            seen[post.url] = { firstSeen: new Date().toISOString(), org: board.org, note: "5개 지역 밖" };
+            outside++;
+            continue;
+          }
+          const body = parseFleamarketComBody(await fetchText(post.url));
+          await sleep(300);
+          const region = detectFleamarketComRegion(post.title, body);
+          if (!region || !FLEAMARKET_COM_RECRUIT_RE.test(`${post.title} ${body.slice(0, 600)}`) || /결과|선정\s*발표|합격|후기/.test(post.title)) {
+            seen[post.url] = { firstSeen: new Date().toISOString(), org: board.org, note: region ? "모집글 아님" : "5개 지역 아님·불명확" };
+            outside++;
+            continue;
+          }
+          if (!regionsInRun.includes(region)) continue;
+          seen[post.url] = { firstSeen: new Date().toISOString(), org: board.org };
+          const item = buildFleamarketComItem(post, body, region);
+          const pool = [...existingCollected, ...newItems];
+          const d =
+            findCrossSourceDuplicate(item, pool.filter((o) => !isPintlPastRound(o, item))) ||
+            findPintlDuplicate(item, null, pool.filter((o) => !isPintlPastRound(o, item))) ||
+            findFleamarketComDuplicate(item, pool);
+          if (d) {
+            dup++;
+            console.log(`  [중복 건너뜀] 플리마켓 닷컴 "${item.name}" = 기존 "${d.name}" (${d.sourceOrg})`);
+            continue;
+          }
+          newItems.push(item);
+          added++;
+        }
+        perBoardCounts.push(`${board.sourceOrg}: 최신 ${posts.length}건 → 신규 ${added}건, 중복 ${dup}건, 지역 밖·모집글 아님 ${outside}건`);
+        recordBoardResult(board, true);
+      } catch (err) {
+        perBoardCounts.push(`${board.sourceOrg}: FETCH FAILED — ${describeFetchError(err)}`);
+        recordBoardResult(board, false, describeFetchError(err));
+      }
     }
   }
 
@@ -7112,6 +7390,7 @@ const ALL_BOARDS = [
   ...YEONGJU_GYEONGSAN_BOARDS,
   ...CHANGWON_BOARDS,
   ...HADONG_BOARDS,
+  ...YUDEUNG_BOARDS,
   ...NATIONWIDE_PHASE1_BOARDS,
   ...NATIONWIDE_PHASE2_BOARDS,
   ...NATIONWIDE_PHASE3_BOARDS,
@@ -7127,6 +7406,14 @@ const ALL_BOARDS = [
 ];
 
 module.exports = {
+  fleamarketComDates,
+  findFleamarketComDuplicate,
+  extractFleamarketComList,
+  parseFleamarketComBody,
+  detectFleamarketComRegion,
+  buildFleamarketComItem,
+  fleamarketComPostedDate,
+  FLEAMARKET_COM_RECRUIT_RE,
   extractFlitLinks,
   findFlitDuplicate,
   parseNaverBlogRss,

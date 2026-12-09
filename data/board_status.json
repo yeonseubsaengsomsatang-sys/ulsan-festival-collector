@@ -20,6 +20,18 @@
     "checkedAt": "2026-10-24T05:57:56.587Z"
   },
   {
+    "org": "부산광역시 사상구청",
+    "region": "부산",
+    "status": "fetch_failed",
+    "boards": 3,
+    "okBoards": 0,
+    "failedBoards": 3,
+    "lastError": "page.goto: Timeout 40000ms exceeded.\nCall log:\n  - navigating to \"https://eminwon.sasang.go.kr/emwp/jsp/ofr/OfrNotAncmtLSub.jsp?list_gubun=A&not_ancmt_se_code=01,02,04\", waiting until \"networkidle\"\n",
+    "failureType": "접속 시간 초과",
+    "checkedAt": "2026-12-09T16:32:00.034Z",
+    "collectedBy": "github"
+  },
+  {
     "org": "전라남도 목포시청",
     "region": "전남",
     "status": "fetch_failed",
@@ -775,7 +787,7 @@
     "okBoards": 3,
     "failedBoards": 0,
     "lastError": null,
-    "checkedAt": "2026-12-09T16:10:21.683Z",
+    "checkedAt": "2026-12-09T16:36:39.622Z",
     "collectedBy": "local"
   },
   {
@@ -864,18 +876,6 @@
     "failedBoards": 0,
     "lastError": null,
     "checkedAt": "2026-10-24T05:57:56.587Z"
-  },
-  {
-    "org": "부산광역시 사상구청",
-    "region": "부산",
-    "status": "fetch_failed",
-    "boards": 3,
-    "okBoards": 0,
-    "failedBoards": 3,
-    "lastError": "page.goto: Timeout 40000ms exceeded.\nCall log:\n  - navigating to \"https://eminwon.sasang.go.kr/emwp/jsp/ofr/OfrNotAncmtLSub.jsp?list_gubun=A&not_ancmt_se_code=01,02,04\", waiting until \"networkidle\"\n",
-    "failureType": "접속 시간 초과",
-    "checkedAt": "2026-12-09T16:32:00.034Z",
-    "collectedBy": "github"
   },
   {
     "org": "부산광역시 해운대구청",
@@ -1017,8 +1017,8 @@
     "okBoards": 2,
     "failedBoards": 0,
     "lastError": null,
-    "checkedAt": "2026-12-09T16:32:00.034Z",
-    "collectedBy": "github"
+    "checkedAt": "2026-12-09T16:36:39.622Z",
+    "collectedBy": "local"
   },
   {
     "org": "부산광역시 사하구청",
@@ -1259,8 +1259,8 @@
     "okBoards": 10,
     "failedBoards": 0,
     "lastError": null,
-    "checkedAt": "2026-12-09T16:32:00.034Z",
-    "collectedBy": "github",
+    "checkedAt": "2026-12-09T16:36:39.622Z",
+    "collectedBy": "local",
     "coverage": [
       "북구청 알림사항: 3쪽 읽음, 게시일 2026-10-30 ~ 2026-12-06",
       "북구청 북구공보: 3쪽 읽음, 게시일 2026-10-15 ~ 2026-12-03",
@@ -1286,7 +1286,7 @@
     "okBoards": 2,
     "failedBoards": 0,
     "lastError": null,
-    "checkedAt": "2026-12-09T16:10:21.683Z",
+    "checkedAt": "2026-12-09T16:36:39.622Z",
     "collectedBy": "local"
   },
   {

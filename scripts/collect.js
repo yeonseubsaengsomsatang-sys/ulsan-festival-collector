@@ -5274,7 +5274,14 @@ function extractAttachmentPdfUrls(html, pageUrl) {
       /* ignore */
     }
   }
-  return out.slice(0, 2);
+  // 2026-12-10 수정(실측 — 통영 이순신공원 푸드트럭: 첨부가 "위치도·관련법률·모집 공고문" 순이라 앞 2개만 읽고 정작 공고문의
+  // 접수기간·자격을 못 읽음): 파일 이름에 공고·모집·공고문이 든 첨부를 먼저 읽는다(같은 우선순위끼리는 페이지 순서 유지).
+  const priority = (a) => (/공고|모집|안내문|요강/.test(decodeURIComponent(a.url.replace(/%(?![0-9A-F]{2})/gi, "%25"))) ? 0 : /위치도|약도|관련\s*법|법령|서식|신청서|동의서/.test(decodeURIComponent(a.url.replace(/%(?![0-9A-F]{2})/gi, "%25"))) ? 2 : 1);
+  return out
+    .map((a, i) => ({ a, i }))
+    .sort((x, y) => priority(x.a) - priority(y.a) || x.i - y.i)
+    .map((x) => x.a)
+    .slice(0, 2);
 }
 
 // PDF를 받아 텍스트만 뽑는다 — 실패(네트워크·암호화·손상 등)는 전부 조용히 무시하고

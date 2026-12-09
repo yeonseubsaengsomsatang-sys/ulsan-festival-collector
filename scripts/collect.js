@@ -4331,12 +4331,6 @@ const NAVER_BLOG_RSS_BOARDS = [
   // region: 기관 상태 표시용(무수비는 부산 기반). 글의 지역은 제목으로 정하고, 실행 범위(COLLECT_SCOPE)에 든 지역 글만 담는다.
   { blogId: "musubimusuvi", org: "무수비 블로그", sourceOrg: "무수비 블로그 플리마켓정보", region: "부산", regionFromTitle: true },
   { blogId: "jinunjin", org: "웰컴시티상인회 블로그", sourceOrg: "웰컴시티상인회(지니어스진) 블로그", region: "울산", categoryRe: /웰컴시티상인회/ },
-  // 2026-12-10 추가(요청사항 — 민간·주최자 채널 자동 수집 확대): 홈페이지 "네이버·민간 모집처"(data/manual_sources.json)에
-  // 수동 확인용으로만 있던 울산 블로그 중 공개 RSS가 열리는 곳. 더맑음(dazzle62): 어울런 자원순환 바자회 주최·주관사
-  // (실측 "울산 플리마켓 셀러 모집｜2026 어울런 자원순환 바자회 참가 신청" 10/21). 울주군 공식 블로그(ulju_love): 키즈 셀러·
-  // 플리마켓 모집 글이 가끔 올라옴(최근 50건엔 없음 — 제목 기준으로만 담으므로 비용 없음). 둘 다 지역 표기 없이 울산 고정.
-  { blogId: "dazzle62", org: "더맑음 블로그", sourceOrg: "더맑음(어울런 주관사) 블로그", region: "울산" },
-  { blogId: "ulju_love", org: "울주군 공식 블로그", sourceOrg: "울주군 공식 블로그(울주愛)", region: "울산" },
 ].map((b) => ({ ...b, city: null, sourceCategory: "aggregator", url: `https://rss.blog.naver.com/${b.blogId}.xml` }));
 const RSS_RECRUIT_TITLE_RE = /(셀러|판매자|참여\s*업체|참가자|부스|푸드\s*트럭|상인|입점).{0,12}(모집|구함|신청)|모집.{0,6}(셀러|부스)/;
 function rssField(xml, tag) {
@@ -6861,7 +6855,12 @@ async function main() {
 
   // ---- 2026-12-03 신설(요청사항 — 민간 주최자·운영자 채널): 네이버 블로그 공개 RSS ----
   // 글의 지역(제목 [지역])이 이번 실행 범위에 들 때만 처리하고 seen에 넣는다 — 다른 범위 실행에서 다시 볼 수 있게.
-  for (const board of NAVER_BLOG_RSS_BOARDS) {
+  // 2026-12-10 중지: rss.blog.naver.com/robots.txt가 모든 수집기에 "Disallow: /"(실측 12/10 — AI 수집기는 명시 차단)라
+  // 접근 제한을 우회하지 않는다는 원칙에 따라 자동 수집을 멈춘다. 코드·기존 수집 데이터는 그대로 두고, 네이버가 허용하거나
+  // 사용자가 공식 검색 API 키를 주면 그 경로로 다시 연다(환경변수 NAVER_BLOG_RSS=1로 켤 수 있으나 robots 허용 확인 후에만).
+  const naverBlogRssEnabled = process.env.NAVER_BLOG_RSS === "1";
+  if (!naverBlogRssEnabled) perBoardCounts.push("네이버 블로그 RSS: 중지됨(rss.blog.naver.com robots.txt가 모든 수집기 차단 — 2026-12-10)");
+  for (const board of naverBlogRssEnabled ? NAVER_BLOG_RSS_BOARDS : []) {
     const regionsInRun = ["울산", "부산", "대구", "경남", "경북"].filter((r) => inScope({ org: board.org, region: r }));
     if (!(board.regionFromTitle ? regionsInRun.length : regionsInRun.includes(board.region))) continue;
     try {

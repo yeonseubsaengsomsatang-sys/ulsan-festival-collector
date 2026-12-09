@@ -775,7 +775,7 @@
     "okBoards": 3,
     "failedBoards": 0,
     "lastError": null,
-    "checkedAt": "2026-12-09T15:50:37.840Z",
+    "checkedAt": "2026-12-09T16:10:21.683Z",
     "collectedBy": "local"
   },
   {
@@ -1016,7 +1016,7 @@
     "okBoards": 2,
     "failedBoards": 0,
     "lastError": null,
-    "checkedAt": "2026-12-09T15:38:08.373Z",
+    "checkedAt": "2026-12-09T16:10:21.683Z",
     "collectedBy": "local"
   },
   {
@@ -1258,7 +1258,7 @@
     "okBoards": 10,
     "failedBoards": 0,
     "lastError": null,
-    "checkedAt": "2026-12-09T15:38:08.373Z",
+    "checkedAt": "2026-12-09T16:10:21.683Z",
     "collectedBy": "local",
     "coverage": [
       "북구청 알림사항: 3쪽 읽음, 게시일 2026-10-30 ~ 2026-12-06",
@@ -1285,7 +1285,7 @@
     "okBoards": 2,
     "failedBoards": 0,
     "lastError": null,
-    "checkedAt": "2026-12-09T15:38:08.373Z",
+    "checkedAt": "2026-12-09T16:10:21.683Z",
     "collectedBy": "local"
   },
   {

@@ -2842,7 +2842,7 @@
       "feePublic": "공고문 확인",
       "reliability": "상 — 공식 공고(자동 수집 중)",
       "autoCollect": "자동 — 공식 모집 채널 수집 중",
-      "checkedAt": "2026-12-10",
+      "checkedAt": "2026-12-11",
       "id": "gyeongju-winterpocha",
       "name": "(재)경주화백컨벤션뷰로(윈터포차라이트 in 경주)",
       "type": "지역 축제(공공)",
@@ -2852,8 +2852,8 @@
       ],
       "recruitPage": "경주시 고시공고(자동 수집 중)",
       "frequency": "연 1회(11월)",
-      "pattern": "10월 음식 부스 참가업체 모집",
-      "pastRecord": "2026 음식 부스(경주시 한정)",
+      "pattern": "9월 말~10월 음식 부스 참가업체 모집(2025: 9/29~10/19, 2026: 10/19~10/22 수정공고) — 경주시 한정",
+      "pastRecord": "2025·2026 음식 부스 공고(경주시 한정), 참가비 무료(2025)",
       "grade": "C",
       "gradeReason": "참가 자격 경주시 한정",
       "collectStatus": {
@@ -3170,6 +3170,75 @@
         "checkedAt": "2026-12-11"
       },
       "autoCollect": "접근 불가 — 공지 목록·상세 주소가 '잘못된 접근'(HTTP 404)"
+    },
+    {
+      "id": "gyeongju-heritage-night",
+      "name": "경주 국가유산야행 공예장터·아나바다 부스(경주문화원 주관)",
+      "type": "지역 야간 축제(공공)",
+      "aliases": "국가유산야행|경주 야행",
+      "homepage": null,
+      "recruitPage": "경주시청 공지사항 — 「경주 국가유산야행 공예장터 및 아나바다 부스 참가자 모집」(2025: 7/14~7/25)",
+      "sns": [],
+      "regions": [
+        "경북"
+      ],
+      "venues": "월정교·교촌마을·첨성대 일원",
+      "frequency": "연 1회(여름 야행)",
+      "regular": true,
+      "pattern": "7월 중순 공예장터·아나바다 부스 모집(2025), 같은 시기 푸드트럭·버스킹 별도 공고",
+      "nextExpected": {
+        "text": "2027년 7월경(2025 기준 추정)",
+        "confirmed": false
+      },
+      "foodSellers": "공예장터·아나바다 — 먹거리는 푸드트럭 별도 모집",
+      "dessertSellers": false,
+      "feePublic": "공개 — 무료(2025)",
+      "pastRecord": "2025 공고 원문: 모집 대상 '경주 지역 작가 및 일반인', 이메일 접수(경주문화원)",
+      "reliability": "상 — 경주시청 공지 원문",
+      "grade": "C",
+      "gradeReason": "모집 대상이 경주 지역 작가·일반인이고 공예·아나바다 위주 — 솜사탕 판매 경로 없음",
+      "checkedAt": "2026-12-11",
+      "collectStatus": {
+        "class": "auto-official",
+        "channel": "https://www.gyeongju.go.kr/open_content/ko/page.do?mnu_uid=416 (제목 검색)",
+        "evidence": "경주시청 공지사항 제목 검색 9개 키워드 — 2026-12-11 경북 범위 실행 접속 성공, 2025 공고의 모집기간·참가비·신청방법·장소 자동 추출",
+        "checkedAt": "2026-12-11"
+      },
+      "autoCollect": "자동 — 공식 모집 채널 수집 중"
+    },
+    {
+      "id": "gyeongju-hwango-urban",
+      "name": "황오동 원도심 도시재생(경주시 철도도심재생과) — 황오 플리마켓·문화장터·황오랜드",
+      "type": "도시재생 마을 장터(공공)",
+      "aliases": "황오랜드|황오문화장터|황오 플리마켓|황오락",
+      "homepage": null,
+      "recruitPage": "경주시청 공지사항(포스터 이미지 공고)",
+      "sns": [],
+      "regions": [
+        "경북"
+      ],
+      "venues": "황오동 원도심·성동시장 일원",
+      "frequency": "연 1회 이상(2022·2023·2024 확인)",
+      "regular": true,
+      "pattern": "봄(3월) 셀러 모집 — 2022-03-23 황오 플리마켓, 2023-03-03 황오문화장터, 2024-03-22 황오랜드",
+      "nextExpected": {
+        "text": "2025·2026 공고는 공지사항에서 미확인 — 사업 종료 여부 확인 필요",
+        "confirmed": false
+      },
+      "foodSellers": null,
+      "feePublic": "미확인(공고가 포스터 이미지)",
+      "pastRecord": "경주시청 공지사항 제목 검색 이력 3건(2022~2024)",
+      "reliability": "중 — 공고 본문이 이미지라 조건 미확인",
+      "grade": "B",
+      "gradeReason": "황리단길 인근 원도심 정기 장터 — 조건(지역·품목·비용)은 포스터 원문 확인 필요, 2025년 이후 공고 없음",
+      "checkedAt": "2026-12-11",
+      "collectStatus": {
+        "class": "auto-official",
+        "channel": "https://www.gyeongju.go.kr/open_content/ko/page.do?mnu_uid=416 (제목 검색)",
+        "evidence": "경주시청 공지사항 제목 검색으로 감시(최근 3년 등록일 기준)",
+        "checkedAt": "2026-12-11"
+      },
+      "autoCollect": "자동 — 공식 모집 채널 수집 중"
     }
   ]
 }

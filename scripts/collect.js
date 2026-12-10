@@ -955,6 +955,42 @@ const POHANG_GOSI_BOARDS = ["부스", "셀러", "플리마켓", "마켓", "야�
   city: "포항시",
   extractor: extractPohangGosiCandidates,
 }));
+// 2026-12-11 신설(요청사항 — 경주 집중 조사): 경주시청 공지사항(mnu_uid=416)은 제목 검색이 GET으로 동작한다
+// (pageNo=1&step=1&srchEnable=1&srchColumn=bod_title&srchKeyword=…&srchSDate=1960-01-01&srchEDate=9999-12-31). 기존 공지사항 수집은
+// 목록 앞쪽만 봐서 국가유산야행 공예장터·아나바다 부스, 윈터포차라이트 음식부스, 여성행복드림센터 가족친화 장터(플리마켓·체험부스),
+// 동궁장터 입점 공모 같은 모집을 놓쳤다(실측). 상세 주소는 기존 경주 공지 수집과 같은 형식(srchKeyword 빈 값)으로 맞춰 중복을 막는다.
+// 첫 5행은 고정 공지라 제목 조건(모집·공모 + 부스·셀러·플리 등)으로 걸러진다. 상세 본문은 document.write로 그려진다(expandDocumentWriteBlocks).
+const GYEONGJU_NOTICE_TOPIC_RE = /부스|셀러|플리|마켓|야시장|입점|판매|장터|체험\s*(?:부스|셀러)|먹거리|푸드|팝업/;
+function extractGyeongjuNoticeSearchCandidates(html) {
+  const out = [];
+  const seenUrls = new Set();
+  // 첨부가 있는 행은 파일 아이콘 링크가 여러 개 붙어 날짜 칸이 멀어진다 — 같은 행(</tr> 전) 안에서만 찾는다.
+  const re = /parm_bod_uid=(\d+)[^"]*"[^>]*>([^<]{2,200})<\/a>(?:(?!<\/tr>)[\s\S]){0,6000}?<td class="date">\s*(\d{4}-\d{2}-\d{2})/g;
+  let m;
+  while ((m = re.exec(html))) {
+    const title = cleanTitle(decodeEntities(m[2]).replace(/\s+/g, " ").trim());
+    if (!/모집|공모/.test(title) || !GYEONGJU_NOTICE_TOPIC_RE.test(title)) continue;
+    // 제목 검색은 2014년 글까지 나온다 — 최근 3년(등록일 기준) 모집만 담는다(요청사항: 최근 3년 이력).
+    if (m[3] < new Date(Date.now() - 3 * 365 * 864e5).toISOString().slice(0, 10)) continue;
+    const url =
+      `https://www.gyeongju.go.kr/open_content/ko/page.do?pageNo=1&pagePrvNxt=1&pageRef=0&pageOrder=0&step=258&parm_bod_uid=${m[1]}` +
+      `&srchVoteType=-1&parm_mnu_uid=0&srchEnable=1&srchBgpUid=-1&srchKeyword=&srchSDate=1960-01-01&srchColumn=&srchEDate=9999-12-31&mnu_uid=416&`;
+    if (seenUrls.has(url)) continue;
+    seenUrls.add(url);
+    out.push({ title, url, postedDate: m[3] });
+  }
+  return out;
+}
+const GYEONGJU_NOTICE_SEARCH_BOARDS = ["부스", "셀러", "플리마켓", "야시장", "입점", "장터", "마켓", "판매자", "먹거리"].map((kw) => ({
+  org: "경주시청 공지사항(제목 검색)",
+  sourceOrg: "경주시청 공지사항(제목 검색)",
+  url:
+    `https://www.gyeongju.go.kr/open_content/ko/page.do?pageNo=1&step=1&srchEnable=1&srchColumn=bod_title&srchKeyword=${encodeURIComponent(kw)}` +
+    `&srchSDate=1960-01-01&srchEDate=9999-12-31&mnu_uid=416`,
+  region: "경북",
+  city: "경주시",
+  extractor: extractGyeongjuNoticeSearchCandidates,
+}));
 // KT&G 상상마당 공모/지원사업: 목록 화면(/support/list)이 POST JSON(/support/selectSupportList/ALL)으로 채워진다(robots 전체 허용).
 // 부산 공간(spaceCd "BS")의 셀러·마켓 모집만 담는다(실측: '상상하는 마케트' 매월 셀러 모집 — 10월분 9/1~9/20, 11월분 10/14~11/1).
 // 상세(/support/detail/{seq})는 GET으로 열린다. 홍대(HD) 등 수집 지역 밖 공간은 담지 않는다.
@@ -6191,6 +6227,16 @@ async function fetchAttachmentPdfText(html, pageUrl) {
   return texts.length ? texts.join("\n").slice(0, 8000) : null; // 과도하게 긴 첨부파일은 앞부분만
 }
 
+// 2026-12-11 신설(실측 — 경주시청 공지 상세: 본문 전체가 <script>/*<![CDATA[*/ document.write('…본문 HTML…'); /*]]>*/</script>로
+// 그려져 stripHtml이 스크립트와 함께 본문을 지워 모집기간·대상·참가비·신청방법을 하나도 못 읽었음). 이 CDATA + document.write 형태의
+// 블록만 안의 HTML 문자열로 바꿔 둔다(다른 스크립트는 기존처럼 제거).
+function expandDocumentWriteBlocks(html) {
+  if (!html || html.indexOf("document.write(") === -1) return html;
+  return html.replace(
+    /<script[^>]*>\s*\/\*<!\[CDATA\[\*\/\s*document\.write\('([\s\S]*?)'\);?\s*\/\*\]\]>\*\/\s*<\/script>/g,
+    (whole, s) => s.replace(/\\(['"\\\/])/g, "$1").replace(/\\n/g, "\n").replace(/\\r/g, "").replace(/\\t/g, " ")
+  );
+}
 async function fetchAndClassifyDetail(detailUrl, title, region, postedDate, preloadedHtml = null, opts = {}) {
   const result = {
     applyStart: null,
@@ -6225,7 +6271,7 @@ async function fetchAndClassifyDetail(detailUrl, title, region, postedDate, prel
   try {
     // 2026-11-03: preloadedHtml — 상세페이지가 JS로만 그려지는 사이트(울산문화관광재단)는
     // 목록 API가 준 본문·첨부파일 정보를 그대로 넘겨받아 분류한다.
-    rawHtml = preloadedHtml != null ? preloadedHtml : await fetchText(detailUrl);
+    rawHtml = expandDocumentWriteBlocks(preloadedHtml != null ? preloadedHtml : await fetchText(detailUrl));
     bodyText = stripHtml(rawHtml);
   } catch (err) {
     fetchFailNote = `상세페이지 접속 실패(${err.message}) — 본문은 확인 못 하고 제목만으로 분류함. `;
@@ -7074,6 +7120,7 @@ async function main() {
     ...DGBG_BOARDS,
     ...YCTF_BOARDS,
     ...POHANG_GOSI_BOARDS,
+    ...GYEONGJU_NOTICE_SEARCH_BOARDS,
     ...GYEONGJU_GIMHAE_BOARDS,
     ...MIRYANG_BOARDS,
     ...YEONGJU_GYEONGSAN_BOARDS,
@@ -8107,6 +8154,7 @@ const ALL_BOARDS = [
   ...DGBG_BOARDS,
   ...YCTF_BOARDS,
   ...POHANG_GOSI_BOARDS,
+  ...GYEONGJU_NOTICE_SEARCH_BOARDS,
   ...GYEONGJU_GIMHAE_BOARDS,
   ...MIRYANG_BOARDS,
   ...YEONGJU_GYEONGSAN_BOARDS,
@@ -8174,6 +8222,9 @@ module.exports = {
   YCTF_BOARDS,
   extractPohangGosiCandidates,
   POHANG_GOSI_BOARDS,
+  extractGyeongjuNoticeSearchCandidates,
+  GYEONGJU_NOTICE_SEARCH_BOARDS,
+  expandDocumentWriteBlocks,
   ALL_BOARDS,
   buildFleamoaItem,
   extractDocLinks,

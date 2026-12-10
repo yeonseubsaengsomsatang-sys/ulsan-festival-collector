@@ -771,6 +771,83 @@ const SCRIPT_LINK_BOARDS = [
       ),
   },
 ];
+// ---- 2026-12-10 신설(요청사항 — 서문야시장·상상마당 자동 수집) ----
+// 서문·칠성야시장(대구전통시장진흥재단 운영) 공지사항: 그누보드 공개 목록. 매년 1월 매대운영자 본 모집 + 3·6월 추가 모집,
+// 4~5월 프리마켓 운영 단체 공모(2023·2025·2026 확인). "매대운영자 추가 모집"처럼 단어 사이에 말이 끼어 공통 키워드로는
+// 빠지므로 이 게시판 전용 제목 조건을 쓴다(모집·공모 + 매대·셀러·프리마켓·판매·부스·입점·운영자). 합격자·결과 공지는
+// 상세 분류(결과·선정 공고)에서 걸러진다. 첨부 HWP는 2026-12-10 시험 수집에서 읽히지 않았다(본문 텍스트로만 판정).
+const SEOMUN_TOPIC_RE = /매대|셀러|프리마켓|플리마켓|판매|부스|입점|운영자/;
+function extractSeomunCandidates(html, pageUrl) {
+  const out = [];
+  const seenUrls = new Set();
+  const re = /<a\b[^>]*href="([^"]*bo_table=notice&(?:amp;)?wr_id=(\d+)[^"]*)"[^>]*>([\s\S]{0,600}?)<\/a>/g;
+  let m;
+  while ((m = re.exec(html))) {
+    const title = cleanTitle(decodeEntities(m[3].replace(/<[^>]+>/g, " ")).replace(/\s+/g, " ").trim());
+    if (title.length < 6 || title.length > 200) continue;
+    if (!/모집|공모/.test(title) || !SEOMUN_TOPIC_RE.test(title)) continue;
+    const url = `https://www.nightseomun.com/bbs/board.php?bo_table=notice&wr_id=${m[2]}`;
+    if (seenUrls.has(url)) continue;
+    seenUrls.add(url);
+    out.push({ title, url, postedDate: null });
+  }
+  return out;
+}
+const SEOMUN_BOARDS = [
+  {
+    org: "서문·칠성야시장(대구전통시장진흥재단)",
+    sourceOrg: "서문·칠성야시장 공지사항",
+    url: "https://www.nightseomun.com/bbs/board.php?bo_table=notice",
+    region: "대구",
+    city: "중구",
+    extractor: extractSeomunCandidates,
+  },
+];
+// KT&G 상상마당 공모/지원사업: 목록 화면(/support/list)이 POST JSON(/support/selectSupportList/ALL)으로 채워진다(robots 전체 허용).
+// 부산 공간(spaceCd "BS")의 셀러·마켓 모집만 담는다(실측: '상상하는 마케트' 매월 셀러 모집 — 10월분 9/1~9/20, 11월분 10/14~11/1).
+// 상세(/support/detail/{seq})는 GET으로 열린다. 홍대(HD) 등 수집 지역 밖 공간은 담지 않는다.
+const SANGSANG_TOPIC_RE = /셀러|마케트|마켓|플리|프리마켓|부스|입점|판매/;
+async function loadSangsangSupportList(board) {
+  let lastErr;
+  for (let attempt = 0; attempt <= FETCH_MAX_RETRIES; attempt++) {
+    try {
+      const res = await fetch("https://www.sangsangmadang.com/support/selectSupportList/ALL", {
+        method: "POST",
+        headers: { "User-Agent": BROWSER_UA, "Content-Type": "application/x-www-form-urlencoded; charset=UTF-8", Referer: board.url },
+        body: "spaceCd=ALL&page=&srchTxt=",
+        signal: AbortSignal.timeout(FETCH_TIMEOUT_MS),
+      });
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      return await res.text();
+    } catch (err) {
+      lastErr = err;
+      if (attempt < FETCH_MAX_RETRIES) await sleep(FETCH_RETRY_DELAY_MS);
+    }
+  }
+  throw lastErr;
+}
+function extractSangsangCandidates(text) {
+  const list = ((JSON.parse(text).supportListInfo || {}).supportList || []);
+  if (!list.length) throw new Error("공모 목록 0건(응답 구조 변경 의심)");
+  return list
+    .filter((r) => r.spaceCd === "BS" && SANGSANG_TOPIC_RE.test(r.title || ""))
+    .map((r) => ({
+      title: cleanTitle(decodeEntities(r.title).replace(/\s+/g, " ").trim()),
+      url: `https://www.sangsangmadang.com/support/detail/${r.seq}`,
+      postedDate: (r.receiptStartDt || "").replace(/\./g, "-") || null,
+    }));
+}
+const SANGSANG_BOARDS = [
+  {
+    org: "KT&G 상상마당 부산",
+    sourceOrg: "상상마당 부산 공모(상상하는 마케트)",
+    url: "https://www.sangsangmadang.com/support/list",
+    region: "부산",
+    city: "부산진구",
+    listLoader: loadSangsangSupportList,
+    extractor: extractSangsangCandidates,
+  },
+];
 const USMBC_BOARDS = [
   {
     org: "울산MBC",
@@ -6740,6 +6817,8 @@ async function main() {
     ...JECHEON_BOARDS,
     ...FOUNDATION_BOARDS,
     ...SCRIPT_LINK_BOARDS,
+    ...SEOMUN_BOARDS,
+    ...SANGSANG_BOARDS,
     ...GYEONGJU_GIMHAE_BOARDS,
     ...MIRYANG_BOARDS,
     ...YEONGJU_GYEONGSAN_BOARDS,
@@ -6760,7 +6839,8 @@ async function main() {
     ...NATIONWIDE_PHASE10_BOARDS,
   ].filter(inScope)) {
     try {
-      const html = await fetchText(board.url);
+      // 2026-12-10: 목록을 POST JSON으로만 주는 게시판(상상마당 공모 목록)은 board.listLoader로 받는다(그 외는 기존 GET).
+      const html = board.listLoader ? await board.listLoader(board) : await fetchText(board.url);
       const extractFn = board.extractor || ((h, u) => extractPostCandidates(h, u, NEW_SITE_KEYWORD_RE));
       const candidates = extractFn(html, board.url);
       perBoardCounts.push(`${board.sourceOrg}: ${candidates.length}건 매칭 (원본 앵커 ${(html.match(/<a\s/g) || []).length}개 중)`);
@@ -7764,6 +7844,7 @@ const ALL_BOARDS = [
   ...JECHEON_BOARDS,
   ...FOUNDATION_BOARDS,
   ...SCRIPT_LINK_BOARDS,
+  ...SEOMUN_BOARDS,
   ...GYEONGJU_GIMHAE_BOARDS,
   ...MIRYANG_BOARDS,
   ...YEONGJU_GYEONGSAN_BOARDS,
@@ -7816,6 +7897,11 @@ module.exports = {
   FOUNDATION_BOARDS,
   extractScriptLinkCandidates,
   SCRIPT_LINK_BOARDS,
+  extractSeomunCandidates,
+  SEOMUN_BOARDS,
+  extractSangsangCandidates,
+  loadSangsangSupportList,
+  SANGSANG_BOARDS,
   ALL_BOARDS,
   buildFleamoaItem,
   extractDocLinks,

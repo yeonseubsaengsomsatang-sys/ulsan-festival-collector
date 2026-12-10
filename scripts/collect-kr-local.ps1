@@ -6,6 +6,8 @@
 # (Actions 수집은 그대로 유지). 부산 동구 고시공고처럼 Actions에서 막히는 게시판(krIpOnly)도 이때 함께 수집된다.
 # 2026-12-03 수정(요청사항 — GitHub와 PC가 같은 날 수집해도 충돌·덮어쓰기 없게): push 전 합치기를 rebase(글자 단위)에서
 # merge로 바꾸고, data/*.json이 충돌하면 scripts/merge-data.js가 JSON 구조 단위(공고 id·기관별)로 병합한다.
+# 2026-12-10 추가(요청사항): 충남·충북(chungnam·chungbuk)도 이어서 수집한다(cron에는 없음). 실측: 기존 5개 범위 31분 +
+# 충남 약 7.5분 + 충북 약 4분 ≈ 43분 — 작업 실행 시간 한도(1시간) 안.
 # 윈도우 작업 스케줄러가 매일 1회 실행 — PC가 꺼져 있었으면 다음에 켜질 때 실행된다.
 $ErrorActionPreference = "Stop"
 $repo = Split-Path -Parent $PSScriptRoot
@@ -27,12 +29,12 @@ function Merge-Origin {
 }
 
 try {
-  Write-Host "=== $(Get-Date -Format 'yyyy-MM-dd HH:mm:ss') kr-local·울산·부산·경남·경북·대구 수집 시작 ==="
+  Write-Host "=== $(Get-Date -Format 'yyyy-MM-dd HH:mm:ss') kr-local·울산·부산·경남·경북·대구·충남·충북 수집 시작 ==="
   git pull --rebase --autostash origin main
   if ($LASTEXITCODE -ne 0) { throw "git pull 실패" }
 
   $failedScopes = @()
-  foreach ($scope in @("kr-local", "ulsan-busan", "gyeongnam", "gyeongbuk", "daegu")) {
+  foreach ($scope in @("kr-local", "ulsan-busan", "gyeongnam", "gyeongbuk", "daegu", "chungnam", "chungbuk")) {
     Write-Host "--- COLLECT_SCOPE=$scope ---"
     $env:COLLECT_SCOPE = $scope
     node scripts/collect.js
@@ -44,7 +46,7 @@ try {
   if ($LASTEXITCODE -eq 0) {
     Write-Host "변경 없음 — push 생략"
   } else {
-    git commit -m "chore: local kr-only + ulsan/busan/gyeongnam/gyeongbuk/daegu collection $(Get-Date -Format 'yyyy-MM-dd')"
+    git commit -m "chore: local kr-only + ulsan/busan/gyeongnam/gyeongbuk/daegu/chungnam/chungbuk collection $(Get-Date -Format 'yyyy-MM-dd')"
     # Actions가 그사이 push했을 수 있으니 합친 뒤 push. push 직전에 또 push가 끼어들면 한 번 더 합쳐서 재시도.
     $pushed = $false
     foreach ($attempt in 1..2) {

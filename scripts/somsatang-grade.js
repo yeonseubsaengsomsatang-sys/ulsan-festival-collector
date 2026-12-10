@@ -1,14 +1,16 @@
 // 2026-12-10 신설(요청사항 — 솜사탕연구소 참가 가능성 등급 자동 분류): 공고 하나를 A·B·C·마감으로 나눈다.
 // collect.js가 매 실행 저장 직전에 전체 공고(신규+기존)에 gradeAll()을 돌려, 모집기간·참가자격이 바뀌면 등급도 같이 바뀐다.
 //
-// 판정 원칙(추측 금지 — 원문 문구가 있을 때만 확정, 나머지는 B와 그 이유):
-//   마감 — 모집 마감일 경과·모집 종료 확인·행사 종료, 또는 사람이 원문으로 마감을 확인(somsatangManual.grade "closed")
-//   C    — 울산 사업자가 신청할 수 없는 지역 제한, 솜사탕 판매 제외 명시, 식품 판매 불가, 수집 대상 아님,
+// 판정 원칙(추측 금지 — 원문 문구가 있을 때만 확정, 나머지는 B와 그 이유). 2026-12-10 3시간 작업에서 A+/A로 나누고 "제외"를 따로 뺐다.
+//   제외 — 수집 대상 아님(outOfScope)·중복(duplicateOf)·일반 소식 — 등급 집계에 넣지 않는다
+//   마감 — 모집 마감일 경과·모집 종료 확인·행사 종료·신청 폼 응답 마감, 또는 사람이 원문으로 마감 확인(somsatangManual.grade "closed")
+//   C    — 울산 사업자가 신청할 수 없는 지역 제한, 솜사탕 판매 제외 명시, 식품 판매 불가,
 //          또는 사람이 원문으로 사업 목적과 맞지 않다고 확인(somsatangManual.grade "C")
-//   A    — 확인된 모집공고(recruit)·지금 모집 중·울산 사업자 신청 가능·신청방법 확인·솜사탕 판매 확인
-//          (원문에 솜사탕이 모집·판매 가능 품목으로 나오거나, 사람이 주최 측에 확인 — somsatangManual.somsatangConfirmed)
-//          디저트·먹거리 모집만으로는 솜사탕 판매가 확정된 것으로 보지 않는다(요청사항).
+//   A+   — 공통 조건 + 솜사탕 판매·체험이 원문에 허용(또는 사람이 주최 측에 확인 — somsatangManual.somsatangConfirmed)
+//   A    — 공통 조건 + 디저트·먹거리·포장식품 등 관련 모집 분야 명시. 솜사탕 허용 여부는 별도 확인 필요(판매 확정 아님)
+//          공통 조건: 확인된 모집공고 원문(recruit)·지금 모집 중·울산 사업자 신청 가능·신청방법 확인(링크 오류 없음)
 //   B    — 그 밖의 전부. 무엇이 확인되지 않았는지 이유를 함께 남긴다.
+//   포장 솜사탕/현장 제조는 등급을 막지 않고 note에 따로 적는다(현장 조리 불가 → "포장 솜사탕만 가능 여부 확인").
 //
 // 식품 관련 구분(saleTerms): food(식품 판매)·packaged(포장식품)·onsite(현장 조리·제조)·somsatang(솜사탕 언급)·
 // electricity(전기)·regionFree(지역 무관) — 값은 "allowed"/"prohibited"/"unknown"(somsatang은 "allowed"/"excluded"/"unknown",
@@ -143,7 +145,13 @@ function gradeItem(item, today) {
   if (terms.somsatang === "allowed") facts.push(`솜사탕 언급("${terms.evidence.somsatang}")`);
 
   let grade;
-  if (manual.grade === "closed" || isClosedByDate(item, today) || item.applyLinkStatus === "form_closed") {
+  if (item.outOfScope || item.duplicateOf || item.noticeType === "general") {
+    // 2026-12-10(3시간 작업): 수집 대상 아님·중복은 C가 아니라 "제외" — 예전엔 C로 세어 C가 332건으로 부풀었다.
+    grade = "excluded";
+    reasons.push(
+      item.duplicateOf ? `중복(같은 공고 ${item.duplicateOf})` : item.outOfScope ? `수집 대상 아님(${item.outOfScope})` : "부스 모집이 아닌 일반 소식"
+    );
+  } else if (manual.grade === "closed" || isClosedByDate(item, today) || item.applyLinkStatus === "form_closed") {
     grade = "closed";
     reasons.push(
       item.applyLinkStatus === "form_closed"
@@ -156,9 +164,6 @@ function gradeItem(item, today) {
             ? "모집 종료 표시"
             : `행사 종료(${item.festivalEnd})`
     );
-  } else if (item.outOfScope || item.noticeType === "general") {
-    grade = "C";
-    reasons.push(item.outOfScope ? `수집 대상 아님(${item.outOfScope})` : "부스 모집이 아닌 일반 소식");
   } else if (ulsan.value === "no") {
     grade = "C";
     reasons.push(`울산 사업자 신청 불가 — ${ulsan.why}`);
@@ -172,35 +177,41 @@ function gradeItem(item, today) {
     grade = "C";
     reasons.push("원문 확인 결과 사업 목적과 맞지 않음");
   } else {
-    // A 후보 조건 — 하나라도 빠지면 B와 그 이유
+    // 2026-12-10(3시간 작업 — 요청사항: A 기준이 너무 엄격) A+/A/B로 나눈다. 공통 조건이 하나라도 빠지면 B와 그 이유.
+    //   A+ : 공통 조건 + 솜사탕 판매·체험이 원문에 허용(또는 사람이 주최 측에 확인)
+    //   A  : 공통 조건 + 디저트·먹거리·포장식품 등 관련 모집 분야 명시 — 솜사탕 허용 여부는 별도 확인 필요(판매 확정 아님)
+    //   공통 조건: 확인된 모집공고 원문(recruit) · 지금 모집 중 · 울산 사업자 신청 가능 · 신청방법 확인(링크 오류 없음)
     const openNow = item.applyEnd ? item.applyEnd >= today : item.recruitStatus === "open";
-    if (item.noticeType !== "recruit") reasons.push("모집공고 원문 확인 전(모음 사이트·SNS 등)");
-    if (!openNow) reasons.push(item.applyEnd ? "" : "모집 마감일 미확인");
-    if (ulsan.value !== "yes") reasons.push(ulsan.why);
-    if (!(item.applyMethod || item.applyLink)) reasons.push("신청방법 미확인");
-    if (/^error/.test(item.applyLinkStatus || "")) reasons.push(`신청 링크가 열리지 않음(${item.applyLinkStatus.replace(/^error:?/, "")}, ${item.applyLinkCheckedAt || "-"})`);
+    const common = [];
+    if (item.noticeType !== "recruit") common.push("모집공고 원문 확인 전(모음 사이트·SNS 등 — 원문 확인 제한)");
+    if (!openNow) common.push("모집기간(마감일) 미확인");
+    if (ulsan.value !== "yes") common.push(ulsan.why);
+    if (!(item.applyMethod || item.applyLink)) common.push("신청방법 미확인");
+    if (/^error/.test(item.applyLinkStatus || "")) common.push(`신청 링크가 열리지 않음(${item.applyLinkStatus.replace(/^error:?/, "")}, ${item.applyLinkCheckedAt || "-"})`);
     const somsatangOk = terms.somsatang === "allowed" || manual.somsatangConfirmed === true;
-    if (!somsatangOk) {
-      if (terms.food === "allowed") {
-        reasons.push(
-          terms.onsite === "prohibited"
-            ? "식품 판매는 가능하나 현장 조리 불가 — 포장 솜사탕 허용 여부 확인 필요"
-            : "식품(디저트·먹거리) 판매 모집은 확인됐지만 솜사탕 품목 허용 여부는 미확인"
-        );
-      } else {
-        reasons.push("식품(솜사탕) 판매 가능 여부 미확인");
-      }
+    const foodField = terms.food === "allowed" || terms.packaged === "allowed";
+    if (!somsatangOk && !foodField) common.push("식품(솜사탕) 판매 가능 여부 미확인");
+    // 판매 방식 안내(등급을 막지는 않음): 포장 솜사탕 / 현장 제조 구분, 푸드트럭·전기
+    const mode = [];
+    if (terms.onsite === "prohibited") mode.push("현장 제조 불가 — 포장 솜사탕만 가능 여부 확인");
+    else if (terms.onsite === "allowed") mode.push("현장 조리·제조 가능(원문)");
+    if (terms.packaged === "allowed") mode.push("포장식품 가능(원문)");
+    if (/푸드\s*트럭|음식판매자동차/.test(item.boothType || "") && !/부스/.test(item.boothType || "")) mode.push("푸드트럭 차량·영업신고 필요");
+    if (terms.electricity === "none") mode.push("전기 없음 — 솜사탕 기계 전원 자체 준비");
+    if (common.length) {
+      grade = "B";
+      reasons.push(...common);
+      if (!somsatangOk && foodField) reasons.push("식품 판매 모집은 확인됐지만 솜사탕 품목 허용 여부는 미확인");
+    } else if (somsatangOk) {
+      grade = "A+";
+      reasons.push(
+        terms.somsatang === "allowed" ? `솜사탕 판매·체험 허용(원문: "${terms.evidence.somsatang}")` : `솜사탕 허용 — 사람이 주최 측에 확인(${manual.checkedAt || "-"})`
+      );
+    } else {
+      grade = "A";
+      reasons.push("관련 모집 분야(디저트·먹거리·포장식품) 명시 — 솜사탕 판매 허용 여부는 주최 측 문의 필요(판매 확정 아님)");
     }
-    if (/푸드\s*트럭|음식판매자동차/.test(item.boothType || "") && !/부스/.test(item.boothType || "")) {
-      reasons.push("푸드트럭 차량·영업신고 필요");
-    }
-    if (terms.electricity === "none") reasons.push("전기 없음 — 솜사탕 기계 전원 자체 준비 필요");
-    const blockers = reasons.filter(Boolean);
-    reasons.length = 0;
-    reasons.push(...blockers);
-    // 전기 없음·푸드트럭은 A를 막는 조건은 아니지만 알린다(솜사탕 판매 확인·나머지 충족 시 A)
-    const hardBlockers = blockers.filter((r) => !/^전기 없음|^푸드트럭/.test(r));
-    grade = hardBlockers.length === 0 ? "A" : "B";
+    reasons.push(...mode);
   }
 
   const head = grade === "B" ? "추가 확인: " : "";

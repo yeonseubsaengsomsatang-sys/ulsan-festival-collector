@@ -1340,13 +1340,15 @@
   // 2026-12-10 신설(요청사항 — 솜사탕연구소 참가 가능성 분류): 원문을 확인해 매긴 등급(somsatangGrade)을 배지로 보여준다.
   //   A 우선 신청 검토 / B 추가 확인 필요 / C 참가 어려움 / closed 마감. 근거·추가 확인 항목은 somsatangNote(배지 툴팁·상세 화면).
   //   등급이 없는 공고(아직 검토 전)는 배지 없음. 마감된 공고는 위 orgBadge가 "마감"을 보여 주므로 따로 붙이지 않는다.
+  // 2026-12-10(3시간 작업): A+ 판매 가능 확인 / A 문의 후 신청(솜사탕 허용은 별도 확인 — 판매 확정 아님). "제외"(수집 대상 아님·중복)는 배지 없음.
   const SOMSATANG_GRADE_DEFS = [
-    { key: "A", label: "A 우선 신청", cls: "grade-a" },
+    { key: "A+", label: "A+ 판매 가능 확인", cls: "grade-a" },
+    { key: "A", label: "A 문의 후 신청", cls: "grade-a" },
     { key: "B", label: "B 추가 확인", cls: "grade-b" },
     { key: "C", label: "C 참가 어려움", cls: "grade-c" },
   ];
   function somsatangGradeOf(f) {
-    if (!f.somsatangGrade) return null;
+    if (!f.somsatangGrade || f.somsatangGrade === "excluded") return null;
     return f.somsatangGrade === "closed" || getStatus(f) === "closed" ? "closed" : f.somsatangGrade;
   }
   function gradeBadge(f) {
@@ -1385,7 +1387,7 @@
     const today = new Date(); today.setHours(0, 0, 0, 0);
     const daysTo = s => { const d = parseDate(s); return d ? Math.round((d - today) / 86400000) : null; };
     const dueOf = f => f.applyEnd || f.festivalStart;
-    const aList = pool.filter(f => somsatangGradeOf(f) === "A");
+    const aList = pool.filter(f => somsatangGradeOf(f) === "A+" || somsatangGradeOf(f) === "A");
     const bSoon = pool.filter(f => somsatangGradeOf(f) === "B" && (() => { const d = daysTo(dueOf(f)); return d !== null && d >= 0 && d <= 7; })());
     const byDue = (a, b) => (dueOf(a) || "9").localeCompare(dueOf(b) || "9");
     const reasonOf = f => escapeHtml((f.somsatangNote || "").split(" · ")[0].replace(/^추가 확인: /, ""));
@@ -1393,18 +1395,19 @@
       const d = daysTo(dueOf(f));
       const due = f.applyEnd ? `모집 마감 ${fmtDate(f.applyEnd)}` : f.festivalStart ? `행사 ${fmtDate(f.festivalStart)}(마감일 미확인)` : "마감일 미확인";
       return `<li style="margin:6px 0;">${gradeBadge(f)} ${d !== null && d >= 0 ? `<b style="color:var(--accent)">D-${d}</b>` : ""} <span class="region-tag">${escapeHtml(f.region || "-")}</span> ${detailTrigger(f, f.name)}
-        <div style="font-size:13px; color:var(--ink-muted); margin-top:2px;">${due} — ${somsatangGradeOf(f) === "A" ? "신청 검토" : `확인할 것: ${reasonOf(f)}`}</div></li>`;
+        <div style="font-size:13px; color:var(--ink-muted); margin-top:2px;">${due} — ${somsatangGradeOf(f) === "A+" ? "신청 검토" : somsatangGradeOf(f) === "A" ? "솜사탕 허용 여부 주최 측 문의 후 신청" : `확인할 것: ${reasonOf(f)}`}</div></li>`;
     };
     const aHtml = aList.length
-      ? `<ul style="list-style:none; padding:0; margin:4px 0 10px;">${aList.sort(byDue).map(row).join("")}</ul>`
-      : `<p style="margin:4px 0 10px; font-size:14px;">지금 A등급 공고는 없습니다 — 원문에 솜사탕 판매 허용이 나오거나 주최 측에 확인된 공고만 A로 분류합니다(디저트·먹거리 모집만으로는 B).</p>`;
+      ? `<ul style="list-style:none; padding:0; margin:4px 0 10px;">${aList.sort((a, b) => (somsatangGradeOf(a) === "A+" ? 0 : 1) - (somsatangGradeOf(b) === "A+" ? 0 : 1) || byDue(a, b)).map(row).join("")}</ul>`
+      : `<p style="margin:4px 0 10px; font-size:14px;">지금 A+·A등급 공고는 없습니다.</p>`;
     const bHtml = bSoon.length
       ? `<ul style="list-style:none; padding:0; margin:4px 0 0;">${bSoon.sort(byDue).map(row).join("")}</ul>`
       : `<p style="margin:4px 0 0; font-size:14px;">7일 안에 마감되는 B등급 공고는 없습니다.</p>`;
     return `
       <section class="somsatang-panel" style="border:1px solid var(--line); border-radius:14px; padding:14px 16px; margin:8px 0 20px; background:var(--card-bg, transparent);">
         <h2 class="page-title" style="font-size:18px; margin:0 0 6px;">🍭 솜사탕연구소 우선 확인</h2>
-        <div style="font-weight:700; margin-top:6px;">A등급 — 우선 신청 검토 (${aList.length})</div>
+        <div style="font-weight:700; margin-top:6px;">A+·A등급 — 우선 신청·문의 검토 (${aList.length})</div>
+        <div style="font-size:12px; color:var(--ink-muted);">A+는 원문(또는 주최 측 확인)에 솜사탕 판매·체험 허용, A는 디저트·먹거리 등 관련 분야 모집 — A는 솜사탕 허용을 주최 측에 먼저 문의하세요(판매 확정 아님).</div>
         ${aHtml}
         <div style="font-weight:700;">마감 임박 B등급 — 7일 이내 (${bSoon.length})</div>
         ${bHtml}

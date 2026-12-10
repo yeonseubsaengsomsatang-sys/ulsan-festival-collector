@@ -533,18 +533,18 @@
       "regular": true,
       "pattern": "회차 종료 후 다음 회차 모집",
       "nextExpected": {
-        "text": "2027년 시즌 재개 시(미확인)",
+        "text": "종료 — 2026-11 12회차가 마지막(경남신문 보도 '2년 만에 피날레')",
         "confirmed": false
       },
       "foodSellers": null,
       "dessertSellers": null,
       "feePublic": "미확인",
-      "pastRecord": "12회차 운영(2026-11)",
+      "pastRecord": "12회차 운영(2026-11) / 2026-11-07~08 12회차를 끝으로 종료 보도(경남신문)",
       "reliability": "중",
       "autoCollect": "수동 확인 필요 — 회차별 tally 신청서(공개) — 목록 없음, 사람 확인",
       "grade": "C",
       "gradeReason": "2026 시즌 종료, 다음 시즌 미확인",
-      "checkedAt": "2026-12-10",
+      "checkedAt": "2026-12-11",
       "collectStatus": {
         "class": "manual",
         "channel": "tally.so 폼(회차별)",
@@ -3236,6 +3236,74 @@
         "class": "auto-official",
         "channel": "https://www.gyeongju.go.kr/open_content/ko/page.do?mnu_uid=416 (제목 검색)",
         "evidence": "경주시청 공지사항 제목 검색으로 감시(최근 3년 등록일 기준)",
+        "checkedAt": "2026-12-11"
+      },
+      "autoCollect": "자동 — 공식 모집 채널 수집 중"
+    },
+    {
+      "id": "gijang-nanum-market",
+      "name": "기장군 나눔 프리마켓(정관·기장·일광) — 기장군 알림사항",
+      "type": "지역 나눔 장터(공공)",
+      "aliases": "정관 나눔 프리마켓|기장 나눔 프리마켓|일광읍 프리마켓|다시미마켓",
+      "homepage": "https://www.gijang.go.kr",
+      "recruitPage": "기장군 알림사항(BBS_0000002) 제목 검색",
+      "sns": [],
+      "regions": [
+        "부산"
+      ],
+      "venues": "정관읍·기장읍·일광읍",
+      "frequency": "연 1~2회(상·하반기)",
+      "regular": true,
+      "pattern": "정관 나눔 프리마켓 셀러 모집 — 2024 하반기(9월), 2025 하반기, 2026(9/14~9/16, 행사 10/17~18, 본인 방문 선착순) / 기장 나눔 프리마켓 2023·2025 / 다시미마켓 2026(기장 소재 사회적경제기업 한정)",
+      "nextExpected": {
+        "text": "2027년 9월경(하반기 패턴 기준 추정)",
+        "confirmed": false
+      },
+      "foodSellers": "나눔(중고·재사용) 성격 — 식품 판매 허용 미확인",
+      "feePublic": "미확인",
+      "pastRecord": "기장군 알림사항 제목 검색 이력(2023~2026)",
+      "reliability": "상 — 기장군 공식 게시판",
+      "grade": "C",
+      "gradeReason": "나눔·중고 장터, 방문 접수, 다시미마켓은 기장 소재 기업 한정 — 솜사탕 판매 경로 약함(감시만)",
+      "checkedAt": "2026-12-11",
+      "collectStatus": {
+        "class": "auto-official",
+        "channel": "https://www.gijang.go.kr/board/list.gijang?boardId=BBS_0000002 (제목 검색)",
+        "evidence": "기장군 알림사항 제목 검색 7개 키워드 — 2026-12-11 부산 범위 실행 접속 성공",
+        "checkedAt": "2026-12-11"
+      },
+      "autoCollect": "자동 — 공식 모집 채널 수집 중"
+    },
+    {
+      "id": "changwon-city-festivals",
+      "name": "창원시 축제 판매·체험 부스(창원음식문화축제·반려동물 문화축제 등) — 창원시청 새소식",
+      "type": "지역 축제(공공 주최)",
+      "aliases": "창원음식문화축제|댕냥이 플리마켓|반려동물 문화축제|마산국화축제|진해중앙시장",
+      "homepage": "https://www.changwon.go.kr",
+      "recruitPage": "창원시청 새소식(gcode=1009) 제목 검색",
+      "sns": [],
+      "regions": [
+        "경남"
+      ],
+      "venues": "창원 일원",
+      "frequency": "연중 수시(8~10월 다수)",
+      "regular": true,
+      "pattern": "8월 창원음식문화축제 홍보판매·체험부스(2026: 8/3~8/21, 관내 식품위생업소), 10월 반려동물 문화축제 댕냥이 플리마켓 판매자(2025·2026, 참가비 없음, 2026 행사 11/14)",
+      "nextExpected": {
+        "text": "2027년 8~10월(2025·2026 패턴 기준 추정)",
+        "confirmed": false
+      },
+      "foodSellers": "음식문화축제는 관내 식품위생업소 대상",
+      "feePublic": "반려동물 축제 플리마켓 참가비 없음(2026)",
+      "pastRecord": "창원시청 새소식 제목 검색 이력(2024~2026)",
+      "reliability": "상 — 창원시 공식 게시판",
+      "grade": "B",
+      "gradeReason": "음식문화축제는 창원 관내 업소 한정(C 성격), 반려동물 축제 플리마켓은 무료·자격 미확인 — 공고별 확인 필요",
+      "checkedAt": "2026-12-11",
+      "collectStatus": {
+        "class": "auto-official",
+        "channel": "https://www.changwon.go.kr/cwportal/10310/10429/10430.web (제목 검색)",
+        "evidence": "창원시청 새소식 제목 검색 8개 키워드 — 2026-12-11 경남 범위 실행 접속 성공",
         "checkedAt": "2026-12-11"
       },
       "autoCollect": "자동 — 공식 모집 채널 수집 중"

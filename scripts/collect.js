@@ -991,6 +991,69 @@ const GYEONGJU_NOTICE_SEARCH_BOARDS = ["부스", "셀러", "플리마켓", "야�
   city: "경주시",
   extractor: extractGyeongjuNoticeSearchCandidates,
 }));
+// 2026-12-11 신설(지역 집중 조사 — 기장): 기장군 알림사항(BBS_0000002) 제목 검색이 GET(searchType=DATA_TITLE&keyword=…)으로 동작.
+// 정관·기장 나눔 프리마켓 셀러(상·하반기), 일광읍 프리마켓, 다시미마켓(기장 소재 사회적경제기업), 차성문화제·청소년어울마당 부스 모집이
+// 올라온다(기존 기장군 eminwon 고시공고 수집에는 없음 — 실측). 행: <a … dataSid=N" title="제목">…</a> … | 부서 | YY.MM.DD
+const GIJANG_TOPIC_RE = /부스|셀러|플리|프리마켓|마켓|장터|입점|판매|먹거리|체험\s*(?:부스|셀러)/;
+function extractGijangNoticeCandidates(html) {
+  const out = [];
+  const seenUrls = new Set();
+  const re = /href="[^"]*board\/view\.gijang\?[^"]*dataSid=(\d+)[^"]*"\s+title="([^"]+)"[\s\S]{0,600}?(\d{2})\.(\d{2})\.(\d{2})/g;
+  let m;
+  while ((m = re.exec(html))) {
+    const title = cleanTitle(decodeEntities(m[2]).replace(/\s+/g, " ").trim());
+    if (!/모집|공모/.test(title) || !GIJANG_TOPIC_RE.test(title)) continue;
+    const postedDate = `20${m[3]}-${m[4]}-${m[5]}`;
+    if (postedDate < new Date(Date.now() - 3 * 365 * 864e5).toISOString().slice(0, 10)) continue;
+    const url = `https://www.gijang.go.kr/board/view.gijang?boardId=BBS_0000002&menuCd=DOM_000000101001001000&dataSid=${m[1]}`;
+    if (seenUrls.has(url)) continue;
+    seenUrls.add(url);
+    out.push({ title, url, postedDate });
+  }
+  return out;
+}
+const GIJANG_NOTICE_BOARDS = ["부스", "셀러", "프리마켓", "플리마켓", "장터", "입점", "먹거리"].map((kw) => ({
+  org: "기장군 알림사항(제목 검색)",
+  sourceOrg: "기장군 알림사항(제목 검색)",
+  url: `https://www.gijang.go.kr/board/list.gijang?boardId=BBS_0000002&menuCd=DOM_000000101001001000&searchType=DATA_TITLE&searchOperation=OR&keyword=${encodeURIComponent(kw)}`,
+  region: "부산",
+  city: "기장군",
+  extractor: extractGijangNoticeCandidates,
+}));
+// 2026-12-11 신설(지역 집중 조사 — 창원): 창원시청 '새소식'(gcode=1009) 제목 검색이 GET(amode=list&stype=title&sstring=…)으로 동작.
+// 창원음식문화축제 홍보판매·체험부스, 반려동물 문화축제 댕냥이 플리마켓 판매자, 마산국화축제 체험부스 입점자, 진해중앙시장
+// 플리마켓·야시장 판매참가자 모집이 여기에 올라온다(기존 수집은 보도자료 게시판 — 실측). 최근 3년 등록일만 담는다.
+const CHANGWON_NEWS_TOPIC_RE = /부스|셀러|플리|프리마켓|마켓|야시장|장터|입점|판매|먹거리|체험\s*(?:부스|셀러)/;
+function extractChangwonNewsCandidates(html) {
+  const out = [];
+  const seenUrls = new Set();
+  const re = /href="\?gcode=1009&(?:amp;)?idx=(\d+)&(?:amp;)?amode=view[^"]*"[^>]*>([\s\S]{0,400}?)<\/a>(?:(?!<\/tr>)[\s\S]){0,600}?<td>\s*(\d{4}-\d{2}-\d{2})\s*<\/td>/g;
+  let m;
+  while ((m = re.exec(html))) {
+    const title = cleanTitle(decodeEntities(m[2].replace(/<[^>]+>/g, " ")).replace(/\s+/g, " ").trim());
+    if (!/모집|공모/.test(title) || !CHANGWON_NEWS_TOPIC_RE.test(title)) continue;
+    if (m[3] < new Date(Date.now() - 3 * 365 * 864e5).toISOString().slice(0, 10)) continue;
+    const url = `https://www.changwon.go.kr/cwportal/10310/10429/10430.web?gcode=1009&idx=${m[1]}&amode=view`;
+    if (seenUrls.has(url)) continue;
+    seenUrls.add(url);
+    out.push({ title, url, postedDate: m[3] });
+  }
+  return out;
+}
+const CHANGWON_NEWS_BOARDS = ["부스", "셀러", "플리마켓", "프리마켓", "야시장", "입점", "장터", "먹거리"].map((kw) => ({
+  org: "창원시청 새소식(제목 검색)",
+  sourceOrg: "창원시청 새소식(제목 검색)",
+  url: `https://www.changwon.go.kr/cwportal/10310/10429/10430.web?gcode=1009&amode=list&cpage=1&stype=title&sstring=${encodeURIComponent(kw)}`,
+  region: "경남",
+  city: "창원시",
+  extractor: extractChangwonNewsCandidates,
+}));
+// 2026-12-11 신설(robots 준수 점검 — 등록 URL 298개를 각 사이트 robots.txt "User-agent: *" 규칙과 대조): 아래 사이트는 일반 수집기에
+// 사이트 전체(Disallow: /) 또는 해당 게시판 경로를 금지한다 — 충북도청·세종시청·대구시 뉴스룸·부산 남구청·대구 달서구청·산청군청·
+// 서귀포시청·마포구청(전체 금지), 부산관광공사(전체 + /*Board.do), 남양주시청(/*selectBbsNttList.do*), 송파구청(/www/selectBbsNttList.do).
+// 밀양시청 /web/bbs/는 MIRYANG_BOARDS를 비워 처리. 사이트가 robots를 바꾸면 다시 점검한다.
+const ROBOTS_DISALLOWED_URL_RE =
+  /^https?:\/\/(?:www\.chungbuk\.go\.kr\/|www\.sejong\.go\.kr\/|info\.daegu\.go\.kr\/|www\.bsnamgu\.go\.kr\/|www\.dalseo\.daegu\.kr\/|www\.sancheong\.go\.kr\/|www\.seogwipo\.go\.kr\/|www\.mapo\.go\.kr\/|bto\.or\.kr\/|www\.nyj\.go\.kr\/[^?]*selectBbsNttList\.do|www\.songpa\.go\.kr\/www\/selectBbsNttList\.do)/;
 // KT&G 상상마당 공모/지원사업: 목록 화면(/support/list)이 POST JSON(/support/selectSupportList/ALL)으로 채워진다(robots 전체 허용).
 // 부산 공간(spaceCd "BS")의 셀러·마켓 모집만 담는다(실측: '상상하는 마케트' 매월 셀러 모집 — 10월분 9/1~9/20, 11월분 10/14~11/1).
 // 상세(/support/detail/{seq})는 GET으로 열린다. 홍대(HD) 등 수집 지역 밖 공간은 담지 않는다.
@@ -1161,7 +1224,9 @@ function extractMiryangCandidates(html, pageUrl) {
   return out;
 }
 
-const MIRYANG_BOARDS = [1, 2, 3].map((page) => ({
+// 2026-12-11 중지(robots 준수): www.miryang.go.kr/robots.txt가 "Disallow:/web/bbs/"(게시판 경로)와 Crawl-delay 60을 명시 —
+// 이 보도자료 목록(/web/bbs/selectBoardList.do)은 수집하지 않는다. 밀양 고시공고(eminwon.miryang.go.kr)는 별도 호스트라 유지.
+const MIRYANG_BOARDS_DISABLED = [1, 2, 3].map((page) => ({
   org: "경상남도 밀양시청",
   sourceOrg: "밀양시청 보도자료",
   url: `https://www.miryang.go.kr/web/bbs/selectBoardList.do?bbsId=BBSMSTR_000000000356&mnNo=20100000000&pageIndex=${page}`,
@@ -1169,6 +1234,7 @@ const MIRYANG_BOARDS = [1, 2, 3].map((page) => ({
   city: "밀양",
   extractor: extractMiryangCandidates,
 }));
+const MIRYANG_BOARDS = []; // 위 robots 금지로 비움(정의는 기록용으로 남김)
 
 // ---- 경상북도 영주시청 공지사항 · 경상북도 경산시청 고시공고 (2026-10-16 추가, 실제 fetch로 검증) ----
 // 둘 다 경주시청과 같은 "open_content/.../page.do?mnu_uid=" CMS 계열이지만, 목록 행의 CSS
@@ -7121,6 +7187,8 @@ async function main() {
     ...YCTF_BOARDS,
     ...POHANG_GOSI_BOARDS,
     ...GYEONGJU_NOTICE_SEARCH_BOARDS,
+    ...GIJANG_NOTICE_BOARDS,
+    ...CHANGWON_NEWS_BOARDS,
     ...GYEONGJU_GIMHAE_BOARDS,
     ...MIRYANG_BOARDS,
     ...YEONGJU_GYEONGSAN_BOARDS,
@@ -7140,6 +7208,11 @@ async function main() {
     ...NATIONWIDE_PHASE9_BOARDS,
     ...NATIONWIDE_PHASE10_BOARDS,
   ].filter(inScope)) {
+    // 2026-12-11(robots 준수 점검): 사이트 robots.txt가 일반 수집기("User-agent: *")에 금지한 게시판은 읽지 않는다.
+    if (ROBOTS_DISALLOWED_URL_RE.test(board.url)) {
+      perBoardCounts.push(`${board.sourceOrg}: robots.txt 금지 경로라 수집 안 함`);
+      continue;
+    }
     try {
       // 2026-12-10: 목록을 POST JSON으로만 주는 게시판(상상마당 공모 목록)은 board.listLoader로 받는다(그 외는 기존 GET).
       const html = board.listLoader ? await board.listLoader(board) : await fetchText(board.url);
@@ -8155,6 +8228,8 @@ const ALL_BOARDS = [
   ...YCTF_BOARDS,
   ...POHANG_GOSI_BOARDS,
   ...GYEONGJU_NOTICE_SEARCH_BOARDS,
+  ...GIJANG_NOTICE_BOARDS,
+  ...CHANGWON_NEWS_BOARDS,
   ...GYEONGJU_GIMHAE_BOARDS,
   ...MIRYANG_BOARDS,
   ...YEONGJU_GYEONGSAN_BOARDS,
@@ -8224,6 +8299,11 @@ module.exports = {
   POHANG_GOSI_BOARDS,
   extractGyeongjuNoticeSearchCandidates,
   GYEONGJU_NOTICE_SEARCH_BOARDS,
+  extractGijangNoticeCandidates,
+  GIJANG_NOTICE_BOARDS,
+  extractChangwonNewsCandidates,
+  CHANGWON_NEWS_BOARDS,
+  ROBOTS_DISALLOWED_URL_RE,
   expandDocumentWriteBlocks,
   ALL_BOARDS,
   buildFleamoaItem,

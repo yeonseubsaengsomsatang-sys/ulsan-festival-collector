@@ -12,6 +12,8 @@ on:
       - "web/**"
       - "data/collected.json"
       - "data/board_status.json"
+      - "data/organizers.json"
+      - "data/business_profile.json"
       - ".github/workflows/pages.yml"
   workflow_run:
     workflows: ["Collect Ulsan festival/booth postings"]
@@ -42,7 +44,8 @@ jobs:
         run: |
           mkdir -p _site/web _site/data
           cp -r web/. _site/web/
-          cp data/collected.json data/board_status.json _site/data/
+          # 2026-12-10: 운영업체 DB·사업자 조건(수익형 행사 정보 화면용)도 공개 데이터로 함께 배포
+          cp data/collected.json data/board_status.json data/organizers.json data/business_profile.json _site/data/
           # 주소 루트(/) 접속 시 기존 홈페이지(web/)로 이동 — #region-울산-open 같은 해시 유지
           cat > _site/index.html <<'HTML'
           <!doctype html>

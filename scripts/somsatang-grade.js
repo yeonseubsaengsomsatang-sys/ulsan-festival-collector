@@ -129,7 +129,7 @@ try {
 const BIZ_CONDITIONS = [
   { key: "hasFoodTruck", label: "푸드트럭 보유·영업신고", re: /영업신고된\s*푸드트럭|푸드트럭(?:을)?\s*보유|음식판매자동차|푸드트럭\s*영업(?:허가|신고)|트럭\s*내에서\s*직접\s*조리/ },
   { key: "eventExperienceYears", label: "운영·행사 경력", re: /운영\s*경력\s*(\d+)\s*년|경력\s*(\d+)\s*년\s*이상|행사\s*참여\s*경력/ },
-  { key: "hasFoodBusinessReport", label: "식품 영업신고(허가)", re: /영업\s*신고(?:증|서류)|식품\s*(?:영업|위생)\s*(?:신고|허가)|한시적\s*영업\s*허가|휴게음식점\s*영업신고/ },
+  { key: "hasFoodBusinessReport", label: "식품 영업신고(허가)", re: /영업\s*신고\s*(?:증|서류)|식품\s*(?:영업|위생)\s*(?:신고|허가)|한시적\s*영업\s*허가|휴게음식점\s*영업신고/ },
 ];
 function bizConditionGaps(text) {
   const gaps = [];

@@ -1,0 +1,91 @@
+// 모집기간·행사기간 구분 시험(2026-12-10). 실행: node scripts/test-date-periods.js
+const c = require("./collect.js");
+const { gradeAll } = require("./somsatang-grade");
+
+let fail = 0;
+const check = (name, ok, detail = "") => {
+  if (!ok) fail++;
+  console.log(`${ok ? "OK  " : "FAIL"} ${name}${ok ? "" : " — " + detail}`);
+};
+const range = (text, posted = "2026-10-15") => c.extractDateRange(text, posted);
+
+// 1) 모집기간 추출 — 라벨 구분
+const cases = [
+  // [이름, 본문, 기대 시작, 기대 마감]
+  ["크리스마스 빌리지 부산 원문(윗줄 '[ 행사 기간 ]')", "🔔 장소 : 영화의전당\n[ 행사 기간 ]\n2026년 11월 26일~12월 25일 중 지정 운영일\n🕐 운영 시간", null, null],
+  ["행사기간 라벨 같은 줄", "행사기간 : 11월 26일 ~ 12월 25일", null, null],
+  ["운영 일시 윗줄", "운영 일시\n11월 26일~12월 25일", null, null],
+  ["라벨 없는 범위는 추정하지 않음", "11월 26일~12월 25일 중 지정 운영일", null, null],
+  ["모집기간 같은 줄", "모집기간: 10월 1일 ~ 10월 5일", "2026-10-01", "2026-10-05"],
+  ["모집 기간 윗줄", "■ 모집 기간\n10월 1일~10월 5일", "2026-10-01", "2026-10-05"],
+  ["모집 일정(일정을 행사로 오인하지 않음)", "모집 일정 10월 1일~10월 5일", "2026-10-01", "2026-10-05"],
+  ["행사일 먼저, 신청기간 나중", "운영 일시\n11월 26일~12월 25일\n신청기간: 11월 1일~11월 10일", "2026-11-01", "2026-11-10"],
+  ["행사 라벨이 더 가까우면 행사", "모집 안내 / 행사 기간 11월 26일~12월 25일", null, null],
+  ["공백 낀 점 표기", "접수기간: 2026.  4 . 29.(수) ~ 5. 13.(수)", "2026-04-29", "2026-05-13"],
+  ["연도 포함 범위", "모집기간 : 2026.8.1 ~ 2026.8.30", "2026-08-01", "2026-08-30"],
+  ["끝 날짜 연도 없음", "서류제출 기간: 2026. 10. 23.(금)~11. 6.(금)", "2026-10-23", "2026-11-06"],
+];
+for (const [name, text, s, e] of cases) {
+  const r = range(text);
+  check(name, r.applyStart === s && r.applyEnd === e, `받은 값 ${r.applyStart}~${r.applyEnd}`);
+}
+
+// 2) 확인할 수 없으면 모집 상태는 unknown(확인 필요) — "모집 중"으로 만들지 않음
+{
+  const r = range("[ 행사 기간 ]\n2026년 11월 26일~12월 25일");
+  check("모집기간 없으면 recruitStatus unknown", r.recruitStatus === "unknown", r.recruitStatus);
+}
+
+// 3) 마감된 공고가 신규 모집으로 보이지 않음
+{
+  const r = range("모집기간: 2026. 4. 29. ~ 5. 13.", "2026-04-28");
+  check("지난 모집기간은 closed", r.recruitStatus === "closed", r.recruitStatus);
+  const item = {
+    id: "t1", name: "시험 플리마켓 셀러 모집", region: "울산", sourceOrg: "시험", sourceUrl: "https://example.com/1",
+    applyStart: r.applyStart, applyEnd: r.applyEnd, recruitStatus: r.recruitStatus, festivalStart: "2026-06-05", festivalEnd: "2026-06-05",
+    eligibility: null, memo: "", noticeType: "booth",
+  };
+  gradeAll([item], "2026-12-10");
+  check("마감 공고 등급 closed", item.somsatangGrade === "closed", item.somsatangGrade);
+  check("마감 공고 모집 단계 closed", item.recruitPhase === "closed", item.recruitPhase);
+}
+
+// 4) 저장 직전 검증 — 모집기간=행사기간이면 비움, 사람 확인 공고는 유지
+{
+  const base = { applyStart: "2026-11-26", applyEnd: "2026-12-25", festivalStart: "2026-11-26", festivalEnd: "2026-12-25", recruitStatus: "open", memo: "" };
+  const auto = { ...base, name: "자동" };
+  const manual = { ...base, name: "사람 확인", somsatangManual: { note: "원문 확인", checkedAt: "2026-12-10" } };
+  const normal = { ...base, name: "정상", applyStart: "2026-10-19", applyEnd: "2026-10-31", recruitStatus: "closed" };
+  const closedSame = { ...base, name: "마감", recruitStatus: "closed" };
+  const fixed = c.validateApplyVsEventPeriods([auto, manual, normal, closedSame], "2026-12-10");
+  check("같은 범위 자동 공고는 모집기간 비움", auto.applyStart === null && auto.applyEnd === null && auto.recruitStatus === "unknown", JSON.stringify(auto));
+  check("사람 확인 공고는 그대로", manual.applyStart === "2026-11-26" && manual.recruitStatus === "open");
+  check("정상 공고는 그대로", normal.applyStart === "2026-10-19" && normal.applyEnd === "2026-10-31");
+  check("마감 상태는 다시 열지 않음", closedSame.recruitStatus === "closed", closedSame.recruitStatus);
+  check("수정 건수 2", fixed.length === 2, String(fixed.length));
+}
+
+// 5) 플리모아 갱신 — 사람 확인 공고를 모집 중으로 다시 열지 않음, 채워진 값은 덮어쓰지 않음
+{
+  const fresh = { recruitStatus: "open", alwaysOpen: true, applyEnd: "2026-12-31", festivalStart: "2026-12-20", collectedAt: "2026-12-10T00:00:00Z" };
+  const manual = { recruitStatus: "unknown", applyEnd: "2026-12-01", festivalStart: null, memo: "", somsatangManual: { note: "x" } };
+  c.refreshFleamoaItem(manual, fresh);
+  check("사람 확인 공고 상시 모집으로 안 바뀜", manual.recruitStatus === "unknown", manual.recruitStatus);
+  check("채워진 마감일 유지", manual.applyEnd === "2026-12-01", manual.applyEnd);
+  check("빈 행사일은 채움", manual.festivalStart === "2026-12-20", manual.festivalStart);
+  const auto = { recruitStatus: "unknown", applyEnd: null, memo: "" };
+  c.refreshFleamoaItem(auto, fresh);
+  check("자동 공고는 상시 모집 반영", auto.recruitStatus === "open");
+  const closing = { recruitStatus: "open", memo: "", somsatangManual: { note: "x" } };
+  c.refreshFleamoaItem(closing, { recruitStatus: "closed", collectedAt: "2026-12-10T00:00:00Z" });
+  check("마감 표시는 사람 확인 공고에도 반영", closing.recruitStatus === "closed");
+}
+
+// 6) 행사기간 추출은 그대로
+{
+  const ev = c.extractEventPeriod("행사기간: 2026 . 6 . 5 .(금) ~ 6 . 28 .(일)");
+  check("행사기간 추출", ev.festivalStart === "2026-06-05" && ev.festivalEnd === "2026-06-28", JSON.stringify(ev));
+}
+
+console.log(fail ? `실패 ${fail}건` : "전부 통과");
+process.exit(fail ? 1 : 0);

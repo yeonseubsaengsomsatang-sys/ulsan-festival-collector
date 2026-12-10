@@ -3768,7 +3768,8 @@ function refreshFleamoaItem(existing, fresh) {
     existing.recruitStatus = "closed";
     existing.alwaysOpen = false;
     changes.push("모집 마감 반영");
-  } else if (fresh.recruitStatus === "open" && fresh.alwaysOpen && existing.recruitStatus === "unknown") {
+  } else if (fresh.recruitStatus === "open" && fresh.alwaysOpen && existing.recruitStatus === "unknown" && !existing.somsatangManual) {
+    // 2026-12-10: 사람이 원문을 확인한 공고(somsatangManual)는 자동으로 "모집 중"으로 다시 열지 않는다(빈 칸 채우기·마감 반영만).
     existing.recruitStatus = "open";
     existing.alwaysOpen = true;
     changes.push("상시 모집 표기 반영");
@@ -5052,10 +5053,24 @@ function findCrossSourceDuplicate(item, others) {
 // 3)은 마감일만 있으므로 "이미 지났는지"만 판정하며 그 전이면 "모집중"이라 단정하지
 // 않고 unknown으로 남긴다(2026-10-17 신설, 날짜 표현 다양화 개선).
 // 날짜 바로 앞(최대 25자, 같은 줄)에 "운영 기간"·"행사기간"·"개최 일시" 같은 행사 날짜 라벨이 있는지 — 연도 앞 "2026년 "도 허용.
+// 2026-12-10 수정(요청사항 — 크리스마스 빌리지 부산 실측: "[ 행사 기간 ]" 라벨이 윗줄에 있고 다음 줄에
+// "2026년 11월 26일~12월 25일"만 있어 같은 줄만 보던 예전 판정이 라벨 없음 → 모집기간으로 저장했음).
+// 날짜 바로 앞(윗줄 포함 최대 60자)에서 가장 가까운 기간 라벨을 찾아 "apply"(모집·접수·신청·제출·공모 기간/기한/일정/마감)
+// / "event"(운영·행사·개최·축제·영업·판매·사용·허가 기간, 일시·일정·일자) / null(라벨 없음)로 돌려준다.
+const APPLY_PERIOD_LABEL_RE = /(?:모집|접수|신청|제출|공모)\s*(?:기\s*간|기\s*한|일\s*정|마\s*감)?/g;
+const EVENT_PERIOD_LABEL_RE =
+  /(?:운영|행사|개최|축제|영업|판매|사용|허가|대회|공연|전시)\s*(?:기\s*간|일\s*시|일\s*정|일\s*자)|(?<!(?:모집|접수|신청|제출|공모)\s*)일\s*[시정자]/g;
+function periodLabelBefore(text, index) {
+  const before = text.slice(Math.max(0, index - 60), index).split("\n").slice(-2).join("\n");
+  const last = (re) => [...before.matchAll(new RegExp(re.source, "g"))].pop();
+  const ap = last(APPLY_PERIOD_LABEL_RE);
+  const ev = last(EVENT_PERIOD_LABEL_RE);
+  if (!ap && !ev) return null;
+  if (ap && (!ev || ap.index > ev.index)) return "apply";
+  return "event";
+}
 function isEventPeriodLabeledAt(text, index) {
-  const before = text.slice(Math.max(0, index - 25), index).split("\n").pop();
-  if (/모집|접수|신청|제출/.test(before)) return false;
-  return /(운영|행사|개최|축제|영업)\s*(기\s*간|일\s*시|일\s*정|일\s*자)\s*[:：)]?\s*(?:\d{4}\s*년\s*)?$/.test(before);
+  return periodLabelBefore(text, index) === "event";
 }
 // 2026-12-10 신설(요청사항 — 서문야시장 "접수기간: 2026.  4 . 29.(수) ~ 5. 13.(수)" 미추출): 숫자와 "." 사이에 공백이
 // 끼거나 "." 뒤 공백이 두 칸 이상인 날짜 표기를 "2026. 4. 29."로 맞춘 뒤 날짜 정규식에 넘긴다. 연도(4자리)로 시작하는
@@ -5064,6 +5079,22 @@ function normalizeDateSpacing(text) {
   return String(text || "")
     .replace(/(\d{4})[ \t]*\.[ \t]*(\d{1,2})[ \t]*\.[ \t]*(\d{1,2})(?!\d)(?:[ \t]*(\.))?/g, "$1. $2. $3$4")
     .replace(/([~\-][ \t]*)(\d{1,2})[ \t]*\.[ \t]*(\d{1,2})(?!\d)(?:[ \t]*(\.))?/g, "$1$2. $3$4");
+}
+// 2026-12-10 신설(요청사항 — 행사기간을 모집기간으로 저장 금지, 신규·기존 같은 기준): 저장 직전 전체 공고에 적용.
+// 모집 시작·마감이 행사 시작·종료와 완전히 같으면 같은 날짜 범위를 두 칸에 넣은 것으로 보고 모집기간을 비운다
+// (모집 상태는 "unknown" → 화면에서 확인 필요). 사람이 원문을 확인한 공고(somsatangManual)는 건드리지 않는다.
+function validateApplyVsEventPeriods(items, today) {
+  const fixed = [];
+  for (const i of items) {
+    if (i.somsatangManual || i.duplicateOf) continue;
+    if (!i.applyStart || !i.applyEnd || i.applyStart !== i.festivalStart || i.applyEnd !== i.festivalEnd) continue;
+    i.memo = `${i.memo || ""} [${today} 날짜 검증: 모집기간 ${i.applyStart}~${i.applyEnd}이 행사기간과 같아 모집기간을 비움 — 원문 확인 필요]`.trim();
+    i.applyStart = null;
+    i.applyEnd = null;
+    if (i.recruitStatus !== "closed") i.recruitStatus = "unknown";
+    fixed.push(i);
+  }
+  return fixed;
 }
 function extractDateRange(bodyText, postedDate) {
   bodyText = normalizeDateSpacing(bodyText);
@@ -5121,7 +5152,9 @@ function extractDateRange(bodyText, postedDate) {
 
   // 2026-12-10 수정(실측 — 진주남강유등축제 "운영 기간 : 2026년 10월 3일 ~ 10월 18일"이 모집기간으로 저장됨): 라벨 없는
   // "O월 O일 ~ O월 O일"은 바로 앞에 운영·행사·개최 기간 라벨이 붙어 있으면 행사 날짜이므로 모집기간 후보에서 뺀다.
-  const kmdMatch = [...bodyText.matchAll(new RegExp(KOREAN_MONTH_DAY_RANGE_RE.source, "g"))].find((m) => !isEventPeriodLabeledAt(bodyText, m.index)) || null;
+  // 2026-12-10 강화(요청사항 — 모집기간 추정 금지): 이 범위는 모집·접수·신청 라벨이 바로 앞(윗줄 포함)에 있을 때만
+  // 모집기간으로 인정한다. 라벨이 없거나 행사·운영 라벨이면 건너뛰고, 끝까지 못 찾으면 모집기간을 비워 "확인 필요"로 둔다.
+  const kmdMatch = [...bodyText.matchAll(new RegExp(KOREAN_MONTH_DAY_RANGE_RE.source, "g"))].find((m) => periodLabelBefore(bodyText, m.index) === "apply") || null;
   if (kmdMatch) {
     const start = resolveYearlessMonthDay(kmdMatch[1], kmdMatch[2], referenceDate);
     const end = resolveYearlessMonthDay(kmdMatch[3], kmdMatch[4], referenceDate);
@@ -7710,6 +7743,8 @@ async function main() {
   } catch (err) {
     console.log(`신청 링크 확인 실패 — ${describeFetchError(err)}`);
   }
+  const periodFixed = validateApplyVsEventPeriods(merged, gradeToday);
+  if (periodFixed.length) console.log(`모집기간=행사기간 의심으로 모집기간 비움(확인 필요) ${periodFixed.length}건: ${periodFixed.map((i) => i.name.slice(0, 24)).join(", ")}`);
   const gradeChanged = gradeAll(merged, gradeToday);
   const gradeCount = {};
   for (const i of merged) if (!i.outOfScope && !i.duplicateOf) gradeCount[i.somsatangGrade] = (gradeCount[i.somsatangGrade] || 0) + 1;
@@ -7952,6 +7987,8 @@ module.exports = {
   extractDateRange,
   extractEventPeriod,
   normalizeDateSpacing,
+  periodLabelBefore,
+  validateApplyVsEventPeriods,
   detectEligibility,
   extractVenue,
   extractEventCity,

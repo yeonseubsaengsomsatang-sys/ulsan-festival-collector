@@ -198,6 +198,7 @@ function gradeItem(item, today) {
     if (terms.packaged === "allowed") mode.push("포장식품 가능(원문)");
     if (/푸드\s*트럭|음식판매자동차/.test(item.boothType || "") && !/부스/.test(item.boothType || "")) mode.push("푸드트럭 차량·영업신고 필요");
     if (terms.electricity === "none") mode.push("전기 없음 — 솜사탕 기계 전원 자체 준비");
+    if (item.applyLinkStatus === "login") mode.push("신청 폼·원문이 로그인 필요 — 응답 가능 여부는 직접 확인");
     if (common.length) {
       grade = "B";
       reasons.push(...common);
@@ -251,7 +252,8 @@ function gradeAll(items, today) {
 // ---- 신청 링크 확인(요청사항 — 실제 신청 링크·모집 진행 여부 검증) ----
 // 모집 중(또는 마감일 미확인)인 A·B 공고의 신청 링크를 열어 본다. 로그인이 필요한 곳(인스타그램·스레드·네이버 카페/블로그)은
 // 열지 않고 "login"으로 둔다(접근 제한 우회 금지). 구글폼이 "응답을 받지 않습니다"면 모집 종료(form_closed)로 본다.
-const LOGIN_HOST_RE = /(?:^|\.)(?:instagram\.com|threads\.(?:net|com)|cafe\.naver\.com|blog\.naver\.com|m\.blog\.naver\.com|band\.us|kakao\.com|open\.kakao\.com)$/i;
+const LOGIN_HOST_RE = /(?:^|\.)(?:instagram\.com|threads\.(?:net|com)|cafe\.naver\.com|blog\.naver\.com|m\.blog\.naver\.com|band\.us|kakao\.com|open\.kakao\.com|form\.naver\.com|naver\.me)$/i;
+// 2026-12-10: 네이버폼(form.naver.com, naver.me 단축 주소)은 응답하려면 네이버 로그인이 필요하다(실측: 청주 문화제조창 신청 폼 → nid 로그인 화면).
 const FORM_CLOSED_RE = /더 이상 응답을 받지 않습니다|no longer accepting responses|응답을 받지 않습니다|설문이 종료|마감된 (?:폼|설문)/;
 async function checkApplyLink(url, { timeoutMs = 15000, userAgent = "Mozilla/5.0" } = {}) {
   let host;

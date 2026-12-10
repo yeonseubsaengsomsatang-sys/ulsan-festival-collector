@@ -1395,7 +1395,7 @@
       const d = daysTo(dueOf(f));
       const due = f.applyEnd ? `모집 마감 ${fmtDate(f.applyEnd)}${f.applyEndTime ? ` ${f.applyEndTime}` : ""}` : f.festivalStart ? `행사 ${fmtDate(f.festivalStart)}(마감일 미확인)` : "마감일 미확인";
       return `<li style="margin:6px 0;">${gradeBadge(f)} ${d !== null && d >= 0 ? `<b style="color:var(--accent)">D-${d}</b>` : ""} <span class="region-tag">${escapeHtml(f.region || "-")}</span> ${detailTrigger(f, f.name)}
-        <div style="font-size:13px; color:var(--ink-muted); margin-top:2px;">${due} — ${somsatangGradeOf(f) === "A+" ? "신청 검토" : somsatangGradeOf(f) === "A" ? "솜사탕 허용 여부 주최 측 문의 후 신청" : `확인할 것: ${reasonOf(f)}`}</div></li>`;
+        <div style="font-size:13px; color:var(--ink-muted); margin-top:2px;">${due}${f.fee ? ` · 참가비 ${escapeHtml(String(f.fee).slice(0, 40))}` : ""} ${regionLimitBadge(f)} — ${somsatangGradeOf(f) === "A+" ? "신청 검토" : somsatangGradeOf(f) === "A" ? "솜사탕 허용 여부 주최 측 문의 후 신청" : `확인할 것: ${reasonOf(f)}`}</div></li>`;
     };
     const aHtml = aList.length
       ? `<ul style="list-style:none; padding:0; margin:4px 0 10px;">${aList.sort((a, b) => (somsatangGradeOf(a) === "A+" ? 0 : 1) - (somsatangGradeOf(b) === "A+" ? 0 : 1) || byDue(a, b)).map(row).join("")}</ul>`

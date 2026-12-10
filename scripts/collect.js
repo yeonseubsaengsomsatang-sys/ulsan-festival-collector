@@ -651,6 +651,37 @@ function extractUsmbcCandidates(html, pageUrl) {
   }
   return out;
 }
+// ---- 2026-12-10 신설(3시간 작업 — 충청권 누락): 제천시청 홈페이지 고시·공고 ----
+// 제천 eminwon은 접속 시간 초과로 등록하지 못했다(12/10 재확인: http·https 모두 응답 없음). 홈페이지 고시·공고
+// 게시판(selectBbsNttList.do?bbsNo=18)은 서버 렌더링 목록(한 쪽 10건)이고 상세도 GET으로 열린다(실측). 3쪽 읽음.
+const JECHEON_ITEM_RE =
+  /<a href="(\.\/selectBbsNttView\.do\?key=5233[^"]*nttNo=\d+[^"]*)"\s*>\s*([^<]{4,200}?)\s*<[\s\S]{0,1500}?<time datetime="(\d{4}-\d{2}-\d{2})"/g;
+function extractJecheonCandidates(html, pageUrl) {
+  const out = [];
+  const re = new RegExp(JECHEON_ITEM_RE.source, "g");
+  let m;
+  while ((m = re.exec(html))) {
+    const title = cleanTitle(decodeEntities(m[2]).replace(/\s+/g, " ").trim());
+    if (title.length < 4 || title.length > 200) continue;
+    if (!NEW_SITE_KEYWORD_RE.test(title) || NOISE_RE.test(title)) continue;
+    let absUrl;
+    try {
+      absUrl = new URL(decodeEntities(m[1]), pageUrl).href;
+    } catch {
+      continue;
+    }
+    out.push({ title, url: absUrl, postedDate: m[3] });
+  }
+  return out;
+}
+const JECHEON_BOARDS = [1, 2, 3].map((page) => ({
+  org: "충청북도 제천시청",
+  sourceOrg: "제천시청 고시·공고",
+  url: `https://www.jecheon.go.kr/www/selectBbsNttList.do?bbsNo=18&key=5233&pageIndex=${page}`,
+  region: "충북",
+  city: "제천",
+  extractor: extractJecheonCandidates,
+}));
 const USMBC_BOARDS = [
   {
     org: "울산MBC",
@@ -4057,7 +4088,11 @@ function buildTruckgonggoItem(row, detail, nowIso = new Date().toISOString(), bo
   const due = /단톡/.test(detail.kind || "") ? null : src.match(/마감\s*(\d{1,2})\/(\d{1,2})/);
   const today = nowIso.slice(0, 10);
   const dueDate = due ? resolveYearlessMonthDay(due[1], due[2], today) : null;
-  const applyEnd = dueDate ? dueDate.toISOString().slice(0, 10) : null;
+  let applyEnd = dueDate ? dueDate.toISOString().slice(0, 10) : null;
+  // 2026-12-10(3시간 작업): 연도 없는 "마감 9/13"을 다음 해로 해석하던 오류(실측: "청주 2026 하반기 육거리야시장" → 2027-09-13).
+  // 제목에 연도가 있으면 그 해를 넘기지 않는다(그 해의 날짜로 — 이미 지났으면 마감 공고).
+  const titleYear = Number(((row.title || "").match(/(20\d{2})\s*(?:년|하반기|상반기|\b)/) || [])[1]);
+  if (applyEnd && titleYear && Number(applyEnd.slice(0, 4)) > titleYear) applyEnd = `${titleYear}${applyEnd.slice(4)}`;
   const conditionRaw = due ? cleanValue((src.match(/바로\s*신청\s*·\s*(.+)$/) || [])[1] || "") : null;
   const condition = conditionRaw && !/못 찾|원문 확인/.test(conditionRaw) ? conditionRaw : null; // 사이트 안내 문구 제외
   const dates = due ? { festivalStart: null, festivalEnd: null } : parseFleamoaDates(src, today); // "11/29(일)" 형식·요일 확인 재사용
@@ -6610,6 +6645,7 @@ async function main() {
     ...ULSAN_FACILITIES_BOARDS,
     ...ULSAN_YOUTH_BOARDS,
     ...USMBC_BOARDS,
+    ...JECHEON_BOARDS,
     ...GYEONGJU_GIMHAE_BOARDS,
     ...MIRYANG_BOARDS,
     ...YEONGJU_GYEONGSAN_BOARDS,
@@ -7629,6 +7665,7 @@ const ALL_BOARDS = [
   ...ULSAN_FACILITIES_BOARDS,
   ...ULSAN_YOUTH_BOARDS,
   ...USMBC_BOARDS,
+  ...JECHEON_BOARDS,
   ...GYEONGJU_GIMHAE_BOARDS,
   ...MIRYANG_BOARDS,
   ...YEONGJU_GYEONGSAN_BOARDS,
@@ -7675,6 +7712,8 @@ module.exports = {
   ULSAN_YOUTH_BOARDS,
   extractUsmbcCandidates,
   USMBC_BOARDS,
+  extractJecheonCandidates,
+  JECHEON_BOARDS,
   ALL_BOARDS,
   buildFleamoaItem,
   extractDocLinks,

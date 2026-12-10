@@ -1463,6 +1463,9 @@
     ["onsite", "현장 제조 가능성", f => f.saleModes && ["allowed", "likely"].includes(f.saleModes.onsitePlain)],
     ["experience", "체험 운영 가능성", f => f.saleModes && ["allowed", "likely"].includes(f.saleModes.experience)],
     ["ready", "수익성 검토 가능", f => f.profitInfo && f.profitInfo.ready],
+    // 2026-12-10(사용자 우선 사업 유형): 관광지 정기 판매, 민간 플리마켓 판매부스
+    ["touristRegular", "관광지 정기 판매", f => f.touristSpot && f.regularEvent],
+    ["privateMarket", "민간 플리마켓 판매부스", f => !isOfficial(f) && /플리마켓|프리마켓|셀러|마켓|판매\s*부스/.test(`${f.name || ""} ${f.boothType || ""}`) && !/푸드\s*트럭/.test(f.boothType || "")],
   ];
   let bizActive = new Set();
   function renderBiz() {

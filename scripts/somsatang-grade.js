@@ -100,7 +100,12 @@ function ulsanApplicability(item, terms) {
     const parts = rr.split(/[·,/]|및/).map((s) => s.trim()).filter(Boolean);
     if (parts.some((p) => ULSAN_WHOLE_RE.test(p))) return { value: "yes", why: `참가자격 울산 한정(${rr})` };
     if (item.region === "울산" && parts.some((p) => ULSAN_DISTRICT_RE.test(p))) {
-      return { value: "unknown", why: `참가자격 울산 ${rr} 한정 — 사업장 소재 구·군 확인 필요` };
+      // 2026-12-10: 사업자 소재지 확정(울산 북구) — 북구 한정이면 신청 가능, 다른 구·군 한정이면 불가.
+      const district = BUSINESS_PROFILE.businessDistrict;
+      if (!district) return { value: "unknown", why: `참가자격 울산 ${rr} 한정 — 사업장 소재 구·군 확인 필요` };
+      return parts.some((p) => p.replace(/^울산(?:광역시)?\s*/, "") === district)
+        ? { value: "yes", why: `참가자격 울산 ${rr} 한정 — 사업장 소재지(${district}) 해당` }
+        : { value: "no", why: `참가자격 울산 ${rr} 한정 — 사업장 소재지 ${district}라 해당 없음` };
     }
     return { value: "no", why: `참가자격 ${rr} 한정(원문: "${(item.eligibility || rr).slice(0, 40)}")` };
   }
@@ -126,10 +131,16 @@ try {
 } catch {
   BUSINESS_PROFILE = {};
 }
+// 2026-12-10(사용자 확정 조건 반영): 사업자등록·식품 영업신고·생산물배상책임보험·보건증 보유, 푸드트럭 미보유, 경력 미확인.
+// 푸드트럭은 아래 foodTruckNeed()에서 따로 판단한다(필수면 C, 다른 부스 분야도 모집하면 그 분야로 B 판단).
 const BIZ_CONDITIONS = [
-  { key: "hasFoodTruck", label: "푸드트럭 보유·영업신고", re: /영업신고된\s*푸드트럭|푸드트럭(?:을)?\s*보유|음식판매자동차|푸드트럭\s*영업(?:허가|신고)|트럭\s*내에서\s*직접\s*조리/ },
   { key: "eventExperienceYears", label: "운영·행사 경력", re: /운영\s*경력\s*(\d+)\s*년|경력\s*(\d+)\s*년\s*이상|행사\s*참여\s*경력/ },
-  { key: "hasFoodBusinessReport", label: "식품 영업신고(허가)", re: /영업\s*신고\s*(?:증|서류)|식품\s*(?:영업|위생)\s*(?:신고|허가)|한시적\s*영업\s*허가|휴게음식점\s*영업신고/ },
+  { key: "hasFoodBusinessReport", label: "식품 영업신고(허가)", re: /영업\s*신고\s*(?:증|서류)|식품\s*(?:영업|위생)\s*(?:신고|허가)/ },
+  // 영업신고증은 보유했지만 세부 업종·유효기간은 미확인 — 공고가 특정 업종·허가를 요구하면 임의로 판단하지 않고 확인 필요로 둔다.
+  { key: "foodBusinessReportDetail", label: "영업신고 세부 업종 일치 여부", re: /휴게음식점|일반음식점|즉석\s*판매\s*제조\s*가공업|제과점\s*영업|한시적\s*영업\s*(?:허가|신고)/ },
+  { key: "hasProductLiabilityInsurance", label: "생산물배상책임보험", re: /생산물\s*배상\s*책임\s*보험/ },
+  { key: "foodLiabilityInsuranceType", label: "보험 종류 일치 여부(원문은 음식물배상책임보험 — 보유 보험은 생산물배상책임보험)", re: /음식물\s*배상\s*책임\s*보험/ },
+  { key: "hasHealthCertificate", label: "보건증(건강진단결과서)", re: /보건증|건강\s*진단\s*결과서/ },
 ];
 function bizConditionGaps(text) {
   const gaps = [];
@@ -140,11 +151,24 @@ function bizConditionGaps(text) {
     if (c.key === "eventExperienceYears") {
       const need = Number(m[1] || m[2]) || 1;
       if (typeof v === "number" ? v < need : true) gaps.push(`${c.label}${m[1] || m[2] ? ` ${need}년 이상` : ""}("${m[0]}")`);
-    } else if (v !== true) {
+    } else if (c.key === "foodLiabilityInsuranceType") {
+      // 같은 문장에 생산물배상책임보험도 허용("or")되면 보유 보험으로 충족
+      if (!(BUSINESS_PROFILE.hasProductLiabilityInsurance === true && /생산물\s*배상/.test(text))) gaps.push(`${c.label}("${m[0]}")`);
+    } else if (v !== true && !(typeof v === "string" && v)) {
       gaps.push(`${c.label}("${m[0]}")${v === false ? " — 미보유" : ""}`);
     }
   }
   return gaps;
+}
+// 푸드트럭: required = 푸드트럭(음식판매자동차)으로 참가해야 하는 모집, alternative = 같은 공고가 일반 판매·체험·먹거리 부스나
+// 플리마켓 셀러도 모집함(이름·참가 자격·부스 유형 칸 기준 — 트럭공고 메모의 "행사에 프리마켓 30팀" 같은 행사 소개는 보지 않는다).
+const FOOD_TRUCK_REQ_RE = /영업신고된\s*푸드트럭|푸드트럭(?:을)?\s*보유|음식판매자동차|푸드트럭\s*(?:영업|운영)\s*(?:허가|신고|자|권)|트럭\s*내에서\s*직접\s*조리|푸드\s*트럭\s*(?:운영자|영업자|입점|참가자)?\s*(?:모집|공모)|푸드카|커피차/;
+const BOOTH_ALT_RE = /판매\s*부스|체험\s*부스|먹거리\s*부스|홍보\s*부스|부스\s*(?:운영자|참가|참여)|플리마켓|프리마켓|플마|셀러|장터|판매자\s*모집|판매업체/;
+function foodTruckNeed(item) {
+  const head = [item.name, item.eligibility, item.boothType].filter(Boolean).join(" ");
+  const required = FOOD_TRUCK_REQ_RE.test(`${head} ${item.memo || ""}`) || /푸드\s*트럭/.test(item.boothType || "");
+  const alternative = BOOTH_ALT_RE.test([item.name, item.eligibility].filter(Boolean).join(" ")) || /부스|셀러|플리마켓|프리마켓/.test((item.boothType || "").replace(/푸드\s*트럭/g, ""));
+  return { required, alternative };
 }
 // 모집 상태 4단계(원문 기준): before 모집 시작 전 / open 모집 중 / unknown 모집 여부 미확인 / closed 모집 마감
 // 마감일이 없는 공고는 원문에서 상시 모집이 확인된 모집공고(recruit + recruitStatus open)만 모집 중으로 본다.
@@ -191,7 +215,8 @@ function profitInfo(item, terms, text) {
   return { has, ready: has.fee && has.period && has.hours, status: has.fee ? (missing.length ? `일부 정보 부족(${missing.join("·")})` : "검토 가능") : "수익성 판단 보류(참가비 미확인)" };
 }
 const KIDS_RE = /어린이|가족|키즈|아이와|유아|아동|패밀리|베이비페어/;
-const TOURIST_RE = /관광지|관광객|해수욕장|테마파크|리조트|관광단지|관광|휴양림|빛축제|해맞이/;
+// 2026-12-10: 수집 지역의 대표 관광지 지명도 관광지로 본다(경주 황리단길·보문, 해운대·광안리·블루라인파크, 울산 대왕암·간절곶, 청도 프로방스).
+const TOURIST_RE = /관광지|관광객|해수욕장|테마파크|리조트|관광단지|관광|휴양림|빛축제|해맞이|황리단길|보문단지|블루라인\s*파크|해운대|광안리|대왕암|간절곶|프로방스/;
 const REGULAR_RE = /매주|매월|격주|정기|상시|연간\s*계약|시즌|월\s*단위|매\s*주말/;
 
 function isClosedByDate(item, today) {
@@ -249,6 +274,9 @@ function gradeItem(item, today) {
   } else if (terms.food === "prohibited") {
     grade = "C";
     reasons.push(`식품 판매 불가("${terms.evidence.food}")`);
+  } else if (foodTruckNeed(item).required && !foodTruckNeed(item).alternative && BUSINESS_PROFILE.hasFoodTruck === false) {
+    grade = "C";
+    reasons.push("푸드트럭으로만 참가하는 모집 — 솜사탕연구소 푸드트럭 미보유");
   } else if (manual.grade === "C") {
     grade = "C";
     reasons.push("원문 확인 결과 사업 목적과 맞지 않음");
@@ -264,6 +292,10 @@ function gradeItem(item, today) {
     else if (phase !== "open") common.push("모집 여부 미확인(마감일·상시 모집 표기 없음)");
     // 2026-12-10(운영 방향 전환): 확인되지 않은 사업자 조건(푸드트럭·경력·식품 영업신고)은 충족으로 가정하지 않는다.
     for (const gap of bizConditionGaps(storedText(item))) common.push(`사업자 조건 확인 필요: ${gap}`);
+    const truck = foodTruckNeed(item);
+    if (truck.required && truck.alternative && BUSINESS_PROFILE.hasFoodTruck === false) {
+      common.push("복합 모집 — 푸드트럭 분야는 참가 불가, 일반 판매·체험·먹거리 부스(셀러) 분야로 참가 가능한지 확인 필요");
+    }
     if (ulsan.value !== "yes") common.push(ulsan.why);
     if (!(item.applyMethod || item.applyLink)) common.push("신청방법 미확인");
     if (/^error/.test(item.applyLinkStatus || "")) common.push(`신청 링크가 열리지 않음(${item.applyLinkStatus.replace(/^error:?/, "")}, ${item.applyLinkCheckedAt || "-"})`);

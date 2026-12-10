@@ -682,6 +682,48 @@ const JECHEON_BOARDS = [1, 2, 3].map((page) => ({
   city: "제천",
   extractor: extractJecheonCandidates,
 }));
+// ---- 2026-12-10 신설(3시간 작업 — 공식 출처 확대): 공용 링크 패턴 추출기 + 재단·진흥재단 게시판 3곳 ----
+// 발견 경로: 핀틀 행사 화면의 "큐릿 자동 수집" 출처 표시(7개 지역 9월 이후 행사 197건)를 모아, 마켓·부스 공고가 실제로 올라온
+// 공식 게시판 중 이 수집기에 없던 곳을 골랐다. 목록이 서버 렌더링이고 robots가 허용하는 곳만 등록(실측 12/10):
+//   대구전통시장진흥재단 공지(목록 10건), 계룡시문화관광재단 공지(10건 — robots Crawl-delay 30, 목록 1쪽만),
+//   충남문화관광재단 공지(11건). 보류: 금정문화재단·경산·홍주(목록이 스크립트로 그려짐), 고령(403), 영양(404), 칠곡(접속 실패).
+// 글 링크 주소가 hrefRe에 맞는 <a>만 읽고, 제목은 링크 안 .title 칸(없으면 링크 글자 전체), 날짜는 링크 안·뒤 600자에서 찾는다.
+function extractAnchorPatternCandidates(html, pageUrl, hrefRe) {
+  const out = [];
+  const seenUrls = new Set();
+  const re = /<a\b[^>]*href="([^"]+)"[^>]*>([\s\S]{0,1500}?)<\/a>/g;
+  let m;
+  while ((m = re.exec(html))) {
+    const href = m[1].replace(/&amp;/g, "&");
+    if (!hrefRe.test(href)) continue;
+    const titleCell = (m[2].match(/class="title"[^>]*>([\s\S]*?)<\/div>/) || [])[1];
+    const title = cleanTitle(
+      decodeEntities((titleCell || m[2]).replace(/<span class="notify">[\s\S]*?<\/span>/g, "").replace(/<[^>]+>/g, " ")).replace(/\s+/g, " ").trim()
+    );
+    if (title.length < 4 || title.length > 200) continue;
+    if (!NEW_SITE_KEYWORD_RE.test(title) || NOISE_RE.test(title)) continue;
+    let absUrl;
+    try {
+      absUrl = new URL(href, pageUrl).href;
+    } catch {
+      continue;
+    }
+    if (seenUrls.has(absUrl)) continue;
+    seenUrls.add(absUrl);
+    const near = decodeEntities(`${m[2]} ${html.slice(re.lastIndex, re.lastIndex + 600)}`.replace(/<[^>]+>/g, ""));
+    const d = near.match(/(20\d{2})\s*[.\-/]\s*(\d{1,2})\s*[.\-/]\s*(\d{1,2})/);
+    out.push({ title, url: absUrl, postedDate: d ? `${d[1]}-${d[2].padStart(2, "0")}-${d[3].padStart(2, "0")}` : null });
+  }
+  return out;
+}
+const FOUNDATION_BOARDS = [
+  ["대구전통시장진흥재단", "대구전통시장진흥재단 공지사항", "대구", null, "https://www.dtmsa.or.kr/announcement", /^\/announcement\/\d+/],
+  ["계룡시문화관광재단", "계룡시문화관광재단 공지사항", "충남", "계룡", "https://www.gcfct.org/announcement", /^\/announcement\/view\/id\/\d+/],
+  ["충남문화관광재단", "충남문화관광재단 공지사항", "충남", null, "https://www.cacf.or.kr/site/board/index.php?table_nm=tbl_notice", /table_nm=tbl_notice&fn=view&no=\d+/],
+].map(([org, sourceOrg, region, city, url, hrefRe]) => ({
+  org, sourceOrg, region, city, url, extractor: (html, pageUrl) => extractAnchorPatternCandidates(html, pageUrl, hrefRe),
+  ...(/gcfct.org/.test(url) ? { crawlDelayMs: 30000 } : {}),
+}));
 const USMBC_BOARDS = [
   {
     org: "울산MBC",
@@ -6646,6 +6688,7 @@ async function main() {
     ...ULSAN_YOUTH_BOARDS,
     ...USMBC_BOARDS,
     ...JECHEON_BOARDS,
+    ...FOUNDATION_BOARDS,
     ...GYEONGJU_GIMHAE_BOARDS,
     ...MIRYANG_BOARDS,
     ...YEONGJU_GYEONGSAN_BOARDS,
@@ -6687,6 +6730,8 @@ async function main() {
         seenCanonical.add(ckey);
         seen[c.url] = { firstSeen: new Date().toISOString(), org: board.org };
 
+        // 2026-12-10: robots.txt Crawl-delay가 있는 사이트(계룡시문화관광재단 30초)는 상세 요청 사이를 그만큼 띄운다.
+        if (board.crawlDelayMs) await sleep(board.crawlDelayMs);
         // 2026-12-10: 목록이 JSON이라 상세 본문도 JSON으로 받아야 하는 게시판(진주남강유등축제)은 board.detailLoader로 본문 HTML을 만든다.
         const detailHtml = c.detailHtml || (board.detailLoader ? await board.detailLoader(c) : null);
         const cls = await fetchAndClassifyDetail(c.url, c.title, board.region, c.postedDate || null, detailHtml, {
@@ -7666,6 +7711,7 @@ const ALL_BOARDS = [
   ...ULSAN_YOUTH_BOARDS,
   ...USMBC_BOARDS,
   ...JECHEON_BOARDS,
+  ...FOUNDATION_BOARDS,
   ...GYEONGJU_GIMHAE_BOARDS,
   ...MIRYANG_BOARDS,
   ...YEONGJU_GYEONGSAN_BOARDS,
@@ -7714,6 +7760,8 @@ module.exports = {
   USMBC_BOARDS,
   extractJecheonCandidates,
   JECHEON_BOARDS,
+  extractAnchorPatternCandidates,
+  FOUNDATION_BOARDS,
   ALL_BOARDS,
   buildFleamoaItem,
   extractDocLinks,

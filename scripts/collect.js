@@ -724,6 +724,53 @@ const FOUNDATION_BOARDS = [
   org, sourceOrg, region, city, url, extractor: (html, pageUrl) => extractAnchorPatternCandidates(html, pageUrl, hrefRe),
   ...(/gcfct.org/.test(url) ? { crawlDelayMs: 30000 } : {}),
 }));
+// 2026-12-10: 글 링크가 스크립트 호출(raiseHit·pageviewform)인 게시판 — 번호·제목·날짜를 읽어 GET 상세 주소를 만든다(실측 GET 200).
+//   경산문화관광재단 공지(raiseHit(1499,'/user/notice/announcement/view?idx=')), 홍주문화관광재단 일반공고(pageviewform('1911','1'))
+function extractScriptLinkCandidates(html, rowRe, toUrl) {
+  const out = [];
+  const re = new RegExp(rowRe.source, "g");
+  let m;
+  while ((m = re.exec(html))) {
+    const title = cleanTitle(decodeEntities(m[2]).replace(/\s+/g, " ").trim());
+    if (title.length < 4 || title.length > 200) continue;
+    if (!NEW_SITE_KEYWORD_RE.test(title) || NOISE_RE.test(title)) continue;
+    out.push({ title, url: toUrl(m[1]), postedDate: m[3] ? m[3].replace(/\./g, "-") : null });
+  }
+  return out;
+}
+const SCRIPT_LINK_BOARDS = [
+  // 칠곡문화관광재단 공지: goTo.view('list','205190','425','0501000000') → view.do?bIdx=205190&ptIdx=425&mId=0501000000(GET 200 실측)
+  {
+    org: "칠곡문화관광재단", sourceOrg: "칠곡문화관광재단 공지사항", region: "경북", city: "칠곡",
+    url: "https://www.chilgokctf.or.kr/ctf/bbs/list.do?ptIdx=425&mId=0501000000",
+    extractor: (html) =>
+      extractScriptLinkCandidates(
+        html,
+        /goTo\.view\('list','(\d+)','425','0501000000'\);[^"]*"\s*title="([^"]{4,200}?)\s*게시글 바로가기"[\s\S]{0,1200}?list_date">(\d{4}-\d{2}-\d{2})/,
+        (id) => `https://www.chilgokctf.or.kr/ctf/bbs/view.do?bIdx=${id}&ptIdx=425&mId=0501000000`
+      ),
+  },
+  {
+    org: "경산문화관광재단", sourceOrg: "경산문화관광재단 공지사항", region: "경북", city: "경산",
+    url: "https://gsctf.or.kr/user/notice/announcement",
+    extractor: (html) =>
+      extractScriptLinkCandidates(
+        html,
+        /raiseHit\((\d+),'\/user\/notice\/announcement\/view\?idx='\);"[^>]*>([^<]{4,200})<\/a>[\s\S]{0,600}?(\d{4}-\d{2}-\d{2})/,
+        (id) => `https://gsctf.or.kr/user/notice/announcement/view?idx=${id}`
+      ),
+  },
+  {
+    org: "홍주문화관광재단", sourceOrg: "홍주문화관광재단 일반공고", region: "충남", city: "홍성",
+    url: "https://hongju.or.kr/home/board/brdList.do?menu_cd=000030",
+    extractor: (html) =>
+      extractScriptLinkCandidates(
+        html,
+        /pageviewform\('(\d+)',\s*'\d+'\);"[^>]*>\s*([^<]{4,200}?)\s*<\/a>[\s\S]{0,600}?ico_date">(\d{4}-\d{2}-\d{2})/,
+        (id) => `https://hongju.or.kr/home/board/brdDetail.do?menu_cd=000030&num=${id}`
+      ),
+  },
+];
 const USMBC_BOARDS = [
   {
     org: "울산MBC",
@@ -6127,6 +6174,9 @@ const EXTRA_INTERMEDIATE_CA = {
   "www.chilgok.go.kr": "thawte-tls-rsa-ca-g1.pem",
   // 2026-12-03: 산청군 eminwon도 같은 중간 인증서를 빼먹음(openssl 실측: 발급자 Thawte TLS RSA CA G1, verify 21).
   "eminwon.sancheong.go.kr": "thawte-tls-rsa-ca-g1.pem",
+  // 2026-12-10: 칠곡문화관광재단도 중간 인증서(Sectigo Public Server Authentication CA DV R36)를 빼먹음(openssl verify 21).
+  // 인증서 AIA의 발급기관 공식 주소(crt.sectigo.com)에서 받은 것 — 검증은 켠 채 Sectigo Root R46까지 확인(실측). 만료 2036-03-21.
+  "www.chilgokctf.or.kr": "sectigo-public-server-authentication-ca-dv-r36.pem",
 };
 function extraCaFor(url) {
   let host;
@@ -6689,6 +6739,7 @@ async function main() {
     ...USMBC_BOARDS,
     ...JECHEON_BOARDS,
     ...FOUNDATION_BOARDS,
+    ...SCRIPT_LINK_BOARDS,
     ...GYEONGJU_GIMHAE_BOARDS,
     ...MIRYANG_BOARDS,
     ...YEONGJU_GYEONGSAN_BOARDS,
@@ -7712,6 +7763,7 @@ const ALL_BOARDS = [
   ...USMBC_BOARDS,
   ...JECHEON_BOARDS,
   ...FOUNDATION_BOARDS,
+  ...SCRIPT_LINK_BOARDS,
   ...GYEONGJU_GIMHAE_BOARDS,
   ...MIRYANG_BOARDS,
   ...YEONGJU_GYEONGSAN_BOARDS,
@@ -7762,6 +7814,8 @@ module.exports = {
   JECHEON_BOARDS,
   extractAnchorPatternCandidates,
   FOUNDATION_BOARDS,
+  extractScriptLinkCandidates,
+  SCRIPT_LINK_BOARDS,
   ALL_BOARDS,
   buildFleamoaItem,
   extractDocLinks,

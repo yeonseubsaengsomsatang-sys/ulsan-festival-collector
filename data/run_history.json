@@ -1,68 +1,5 @@
 [
   {
-    "at": "2026-12-05T19:45:29.074Z",
-    "runId": "47559840887",
-    "event": "schedule",
-    "retryOf": null,
-    "retryReason": null,
-    "govAllFailed": false,
-    "retryResult": null,
-    "okOrgs": 38,
-    "failedOrgs": [
-      {
-        "org": "부산광역시 수영구청",
-        "cause": "기타"
-      },
-      {
-        "org": "부산광역시 사상구청",
-        "cause": "기타"
-      }
-    ],
-    "newItems": 0
-  },
-  {
-    "at": "2026-12-06T14:51:59.598Z",
-    "runId": "47661547545",
-    "event": "schedule",
-    "retryOf": null,
-    "retryReason": null,
-    "govAllFailed": false,
-    "retryResult": null,
-    "okOrgs": 38,
-    "failedOrgs": [
-      {
-        "org": "부산광역시 수영구청",
-        "cause": "기타"
-      },
-      {
-        "org": "부산광역시 사상구청",
-        "cause": "기타"
-      }
-    ],
-    "newItems": 0
-  },
-  {
-    "at": "2026-12-06T19:47:04.694Z",
-    "runId": "47691729318",
-    "event": "schedule",
-    "retryOf": null,
-    "retryReason": null,
-    "govAllFailed": false,
-    "retryResult": null,
-    "okOrgs": 38,
-    "failedOrgs": [
-      {
-        "org": "부산광역시 수영구청",
-        "cause": "기타"
-      },
-      {
-        "org": "부산광역시 사상구청",
-        "cause": "접속 시간 초과"
-      }
-    ],
-    "newItems": 0
-  },
-  {
     "at": "2026-12-07T08:42:43.261Z",
     "runId": "local",
     "event": "local",
@@ -848,6 +785,42 @@
     "govAllFailed": false,
     "retryResult": null,
     "okOrgs": 16,
+    "failedOrgs": [],
+    "newItems": 0
+  },
+  {
+    "at": "2026-12-10T10:49:33.765Z",
+    "runId": "local",
+    "event": "local",
+    "retryOf": null,
+    "retryReason": null,
+    "govAllFailed": false,
+    "retryResult": null,
+    "okOrgs": 29,
+    "failedOrgs": [],
+    "newItems": 3
+  },
+  {
+    "at": "2026-12-10T10:56:27.232Z",
+    "runId": "local",
+    "event": "local",
+    "retryOf": null,
+    "retryReason": null,
+    "govAllFailed": false,
+    "retryResult": null,
+    "okOrgs": 20,
+    "failedOrgs": [],
+    "newItems": 0
+  },
+  {
+    "at": "2026-12-10T11:04:03.296Z",
+    "runId": "local",
+    "event": "local",
+    "retryOf": null,
+    "retryReason": null,
+    "govAllFailed": false,
+    "retryResult": null,
+    "okOrgs": 30,
     "failedOrgs": [],
     "newItems": 0
   }

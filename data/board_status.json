@@ -62,17 +62,6 @@
     "checkedAt": "2026-10-24T05:57:56.587Z"
   },
   {
-    "org": "충청남도 청양군청",
-    "region": "충남",
-    "status": "ok",
-    "boards": 1,
-    "okBoards": 1,
-    "failedBoards": 0,
-    "lastError": null,
-    "checkedAt": "2026-12-10T10:37:28.244Z",
-    "collectedBy": "local"
-  },
-  {
     "org": "강원특별자치도청",
     "region": "강원",
     "status": "ok",
@@ -395,7 +384,7 @@
     "okBoards": 2,
     "failedBoards": 0,
     "lastError": null,
-    "checkedAt": "2026-12-10T10:06:21.154Z",
+    "checkedAt": "2026-12-10T11:04:00.474Z",
     "collectedBy": "local"
   },
   {
@@ -406,7 +395,7 @@
     "okBoards": 2,
     "failedBoards": 0,
     "lastError": null,
-    "checkedAt": "2026-12-10T10:06:21.154Z",
+    "checkedAt": "2026-12-10T11:04:00.474Z",
     "collectedBy": "local"
   },
   {
@@ -417,7 +406,7 @@
     "okBoards": 2,
     "failedBoards": 0,
     "lastError": null,
-    "checkedAt": "2026-12-10T10:06:21.154Z",
+    "checkedAt": "2026-12-10T11:04:00.474Z",
     "collectedBy": "local"
   },
   {
@@ -428,7 +417,7 @@
     "okBoards": 2,
     "failedBoards": 0,
     "lastError": null,
-    "checkedAt": "2026-12-10T10:06:21.154Z",
+    "checkedAt": "2026-12-10T11:04:00.474Z",
     "collectedBy": "local"
   },
   {
@@ -439,7 +428,7 @@
     "okBoards": 2,
     "failedBoards": 0,
     "lastError": null,
-    "checkedAt": "2026-12-10T10:06:21.154Z",
+    "checkedAt": "2026-12-10T11:04:00.474Z",
     "collectedBy": "local"
   },
   {
@@ -450,7 +439,7 @@
     "okBoards": 1,
     "failedBoards": 0,
     "lastError": null,
-    "checkedAt": "2026-12-10T10:06:21.154Z",
+    "checkedAt": "2026-12-10T11:04:00.474Z",
     "collectedBy": "local"
   },
   {
@@ -461,7 +450,7 @@
     "okBoards": 2,
     "failedBoards": 0,
     "lastError": null,
-    "checkedAt": "2026-12-10T10:06:21.154Z",
+    "checkedAt": "2026-12-10T11:04:00.474Z",
     "collectedBy": "local"
   },
   {
@@ -472,7 +461,7 @@
     "okBoards": 1,
     "failedBoards": 0,
     "lastError": null,
-    "checkedAt": "2026-12-10T10:06:21.154Z",
+    "checkedAt": "2026-12-10T11:04:00.474Z",
     "collectedBy": "local"
   },
   {
@@ -483,7 +472,7 @@
     "okBoards": 1,
     "failedBoards": 0,
     "lastError": null,
-    "checkedAt": "2026-12-10T10:06:21.154Z",
+    "checkedAt": "2026-12-10T11:04:00.474Z",
     "collectedBy": "local"
   },
   {
@@ -494,7 +483,7 @@
     "okBoards": 2,
     "failedBoards": 0,
     "lastError": null,
-    "checkedAt": "2026-12-10T10:06:21.154Z",
+    "checkedAt": "2026-12-10T11:04:00.474Z",
     "collectedBy": "local"
   },
   {
@@ -505,7 +494,7 @@
     "okBoards": 3,
     "failedBoards": 0,
     "lastError": null,
-    "checkedAt": "2026-12-10T10:06:21.154Z",
+    "checkedAt": "2026-12-10T11:04:00.474Z",
     "collectedBy": "local"
   },
   {
@@ -516,7 +505,7 @@
     "okBoards": 1,
     "failedBoards": 0,
     "lastError": null,
-    "checkedAt": "2026-12-10T10:06:21.154Z",
+    "checkedAt": "2026-12-10T11:04:00.474Z",
     "collectedBy": "local"
   },
   {
@@ -527,7 +516,7 @@
     "okBoards": 1,
     "failedBoards": 0,
     "lastError": null,
-    "checkedAt": "2026-12-10T10:06:21.154Z",
+    "checkedAt": "2026-12-10T11:04:00.474Z",
     "collectedBy": "local"
   },
   {
@@ -538,7 +527,7 @@
     "okBoards": 1,
     "failedBoards": 0,
     "lastError": null,
-    "checkedAt": "2026-12-10T10:06:21.154Z",
+    "checkedAt": "2026-12-10T11:04:00.474Z",
     "collectedBy": "local"
   },
   {
@@ -549,7 +538,7 @@
     "okBoards": 1,
     "failedBoards": 0,
     "lastError": null,
-    "checkedAt": "2026-12-10T10:06:21.154Z",
+    "checkedAt": "2026-12-10T11:04:00.474Z",
     "collectedBy": "local"
   },
   {
@@ -560,7 +549,7 @@
     "okBoards": 1,
     "failedBoards": 0,
     "lastError": null,
-    "checkedAt": "2026-12-10T10:06:21.154Z",
+    "checkedAt": "2026-12-10T11:04:00.474Z",
     "collectedBy": "local"
   },
   {
@@ -571,7 +560,7 @@
     "okBoards": 1,
     "failedBoards": 0,
     "lastError": null,
-    "checkedAt": "2026-12-10T10:06:21.154Z",
+    "checkedAt": "2026-12-10T11:04:00.474Z",
     "collectedBy": "local"
   },
   {
@@ -582,7 +571,7 @@
     "okBoards": 1,
     "failedBoards": 0,
     "lastError": null,
-    "checkedAt": "2026-12-10T10:06:21.154Z",
+    "checkedAt": "2026-12-10T11:04:00.474Z",
     "collectedBy": "local"
   },
   {
@@ -593,7 +582,7 @@
     "okBoards": 1,
     "failedBoards": 0,
     "lastError": null,
-    "checkedAt": "2026-12-10T10:06:21.154Z",
+    "checkedAt": "2026-12-10T11:04:00.474Z",
     "collectedBy": "local"
   },
   {
@@ -604,7 +593,7 @@
     "okBoards": 1,
     "failedBoards": 0,
     "lastError": null,
-    "checkedAt": "2026-12-10T10:06:21.154Z",
+    "checkedAt": "2026-12-10T11:04:00.474Z",
     "collectedBy": "local"
   },
   {
@@ -615,7 +604,7 @@
     "okBoards": 1,
     "failedBoards": 0,
     "lastError": null,
-    "checkedAt": "2026-12-10T10:06:21.154Z",
+    "checkedAt": "2026-12-10T11:04:00.474Z",
     "collectedBy": "local"
   },
   {
@@ -626,7 +615,7 @@
     "okBoards": 1,
     "failedBoards": 0,
     "lastError": null,
-    "checkedAt": "2026-12-10T10:06:21.154Z",
+    "checkedAt": "2026-12-10T11:04:00.474Z",
     "collectedBy": "local"
   },
   {
@@ -637,7 +626,7 @@
     "okBoards": 1,
     "failedBoards": 0,
     "lastError": null,
-    "checkedAt": "2026-12-10T10:06:21.154Z",
+    "checkedAt": "2026-12-10T11:04:00.474Z",
     "collectedBy": "local"
   },
   {
@@ -648,7 +637,7 @@
     "okBoards": 1,
     "failedBoards": 0,
     "lastError": null,
-    "checkedAt": "2026-12-10T10:06:21.154Z",
+    "checkedAt": "2026-12-10T11:04:00.474Z",
     "collectedBy": "local"
   },
   {
@@ -659,7 +648,7 @@
     "okBoards": 1,
     "failedBoards": 0,
     "lastError": null,
-    "checkedAt": "2026-12-10T10:06:21.154Z",
+    "checkedAt": "2026-12-10T11:04:00.474Z",
     "collectedBy": "local"
   },
   {
@@ -670,7 +659,7 @@
     "okBoards": 1,
     "failedBoards": 0,
     "lastError": null,
-    "checkedAt": "2026-12-10T10:06:21.154Z",
+    "checkedAt": "2026-12-10T11:04:00.474Z",
     "collectedBy": "local"
   },
   {
@@ -681,7 +670,29 @@
     "okBoards": 1,
     "failedBoards": 0,
     "lastError": null,
-    "checkedAt": "2026-12-10T10:06:21.154Z",
+    "checkedAt": "2026-12-10T11:04:00.474Z",
+    "collectedBy": "local"
+  },
+  {
+    "org": "경산문화관광재단",
+    "region": "경북",
+    "status": "ok",
+    "boards": 1,
+    "okBoards": 1,
+    "failedBoards": 0,
+    "lastError": null,
+    "checkedAt": "2026-12-10T11:04:00.474Z",
+    "collectedBy": "local"
+  },
+  {
+    "org": "칠곡문화관광재단",
+    "region": "경북",
+    "status": "ok",
+    "boards": 1,
+    "okBoards": 1,
+    "failedBoards": 0,
+    "lastError": null,
+    "checkedAt": "2026-12-10T11:04:00.474Z",
     "collectedBy": "local"
   },
   {
@@ -839,6 +850,17 @@
   },
   {
     "org": "플릿(대구)",
+    "region": "대구",
+    "status": "ok",
+    "boards": 1,
+    "okBoards": 1,
+    "failedBoards": 0,
+    "lastError": null,
+    "checkedAt": "2026-12-10T10:40:12.942Z",
+    "collectedBy": "local"
+  },
+  {
+    "org": "대구전통시장진흥재단",
     "region": "대구",
     "status": "ok",
     "boards": 1,
@@ -1432,7 +1454,7 @@
     "okBoards": 1,
     "failedBoards": 0,
     "lastError": null,
-    "checkedAt": "2026-12-10T10:40:12.942Z",
+    "checkedAt": "2026-12-10T11:04:00.474Z",
     "collectedBy": "local"
   },
   {
@@ -1477,6 +1499,17 @@
     "checkedAt": "2026-10-24T05:57:56.587Z"
   },
   {
+    "org": "충청남도 청양군청",
+    "region": "충남",
+    "status": "ok",
+    "boards": 1,
+    "okBoards": 1,
+    "failedBoards": 0,
+    "lastError": null,
+    "checkedAt": "2026-12-10T10:56:25.457Z",
+    "collectedBy": "local"
+  },
+  {
     "org": "충청남도 천안시청",
     "region": "충남",
     "status": "ok",
@@ -1484,7 +1517,7 @@
     "okBoards": 1,
     "failedBoards": 0,
     "lastError": null,
-    "checkedAt": "2026-12-10T10:37:28.244Z",
+    "checkedAt": "2026-12-10T10:56:25.457Z",
     "collectedBy": "local"
   },
   {
@@ -1495,7 +1528,7 @@
     "okBoards": 2,
     "failedBoards": 0,
     "lastError": null,
-    "checkedAt": "2026-12-10T10:37:28.244Z",
+    "checkedAt": "2026-12-10T10:56:25.457Z",
     "collectedBy": "local"
   },
   {
@@ -1506,7 +1539,7 @@
     "okBoards": 9,
     "failedBoards": 0,
     "lastError": null,
-    "checkedAt": "2026-12-10T10:37:28.244Z",
+    "checkedAt": "2026-12-10T10:56:25.457Z",
     "collectedBy": "local"
   },
   {
@@ -1517,7 +1550,7 @@
     "okBoards": 1,
     "failedBoards": 0,
     "lastError": null,
-    "checkedAt": "2026-12-10T10:37:28.244Z",
+    "checkedAt": "2026-12-10T10:56:25.457Z",
     "collectedBy": "local"
   },
   {
@@ -1528,7 +1561,7 @@
     "okBoards": 1,
     "failedBoards": 0,
     "lastError": null,
-    "checkedAt": "2026-12-10T10:37:28.244Z",
+    "checkedAt": "2026-12-10T10:56:25.457Z",
     "collectedBy": "local"
   },
   {
@@ -1539,7 +1572,7 @@
     "okBoards": 1,
     "failedBoards": 0,
     "lastError": null,
-    "checkedAt": "2026-12-10T10:37:28.244Z",
+    "checkedAt": "2026-12-10T10:56:25.457Z",
     "collectedBy": "local"
   },
   {
@@ -1550,7 +1583,7 @@
     "okBoards": 1,
     "failedBoards": 0,
     "lastError": null,
-    "checkedAt": "2026-12-10T10:37:28.244Z",
+    "checkedAt": "2026-12-10T10:56:25.457Z",
     "collectedBy": "local"
   },
   {
@@ -1561,7 +1594,7 @@
     "okBoards": 1,
     "failedBoards": 0,
     "lastError": null,
-    "checkedAt": "2026-12-10T10:37:28.244Z",
+    "checkedAt": "2026-12-10T10:56:25.457Z",
     "collectedBy": "local"
   },
   {
@@ -1572,7 +1605,7 @@
     "okBoards": 1,
     "failedBoards": 0,
     "lastError": null,
-    "checkedAt": "2026-12-10T10:37:28.244Z",
+    "checkedAt": "2026-12-10T10:56:25.457Z",
     "collectedBy": "local"
   },
   {
@@ -1583,7 +1616,7 @@
     "okBoards": 1,
     "failedBoards": 0,
     "lastError": null,
-    "checkedAt": "2026-12-10T10:37:28.244Z",
+    "checkedAt": "2026-12-10T10:56:25.457Z",
     "collectedBy": "local"
   },
   {
@@ -1594,7 +1627,7 @@
     "okBoards": 1,
     "failedBoards": 0,
     "lastError": null,
-    "checkedAt": "2026-12-10T10:37:28.244Z",
+    "checkedAt": "2026-12-10T10:56:25.457Z",
     "collectedBy": "local"
   },
   {
@@ -1605,7 +1638,7 @@
     "okBoards": 1,
     "failedBoards": 0,
     "lastError": null,
-    "checkedAt": "2026-12-10T10:37:28.244Z",
+    "checkedAt": "2026-12-10T10:56:25.457Z",
     "collectedBy": "local"
   },
   {
@@ -1616,7 +1649,7 @@
     "okBoards": 1,
     "failedBoards": 0,
     "lastError": null,
-    "checkedAt": "2026-12-10T10:37:28.244Z",
+    "checkedAt": "2026-12-10T10:56:25.457Z",
     "collectedBy": "local"
   },
   {
@@ -1627,7 +1660,7 @@
     "okBoards": 1,
     "failedBoards": 0,
     "lastError": null,
-    "checkedAt": "2026-12-10T10:37:28.244Z",
+    "checkedAt": "2026-12-10T10:56:25.457Z",
     "collectedBy": "local"
   },
   {
@@ -1638,7 +1671,40 @@
     "okBoards": 1,
     "failedBoards": 0,
     "lastError": null,
-    "checkedAt": "2026-12-10T10:37:28.244Z",
+    "checkedAt": "2026-12-10T10:56:25.457Z",
+    "collectedBy": "local"
+  },
+  {
+    "org": "계룡시문화관광재단",
+    "region": "충남",
+    "status": "ok",
+    "boards": 1,
+    "okBoards": 1,
+    "failedBoards": 0,
+    "lastError": null,
+    "checkedAt": "2026-12-10T10:56:25.457Z",
+    "collectedBy": "local"
+  },
+  {
+    "org": "충남문화관광재단",
+    "region": "충남",
+    "status": "ok",
+    "boards": 1,
+    "okBoards": 1,
+    "failedBoards": 0,
+    "lastError": null,
+    "checkedAt": "2026-12-10T10:56:25.457Z",
+    "collectedBy": "local"
+  },
+  {
+    "org": "홍주문화관광재단",
+    "region": "충남",
+    "status": "ok",
+    "boards": 1,
+    "okBoards": 1,
+    "failedBoards": 0,
+    "lastError": null,
+    "checkedAt": "2026-12-10T10:56:25.457Z",
     "collectedBy": "local"
   },
   {
@@ -1804,39 +1870,6 @@
     "failedBoards": 0,
     "lastError": null,
     "checkedAt": "2026-12-10T10:21:17.522Z",
-    "collectedBy": "local"
-  },
-  {
-    "org": "대구전통시장진흥재단",
-    "region": "대구",
-    "status": "ok",
-    "boards": 1,
-    "okBoards": 1,
-    "failedBoards": 0,
-    "lastError": null,
-    "checkedAt": "2026-12-10T10:40:12.942Z",
-    "collectedBy": "local"
-  },
-  {
-    "org": "계룡시문화관광재단",
-    "region": "충남",
-    "status": "ok",
-    "boards": 1,
-    "okBoards": 1,
-    "failedBoards": 0,
-    "lastError": null,
-    "checkedAt": "2026-12-10T10:37:28.244Z",
-    "collectedBy": "local"
-  },
-  {
-    "org": "충남문화관광재단",
-    "region": "충남",
-    "status": "ok",
-    "boards": 1,
-    "okBoards": 1,
-    "failedBoards": 0,
-    "lastError": null,
-    "checkedAt": "2026-12-10T10:37:28.244Z",
     "collectedBy": "local"
   }
 ]

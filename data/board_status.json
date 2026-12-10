@@ -10,6 +10,18 @@
     "checkedAt": "2026-10-24T05:57:56.587Z"
   },
   {
+    "org": "안동문화원",
+    "region": "경북",
+    "status": "fetch_failed",
+    "boards": 2,
+    "okBoards": 0,
+    "failedBoards": 2,
+    "lastError": "fetch failed (원인: ECONNREFUSED)",
+    "failureType": "연결 끊김",
+    "checkedAt": "2026-12-10T17:27:31.239Z",
+    "collectedBy": "local"
+  },
+  {
     "org": "광주광역시 광산구청",
     "region": "광주",
     "status": "fetch_failed",
@@ -449,6 +461,17 @@
     "collectedBy": "local"
   },
   {
+    "org": "경상북도 포항시청",
+    "region": "경북",
+    "status": "ok",
+    "boards": 1,
+    "okBoards": 1,
+    "failedBoards": 0,
+    "lastError": null,
+    "checkedAt": "2026-12-10T17:27:31.239Z",
+    "collectedBy": "local"
+  },
+  {
     "org": "경상북도 칠곡군청",
     "region": "경북",
     "status": "ok",
@@ -456,7 +479,7 @@
     "okBoards": 2,
     "failedBoards": 0,
     "lastError": null,
-    "checkedAt": "2026-12-10T16:56:13.314Z",
+    "checkedAt": "2026-12-10T17:27:31.239Z",
     "collectedBy": "local"
   },
   {
@@ -467,7 +490,7 @@
     "okBoards": 2,
     "failedBoards": 0,
     "lastError": null,
-    "checkedAt": "2026-12-10T16:56:13.314Z",
+    "checkedAt": "2026-12-10T17:27:31.239Z",
     "collectedBy": "local"
   },
   {
@@ -478,7 +501,7 @@
     "okBoards": 2,
     "failedBoards": 0,
     "lastError": null,
-    "checkedAt": "2026-12-10T16:56:13.314Z",
+    "checkedAt": "2026-12-10T17:27:31.239Z",
     "collectedBy": "local"
   },
   {
@@ -489,7 +512,7 @@
     "okBoards": 2,
     "failedBoards": 0,
     "lastError": null,
-    "checkedAt": "2026-12-10T16:56:13.314Z",
+    "checkedAt": "2026-12-10T17:27:31.239Z",
     "collectedBy": "local"
   },
   {
@@ -500,7 +523,7 @@
     "okBoards": 2,
     "failedBoards": 0,
     "lastError": null,
-    "checkedAt": "2026-12-10T16:56:13.314Z",
+    "checkedAt": "2026-12-10T17:27:31.239Z",
     "collectedBy": "local"
   },
   {
@@ -511,7 +534,7 @@
     "okBoards": 1,
     "failedBoards": 0,
     "lastError": null,
-    "checkedAt": "2026-12-10T16:56:13.314Z",
+    "checkedAt": "2026-12-10T17:27:31.239Z",
     "collectedBy": "local"
   },
   {
@@ -522,7 +545,7 @@
     "okBoards": 2,
     "failedBoards": 0,
     "lastError": null,
-    "checkedAt": "2026-12-10T16:56:13.314Z",
+    "checkedAt": "2026-12-10T17:27:31.239Z",
     "collectedBy": "local"
   },
   {
@@ -533,7 +556,7 @@
     "okBoards": 1,
     "failedBoards": 0,
     "lastError": null,
-    "checkedAt": "2026-12-10T16:56:13.314Z",
+    "checkedAt": "2026-12-10T17:27:31.239Z",
     "collectedBy": "local"
   },
   {
@@ -544,7 +567,7 @@
     "okBoards": 1,
     "failedBoards": 0,
     "lastError": null,
-    "checkedAt": "2026-12-10T16:56:13.314Z",
+    "checkedAt": "2026-12-10T17:27:31.239Z",
     "collectedBy": "local"
   },
   {
@@ -555,7 +578,7 @@
     "okBoards": 2,
     "failedBoards": 0,
     "lastError": null,
-    "checkedAt": "2026-12-10T16:56:13.314Z",
+    "checkedAt": "2026-12-10T17:27:31.239Z",
     "collectedBy": "local"
   },
   {
@@ -566,7 +589,7 @@
     "okBoards": 3,
     "failedBoards": 0,
     "lastError": null,
-    "checkedAt": "2026-12-10T16:56:13.314Z",
+    "checkedAt": "2026-12-10T17:27:31.239Z",
     "collectedBy": "local"
   },
   {
@@ -577,7 +600,7 @@
     "okBoards": 1,
     "failedBoards": 0,
     "lastError": null,
-    "checkedAt": "2026-12-10T16:56:13.314Z",
+    "checkedAt": "2026-12-10T17:27:31.239Z",
     "collectedBy": "local"
   },
   {
@@ -588,7 +611,7 @@
     "okBoards": 1,
     "failedBoards": 0,
     "lastError": null,
-    "checkedAt": "2026-12-10T16:56:13.314Z",
+    "checkedAt": "2026-12-10T17:27:31.239Z",
     "collectedBy": "local"
   },
   {
@@ -599,7 +622,7 @@
     "okBoards": 1,
     "failedBoards": 0,
     "lastError": null,
-    "checkedAt": "2026-12-10T16:56:13.314Z",
+    "checkedAt": "2026-12-10T17:27:31.239Z",
     "collectedBy": "local"
   },
   {
@@ -610,7 +633,7 @@
     "okBoards": 1,
     "failedBoards": 0,
     "lastError": null,
-    "checkedAt": "2026-12-10T16:56:13.314Z",
+    "checkedAt": "2026-12-10T17:27:31.239Z",
     "collectedBy": "local"
   },
   {
@@ -621,7 +644,7 @@
     "okBoards": 1,
     "failedBoards": 0,
     "lastError": null,
-    "checkedAt": "2026-12-10T16:56:13.314Z",
+    "checkedAt": "2026-12-10T17:27:31.239Z",
     "collectedBy": "local"
   },
   {
@@ -632,7 +655,7 @@
     "okBoards": 1,
     "failedBoards": 0,
     "lastError": null,
-    "checkedAt": "2026-12-10T16:56:13.314Z",
+    "checkedAt": "2026-12-10T17:27:31.239Z",
     "collectedBy": "local"
   },
   {
@@ -643,7 +666,7 @@
     "okBoards": 1,
     "failedBoards": 0,
     "lastError": null,
-    "checkedAt": "2026-12-10T16:56:13.314Z",
+    "checkedAt": "2026-12-10T17:27:31.239Z",
     "collectedBy": "local"
   },
   {
@@ -654,7 +677,7 @@
     "okBoards": 1,
     "failedBoards": 0,
     "lastError": null,
-    "checkedAt": "2026-12-10T16:56:13.314Z",
+    "checkedAt": "2026-12-10T17:27:31.239Z",
     "collectedBy": "local"
   },
   {
@@ -665,7 +688,7 @@
     "okBoards": 1,
     "failedBoards": 0,
     "lastError": null,
-    "checkedAt": "2026-12-10T16:56:13.314Z",
+    "checkedAt": "2026-12-10T17:27:31.239Z",
     "collectedBy": "local"
   },
   {
@@ -676,7 +699,7 @@
     "okBoards": 1,
     "failedBoards": 0,
     "lastError": null,
-    "checkedAt": "2026-12-10T16:56:13.314Z",
+    "checkedAt": "2026-12-10T17:27:31.239Z",
     "collectedBy": "local"
   },
   {
@@ -687,7 +710,7 @@
     "okBoards": 1,
     "failedBoards": 0,
     "lastError": null,
-    "checkedAt": "2026-12-10T16:56:13.314Z",
+    "checkedAt": "2026-12-10T17:27:31.239Z",
     "collectedBy": "local"
   },
   {
@@ -698,7 +721,7 @@
     "okBoards": 1,
     "failedBoards": 0,
     "lastError": null,
-    "checkedAt": "2026-12-10T16:56:13.314Z",
+    "checkedAt": "2026-12-10T17:27:31.239Z",
     "collectedBy": "local"
   },
   {
@@ -709,7 +732,7 @@
     "okBoards": 1,
     "failedBoards": 0,
     "lastError": null,
-    "checkedAt": "2026-12-10T16:56:13.314Z",
+    "checkedAt": "2026-12-10T17:27:31.239Z",
     "collectedBy": "local"
   },
   {
@@ -720,18 +743,7 @@
     "okBoards": 1,
     "failedBoards": 0,
     "lastError": null,
-    "checkedAt": "2026-12-10T16:56:13.314Z",
-    "collectedBy": "local"
-  },
-  {
-    "org": "경상북도 포항시청",
-    "region": "경북",
-    "status": "ok",
-    "boards": 1,
-    "okBoards": 1,
-    "failedBoards": 0,
-    "lastError": null,
-    "checkedAt": "2026-12-10T16:56:13.314Z",
+    "checkedAt": "2026-12-10T17:27:31.239Z",
     "collectedBy": "local"
   },
   {
@@ -742,7 +754,7 @@
     "okBoards": 1,
     "failedBoards": 0,
     "lastError": null,
-    "checkedAt": "2026-12-10T16:56:13.314Z",
+    "checkedAt": "2026-12-10T17:27:31.239Z",
     "collectedBy": "local"
   },
   {
@@ -753,7 +765,7 @@
     "okBoards": 1,
     "failedBoards": 0,
     "lastError": null,
-    "checkedAt": "2026-12-10T16:56:13.314Z",
+    "checkedAt": "2026-12-10T17:27:31.238Z",
     "collectedBy": "local"
   },
   {
@@ -764,18 +776,7 @@
     "okBoards": 1,
     "failedBoards": 0,
     "lastError": null,
-    "checkedAt": "2026-12-10T16:56:13.314Z",
-    "collectedBy": "local"
-  },
-  {
-    "org": "안동문화원",
-    "region": "경북",
-    "status": "ok",
-    "boards": 2,
-    "okBoards": 2,
-    "failedBoards": 0,
-    "lastError": null,
-    "checkedAt": "2026-12-10T16:56:13.314Z",
+    "checkedAt": "2026-12-10T17:27:31.238Z",
     "collectedBy": "local"
   },
   {
@@ -786,7 +787,18 @@
     "okBoards": 2,
     "failedBoards": 0,
     "lastError": null,
-    "checkedAt": "2026-12-10T16:56:13.314Z",
+    "checkedAt": "2026-12-10T17:27:31.239Z",
+    "collectedBy": "local"
+  },
+  {
+    "org": "포항시청 고시/일반 공고(누리집)",
+    "region": "경북",
+    "status": "ok",
+    "boards": 9,
+    "okBoards": 9,
+    "failedBoards": 0,
+    "lastError": null,
+    "checkedAt": "2026-12-10T17:27:31.239Z",
     "collectedBy": "local"
   },
   {
@@ -1526,7 +1538,7 @@
     "okBoards": 1,
     "failedBoards": 0,
     "lastError": null,
-    "checkedAt": "2026-12-10T16:56:13.314Z",
+    "checkedAt": "2026-12-10T17:27:31.239Z",
     "collectedBy": "local"
   },
   {

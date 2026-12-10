@@ -99,5 +99,18 @@ for (const [name, text, s, e] of cases) {
   check("PDF 탭 구분 행사기간(비짓부산 실측)", pdf.festivalStart === "2026-09-26" && pdf.festivalEnd === "2026-10-18", JSON.stringify(pdf));
 }
 
+// 7) 참가자격 지역 판정(2026-12-11 포항 중앙상가 야시장 실측 — 신청서 우대 체크 항목을 지역 한정으로 오인하지 않음)
+{
+  const elig = [
+    ["◦ 참가자격 ▪ 거주지 제한 없음 / 신청서: □ 포항시 거주 □ 청년창업", "nationwide"],
+    ["사업장 소재지 제한 없음", "nationwide"],
+    ["참가자격: 포항시에 주소를 둔 사업자만 신청 가능", "local_only"],
+  ];
+  for (const [t, e] of elig) {
+    const r = c.detectEligibility(t, "경북");
+    check(`참가자격 판정: ${t.slice(0, 24)}`, r.eligibilityCategory === e, r.eligibilityCategory);
+  }
+}
+
 console.log(fail ? `실패 ${fail}건` : "전부 통과");
 process.exit(fail ? 1 : 0);

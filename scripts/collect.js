@@ -925,6 +925,36 @@ const YCTF_BOARDS = [1, 2].map((page) => ({
   city: "예천군",
   extractor: extractYctfCandidates,
 }));
+// 2026-12-11 신설(요청사항 — 포항 집중 조사): 포항시 누리집 고시/일반 공고(www.pohang.go.kr/portal/saeol/gosi, robots 허용).
+// 포항시 축제 부스 모집(해병대문화축제 플리마켓·먹거리, 미앤미 페스티벌, 낙화의 밤, 해뜨면 국수축제, 10미 야장축제, 포항독서대전
+// 북마켓·체험부스, 철길숲야행, 동해면 막걸리축제, 달빛포차 등 — 2026년만 10건 이상)이 여기에 올라오지만, 기존 eminwon 목록 수집은
+// 하루 수십 건의 행정 공고 중 앞쪽 몇 쪽만 봐서 거의 놓쳤다(실측: 포항 eminwon에서 저장된 모집 0건). 이 게시판은 제목 검색이
+// GET(seCode=01&searchType=tit&searchTxt=…)으로 동작하므로 키워드별 1쪽(최신 10건)을 읽는다. 상세는 GET, 첨부는
+// goDownload(소문자) → eminwon FileDown.jsp(GODOWNLOAD_RE에서 처리).
+const POHANG_GOSI_TOPIC_RE = /부스|셀러|플리|마켓|야시장|입점|판매|장터|체험\s*(?:부스|셀러)|먹거리|푸드|팝업/; // "체험" 단독은 체험주택·체험단 등 무관 공고가 걸려(실측) 체험부스·셀러만
+function extractPohangGosiCandidates(html) {
+  const out = [];
+  const seenUrls = new Set();
+  const re = /data-action="\/portal\/saeol\/gosi\/view\.do\?notAncmtMgtNo=(\d+)&(?:amp;)?mid=0202010000"[^>]*>([\s\S]{0,400}?)<\/a>[\s\S]{0,300}?class="list_date">\s*(\d{4}-\d{2}-\d{2})/g;
+  let m;
+  while ((m = re.exec(html))) {
+    const title = cleanTitle(decodeEntities(m[2].replace(/<[^>]+>/g, " ")).replace(/\s+/g, " ").trim());
+    if (!/모집|공모/.test(title) || !POHANG_GOSI_TOPIC_RE.test(title)) continue;
+    const url = `https://www.pohang.go.kr/portal/saeol/gosi/view.do?notAncmtMgtNo=${m[1]}&mid=0202010000`;
+    if (seenUrls.has(url)) continue;
+    seenUrls.add(url);
+    out.push({ title, url, postedDate: m[3] });
+  }
+  return out;
+}
+const POHANG_GOSI_BOARDS = ["부스", "셀러", "플리마켓", "마켓", "야시장", "입점", "체험", "판매자", "팝업"].map((kw) => ({
+  org: "포항시청 고시/일반 공고(누리집)",
+  sourceOrg: "포항시청 고시/일반 공고(누리집 제목 검색)",
+  url: `https://www.pohang.go.kr/portal/saeol/gosi/list.do?mid=0202010000&seCode=01&searchType=tit&searchTxt=${encodeURIComponent(kw)}&page=1`,
+  region: "경북",
+  city: "포항시",
+  extractor: extractPohangGosiCandidates,
+}));
 // KT&G 상상마당 공모/지원사업: 목록 화면(/support/list)이 POST JSON(/support/selectSupportList/ALL)으로 채워진다(robots 전체 허용).
 // 부산 공간(spaceCd "BS")의 셀러·마켓 모집만 담는다(실측: '상상하는 마케트' 매월 셀러 모집 — 10월분 9/1~9/20, 11월분 10/14~11/1).
 // 상세(/support/detail/{seq})는 GET으로 열린다. 홍대(HD) 등 수집 지역 밖 공간은 담지 않는다.
@@ -3570,7 +3600,9 @@ function extractFacilities(text) {
 // 문구가 있을 때만 yes/no로 판정하고, 그 외에는 전부 "unknown"으로 남긴다. 둘 다
 // 매치되거나(모순) 둘 다 안 매치되면(근거 없음) 애매한 것으로 보고 unknown 유지.
 const ELIGIBILITY_OUTSIDE_OK_RE =
-  /(관외.{0,12}(가능|무관|상관없|제한\s*없)|관내외\s*(무관|구분\s*없)|지역\s*제한\s*없|전국\s*(누구나|대상|모집)|거주지\s*무관|개인\s*또는\s*단체\s*누구나|지역\s*무관)/;
+  // 2026-12-11: "거주지 제한 없음"(포항 중앙상가 야시장 판매대 공고 실측 — 신청서의 "□ 포항시 거주" 우대 체크 항목 때문에
+  // 포항 거주 한정으로 잘못 판정됨)과 "소재지 제한 없음/무관"도 지역 무관 근거로 인정한다.
+  /(관외.{0,12}(가능|무관|상관없|제한\s*없)|관내외\s*(무관|구분\s*없)|지역\s*제한\s*없|전국\s*(누구나|대상|모집)|거주지\s*(?:무관|제한\s*없)|(?:사업장\s*)?소재지\s*(?:무관|제한\s*없)|개인\s*또는\s*단체\s*누구나|지역\s*무관)/;
 // 둘째 그룹(마지막 대안)은 "안동시에 주소를 둔 ...만" 처럼 "관내"라는 단어 없이
 // 특정 시·군·구 이름으로 관내 한정을 표현하는, 실제 수집 데이터에서 자주 보이는
 // 패턴까지 잡기 위한 것(2026-10-17 보강).
@@ -5519,7 +5551,9 @@ const ATTACHMENT_TEXT_LINK_RE = /<a[^>]+href="([^"#][^"]*)"[^>]*>\s*([^<]{1,200}
 // 2026-10-23 수정: 북구청 eminwon(헤드리스 브라우저로 렌더링해 실측)은 같은
 // goDownLoad() 함수를 인자 3개(파일ID 없이)로만 호출함 — 기존 4번째 숫자 인자를
 // 선택적으로 바꿔 두 형태 모두 잡음(URL 조립에는 원래부터 1~3번째 인자만 씀).
-const GODOWNLOAD_RE = /goDownLoad\('([^']+)'\s*,\s*'([^']+)'\s*,\s*'([^']+)'(?:\s*,\s*\d+)?\)/g;
+// 2026-12-11: 포항시 누리집 고시공고(www.pohang.go.kr/portal/saeol/gosi)는 같은 eminwon FileDown.jsp를 쓰지만 함수 이름이
+// goDownload(소문자 l)라 대소문자를 모두 받는다(실측 — 해병대문화축제 플리마켓 부스 모집 공고 hwpx).
+const GODOWNLOAD_RE = /goDown[Ll]oad\('([^']+)'\s*,\s*'([^']+)'\s*,\s*'([^']+)'(?:\s*,\s*\d+)?\)/g;
 // 2026-10-22 신설: 영주시청·경주시청이 공유하는 CMS(같은 /design/common/js/utility.js)
 // 계열은 onclick="openDownloadFiles(파일ID)"로 다운로드하고, 실제 다운로드 URL은
 // utility.js에 박혀 있는 "/programs/board/download.do?parm_file_uid=<파일ID>" 패턴
@@ -7039,6 +7073,7 @@ async function main() {
     ...VISITBUSAN_BOARDS,
     ...DGBG_BOARDS,
     ...YCTF_BOARDS,
+    ...POHANG_GOSI_BOARDS,
     ...GYEONGJU_GIMHAE_BOARDS,
     ...MIRYANG_BOARDS,
     ...YEONGJU_GYEONGSAN_BOARDS,
@@ -8071,6 +8106,7 @@ const ALL_BOARDS = [
   ...VISITBUSAN_BOARDS,
   ...DGBG_BOARDS,
   ...YCTF_BOARDS,
+  ...POHANG_GOSI_BOARDS,
   ...GYEONGJU_GIMHAE_BOARDS,
   ...MIRYANG_BOARDS,
   ...YEONGJU_GYEONGSAN_BOARDS,
@@ -8136,6 +8172,8 @@ module.exports = {
   DGBG_BOARDS,
   extractYctfCandidates,
   YCTF_BOARDS,
+  extractPohangGosiCandidates,
+  POHANG_GOSI_BOARDS,
   ALL_BOARDS,
   buildFleamoaItem,
   extractDocLinks,

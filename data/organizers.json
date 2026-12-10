@@ -35,10 +35,16 @@
       "feePublic": "공개 — 마켓이야기 1일 6~10만원, 라이프마켓 수수료제, 우리들마켓 3일 25.3만원(수제음식 17.7만원)",
       "pastRecord": "2026-11~12 공고 13건 수집(플리모아·핀틀·플릿 경유) / 플릿: 도니프로젝트 부산 수제맥주 마스터스 챌린지 플리마켓(3일 24만원), 미포정거장 수수료제 35%",
       "reliability": "중 — 같은 공고가 여러 플랫폼에 일관되게 실림, 원문 카페는 로그인 필요",
-      "autoCollect": "플랫폼 경유 자동(플리모아·핀틀·플릿) — 원문 카페 직접 수집 불가(로그인)",
+      "autoCollect": "부분 자동 — 공식 채널은 로그인 필요, 플랫폼에 올라온 공고만 수집(실적 있음)",
       "grade": "A",
       "gradeReason": "2개월간 유효 공고 13건, 관광지·아울렛 등 유동인구 많은 장소, 참가비 공개. 원문 검증이 로그인에 막혀 S 아님",
-      "checkedAt": "2026-12-10"
+      "checkedAt": "2026-12-10",
+      "collectStatus": {
+        "class": "auto-platform-only",
+        "channel": "https://cafe.naver.com/pandamarket (로그인 필요)",
+        "evidence": "플랫폼 경유 수집 23건(최근 2026-12-10) — 공식 채널: https://cafe.naver.com/pandamarket (로그인 필요)",
+        "checkedAt": "2026-12-11"
+      }
     },
     {
       "id": "dodammarket",
@@ -65,10 +71,16 @@
       "feePublic": "공개 — 크리스마스페어 4일 40만원(2.2m)",
       "pastRecord": "12월 황리단길 A·B 마감, 1월 A 마감·B 모집, 크리스마스페어 추가 모집 / 플릿: 함양산삼축제·포항 선린대·황리단길 9월 상설마켓(1일 6만원)",
       "reliability": "중상 — 운영사 직접 게시 글, 신청 폼 열림 확인",
-      "autoCollect": "자동(플리마켓 닷컴 수집기 — 첫 화면 16건 범위)",
+      "autoCollect": "자동 — 운영사가 플리마켓 닷컴에 직접 올린 원문 수집 중",
       "grade": "A",
       "gradeReason": "매월 반복 모집, 관광지(황리단길) 주말 정기 마켓, 참가비 공개. 먹거리 허용 여부 미확인이라 S 아님",
-      "checkedAt": "2026-12-10"
+      "checkedAt": "2026-12-10",
+      "collectStatus": {
+        "class": "auto-direct-post",
+        "channel": "플리마켓 닷컴 셀러 모집 게시판(운영사 직접 게시)",
+        "evidence": "플리마켓 닷컴 게시판 최근 실행 접속 성공",
+        "checkedAt": "2026-12-11"
+      }
     },
     {
       "id": "changwon-freemarket",
@@ -96,10 +108,16 @@
       "feePublic": "공개 — 1일 1매대 2.5천원, 월 신청 1매대 5만원",
       "pastRecord": "공고 5건 이상(2026)",
       "reliability": "중 — 핀틀 공개 상세 일관, 원문 카페 로그인 필요",
-      "autoCollect": "플랫폼 경유 자동(핀틀)",
+      "autoCollect": "부분 자동 — 공식 채널은 로그인 필요, 플랫폼에 올라온 공고만 수집(실적 있음)",
       "grade": "A",
       "gradeReason": "매주 정기 운영·참가비 매우 낮음·먹거리 일부 허용. 전기 불가 장소 있음",
-      "checkedAt": "2026-12-10"
+      "checkedAt": "2026-12-10",
+      "collectStatus": {
+        "class": "auto-platform-only",
+        "channel": "네이버 카페(cafes/29837964, 로그인 필요)",
+        "evidence": "플랫폼 경유 수집 7건(최근 2026-12-07) — 공식 채널: 네이버 카페(cafes/29837964, 로그인 필요)",
+        "checkedAt": "2026-12-11"
+      }
     },
     {
       "id": "dongseongro-noljang",
@@ -125,10 +143,16 @@
       "feePublic": "비공개 — 연간계약금·회차별 참가비 운영사무국 문의",
       "pastRecord": "2027 먹거리 부스 8개 업체 내외 모집(접수 ~2027-02-05 18:00)",
       "reliability": "상 — 공식 신청 페이지",
-      "autoCollect": "부분 자동(핀틀 경유 발견) — 공식 페이지 정기 확인 권장",
+      "autoCollect": "수동 확인 필요 — 공식 신청 페이지 dnf25.com(공개) — 연 1회 페이지라 자동 수집 미등록, 사람 확인",
       "grade": "A",
       "gradeReason": "공식 페이지·연간 정기 행사·디저트 모집 명시. 참가비 비공개, 해마다 1회 모집이라 S 아님",
-      "checkedAt": "2026-12-10"
+      "checkedAt": "2026-12-10",
+      "collectStatus": {
+        "class": "manual",
+        "channel": "https://dnf25.com/food (먹거리), https://dnf25.com/exp (문화예술 체험·판매)",
+        "evidence": "공식 신청 페이지 dnf25.com(공개) — 연 1회 페이지라 자동 수집 미등록, 사람 확인",
+        "checkedAt": "2026-12-11"
+      }
     },
     {
       "id": "olpick",
@@ -154,10 +178,16 @@
       "feePublic": "미공개(운영자 문의)",
       "pastRecord": "공고 5건(12월 아파트 3회·베이비페어)",
       "reliability": "중하 — 원문 카페 로그인 필요",
-      "autoCollect": "플랫폼 경유 자동(플리모아·핀틀)",
+      "autoCollect": "부분 자동 — 공식 채널은 로그인 필요, 플랫폼에 올라온 공고만 수집(실적 있음)",
       "grade": "B",
       "gradeReason": "가족·어린이 대상(베이비페어·아파트) 반복 개최지만 참가비·품목 조건 미확인",
-      "checkedAt": "2026-12-10"
+      "checkedAt": "2026-12-10",
+      "collectStatus": {
+        "class": "auto-platform-only",
+        "channel": "네이버 카페 '플리마켓 셀러들'(로그인 필요), 네이버폼",
+        "evidence": "플랫폼 경유 수집 8건(최근 2026-12-10) — 공식 채널: 네이버 카페 '플리마켓 셀러들'(로그인 필요), 네이버폼",
+        "checkedAt": "2026-12-11"
+      }
     },
     {
       "id": "rosamarket",
@@ -183,10 +213,16 @@
       "feePublic": "공개 — 1일 2~5만원",
       "pastRecord": "공고 3건(2026-12)",
       "reliability": "중하",
-      "autoCollect": "플랫폼 경유 자동(핀틀)",
+      "autoCollect": "부분 자동 — 공식 채널은 로그인 필요, 플랫폼에 올라온 공고만 수집(실적 있음)",
       "grade": "B",
       "gradeReason": "울산 인근 정기 마켓·참가비 낮음. 핸드메이드 위주라 식품 허용 미확인",
-      "checkedAt": "2026-12-10"
+      "checkedAt": "2026-12-10",
+      "collectStatus": {
+        "class": "auto-platform-only",
+        "channel": "네이버 카페(cafes/30808943, 로그인 필요), 문자 접수",
+        "evidence": "플랫폼 경유 수집 3건(최근 2026-12-08) — 공식 채널: 네이버 카페(cafes/30808943, 로그인 필요), 문자 접수",
+        "checkedAt": "2026-12-11"
+      }
     },
     {
       "id": "marketwithu",
@@ -214,10 +250,16 @@
       "feePublic": "미공개",
       "pastRecord": "공고 1건",
       "reliability": "하",
-      "autoCollect": "플랫폼 경유 자동(핀틀)",
+      "autoCollect": "부분 자동 — 공식 채널은 로그인 필요, 플랫폼에 올라온 공고만 수집(실적 있음)",
       "grade": "B",
       "gradeReason": "쇼핑몰 월간 정기 마켓이지만 공고 1건·조건 미확인",
-      "checkedAt": "2026-12-10"
+      "checkedAt": "2026-12-10",
+      "collectStatus": {
+        "class": "auto-platform-only",
+        "channel": "인스타그램(로그인 필요), 전화 접수",
+        "evidence": "플랫폼 경유 수집 1건(최근 2026-12-10) — 공식 채널: 인스타그램(로그인 필요), 전화 접수",
+        "checkedAt": "2026-12-11"
+      }
     },
     {
       "id": "365market",
@@ -246,10 +288,16 @@
       "feePublic": "공개 — 3만원부터",
       "pastRecord": "핀틀 공고·행사 4건 이상(대구·경북)",
       "reliability": "중하",
-      "autoCollect": "플랫폼 경유 자동(핀틀)",
+      "autoCollect": "부분 자동 — 공식 채널은 로그인 필요, 플랫폼에 올라온 공고만 수집(실적 있음)",
       "grade": "B",
       "gradeReason": "관광지 가족 방문 시즌 마켓, 즉석 먹거리 제한 — 포장 솜사탕 문의 가치",
-      "checkedAt": "2026-12-10"
+      "checkedAt": "2026-12-10",
+      "collectStatus": {
+        "class": "auto-platform-only",
+        "channel": "네이버 카페(로그인 필요), 신청 링크",
+        "evidence": "플랫폼 경유 수집 1건(최근 2026-12-07) — 공식 채널: 네이버 카페(로그인 필요), 신청 링크",
+        "checkedAt": "2026-12-11"
+      }
     },
     {
       "id": "moa-fleamarket",
@@ -275,10 +323,16 @@
       "feePublic": "미공개",
       "pastRecord": "공고 1건",
       "reliability": "중하",
-      "autoCollect": "플랫폼 경유 자동(핀틀)",
+      "autoCollect": "부분 자동 — 공식 채널은 로그인 필요, 플랫폼에 올라온 공고만 수집(실적 있음)",
       "grade": "B",
       "gradeReason": "어린이 체험 분야 모집 — 솜사탕 체험으로 참가 가능성(문의 필요)",
-      "checkedAt": "2026-12-10"
+      "checkedAt": "2026-12-10",
+      "collectStatus": {
+        "class": "auto-platform-only",
+        "channel": "네이버 카페(로그인 필요), 신청 링크",
+        "evidence": "플랫폼 경유 수집 1건(최근 2026-12-07) — 공식 채널: 네이버 카페(로그인 필요), 신청 링크",
+        "checkedAt": "2026-12-11"
+      }
     },
     {
       "id": "usmbc",
@@ -304,10 +358,16 @@
       "feePublic": "입점비 공고문에 없음",
       "pastRecord": "2027 해맞이 푸드트럭 공모(10대 내외)",
       "reliability": "상 — 공식 공고문",
-      "autoCollect": "자동(울산MBC 문화행사 안내 수집기)",
+      "autoCollect": "자동 — 공식 모집 채널 수집 중",
       "grade": "B",
       "gradeReason": "울산 최대 해맞이 인파지만 푸드트럭 보유·경력 2년 조건 — 솜사탕연구소 조건 미확인",
-      "checkedAt": "2026-12-10"
+      "checkedAt": "2026-12-10",
+      "collectStatus": {
+        "class": "auto-official",
+        "channel": "울산MBC 문화행사 안내",
+        "evidence": "수집기 게시판 '울산MBC' 최근 실행 접속 성공(2026-12-10T10:40)",
+        "checkedAt": "2026-12-11"
+      }
     },
     {
       "id": "welcomecity",
@@ -333,10 +393,16 @@
       "feePublic": "미공개",
       "pastRecord": "공고 1건(2026-11)",
       "reliability": "중(원문 블로그 11/8 확인)",
-      "autoCollect": "플랫폼 경유(플리모아)",
+      "autoCollect": "접근 불가 — 네이버 블로그 RSS(robots 차단 — 2026-12-10 수집 중지)",
       "grade": "B",
       "gradeReason": "울산 상시 골목마켓·먹거리 포함 — 현재 운영 여부·참가비 확인 필요",
-      "checkedAt": "2026-12-10"
+      "checkedAt": "2026-12-10",
+      "collectStatus": {
+        "class": "inaccessible",
+        "channel": "블로그·전화(052-716-2560)",
+        "evidence": "네이버 블로그 RSS(robots 차단 — 2026-12-10 수집 중지)",
+        "checkedAt": "2026-12-11"
+      }
     },
     {
       "id": "ground30",
@@ -364,10 +430,16 @@
       "feePublic": "공개 — 참가비·수수료 없음",
       "pastRecord": "공고 1건",
       "reliability": "중하",
-      "autoCollect": "불가(Threads 로그인) — 사람 확인",
+      "autoCollect": "접근 불가 — Threads DM(로그인 필요)",
       "grade": "B",
       "gradeReason": "울산 매주 무료 — 식품 허용 확인 시 활용 가치 큼",
-      "checkedAt": "2026-12-10"
+      "checkedAt": "2026-12-10",
+      "collectStatus": {
+        "class": "inaccessible",
+        "channel": "Threads @_ground30 DM(로그인 필요)",
+        "evidence": "Threads DM(로그인 필요)",
+        "checkedAt": "2026-12-11"
+      }
     },
     {
       "id": "chamnong",
@@ -395,10 +467,16 @@
       "feePublic": "공개 — 1테이블 12만원(부가세 별도)",
       "pastRecord": "공고 2건 이상",
       "reliability": "중상 — 운영사 직접 게시",
-      "autoCollect": "자동(플리마켓 닷컴 — 충남·충북 확대)",
+      "autoCollect": "자동 — 운영사가 플리마켓 닷컴에 직접 올린 원문 수집 중",
       "grade": "B",
       "gradeReason": "실내·가족 유동인구·디저트 모집 명시, 회차 수가 적어 A 근거 부족",
-      "checkedAt": "2026-12-10"
+      "checkedAt": "2026-12-10",
+      "collectStatus": {
+        "class": "auto-direct-post",
+        "channel": "플리마켓 닷컴 셀러 모집 게시판(운영사 직접 게시)",
+        "evidence": "플리마켓 닷컴 게시판 최근 실행 접속 성공",
+        "checkedAt": "2026-12-11"
+      }
     },
     {
       "id": "christmas-village-busan",
@@ -427,11 +505,17 @@
       "feePublic": "라이프스타일 파트너: 부스 임대료 + 매출 수수료(금액 미공개)",
       "pastRecord": "주최 발표: 포트빌리지 부산 2026 방문객 15만 명·매출 23억 원·F&B 66개 브랜드(뉴시스 2026-07-09 인터뷰), 크리스마스 빌리지 2025 식음료 70여 곳·라이프스타일 40여 곳(기사). 크리스마스 빌리지 2026 예상 방문객 30만 명(주최 예상치)",
       "reliability": "중상 — 운영사 공식 사이트(robots 허용) + 주관사 신청서",
-      "autoCollect": "수동(사이트에 모집 페이지 없음 — 모집은 tally 신청서·인스타그램 공지)",
+      "autoCollect": "수동 확인 필요 — marketchango.com(모집 페이지 없음)·tally 신청서·인스타그램 — 사람 확인",
       "grade": "B",
       "gradeReason": "부산 대형 민간 미식 행사 반복 운영(연 2회). 다만 솜사탕은 F&B라 공개 모집 대상이 아니고, 체험 콘텐츠로 통합 파트너 참여 가능 여부는 문의 필요",
       "checkedAt": "2026-12-11",
-      "contact": "business@foodtravel.kr(사이트 표기)"
+      "contact": "business@foodtravel.kr(사이트 표기)",
+      "collectStatus": {
+        "class": "manual",
+        "channel": "https://tally.so/r/WJ9BrR",
+        "evidence": "marketchango.com(모집 페이지 없음)·tally 신청서·인스타그램 — 사람 확인",
+        "checkedAt": "2026-12-11"
+      }
     },
     {
       "id": "slow-wave-market",
@@ -457,10 +541,16 @@
       "feePublic": "미확인",
       "pastRecord": "12회차 운영(2026-11)",
       "reliability": "중",
-      "autoCollect": "수동(폼 마감 상태만 자동 감지 가능)",
+      "autoCollect": "수동 확인 필요 — 회차별 tally 신청서(공개) — 목록 없음, 사람 확인",
       "grade": "C",
       "gradeReason": "2026 시즌 종료, 다음 시즌 미확인",
-      "checkedAt": "2026-12-10"
+      "checkedAt": "2026-12-10",
+      "collectStatus": {
+        "class": "manual",
+        "channel": "tally.so 폼(회차별)",
+        "evidence": "회차별 tally 신청서(공개) — 목록 없음, 사람 확인",
+        "checkedAt": "2026-12-11"
+      }
     },
     {
       "id": "moida-art",
@@ -486,10 +576,16 @@
       "feePublic": "미공개",
       "pastRecord": "공고 1건",
       "reliability": "중",
-      "autoCollect": "플랫폼 경유(핀틀)",
+      "autoCollect": "부분 자동 — 공식 채널은 로그인 필요, 플랫폼에 올라온 공고만 수집(실적 있음)",
       "grade": "C",
       "gradeReason": "공방 작가 전용·전기 지원 불가 — 솜사탕 사업과 맞지 않음",
-      "checkedAt": "2026-12-10"
+      "checkedAt": "2026-12-10",
+      "collectStatus": {
+        "class": "auto-platform-only",
+        "channel": "블로그 moidaart(수집 차단)",
+        "evidence": "플랫폼 경유 수집 2건(최근 2026-12-04) — 공식 채널: 블로그 moidaart(수집 차단)",
+        "checkedAt": "2026-12-11"
+      }
     },
     {
       "id": "dongcheon-art",
@@ -515,10 +611,16 @@
       "feePublic": "공개 — 3일 14만원",
       "pastRecord": "공고 1건",
       "reliability": "중",
-      "autoCollect": "플랫폼 경유(핀틀)",
+      "autoCollect": "부분 자동 — 공식 채널은 로그인 필요, 플랫폼에 올라온 공고만 수집(실적 있음)",
       "grade": "C",
       "gradeReason": "식음료 참여 불가(원문 표기)",
-      "checkedAt": "2026-12-10"
+      "checkedAt": "2026-12-10",
+      "collectStatus": {
+        "class": "auto-platform-only",
+        "channel": "인스타그램(로그인 필요)",
+        "evidence": "플랫폼 경유 수집 2건(최근 2026-12-03) — 공식 채널: 인스타그램(로그인 필요)",
+        "checkedAt": "2026-12-11"
+      }
     },
     {
       "id": "platform-truckgonggo",
@@ -550,10 +652,16 @@
       "feePublic": "대부분 공개(입점비·수수료)",
       "pastRecord": "7개 지역 공고 다수(사이트맵 225건)",
       "reliability": "중 — 단톡 원문·연락처는 로그인",
-      "autoCollect": "자동(지역 페이지 + 사이트맵)",
+      "autoCollect": "수집 출처(플랫폼) — 작동 중",
       "grade": "A",
       "gradeReason": "공고량 많고 비용 공개, 대부분 푸드트럭 차량 전제라 솜사탕연구소 활용은 조건부",
-      "checkedAt": "2026-12-10"
+      "checkedAt": "2026-12-10",
+      "collectStatus": {
+        "class": "platform-source",
+        "channel": "https://www.truckgonggo.com",
+        "evidence": "수집기 게시판 7/7곳 최근 실행 접속 성공",
+        "checkedAt": "2026-12-11"
+      }
     },
     {
       "id": "platform-pintl",
@@ -585,10 +693,16 @@
       "feePublic": "공고별",
       "pastRecord": "7개 지역 모집 34건(사이트맵) 중 33건 수집",
       "reliability": "중상 — 원문 출처 링크 제공",
-      "autoCollect": "자동(Inertia JSON)",
+      "autoCollect": "수집 출처(플랫폼) — 작동 중",
       "grade": "A",
       "gradeReason": "조건 구조화가 가장 좋음, 원문은 SNS·카페라 로그인 필요",
-      "checkedAt": "2026-12-10"
+      "checkedAt": "2026-12-10",
+      "collectStatus": {
+        "class": "platform-source",
+        "channel": "https://pintl.so",
+        "evidence": "수집기 게시판 7/7곳 최근 실행 접속 성공",
+        "checkedAt": "2026-12-11"
+      }
     },
     {
       "id": "platform-fleamoa",
@@ -620,10 +734,16 @@
       "feePublic": "일부",
       "pastRecord": "지역별 모집중+마감 각 10~20건",
       "reliability": "중 — 원문 블로그·카페",
-      "autoCollect": "자동(헤드리스 브라우저, 지역 필터)",
+      "autoCollect": "수집 출처(플랫폼) — 작동 중",
       "grade": "A",
       "gradeReason": "충청·경상 고르게 공고량 많음, 원문 확인 제한",
-      "checkedAt": "2026-12-10"
+      "checkedAt": "2026-12-10",
+      "collectStatus": {
+        "class": "platform-source",
+        "channel": "https://fleamoa.com",
+        "evidence": "수집기 게시판 7/7곳 최근 실행 접속 성공",
+        "checkedAt": "2026-12-11"
+      }
     },
     {
       "id": "platform-fleamarketcom",
@@ -649,10 +769,16 @@
       "feePublic": "대부분 공개",
       "pastRecord": "7개 지역 글은 일부(수도권 비중 큼)",
       "reliability": "중상 — 운영사 직접 글",
-      "autoCollect": "자동(첫 화면 16건만 공개)",
+      "autoCollect": "수집 출처(플랫폼) — 작동 중",
       "grade": "B",
       "gradeReason": "운영사 원문이지만 수집 지역 글 비중이 낮고 16건 범위",
-      "checkedAt": "2026-12-10"
+      "checkedAt": "2026-12-10",
+      "collectStatus": {
+        "class": "platform-source",
+        "channel": "https://xn--oy2b2b112gxof.com",
+        "evidence": "수집기 게시판 1/1곳 최근 실행 접속 성공",
+        "checkedAt": "2026-12-11"
+      }
     },
     {
       "id": "platform-flit",
@@ -684,10 +810,16 @@
       "feePublic": "대부분 공개",
       "pastRecord": "사이트맵 278건 중 7개 지역 44건(대부분 지난 행사)",
       "reliability": "중 — 원문 링크 미제공",
-      "autoCollect": "자동(지역 화면)",
+      "autoCollect": "수집 출처(플랫폼) — 작동 중",
       "grade": "B",
       "gradeReason": "7개 지역 진행 중 공고가 적음",
-      "checkedAt": "2026-12-10"
+      "checkedAt": "2026-12-10",
+      "collectStatus": {
+        "class": "platform-source",
+        "channel": "https://app.flitunion.com",
+        "evidence": "수집기 게시판 7/7곳 최근 실행 접속 성공",
+        "checkedAt": "2026-12-11"
+      }
     },
     {
       "id": "rejected-sellernow",
@@ -711,10 +843,16 @@
       "feePublic": "-",
       "pastRecord": "오프라인 행사 모집 글 없음(2026-12-10 재확인)",
       "reliability": "-",
-      "autoCollect": "해당 없음",
+      "autoCollect": "접근 불가 — 모집 게시판 없음(해당 없음)",
       "grade": "C",
       "gradeReason": "오프라인 행사 셀러 모집이 아님 — 수집처로 쓰지 않음",
-      "checkedAt": "2026-12-10"
+      "checkedAt": "2026-12-10",
+      "collectStatus": {
+        "class": "inaccessible",
+        "channel": null,
+        "evidence": "모집 게시판 없음(해당 없음)",
+        "checkedAt": "2026-12-11"
+      }
     },
     {
       "id": "app-eatsmap",
@@ -740,10 +878,16 @@
       "feePublic": "미확인",
       "pastRecord": "미확인",
       "reliability": "미확인",
-      "autoCollect": "불가(앱 전용) — 사람 확인",
+      "autoCollect": "접근 불가 — 앱 전용",
       "grade": "C",
       "gradeReason": "앱 가입 필요·푸드트럭 전제 — 확인 전",
-      "checkedAt": "2026-12-10"
+      "checkedAt": "2026-12-10",
+      "collectStatus": {
+        "class": "inaccessible",
+        "channel": "iPhone 앱",
+        "evidence": "앱 전용",
+        "checkedAt": "2026-12-11"
+      }
     },
     {
       "homepage": "https://www.nightseomun.com",
@@ -770,9 +914,15 @@
       "feePublic": "공개 — 보증금 200만원(만료 시 반환) + 월 운영관리비 서문 약 70만원·칠성 약 45만원 + 개별 전기료(2026 공고문)",
       "pastRecord": "2026 음식매대 서문 24·칠성 18, 푸드트럭 서문 6·칠성 4 / 프리마켓 운영 단체 공모(먹거리 제외)",
       "reliability": "상 — 공식 공고문(HWP) 원문 확인",
-      "autoCollect": "자동(서문·칠성야시장 공지사항 — 2026-12-10 등록, 대구 범위 PC 수집)",
+      "autoCollect": "자동 — 공식 모집 채널 수집 중",
       "grade": "S",
-      "gradeReason": "공식 원문으로 3개년 반복 모집 확인, 비용·자격 공개, 대구 지역 제한 없음(국내 거주). 단 전 기간(3~12월 주 3일 야간) 직접 운영 조건"
+      "gradeReason": "공식 원문으로 3개년 반복 모집 확인, 비용·자격 공개, 대구 지역 제한 없음(국내 거주). 단 전 기간(3~12월 주 3일 야간) 직접 운영 조건",
+      "collectStatus": {
+        "class": "auto-official",
+        "channel": "서문·칠성야시장 공지사항(nightseomun.com)",
+        "evidence": "수집기 게시판 '서문·칠성야시장(대구전통시장진흥재단)' 최근 실행 접속 성공(2026-12-10T12:59)",
+        "checkedAt": "2026-12-11"
+      }
     },
     {
       "homepage": null,
@@ -799,9 +949,15 @@
       "feePublic": "미공개",
       "pastRecord": "핀틀 공고 2건(12/18~21 모집 시까지)",
       "reliability": "중하 — 원문 카페 로그인",
-      "autoCollect": "플랫폼 경유(핀틀)",
+      "autoCollect": "부분 자동 — 공식 채널은 로그인 필요, 플랫폼에 올라온 공고만 수집(실적 있음)",
       "grade": "B",
-      "gradeReason": "대구 정기 마켓·현재 모집 중, 품목·참가비 미확인"
+      "gradeReason": "대구 정기 마켓·현재 모집 중, 품목·참가비 미확인",
+      "collectStatus": {
+        "class": "auto-platform-only",
+        "channel": "네이버 카페 '마켓1983 대구플리마켓'(로그인 필요)·인스타그램",
+        "evidence": "플랫폼 경유 수집 1건(최근 2026-12-02) — 공식 채널: 네이버 카페 '마켓1983 대구플리마켓'(로그인 필요)·인스타그램",
+        "checkedAt": "2026-12-11"
+      }
     },
     {
       "homepage": null,
@@ -830,9 +986,15 @@
       "feePublic": "미공개",
       "pastRecord": "핀틀 행사 1건(2026-11-21)",
       "reliability": "하",
-      "autoCollect": "플랫폼 경유(핀틀)",
+      "autoCollect": "수동 확인 필요 — 공식 채널이 로그인·SNS라 직접 수집 불가 — 플랫폼 경유 수집 실적도 아직 없음(다시 올라오면 잡힐 수는 있음)",
       "grade": "B",
-      "gradeReason": "가족·반려 축제 연계 — 조건 미확인"
+      "gradeReason": "가족·반려 축제 연계 — 조건 미확인",
+      "collectStatus": {
+        "class": "manual",
+        "channel": "인스타그램 @smile_fleamarket(로그인 필요)",
+        "evidence": "공식 채널이 로그인·SNS라 직접 수집 불가 — 플랫폼 경유 수집 실적도 아직 없음(다시 올라오면 잡힐 수는 있음)",
+        "checkedAt": "2026-12-11"
+      }
     },
     {
       "homepage": null,
@@ -859,9 +1021,15 @@
       "feePublic": "미확인",
       "pastRecord": "1회",
       "reliability": "중",
-      "autoCollect": "불가(그누보드 목록 형식 상이 — 보류)",
+      "autoCollect": "수동 확인 필요 — 대구 북구도시재생지원센터 게시판 공개 — 목록 형식 달라 미등록",
       "grade": "C",
-      "gradeReason": "마을 단위 소규모 장터, 1회 확인"
+      "gradeReason": "마을 단위 소규모 장터, 1회 확인",
+      "collectStatus": {
+        "class": "manual",
+        "channel": "대구 북구도시재생지원센터 홍보모집 게시판",
+        "evidence": "대구 북구도시재생지원센터 게시판 공개 — 목록 형식 달라 미등록",
+        "checkedAt": "2026-12-11"
+      }
     },
     {
       "homepage": "https://www.sangsangmadang.com",
@@ -888,9 +1056,15 @@
       "feePublic": "미확인(신청서 docx)",
       "pastRecord": "2026-10·11월 셀러 모집(공식 공모 페이지 365·367번)",
       "reliability": "상 — 공식 공모 페이지",
-      "autoCollect": "자동(상상마당 공모 목록 JSON — 부산 공간만, 2026-12-10 등록)",
+      "autoCollect": "자동 — 공식 모집 채널 수집 중",
       "grade": "A",
-      "gradeReason": "공식 페이지·월간 반복 모집·부산 도심 유동인구. 먹거리 허용·참가비 미확인이라 S 아님"
+      "gradeReason": "공식 페이지·월간 반복 모집·부산 도심 유동인구. 먹거리 허용·참가비 미확인이라 S 아님",
+      "collectStatus": {
+        "class": "auto-official",
+        "channel": "상상마당 공모 목록(sangsangmadang.com)",
+        "evidence": "수집기 게시판 'KT&G 상상마당 부산' 최근 실행 접속 성공(2026-12-10T13:13)",
+        "checkedAt": "2026-12-11"
+      }
     },
     {
       "homepage": null,
@@ -917,9 +1091,15 @@
       "feePublic": "공고에 참가비 항목 있음(금액은 상세 확인 필요)",
       "pastRecord": "2026-07 공고 1건",
       "reliability": "중",
-      "autoCollect": "플랫폼 경유(핀틀)",
+      "autoCollect": "수동 확인 필요 — 공식 채널이 로그인·SNS라 직접 수집 불가 — 플랫폼 경유 수집 실적도 아직 없음(다시 올라오면 잡힐 수는 있음)",
       "grade": "B",
-      "gradeReason": "관광지(해운대 리조트) 월간 마켓, 테이블·조명 제공 — 식품 허용 미확인"
+      "gradeReason": "관광지(해운대 리조트) 월간 마켓, 테이블·조명 제공 — 식품 허용 미확인",
+      "collectStatus": {
+        "class": "manual",
+        "channel": "핀틀 모집 상세",
+        "evidence": "공식 채널이 로그인·SNS라 직접 수집 불가 — 플랫폼 경유 수집 실적도 아직 없음(다시 올라오면 잡힐 수는 있음)",
+        "checkedAt": "2026-12-11"
+      }
     },
     {
       "homepage": null,
@@ -947,9 +1127,15 @@
       "feePublic": "체험부스 참가비 미기재",
       "pastRecord": "플리마켓 20팀·체험부스 20동 내외",
       "reliability": "중상",
-      "autoCollect": "플랫폼 경유(핀틀)",
+      "autoCollect": "수동 확인 필요 — 공식 채널이 로그인·SNS라 직접 수집 불가 — 플랫폼 경유 수집 실적도 아직 없음(다시 올라오면 잡힐 수는 있음)",
       "grade": "B",
-      "gradeReason": "가족 축제 체험부스 — 솜사탕 체험 적합 가능, 참가비 미확인"
+      "gradeReason": "가족 축제 체험부스 — 솜사탕 체험 적합 가능, 참가비 미확인",
+      "collectStatus": {
+        "class": "manual",
+        "channel": "핀틀 모집 상세(신청 페이지·운영사무국)",
+        "evidence": "공식 채널이 로그인·SNS라 직접 수집 불가 — 플랫폼 경유 수집 실적도 아직 없음(다시 올라오면 잡힐 수는 있음)",
+        "checkedAt": "2026-12-11"
+      }
     },
     {
       "homepage": null,
@@ -978,9 +1164,15 @@
       "feePublic": "미공개",
       "pastRecord": "핀틀 1건(2026-11)",
       "reliability": "중하",
-      "autoCollect": "플랫폼 경유(핀틀)",
+      "autoCollect": "부분 자동 — 공식 채널은 로그인 필요, 플랫폼에 올라온 공고만 수집(실적 있음)",
       "grade": "B",
-      "gradeReason": "체험 분야 모집 — 조건 미확인"
+      "gradeReason": "체험 분야 모집 — 조건 미확인",
+      "collectStatus": {
+        "class": "auto-platform-only",
+        "channel": "인스타그램(로그인 필요)",
+        "evidence": "플랫폼 경유 수집 1건(최근 2026-12-02) — 공식 채널: 인스타그램(로그인 필요)",
+        "checkedAt": "2026-12-11"
+      }
     },
     {
       "homepage": "https://foodfair.co.kr",
@@ -1007,9 +1199,15 @@
       "feePublic": "미확인(전시 부스 유료 추정 금지 — 원문 확인 필요)",
       "pastRecord": "2026-11-26~29 개최",
       "reliability": "중",
-      "autoCollect": "공식 게시판 공개 — 미등록",
+      "autoCollect": "수동 확인 필요 — foodfair.co.kr 게시판 공개 — 수집기 미등록",
       "grade": "B",
-      "gradeReason": "식품 전문 박람회 — 판매 가능 여부·부스비 확인 필요"
+      "gradeReason": "식품 전문 박람회 — 판매 가능 여부·부스비 확인 필요",
+      "collectStatus": {
+        "class": "manual",
+        "channel": "https://foodfair.co.kr/board/?id=sub21",
+        "evidence": "foodfair.co.kr 게시판 공개 — 수집기 미등록",
+        "checkedAt": "2026-12-11"
+      }
     },
     {
       "homepage": null,
@@ -1035,9 +1233,15 @@
       "feePublic": "공개 — 무료",
       "pastRecord": "1회",
       "reliability": "중",
-      "autoCollect": "플랫폼 경유(핀틀)",
+      "autoCollect": "수동 확인 필요 — 공식 채널이 로그인·SNS라 직접 수집 불가 — 플랫폼 경유 수집 실적도 아직 없음(다시 올라오면 잡힐 수는 있음)",
       "grade": "C",
-      "gradeReason": "식품 모집 분야 없음"
+      "gradeReason": "식품 모집 분야 없음",
+      "collectStatus": {
+        "class": "manual",
+        "channel": "핀틀 모집 상세",
+        "evidence": "공식 채널이 로그인·SNS라 직접 수집 불가 — 플랫폼 경유 수집 실적도 아직 없음(다시 올라오면 잡힐 수는 있음)",
+        "checkedAt": "2026-12-11"
+      }
     },
     {
       "homepage": null,
@@ -1063,9 +1267,15 @@
       "pastRecord": "1회",
       "reliability": "중",
       "recruitPage": "핀틀 모집 상세",
-      "autoCollect": "플랫폼 경유(핀틀)",
+      "autoCollect": "수동 확인 필요 — 공식 채널이 로그인·SNS라 직접 수집 불가 — 플랫폼 경유 수집 실적도 아직 없음(다시 올라오면 잡힐 수는 있음)",
       "grade": "C",
-      "gradeReason": "부산 소재 수공예 작가 전용 — 음식·사입 불가"
+      "gradeReason": "부산 소재 수공예 작가 전용 — 음식·사입 불가",
+      "collectStatus": {
+        "class": "manual",
+        "channel": "핀틀 모집 상세",
+        "evidence": "공식 채널이 로그인·SNS라 직접 수집 불가 — 플랫폼 경유 수집 실적도 아직 없음(다시 올라오면 잡힐 수는 있음)",
+        "checkedAt": "2026-12-11"
+      }
     },
     {
       "homepage": null,
@@ -1091,9 +1301,15 @@
       "recruitPage": "핀틀 모집 상세",
       "pastRecord": "1시즌",
       "reliability": "중",
-      "autoCollect": "플랫폼 경유(핀틀)",
+      "autoCollect": "수동 확인 필요 — 공식 채널이 로그인·SNS라 직접 수집 불가 — 플랫폼 경유 수집 실적도 아직 없음(다시 올라오면 잡힐 수는 있음)",
       "grade": "C",
-      "gradeReason": "현장 가열 조리 불가·HACCP 필수 — 솜사탕 현장 제조 불가"
+      "gradeReason": "현장 가열 조리 불가·HACCP 필수 — 솜사탕 현장 제조 불가",
+      "collectStatus": {
+        "class": "manual",
+        "channel": "핀틀 모집 상세",
+        "evidence": "공식 채널이 로그인·SNS라 직접 수집 불가 — 플랫폼 경유 수집 실적도 아직 없음(다시 올라오면 잡힐 수는 있음)",
+        "checkedAt": "2026-12-11"
+      }
     },
     {
       "homepage": null,
@@ -1119,9 +1335,15 @@
       "recruitPage": "핀틀 모집 상세",
       "pastRecord": "2026 시즌",
       "reliability": "중",
-      "autoCollect": "플랫폼 경유(핀틀)",
+      "autoCollect": "수동 확인 필요 — 공식 채널이 로그인·SNS라 직접 수집 불가 — 플랫폼 경유 수집 실적도 아직 없음(다시 올라오면 잡힐 수는 있음)",
       "grade": "C",
-      "gradeReason": "간식·음식 참여 불가"
+      "gradeReason": "간식·음식 참여 불가",
+      "collectStatus": {
+        "class": "manual",
+        "channel": "핀틀 모집 상세",
+        "evidence": "공식 채널이 로그인·SNS라 직접 수집 불가 — 플랫폼 경유 수집 실적도 아직 없음(다시 올라오면 잡힐 수는 있음)",
+        "checkedAt": "2026-12-11"
+      }
     },
     {
       "homepage": null,
@@ -1146,9 +1368,15 @@
       "recruitPage": "동래구 공지사항(자동 수집 중)",
       "pastRecord": "2026-10",
       "reliability": "상",
-      "autoCollect": "자동(동래구청 공지)",
+      "autoCollect": "자동 — 공식 모집 채널 수집 중",
       "grade": "C",
-      "gradeReason": "먹거리는 지역 상인 전용"
+      "gradeReason": "먹거리는 지역 상인 전용",
+      "collectStatus": {
+        "class": "auto-official",
+        "channel": "동래구 공지사항",
+        "evidence": "수집기 게시판 '부산광역시 동래구청' 최근 실행 접속 성공(2026-12-10T13:13)",
+        "checkedAt": "2026-12-11"
+      }
     },
     {
       "homepage": null,
@@ -1177,9 +1405,15 @@
       "feePublic": "미공개",
       "pastRecord": "핀틀 2건",
       "reliability": "중하",
-      "autoCollect": "플랫폼 경유(핀틀)",
+      "autoCollect": "부분 자동 — 공식 채널은 로그인 필요, 플랫폼에 올라온 공고만 수집(실적 있음)",
       "grade": "B",
-      "gradeReason": "먹거리·체험 분야 모집하는 정기 마켓 — 참가비·조건 미확인"
+      "gradeReason": "먹거리·체험 분야 모집하는 정기 마켓 — 참가비·조건 미확인",
+      "collectStatus": {
+        "class": "auto-platform-only",
+        "channel": "인스타그램(로그인 필요)",
+        "evidence": "플랫폼 경유 수집 1건(최근 2026-12-02) — 공식 채널: 인스타그램(로그인 필요)",
+        "checkedAt": "2026-12-11"
+      }
     },
     {
       "homepage": null,
@@ -1205,9 +1439,15 @@
       "recruitPage": "핀틀 모집 상세",
       "pastRecord": "1회(지역 제한 없음, 콘센트 2구 제공)",
       "reliability": "중",
-      "autoCollect": "플랫폼 경유(핀틀)",
+      "autoCollect": "수동 확인 필요 — 공식 채널이 로그인·SNS라 직접 수집 불가 — 플랫폼 경유 수집 실적도 아직 없음(다시 올라오면 잡힐 수는 있음)",
       "grade": "B",
-      "gradeReason": "지역 제한 없는 군 축제 마켓 대행 — 포장 솜사탕이 '2차 가공품'으로 인정되는지 확인 필요"
+      "gradeReason": "지역 제한 없는 군 축제 마켓 대행 — 포장 솜사탕이 '2차 가공품'으로 인정되는지 확인 필요",
+      "collectStatus": {
+        "class": "manual",
+        "channel": "핀틀 모집 상세",
+        "evidence": "공식 채널이 로그인·SNS라 직접 수집 불가 — 플랫폼 경유 수집 실적도 아직 없음(다시 올라오면 잡힐 수는 있음)",
+        "checkedAt": "2026-12-11"
+      }
     },
     {
       "homepage": null,
@@ -1233,9 +1473,15 @@
       "recruitPage": "플리마켓 닷컴 게시글(자동 수집 중)",
       "pastRecord": "1회",
       "reliability": "중",
-      "autoCollect": "자동(플리마켓 닷컴)",
+      "autoCollect": "자동 — 운영사가 플리마켓 닷컴에 직접 올린 원문 수집 중",
       "grade": "B",
-      "gradeReason": "관광지 마켓 — 식품 허용 미확인"
+      "gradeReason": "관광지 마켓 — 식품 허용 미확인",
+      "collectStatus": {
+        "class": "auto-direct-post",
+        "channel": "플리마켓 닷컴 셀러 모집 게시판(운영사 직접 게시)",
+        "evidence": "플리마켓 닷컴 게시판 최근 실행 접속 성공",
+        "checkedAt": "2026-12-11"
+      }
     },
     {
       "homepage": null,
@@ -1261,9 +1507,15 @@
       "feePublic": "미공개",
       "pastRecord": "핀틀 1건(가족 축제)",
       "reliability": "하",
-      "autoCollect": "플랫폼 경유(핀틀)",
+      "autoCollect": "수동 확인 필요 — 공식 채널이 로그인·SNS라 직접 수집 불가 — 플랫폼 경유 수집 실적도 아직 없음(다시 올라오면 잡힐 수는 있음)",
       "grade": "B",
-      "gradeReason": "가족 축제 — 조건 미확인"
+      "gradeReason": "가족 축제 — 조건 미확인",
+      "collectStatus": {
+        "class": "manual",
+        "channel": "인스타그램(로그인 필요)",
+        "evidence": "공식 채널이 로그인·SNS라 직접 수집 불가 — 플랫폼 경유 수집 실적도 아직 없음(다시 올라오면 잡힐 수는 있음)",
+        "checkedAt": "2026-12-11"
+      }
     },
     {
       "homepage": "https://www.cultureexpo.or.kr",
@@ -1290,10 +1542,16 @@
       "pastRecord": "2026 펌킨나잇 부스 모집",
       "reliability": "중상(핀틀 상세 — 공식 원문 미확보)",
       "recruitPage": "https://www.cultureexpo.or.kr/open.content/ko/community/notice/ (공식 공지사항)",
-      "autoCollect": "수동 — 공식 사이트 robots.txt가 전체 크롤링 금지(Disallow: /)라 자동 수집하지 않음. 핀틀 경유 공고만 자동",
+      "autoCollect": "수동 확인 필요 — 공식 공지(cultureexpo.or.kr) robots.txt 전체 금지 — 자동 수집 안 함, 사람 확인(핀틀 경유 일부 자동)",
       "grade": "A",
       "gradeReason": "관광지·가족 방문객·디저트 명시·무료 — 다음 시즌 모집 감시 1순위",
-      "contact": "경북문화관광공사 054-740-3950(행사 안내 페이지 표기)"
+      "contact": "경북문화관광공사 054-740-3950(행사 안내 페이지 표기)",
+      "collectStatus": {
+        "class": "manual",
+        "channel": "https://www.cultureexpo.or.kr/open.content/ko/community/notice/ (공식 공지사항)",
+        "evidence": "공식 공지(cultureexpo.or.kr) robots.txt 전체 금지 — 자동 수집 안 함, 사람 확인(핀틀 경유 일부 자동)",
+        "checkedAt": "2026-12-11"
+      }
     },
     {
       "homepage": null,
@@ -1319,10 +1577,16 @@
       "feePublic": "미확인(간이매대·테이블·콘센트 2구·조명 제공)",
       "pastRecord": "안동국제탈춤페스티벌 2026 플리마켓 추가모집",
       "reliability": "중",
-      "autoCollect": "플랫폼 경유(핀틀)",
+      "autoCollect": "수동 확인 필요 — 공식 채널이 로그인·SNS라 직접 수집 불가 — 플랫폼 경유 수집 실적도 아직 없음(다시 올라오면 잡힐 수는 있음)",
       "recruitPage": "핀틀 모집 상세",
       "grade": "B",
-      "gradeReason": "완제품 식품·체험 허용 — 포장 솜사탕·체험 적합, 참가비 미확인"
+      "gradeReason": "완제품 식품·체험 허용 — 포장 솜사탕·체험 적합, 참가비 미확인",
+      "collectStatus": {
+        "class": "manual",
+        "channel": "핀틀 모집 상세",
+        "evidence": "공식 채널이 로그인·SNS라 직접 수집 불가 — 플랫폼 경유 수집 실적도 아직 없음(다시 올라오면 잡힐 수는 있음)",
+        "checkedAt": "2026-12-11"
+      }
     },
     {
       "homepage": null,
@@ -1349,9 +1613,15 @@
       "feePublic": "미공개",
       "pastRecord": "핀틀 행사 5건(12월)",
       "reliability": "중하 — 원문 카페 로그인",
-      "autoCollect": "플랫폼 경유(핀틀 행사 — 모집 상세 없음)",
+      "autoCollect": "수동 확인 필요 — 공식 채널이 로그인·SNS라 직접 수집 불가 — 플랫폼 경유 수집 실적도 아직 없음(다시 올라오면 잡힐 수는 있음)",
       "grade": "B",
-      "gradeReason": "구미 최다 빈도 정기 마켓(아파트) — 품목·참가비 미확인"
+      "gradeReason": "구미 최다 빈도 정기 마켓(아파트) — 품목·참가비 미확인",
+      "collectStatus": {
+        "class": "manual",
+        "channel": "네이버 카페 '마녀장 문화체육협동조합'(로그인 필요)",
+        "evidence": "공식 채널이 로그인·SNS라 직접 수집 불가 — 플랫폼 경유 수집 실적도 아직 없음(다시 올라오면 잡힐 수는 있음)",
+        "checkedAt": "2026-12-11"
+      }
     },
     {
       "homepage": null,
@@ -1377,9 +1647,15 @@
       "feePublic": "미확인",
       "pastRecord": "3회 이상",
       "reliability": "중",
-      "autoCollect": "불가(블로그) — 사람 확인",
+      "autoCollect": "접근 불가 — 네이버 블로그(robots 차단)",
       "grade": "C",
-      "gradeReason": "도시재생 마을 마켓, 모집 경로 블로그뿐"
+      "gradeReason": "도시재생 마을 마켓, 모집 경로 블로그뿐",
+      "collectStatus": {
+        "class": "inaccessible",
+        "channel": "네이버 블로그 gumi-urc(수집 차단)",
+        "evidence": "네이버 블로그(robots 차단)",
+        "checkedAt": "2026-12-11"
+      }
     },
     {
       "homepage": null,
@@ -1406,9 +1682,15 @@
       "recruitPage": "핀틀 모집 상세",
       "pastRecord": "2026 가을축제 체험셀러",
       "reliability": "중",
-      "autoCollect": "플랫폼 경유(핀틀)",
+      "autoCollect": "수동 확인 필요 — 공식 채널이 로그인·SNS라 직접 수집 불가 — 플랫폼 경유 수집 실적도 아직 없음(다시 올라오면 잡힐 수는 있음)",
       "grade": "B",
-      "gradeReason": "관광지·가족 대상 체험셀러 모집 — 솜사탕 체험 적합 가능, 조건 미확인"
+      "gradeReason": "관광지·가족 대상 체험셀러 모집 — 솜사탕 체험 적합 가능, 조건 미확인",
+      "collectStatus": {
+        "class": "manual",
+        "channel": "핀틀 모집 상세",
+        "evidence": "공식 채널이 로그인·SNS라 직접 수집 불가 — 플랫폼 경유 수집 실적도 아직 없음(다시 올라오면 잡힐 수는 있음)",
+        "checkedAt": "2026-12-11"
+      }
     },
     {
       "homepage": null,
@@ -1435,9 +1717,15 @@
       "feePublic": "공개 — 무료",
       "pastRecord": "핀틀 공고 '제454회 참가자 모집'",
       "reliability": "중",
-      "autoCollect": "플랫폼 경유(핀틀)",
+      "autoCollect": "수동 확인 필요 — 공식 채널이 로그인·SNS라 직접 수집 불가 — 플랫폼 경유 수집 실적도 아직 없음(다시 올라오면 잡힐 수는 있음)",
       "grade": "B",
-      "gradeReason": "매우 꾸준한 무료 정기 마켓 — 식품 허용 미확인"
+      "gradeReason": "매우 꾸준한 무료 정기 마켓 — 식품 허용 미확인",
+      "collectStatus": {
+        "class": "manual",
+        "channel": "네이버 카페 '소나무길프리마켓'(로그인 필요)",
+        "evidence": "공식 채널이 로그인·SNS라 직접 수집 불가 — 플랫폼 경유 수집 실적도 아직 없음(다시 올라오면 잡힐 수는 있음)",
+        "checkedAt": "2026-12-11"
+      }
     },
     {
       "homepage": null,
@@ -1463,9 +1751,15 @@
       "recruitPage": "핀틀 모집 상세",
       "pastRecord": "체험부스 모집 1회",
       "reliability": "중",
-      "autoCollect": "플랫폼 경유(핀틀)",
+      "autoCollect": "수동 확인 필요 — 공식 채널이 로그인·SNS라 직접 수집 불가 — 플랫폼 경유 수집 실적도 아직 없음(다시 올라오면 잡힐 수는 있음)",
       "grade": "B",
-      "gradeReason": "체험부스 모집 — 솜사탕 체험 적합 가능"
+      "gradeReason": "체험부스 모집 — 솜사탕 체험 적합 가능",
+      "collectStatus": {
+        "class": "manual",
+        "channel": "핀틀 모집 상세",
+        "evidence": "공식 채널이 로그인·SNS라 직접 수집 불가 — 플랫폼 경유 수집 실적도 아직 없음(다시 올라오면 잡힐 수는 있음)",
+        "checkedAt": "2026-12-11"
+      }
     },
     {
       "homepage": null,
@@ -1491,9 +1785,15 @@
       "recruitPage": "핀틀 모집 상세",
       "pastRecord": "1회",
       "reliability": "중",
-      "autoCollect": "플랫폼 경유(핀틀)",
+      "autoCollect": "수동 확인 필요 — 공식 채널이 로그인·SNS라 직접 수집 불가 — 플랫폼 경유 수집 실적도 아직 없음(다시 올라오면 잡힐 수는 있음)",
       "grade": "C",
-      "gradeReason": "중고 물품 장터 — 사업 목적과 맞지 않음"
+      "gradeReason": "중고 물품 장터 — 사업 목적과 맞지 않음",
+      "collectStatus": {
+        "class": "manual",
+        "channel": "핀틀 모집 상세",
+        "evidence": "공식 채널이 로그인·SNS라 직접 수집 불가 — 플랫폼 경유 수집 실적도 아직 없음(다시 올라오면 잡힐 수는 있음)",
+        "checkedAt": "2026-12-11"
+      }
     },
     {
       "homepage": null,
@@ -1520,9 +1820,15 @@
       "recruitPage": "공개 모집 경로 미확인(관광 안내 문의처 010-4825-0560)",
       "pastRecord": "2025-12-24~28 개최, 플리마켓 운영",
       "reliability": "중",
-      "autoCollect": "불가 — 사람 확인",
+      "autoCollect": "접근 불가 — 공개 모집 경로 없음(관광 안내 문의처만)",
       "grade": "B",
-      "gradeReason": "울산 도심 연말 대표 축제 — 셀러 모집 방식 미확인"
+      "gradeReason": "울산 도심 연말 대표 축제 — 셀러 모집 방식 미확인",
+      "collectStatus": {
+        "class": "inaccessible",
+        "channel": "공개 모집 경로 미확인(관광 안내 문의처 010-4825-0560)",
+        "evidence": "공개 모집 경로 없음(관광 안내 문의처만)",
+        "checkedAt": "2026-12-11"
+      }
     },
     {
       "homepage": null,
@@ -1548,9 +1854,15 @@
       "recruitPage": "블로그 전달 글(수집 차단)·인스타그램",
       "pastRecord": "1회",
       "reliability": "하",
-      "autoCollect": "불가",
+      "autoCollect": "접근 불가 — 블로그(robots 차단)·인스타그램(로그인)",
       "grade": "C",
-      "gradeReason": "일회성·조건 미확인"
+      "gradeReason": "일회성·조건 미확인",
+      "collectStatus": {
+        "class": "inaccessible",
+        "channel": "블로그 전달 글(수집 차단)·인스타그램",
+        "evidence": "블로그(robots 차단)·인스타그램(로그인)",
+        "checkedAt": "2026-12-11"
+      }
     },
     {
       "homepage": null,
@@ -1564,7 +1876,7 @@
       "dessertSellers": null,
       "feePublic": "공개 — 일반 셀러 2.5~7만원(전 일정 할인), 보증금 2만원+대여비",
       "reliability": "중하 — 원문 로그인 채널",
-      "autoCollect": "플랫폼 경유(플리모아·핀틀)",
+      "autoCollect": "부분 자동 — 공식 채널은 로그인 필요, 플랫폼에 올라온 공고만 수집(실적 있음)",
       "checkedAt": "2026-12-10",
       "id": "theseolrem",
       "name": "더설렘&마켓애설레다(부산·경남)",
@@ -1580,7 +1892,13 @@
       "pattern": "축제·상권 연계 마켓 셀러 모집",
       "pastRecord": "플리모아 공고 2건(10~11월)",
       "grade": "B",
-      "gradeReason": "부산·경남 꾸준한 운영·참가비 공개 — 식품 허용 미확인"
+      "gradeReason": "부산·경남 꾸준한 운영·참가비 공개 — 식품 허용 미확인",
+      "collectStatus": {
+        "class": "auto-platform-only",
+        "channel": "네이버 카페 busanfreemaket(로그인 필요)",
+        "evidence": "플랫폼 경유 수집 2건(최근 2026-12-02) — 공식 채널: 네이버 카페 busanfreemaket(로그인 필요)",
+        "checkedAt": "2026-12-11"
+      }
     },
     {
       "homepage": null,
@@ -1594,7 +1912,7 @@
       "dessertSellers": null,
       "feePublic": "미공개",
       "reliability": "중하 — 원문 로그인 채널",
-      "autoCollect": "플랫폼 경유(플리모아·핀틀)",
+      "autoCollect": "부분 자동 — 공식 채널은 로그인 필요, 플랫폼에 올라온 공고만 수집(실적 있음)",
       "checkedAt": "2026-12-10",
       "id": "hanmaum-market",
       "name": "한마음프리마켓(천안·아산)",
@@ -1607,7 +1925,13 @@
       "frequency": "월간(10월 회차 확인)",
       "pastRecord": "플리모아 공고 1건",
       "grade": "B",
-      "gradeReason": "천안·아산 월간 마켓 — 조건 미확인"
+      "gradeReason": "천안·아산 월간 마켓 — 조건 미확인",
+      "collectStatus": {
+        "class": "auto-platform-only",
+        "channel": "네이버 카페 onemind2016(로그인 필요)",
+        "evidence": "플랫폼 경유 수집 1건(최근 2026-12-10) — 공식 채널: 네이버 카페 onemind2016(로그인 필요)",
+        "checkedAt": "2026-12-11"
+      }
     },
     {
       "homepage": null,
@@ -1621,7 +1945,7 @@
       "dessertSellers": null,
       "feePublic": "미공개",
       "reliability": "중하 — 원문 로그인 채널",
-      "autoCollect": "불가(로그인) — 플리모아 경유 일부",
+      "autoCollect": "부분 자동 — 공식 채널은 로그인 필요, 플랫폼에 올라온 공고만 수집(실적 있음)",
       "checkedAt": "2026-12-10",
       "id": "freemarket-guide-cafe",
       "name": "프리마켓가이드(셀러모집 카페 — 당진 시나브로프리마켓 등)",
@@ -1634,7 +1958,13 @@
       "frequency": "수시",
       "pastRecord": "당진 삽교호 바다공원광장 시나브로프리마켓(10/24)",
       "grade": "C",
-      "gradeReason": "모집 글 모음 카페 — 직접 확인 경로로만 기록"
+      "gradeReason": "모집 글 모음 카페 — 직접 확인 경로로만 기록",
+      "collectStatus": {
+        "class": "auto-platform-only",
+        "channel": "네이버 카페 woodongfreemarket(로그인 필요)",
+        "evidence": "플랫폼 경유 수집 1건(최근 2026-12-10) — 공식 채널: 네이버 카페 woodongfreemarket(로그인 필요)",
+        "checkedAt": "2026-12-11"
+      }
     },
     {
       "homepage": null,
@@ -1648,7 +1978,7 @@
       "dessertSellers": null,
       "feePublic": "미공개",
       "reliability": "중하 — 원문 로그인 채널",
-      "autoCollect": "불가(로그인) — 플리모아 경유 일부",
+      "autoCollect": "부분 자동 — 공식 채널은 로그인 필요, 플랫폼에 올라온 공고만 수집(실적 있음)",
       "checkedAt": "2026-12-10",
       "id": "culplguide-cafe",
       "name": "컬플가이드(셀러모집 카페 — 충주 등)",
@@ -1661,7 +1991,13 @@
       "frequency": "수시",
       "pastRecord": "충주 중원유스센터 청소년 로봇축제(무료)",
       "grade": "C",
-      "gradeReason": "모집 글 모음 카페 — 직접 확인 경로로만 기록"
+      "gradeReason": "모집 글 모음 카페 — 직접 확인 경로로만 기록",
+      "collectStatus": {
+        "class": "auto-platform-only",
+        "channel": "네이버 카페 morgansg(로그인 필요)",
+        "evidence": "플랫폼 경유 수집 1건(최근 2026-12-10) — 공식 채널: 네이버 카페 morgansg(로그인 필요)",
+        "checkedAt": "2026-12-11"
+      }
     },
     {
       "homepage": null,
@@ -1675,7 +2011,7 @@
       "dessertSellers": null,
       "feePublic": "공개 — 1일 3만원(소금빵·아메리카노 제공)",
       "reliability": "중",
-      "autoCollect": "자동(플리마켓 닷컴)",
+      "autoCollect": "자동 — 운영사가 플리마켓 닷컴에 직접 올린 원문 수집 중",
       "checkedAt": "2026-12-10",
       "id": "inju-cafe",
       "name": "인주카페 필드점 '인주 오일장'(아산)",
@@ -1688,7 +2024,13 @@
       "frequency": "오일장(5일 주기 — 원문 표기)",
       "pastRecord": "1건",
       "grade": "B",
-      "gradeReason": "대형 카페 정기 장터·참가비 공개 — 식품 허용 미확인"
+      "gradeReason": "대형 카페 정기 장터·참가비 공개 — 식품 허용 미확인",
+      "collectStatus": {
+        "class": "auto-direct-post",
+        "channel": "플리마켓 닷컴 셀러 모집 게시판(운영사 직접 게시)",
+        "evidence": "플리마켓 닷컴 게시판 최근 실행 접속 성공",
+        "checkedAt": "2026-12-11"
+      }
     },
     {
       "homepage": null,
@@ -1702,7 +2044,7 @@
       "dessertSellers": null,
       "feePublic": "미공개",
       "reliability": "중하 — 원문 로그인 채널",
-      "autoCollect": "플랫폼 경유(플리모아·핀틀)",
+      "autoCollect": "부분 자동 — 공식 채널은 로그인 필요, 플랫폼에 올라온 공고만 수집(실적 있음)",
       "checkedAt": "2026-12-10",
       "id": "sunny-market",
       "name": "써니마켓(보령)",
@@ -1716,7 +2058,13 @@
       "frequency": "시즌(크리스마스 12/25~27)",
       "pastRecord": "핀틀 1건(모집 중)",
       "grade": "B",
-      "gradeReason": "연말 카페 축제 — 조건 미확인"
+      "gradeReason": "연말 카페 축제 — 조건 미확인",
+      "collectStatus": {
+        "class": "auto-platform-only",
+        "channel": "인스타그램(로그인 필요)",
+        "evidence": "플랫폼 경유 수집 1건(최근 2026-12-10) — 공식 채널: 인스타그램(로그인 필요)",
+        "checkedAt": "2026-12-11"
+      }
     },
     {
       "homepage": null,
@@ -1730,7 +2078,7 @@
       "dessertSellers": null,
       "feePublic": "미공개",
       "reliability": "중하 — 원문 로그인 채널",
-      "autoCollect": "플랫폼 경유(플리모아·핀틀)",
+      "autoCollect": "부분 자동 — 공식 채널은 로그인 필요, 플랫폼에 올라온 공고만 수집(실적 있음)",
       "checkedAt": "2026-12-10",
       "id": "kimans",
       "name": "키만스(청주)",
@@ -1743,7 +2091,13 @@
       "frequency": "미정",
       "pastRecord": "핀틀 1건(모집 마감 시까지)",
       "grade": "B",
-      "gradeReason": "일정 미정 — 조건 미확인"
+      "gradeReason": "일정 미정 — 조건 미확인",
+      "collectStatus": {
+        "class": "auto-platform-only",
+        "channel": "인스타그램(이메일 접수)",
+        "evidence": "플랫폼 경유 수집 1건(최근 2026-12-10) — 공식 채널: 인스타그램(이메일 접수)",
+        "checkedAt": "2026-12-11"
+      }
     },
     {
       "homepage": null,
@@ -1757,7 +2111,7 @@
       "dessertSellers": null,
       "feePublic": "공개 — 팀당 1만원(현장 식사 쿠폰 전환)",
       "reliability": "중",
-      "autoCollect": "플랫폼 경유(플리모아·핀틀)",
+      "autoCollect": "부분 자동 — 공식 채널은 로그인 필요, 플랫폼에 올라온 공고만 수집(실적 있음)",
       "checkedAt": "2026-12-10",
       "id": "machi-gongjakso",
       "name": "마치공작소(충주 깊은산속 옹달샘 사과축제)",
@@ -1771,7 +2125,13 @@
       "frequency": "시즌(12/26)",
       "pastRecord": "핀틀 1건(마감 12/14)",
       "grade": "B",
-      "gradeReason": "아나바다·일반 셀러 — 식품 허용 미확인"
+      "gradeReason": "아나바다·일반 셀러 — 식품 허용 미확인",
+      "collectStatus": {
+        "class": "auto-platform-only",
+        "channel": "인스타그램(신청 링크)",
+        "evidence": "플랫폼 경유 수집 1건(최근 2026-12-10) — 공식 채널: 인스타그램(신청 링크)",
+        "checkedAt": "2026-12-11"
+      }
     },
     {
       "homepage": null,
@@ -1785,7 +2145,7 @@
       "dessertSellers": null,
       "feePublic": "미공개",
       "reliability": "중하 — 원문 로그인 채널",
-      "autoCollect": "플랫폼 경유(플리모아·핀틀)",
+      "autoCollect": "부분 자동 — 공식 채널은 로그인 필요, 플랫폼에 올라온 공고만 수집(실적 있음)",
       "checkedAt": "2026-12-10",
       "id": "bonggu-market",
       "name": "봉구마켓(대구 북구)",
@@ -1798,7 +2158,13 @@
       "frequency": "월간(12월 일정)",
       "pastRecord": "핀틀 1건",
       "grade": "B",
-      "gradeReason": "월간 마켓 — 조건 미확인"
+      "gradeReason": "월간 마켓 — 조건 미확인",
+      "collectStatus": {
+        "class": "auto-platform-only",
+        "channel": "네이버 카페(로그인 필요)",
+        "evidence": "플랫폼 경유 수집 1건(최근 2026-12-02) — 공식 채널: 네이버 카페(로그인 필요)",
+        "checkedAt": "2026-12-11"
+      }
     },
     {
       "homepage": null,
@@ -1812,7 +2178,7 @@
       "dessertSellers": null,
       "feePublic": "미공개",
       "reliability": "중하 — 원문 로그인 채널",
-      "autoCollect": "플랫폼 경유(플리모아·핀틀)",
+      "autoCollect": "부분 자동 — 공식 채널은 로그인 필요, 플랫폼에 올라온 공고만 수집(실적 있음)",
       "checkedAt": "2026-12-10",
       "id": "ireon-market",
       "name": "이런마켓(대구 중구 삼덕동)",
@@ -1826,7 +2192,13 @@
       "frequency": "월간(12월)",
       "pastRecord": "핀틀 1건",
       "grade": "B",
-      "gradeReason": "월간 마켓 — 조건 미확인"
+      "gradeReason": "월간 마켓 — 조건 미확인",
+      "collectStatus": {
+        "class": "auto-platform-only",
+        "channel": "인스타그램(로그인 필요)",
+        "evidence": "플랫폼 경유 수집 1건(최근 2026-12-03) — 공식 채널: 인스타그램(로그인 필요)",
+        "checkedAt": "2026-12-11"
+      }
     },
     {
       "homepage": null,
@@ -1840,7 +2212,7 @@
       "dessertSellers": null,
       "feePublic": "미공개",
       "reliability": "중하 — 원문 로그인 채널",
-      "autoCollect": "플랫폼 경유(플리모아·핀틀)",
+      "autoCollect": "부분 자동 — 공식 채널은 로그인 필요, 플랫폼에 올라온 공고만 수집(실적 있음)",
       "checkedAt": "2026-12-10",
       "id": "dongbaekjang",
       "name": "동백장(통영 죽림상점가)",
@@ -1854,7 +2226,13 @@
       "frequency": "비정기(12/17)",
       "pastRecord": "핀틀 1건",
       "grade": "B",
-      "gradeReason": "상점가 마켓 — 조건 미확인"
+      "gradeReason": "상점가 마켓 — 조건 미확인",
+      "collectStatus": {
+        "class": "auto-platform-only",
+        "channel": "인스타그램(선착순)",
+        "evidence": "플랫폼 경유 수집 1건(최근 2026-12-03) — 공식 채널: 인스타그램(선착순)",
+        "checkedAt": "2026-12-11"
+      }
     },
     {
       "homepage": null,
@@ -1868,7 +2246,7 @@
       "dessertSellers": null,
       "feePublic": "미공개",
       "reliability": "중하 — 원문 로그인 채널",
-      "autoCollect": "플랫폼 경유(플리모아·핀틀)",
+      "autoCollect": "부분 자동 — 공식 채널은 로그인 필요, 플랫폼에 올라온 공고만 수집(실적 있음)",
       "checkedAt": "2026-12-10",
       "id": "oneuldo-market",
       "name": "오늘도마켓(통영)",
@@ -1881,7 +2259,13 @@
       "frequency": "일정 미정",
       "pastRecord": "핀틀 1건",
       "grade": "C",
-      "gradeReason": "일정·조건 모두 미확인"
+      "gradeReason": "일정·조건 모두 미확인",
+      "collectStatus": {
+        "class": "auto-platform-only",
+        "channel": "인스타그램 DM",
+        "evidence": "플랫폼 경유 수집 1건(최근 2026-12-03) — 공식 채널: 인스타그램 DM",
+        "checkedAt": "2026-12-11"
+      }
     },
     {
       "homepage": "https://soeburi.org",
@@ -1891,7 +2275,7 @@
       "dessertSellers": null,
       "feePublic": "미확인",
       "reliability": "상 — 공식 공지(해외 IP 차단 — PC 수집)",
-      "autoCollect": "자동(PC 국내 IP 수집)",
+      "autoCollect": "자동 — 공식 모집 채널 수집 중",
       "checkedAt": "2026-12-10",
       "id": "ulsan-soeburi",
       "name": "울산쇠부리축제추진위원회(북구)",
@@ -1910,7 +2294,13 @@
       },
       "pastRecord": "2026 프리마켓·먹거리장터 공고",
       "grade": "A",
-      "gradeReason": "솜사탕연구소 소재지(북구) 대표 축제·지역 개인 참가 가능 — 2027 모집 감시 1순위"
+      "gradeReason": "솜사탕연구소 소재지(북구) 대표 축제·지역 개인 참가 가능 — 2027 모집 감시 1순위",
+      "collectStatus": {
+        "class": "auto-official",
+        "channel": "쇠부리축제 공지사항",
+        "evidence": "수집기 게시판 '울산쇠부리축제추진위원회' 최근 실행 접속 성공(2026-12-10T09:59)",
+        "checkedAt": "2026-12-11"
+      }
     },
     {
       "homepage": "https://www.ulsanwhale.com",
@@ -1920,7 +2310,7 @@
       "dessertSellers": null,
       "feePublic": "공개 — 플리마켓·푸드트럭 무료",
       "reliability": "상 — 공식 공고(자동 수집 중)",
-      "autoCollect": "자동(수집 중)",
+      "autoCollect": "자동 — 공식 모집 채널 수집 중",
       "checkedAt": "2026-12-10",
       "id": "ulsan-whale-festival",
       "name": "고래문화재단(울산고래축제, 남구)",
@@ -1939,7 +2329,13 @@
       },
       "pastRecord": "2025·2026 연속 모집(추가 모집 포함)",
       "grade": "A",
-      "gradeReason": "울산 최대 축제·2년 연속 반복 모집·무료 플리마켓 — 고래밥상은 단체 단위"
+      "gradeReason": "울산 최대 축제·2년 연속 반복 모집·무료 플리마켓 — 고래밥상은 단체 단위",
+      "collectStatus": {
+        "class": "auto-official",
+        "channel": "울산고래축제 공지사항",
+        "evidence": "수집기 게시판 '고래문화재단' 최근 실행 접속 성공(2026-12-10T10:40)",
+        "checkedAt": "2026-12-11"
+      }
     },
     {
       "homepage": null,
@@ -1949,7 +2345,7 @@
       "dessertSellers": null,
       "feePublic": "공개 — 없음(무료)",
       "reliability": "상 — 공식 공고(자동 수집 중)",
-      "autoCollect": "자동(수집 중)",
+      "autoCollect": "자동 — 공식 모집 채널 수집 중",
       "checkedAt": "2026-12-10",
       "id": "ulju-onggi",
       "name": "울주문화재단(울산옹기축제)",
@@ -1968,7 +2364,13 @@
       },
       "pastRecord": "2026 플리마켓(울산에 판매 품목 사업자등록 셀러)",
       "grade": "A",
-      "gradeReason": "울산 사업자 대상 무료 플리마켓·가족 축제 — 식품 품목 허용 여부는 공고문 확인 필요"
+      "gradeReason": "울산 사업자 대상 무료 플리마켓·가족 축제 — 식품 품목 허용 여부는 공고문 확인 필요",
+      "collectStatus": {
+        "class": "auto-official",
+        "channel": "울주문화재단 축제소식",
+        "evidence": "수집기 게시판 '울주문화재단' 최근 실행 접속 성공(2026-12-10T10:40)",
+        "checkedAt": "2026-12-11"
+      }
     },
     {
       "homepage": null,
@@ -1978,7 +2380,7 @@
       "dessertSellers": null,
       "feePublic": "미확인",
       "reliability": "상 — 공식 공지(해외 IP 차단 — PC 수집)",
-      "autoCollect": "자동(PC 국내 IP 수집)",
+      "autoCollect": "자동 — 공식 모집 채널 수집 중",
       "checkedAt": "2026-12-10",
       "id": "ulsan-madooheui",
       "name": "태화강마두희축제·태화나루 치맥페스티벌(울산 중구)",
@@ -1997,7 +2399,13 @@
       },
       "pastRecord": "2026 체험부스·음식판매 부스 공고",
       "grade": "A",
-      "gradeReason": "울산 도심 축제 체험부스·음식부스 — 솜사탕 체험/판매 적합 가능"
+      "gradeReason": "울산 도심 축제 체험부스·음식부스 — 솜사탕 체험/판매 적합 가능",
+      "collectStatus": {
+        "class": "auto-official",
+        "channel": "마두희축제 공지사항",
+        "evidence": "수집기 게시판 '태화강마두희축제추진위원회' 최근 실행 접속 성공(2026-12-10T09:59)",
+        "checkedAt": "2026-12-11"
+      }
     },
     {
       "homepage": "https://www.uctf.or.kr",
@@ -2007,7 +2415,7 @@
       "dessertSellers": null,
       "feePublic": "공개 — 무료(텐트·의자·전기·조명 제공, 울산페이 가맹 필요)",
       "reliability": "상 — 공식 공고(자동 수집 중)",
-      "autoCollect": "자동(수집 중)",
+      "autoCollect": "자동 — 공식 모집 채널 수집 중",
       "checkedAt": "2026-12-11",
       "id": "ulsan-uctf-christmas",
       "name": "울산문화관광재단(울산 크리스마스 마켓·여름 야간 마켓)",
@@ -2026,7 +2434,13 @@
       },
       "pastRecord": "2025·2026 크리스마스 마켓, 2026 여름 야간 마켓",
       "grade": "S",
-      "gradeReason": "울산 소상공인 전용·무료·포장 먹거리·체험 분야 — 원문 검증된 반복 모집. 포장 솜사탕·솜사탕 체험 최적 후보"
+      "gradeReason": "울산 소상공인 전용·무료·포장 먹거리·체험 분야 — 원문 검증된 반복 모집. 포장 솜사탕·솜사탕 체험 최적 후보",
+      "collectStatus": {
+        "class": "auto-official",
+        "channel": "울산문화관광재단 공지사항",
+        "evidence": "수집기 게시판 '울산문화관광재단' 최근 실행 접속 성공(2026-12-10T10:40)",
+        "checkedAt": "2026-12-11"
+      }
     },
     {
       "homepage": null,
@@ -2036,7 +2450,7 @@
       "dessertSellers": null,
       "feePublic": "미확인",
       "reliability": "상 — 공식 공지(해외 IP 차단 — PC 수집)",
-      "autoCollect": "자동(PC 국내 IP 수집)",
+      "autoCollect": "자동 — 공식 모집 채널 수집 중",
       "checkedAt": "2026-12-10",
       "id": "ulsan-theatre-horror",
       "name": "울산연극협회(태화강대숲납량축제)",
@@ -2055,7 +2469,13 @@
       },
       "pastRecord": "2026 체험부스 공고",
       "grade": "B",
-      "gradeReason": "여름 가족 축제 체험부스 — 조건 공고문 확인 필요"
+      "gradeReason": "여름 가족 축제 체험부스 — 조건 공고문 확인 필요",
+      "collectStatus": {
+        "class": "auto-official",
+        "channel": "울산연극협회 공지사항",
+        "evidence": "수집기 게시판 '울산연극협회' 최근 실행 접속 성공(2026-12-10T09:59)",
+        "checkedAt": "2026-12-11"
+      }
     },
     {
       "homepage": null,
@@ -2065,7 +2485,7 @@
       "dessertSellers": null,
       "feePublic": "미확인",
       "reliability": "상 — 공식 공고(자동 수집 중)",
-      "autoCollect": "자동(수집 중)",
+      "autoCollect": "자동 — 공식 모집 채널 수집 중",
       "checkedAt": "2026-12-10",
       "id": "deoksin-on-market",
       "name": "덕신온(ON)마켓(울주 온산)",
@@ -2084,7 +2504,13 @@
       },
       "pastRecord": "2026 3회 공고",
       "grade": "B",
-      "gradeReason": "울산 거주자 대상 정기 마켓 — 식품 허용 확인 필요"
+      "gradeReason": "울산 거주자 대상 정기 마켓 — 식품 허용 확인 필요",
+      "collectStatus": {
+        "class": "auto-official",
+        "channel": "울주군청 공지(통합검색)",
+        "evidence": "수집기 게시판 '울산광역시 울주군청' 최근 실행 접속 성공(2026-12-10T10:40)",
+        "checkedAt": "2026-12-11"
+      }
     },
     {
       "homepage": null,
@@ -2094,7 +2520,7 @@
       "dessertSellers": null,
       "feePublic": "공개 — 20만원",
       "reliability": "상 — 공식 공고(자동 수집 중)",
-      "autoCollect": "자동(수집 중)",
+      "autoCollect": "자동 — 공식 모집 채널 수집 중",
       "checkedAt": "2026-12-10",
       "id": "ulsan-rose-festival",
       "name": "울산대공원 장미축제(울산시설공단)",
@@ -2109,7 +2535,13 @@
       "pattern": "4월 푸드트럭 공개모집(울산 주민등록, 20만원)",
       "pastRecord": "2026 푸드트럭 공모",
       "grade": "C",
-      "gradeReason": "푸드트럭 전용 모집 — 솜사탕연구소 푸드트럭 미보유"
+      "gradeReason": "푸드트럭 전용 모집 — 솜사탕연구소 푸드트럭 미보유",
+      "collectStatus": {
+        "class": "auto-official",
+        "channel": "울산대공원 장미축제·울산시설공단 공지",
+        "evidence": "수집기 게시판 '울산시설공단' 최근 실행 접속 성공(2026-12-10T10:40)",
+        "checkedAt": "2026-12-11"
+      }
     },
     {
       "homepage": null,
@@ -2119,7 +2551,7 @@
       "dessertSellers": null,
       "feePublic": "공개 — 1일 1매대 4만원",
       "reliability": "중",
-      "autoCollect": "플랫폼 경유(플릿)",
+      "autoCollect": "수동 확인 필요 — 공식 채널이 로그인·SNS라 직접 수집 불가 — 플랫폼 경유 수집 실적도 아직 없음(다시 올라오면 잡힐 수는 있음)",
       "checkedAt": "2026-12-10",
       "id": "monthly-market-daegu",
       "name": "먼슬리마켓(대구 — 계명대 축제 플리마켓 등)",
@@ -2132,7 +2564,13 @@
       "frequency": "축제 연계(9월)",
       "pastRecord": "계명대 가을축제 플리마켓(2026-09)",
       "grade": "B",
-      "gradeReason": "대학 축제 연계 — 품목 조건 미확인"
+      "gradeReason": "대학 축제 연계 — 품목 조건 미확인",
+      "collectStatus": {
+        "class": "manual",
+        "channel": "플릿 공고",
+        "evidence": "공식 채널이 로그인·SNS라 직접 수집 불가 — 플랫폼 경유 수집 실적도 아직 없음(다시 올라오면 잡힐 수는 있음)",
+        "checkedAt": "2026-12-11"
+      }
     },
     {
       "homepage": null,
@@ -2142,7 +2580,7 @@
       "dessertSellers": null,
       "feePublic": "공개 — 8만원(VAT 별도)",
       "reliability": "중",
-      "autoCollect": "플랫폼 경유(플릿)",
+      "autoCollect": "수동 확인 필요 — 공식 채널이 로그인·SNS라 직접 수집 불가 — 플랫폼 경유 수집 실적도 아직 없음(다시 올라오면 잡힐 수는 있음)",
       "checkedAt": "2026-12-10",
       "id": "iul-sangjeom",
       "name": "이을상점(충남 대학 축제 플리마켓)",
@@ -2155,7 +2593,13 @@
       "frequency": "축제 연계(10월)",
       "pastRecord": "호서대 아산캠퍼스 가을축제(2026-10)",
       "grade": "B",
-      "gradeReason": "포장 식품 가능 — 대학 축제 연 1~2회, 전기 없음"
+      "gradeReason": "포장 식품 가능 — 대학 축제 연 1~2회, 전기 없음",
+      "collectStatus": {
+        "class": "manual",
+        "channel": "플릿 공고",
+        "evidence": "공식 채널이 로그인·SNS라 직접 수집 불가 — 플랫폼 경유 수집 실적도 아직 없음(다시 올라오면 잡힐 수는 있음)",
+        "checkedAt": "2026-12-11"
+      }
     },
     {
       "homepage": null,
@@ -2165,7 +2609,7 @@
       "dessertSellers": null,
       "feePublic": "미확인",
       "reliability": "중",
-      "autoCollect": "플랫폼 경유(플릿)",
+      "autoCollect": "수동 확인 필요 — 공식 채널이 로그인·SNS라 직접 수집 불가 — 플랫폼 경유 수집 실적도 아직 없음(다시 올라오면 잡힐 수는 있음)",
       "checkedAt": "2026-12-10",
       "id": "moaon-asan",
       "name": "모아온(아산 아파트 커뮤니티 마켓)",
@@ -2178,7 +2622,13 @@
       "frequency": "비정기(2026-11)",
       "pastRecord": "1회",
       "grade": "C",
-      "gradeReason": "식품 분야 없음"
+      "gradeReason": "식품 분야 없음",
+      "collectStatus": {
+        "class": "manual",
+        "channel": "플릿 공고",
+        "evidence": "공식 채널이 로그인·SNS라 직접 수집 불가 — 플랫폼 경유 수집 실적도 아직 없음(다시 올라오면 잡힐 수는 있음)",
+        "checkedAt": "2026-12-11"
+      }
     },
     {
       "homepage": null,
@@ -2188,7 +2638,7 @@
       "dessertSellers": null,
       "feePublic": "공개 — 1500매대 5일 40만원(1일 8만원)",
       "reliability": "중",
-      "autoCollect": "플랫폼 경유(플릿)",
+      "autoCollect": "수동 확인 필요 — 공식 채널이 로그인·SNS라 직접 수집 불가 — 플랫폼 경유 수집 실적도 아직 없음(다시 올라오면 잡힐 수는 있음)",
       "checkedAt": "2026-12-10",
       "id": "geosan-pepper-market",
       "name": "괴산고추축제 플리마켓(운영사 미표기)",
@@ -2205,7 +2655,13 @@
         "confirmed": false
       },
       "grade": "B",
-      "gradeReason": "먹거리 허용·비용 공개 — 운영사·신청 경로 확인 필요"
+      "gradeReason": "먹거리 허용·비용 공개 — 운영사·신청 경로 확인 필요",
+      "collectStatus": {
+        "class": "manual",
+        "channel": "플릿 공고",
+        "evidence": "공식 채널이 로그인·SNS라 직접 수집 불가 — 플랫폼 경유 수집 실적도 아직 없음(다시 올라오면 잡힐 수는 있음)",
+        "checkedAt": "2026-12-11"
+      }
     },
     {
       "homepage": "https://www.yudeung.com",
@@ -2215,7 +2671,7 @@
       "dessertSellers": null,
       "feePublic": "공고문 확인",
       "reliability": "상 — 공식 공고(자동 수집 중)",
-      "autoCollect": "자동(수집 중)",
+      "autoCollect": "자동 — 공식 모집 채널 수집 중",
       "checkedAt": "2026-12-10",
       "id": "jinju-yudeung",
       "name": "진주문화예술재단(진주남강유등축제)",
@@ -2233,7 +2689,13 @@
       },
       "pastRecord": "2026 먹거리 부스·상품 판매(진주시 한정)·푸드트럭 공고",
       "grade": "B",
-      "gradeReason": "대형 관광 축제 먹거리 부스 — 참가 자격(지역 제한 여부) 공고문 확인 필요, 상품 판매는 진주시 한정"
+      "gradeReason": "대형 관광 축제 먹거리 부스 — 참가 자격(지역 제한 여부) 공고문 확인 필요, 상품 판매는 진주시 한정",
+      "collectStatus": {
+        "class": "auto-official",
+        "channel": "유등축제 공지(JSON)",
+        "evidence": "수집기 게시판 '진주문화예술재단(진주남강유등축제)' 최근 실행 접속 성공(2026-12-10T09:46)",
+        "checkedAt": "2026-12-11"
+      }
     },
     {
       "homepage": "https://www.bfo.or.kr",
@@ -2243,7 +2705,7 @@
       "dessertSellers": null,
       "feePublic": "공고문 확인",
       "reliability": "상 — 공식 공고(자동 수집 중)",
-      "autoCollect": "자동(수집 중)",
+      "autoCollect": "자동 — 공식 모집 채널 수집 중",
       "checkedAt": "2026-12-10",
       "id": "busan-festival-org",
       "name": "부산축제조직위원회(부산항축제·부산 밀 페스티벌)",
@@ -2261,7 +2723,13 @@
       },
       "pastRecord": "2025·2026 공고 다수",
       "grade": "B",
-      "gradeReason": "부산 대형 축제 — 분야가 맥주·밀 등 특화라 솜사탕 적합 분야 확인 필요"
+      "gradeReason": "부산 대형 축제 — 분야가 맥주·밀 등 특화라 솜사탕 적합 분야 확인 필요",
+      "collectStatus": {
+        "class": "auto-official",
+        "channel": "부산축제조직위원회 공지사항",
+        "evidence": "수집기 게시판 '부산축제조직위원회' 최근 실행 접속 성공(2026-12-10T13:13)",
+        "checkedAt": "2026-12-11"
+      }
     },
     {
       "homepage": "https://www.gcfct.org",
@@ -2271,7 +2739,7 @@
       "dessertSellers": null,
       "feePublic": "공고문 확인",
       "reliability": "상 — 공식 공고(자동 수집 중)",
-      "autoCollect": "자동(수집 중)",
+      "autoCollect": "자동 — 공식 모집 채널 수집 중",
       "checkedAt": "2026-12-10",
       "id": "gyeryong-military",
       "name": "계룡시문화관광재단(계룡軍문화축제)",
@@ -2289,7 +2757,13 @@
       },
       "pastRecord": "2026 판매·홍보부스·음식관 공고",
       "grade": "B",
-      "gradeReason": "대규모 가족 축제 판매부스 — 자격·품목 공고문 확인 필요"
+      "gradeReason": "대규모 가족 축제 판매부스 — 자격·품목 공고문 확인 필요",
+      "collectStatus": {
+        "class": "auto-official",
+        "channel": "계룡시문화관광재단 공지사항",
+        "evidence": "수집기 게시판 '계룡시문화관광재단' 최근 실행 접속 성공(2026-12-10T10:56)",
+        "checkedAt": "2026-12-11"
+      }
     },
     {
       "homepage": "https://gsctf.or.kr",
@@ -2299,7 +2773,7 @@
       "dessertSellers": null,
       "feePublic": "공고문(PDF) 확인 — 테이블·의자·전기 콘센트 제공",
       "reliability": "상 — 공식 공고(자동 수집 중)",
-      "autoCollect": "자동(수집 중)",
+      "autoCollect": "자동 — 공식 모집 채널 수집 중",
       "checkedAt": "2026-12-10",
       "id": "gyeongsan-ctf",
       "name": "경산문화관광재단(경산반려문화축제·경산대추축제·갓바위축제)",
@@ -2317,7 +2791,13 @@
       },
       "pastRecord": "2026 반려문화축제(모집 9/18~10/2, 행사 11/7~8)·대추축제 부스 공모",
       "grade": "A",
-      "gradeReason": "가족 축제 먹거리·체험 부스 모집, 대구 인근, 경산 주소 '우대'(제한 아님)"
+      "gradeReason": "가족 축제 먹거리·체험 부스 모집, 대구 인근, 경산 주소 '우대'(제한 아님)",
+      "collectStatus": {
+        "class": "auto-official",
+        "channel": "경산문화관광재단 공지사항",
+        "evidence": "수집기 게시판 '경산문화관광재단' 최근 실행 접속 성공(2026-12-10T11:04)",
+        "checkedAt": "2026-12-11"
+      }
     },
     {
       "homepage": null,
@@ -2327,7 +2807,7 @@
       "dessertSellers": null,
       "feePublic": "공고문 확인",
       "reliability": "상 — 공식 공고(자동 수집 중)",
-      "autoCollect": "자동(수집 중)",
+      "autoCollect": "자동 — 공식 모집 채널 수집 중",
       "checkedAt": "2026-12-10",
       "id": "jinyeong-persimmon",
       "name": "김해진영단감축제(추진위)",
@@ -2345,7 +2825,13 @@
       },
       "pastRecord": "2026 체험부스팀·공연팀 모집",
       "grade": "B",
-      "gradeReason": "체험부스 — 솜사탕 체험 적합 가능, 조건 확인 필요"
+      "gradeReason": "체험부스 — 솜사탕 체험 적합 가능, 조건 확인 필요",
+      "collectStatus": {
+        "class": "auto-official",
+        "channel": "진영단감축제 공식사이트 소식",
+        "evidence": "수집기 게시판 '김해시청' 최근 실행 접속 성공(2026-12-10T09:46)",
+        "checkedAt": "2026-12-11"
+      }
     },
     {
       "homepage": null,
@@ -2355,7 +2841,7 @@
       "dessertSellers": null,
       "feePublic": "공고문 확인",
       "reliability": "상 — 공식 공고(자동 수집 중)",
-      "autoCollect": "자동(수집 중)",
+      "autoCollect": "자동 — 공식 모집 채널 수집 중",
       "checkedAt": "2026-12-10",
       "id": "gyeongju-winterpocha",
       "name": "(재)경주화백컨벤션뷰로(윈터포차라이트 in 경주)",
@@ -2369,7 +2855,13 @@
       "pattern": "10월 음식 부스 참가업체 모집",
       "pastRecord": "2026 음식 부스(경주시 한정)",
       "grade": "C",
-      "gradeReason": "참가 자격 경주시 한정"
+      "gradeReason": "참가 자격 경주시 한정",
+      "collectStatus": {
+        "class": "auto-official",
+        "channel": "경주시 고시공고",
+        "evidence": "수집기 게시판 '경주시청' 최근 실행 접속 성공(2026-12-10T11:04)",
+        "checkedAt": "2026-12-11"
+      }
     },
     {
       "homepage": null,
@@ -2379,7 +2871,7 @@
       "dessertSellers": null,
       "feePublic": "공고문 확인",
       "reliability": "상 — 공식 공고(자동 수집 중)",
-      "autoCollect": "자동(수집 중)",
+      "autoCollect": "자동 — 공식 모집 채널 수집 중",
       "checkedAt": "2026-12-10",
       "id": "gongju-chestnut",
       "name": "공주시(겨울공주 군밤축제)",
@@ -2393,7 +2885,13 @@
       "pattern": "12월 알밤 판매·가공상품 판매 부스 모집",
       "pastRecord": "2026-12 공고(공주 사업장 한정)",
       "grade": "C",
-      "gradeReason": "공주산 알밤 전용·공주시 사업장 한정"
+      "gradeReason": "공주산 알밤 전용·공주시 사업장 한정",
+      "collectStatus": {
+        "class": "auto-official",
+        "channel": "공주시 고시공고",
+        "evidence": "수집기 게시판 '충청남도 공주시청' 최근 실행 접속 성공(2026-12-10T10:56)",
+        "checkedAt": "2026-12-11"
+      }
     },
     {
       "id": "byeolbada-busan-nightmarket",
@@ -2419,11 +2917,17 @@
       "feePublic": "공개 — 주당 80만원(VAT 별도, 1주차 2일 40만원), 결제 수수료 약 5%(지정 QR결제만), 3×3m 부스·현수막·전기 3kW·테이블 제공, 추가 1kW당 5만원",
       "pastRecord": "2026 가을 시즌 공고문(PDF) 원문 확인: 사업자등록·한시적 영업신고 가능, 보건증·위생교육수료증, '단순가열식품 등 기계생산품' 판매 불가, 전 기간 참여 우대",
       "reliability": "상 — 비짓부산 공지 원문·첨부 공고문",
-      "autoCollect": "수동(비짓부산 공지에 마켓 모집은 6쪽 중 1건 — 자동 수집 효율 낮음)",
+      "autoCollect": "수동 확인 필요 — 비짓부산 공지(robots 허용, 공개) — 수집기 미등록(부산관광공사 bto.or.kr 게시판은 수집 중이나 이 모집은 올라오지 않음)",
       "grade": "B",
       "gradeReason": "현장 조리 먹거리 부스·지역 제한 없음·비용 공개로 조건은 좋으나 확인된 공개 모집 1회. 솜사탕 기계 제조가 '기계생산품' 금지에 해당하는지 문의 필요",
       "contact": "nightmarket@beople.co.kr(공고문 접수처)",
-      "checkedAt": "2026-12-11"
+      "checkedAt": "2026-12-11",
+      "collectStatus": {
+        "class": "manual",
+        "channel": "비짓부산 공지사항(https://www.visitbusan.net/board/list.do?boardId=BBS_0000001&menuCd=DOM_000000204001000000)",
+        "evidence": "비짓부산 공지(robots 허용, 공개) — 수집기 미등록(부산관광공사 bto.or.kr 게시판은 수집 중이나 이 모집은 올라오지 않음)",
+        "checkedAt": "2026-12-11"
+      }
     },
     {
       "id": "bdna-bongja-market",
@@ -2449,18 +2953,24 @@
       "feePublic": "미확인",
       "pastRecord": "2025 '숲을 만드는 프리마켓', 2026 '봉자장터' 22팀(경북매일 2026-08-06). 인구감소지역 업체 우선, 사회연대경제조직 가점",
       "reliability": "중 — 언론 보도(원문 공고 미확인)",
-      "autoCollect": "수동",
+      "autoCollect": "수동 확인 필요 — 국립백두대간수목원 누리집(공개) — 수집기 미등록",
       "grade": "C",
       "gradeReason": "수목원·정원문화 관련 업체 대상·인구감소지역 우선이라 울산 사업자 선정 가능성 낮음, 식품 허용 미확인",
-      "checkedAt": "2026-12-11"
+      "checkedAt": "2026-12-11",
+      "collectStatus": {
+        "class": "manual",
+        "channel": "국립백두대간수목원 누리집(공지 — 기사 기준)",
+        "evidence": "국립백두대간수목원 누리집(공개) — 수집기 미등록",
+        "checkedAt": "2026-12-11"
+      }
     },
     {
       "id": "andong-culture-center",
       "name": "안동문화원(차전장군노국공주축제 상가 운영자 모집)",
       "type": "지역 축제(문화원 주관)",
       "aliases": "안동문화원|차전장군|노국공주축제",
-      "homepage": null,
-      "recruitPage": "안동문화원 누리집 공지(기사 기준 — 2026-12-11 접속 안 됨, 원문 미확인)",
+      "homepage": "https://www.adcc.or.kr",
+      "recruitPage": "https://www.adcc.or.kr/bbs/board.php?bo_table=notice (2026 상가 모집 공고 제2026-7호 wr_id=299)",
       "sns": [],
       "regions": [
         "경북"
@@ -2468,21 +2978,27 @@
       "venues": "구 안동역사 부지·탈춤공원 일원",
       "frequency": "연 1회(5월 초 5일간)",
       "regular": true,
-      "pattern": "3월 하순 상가 운영자 모집(2026: ~3/31, 방문·이메일 접수) — 대형 먹거리존(더본코리아 협업 22부스)·향토음식상가·일반 및 체험상가·플리마켓·푸드트럭·농특산물/전통주",
+      "pattern": "3월 중순 상가 모집 공고(2026: 3/16~3/31 17:00, 방문·이메일) — 체험상가(5×5m, 1면 25만·2면 30만원, 전기 포함, 먹거리 체험은 체험 프로그램으로만), 일반상가(먹거리 제외), 플리마켓(2.1×1.8m 매대 10만원, 즉석식품 불가), 푸드트럭(25만원), 어린이 놀이체험(기타상가) 등. 대형 먹거리존(22개소, 30만원)은 컨설팅 대행사 별도 공고",
       "nextExpected": {
         "text": "2027년 3월경(2023·2024·2026 보도 기준 — 추정)",
         "confirmed": false
       },
-      "foodSellers": "먹거리존·향토음식·푸드트럭 등 분야별 모집",
+      "foodSellers": "먹거리는 대형 먹거리존(컨설팅 음식만)·향토음식상가·푸드트럭 — 일반상가·플리마켓은 식품 불가",
       "dessertSellers": null,
-      "feePublic": "미확인",
-      "pastRecord": "2026 상가 운영자 모집(헤럴드경제 2026-03-25): 사업자등록증 보유 개인·단체 누구나 신청 가능, 안동시 사업장 우선 선발. 2023·2024 축제 보도(매일신문) 있음",
-      "reliability": "중 — 언론 보도(공식 공고 원문 미확인)",
-      "autoCollect": "수동(누리집 접속 안 됨 — 재확인 필요)",
+      "feePublic": "공개 — 체험상가 25만(1면)/30만원(2면), 플리마켓 10만원, 푸드트럭 25만원, 일반상가 25만/30만원",
+      "pastRecord": "2026 상가 모집 공고문(HWP) 원문 확인: 사업자등록증 소지 내·외국인 누구나, 안동시 사업장 우선 선발, 부스 위치 추첨, 운영 5/1~5/5 10:30~21:30. 2023·2024 축제 보도 있음",
+      "reliability": "상 — 공식 공지 원문·첨부 공고문",
+      "autoCollect": "자동 — 공식 모집 채널 수집 중",
       "grade": "A",
-      "gradeReason": "지역 제한 없이 사업자면 신청 가능·체험상가와 플리마켓 분야 포함·연례 축제(5일간). 안동 우선 선발이라 선정 가능성은 공고문 확인 필요",
+      "gradeReason": "지역 제한 없이 사업자면 신청 가능, 체험상가로 '솜사탕 만들기 체험' 참가 경로 있음(단순 판매는 불가 — 원문). 안동 우선 선발이라 선정 가능성은 별도",
       "contact": "안동문화원 054-859-0825(검색 결과 표기)",
-      "checkedAt": "2026-12-11"
+      "checkedAt": "2026-12-11",
+      "collectStatus": {
+        "class": "auto-official",
+        "channel": "https://www.adcc.or.kr/bbs/board.php?bo_table=notice",
+        "evidence": "안동문화원 공지(adcc.or.kr, robots.txt 없음) — 2026-12-11 경북 범위 수집에서 접속·추출 성공",
+        "checkedAt": "2026-12-11"
+      }
     },
     {
       "id": "yecheon-ctf",
@@ -2508,10 +3024,16 @@
       "feePublic": "공개 — 무료",
       "pastRecord": "2026 보물장터 15팀 내외(헤럴드경제 2026-03-25)",
       "reliability": "중 — 언론 보도",
-      "autoCollect": "수동",
+      "autoCollect": "수동 확인 필요 — 예천문화관광재단 공지(yctf.kr, robots 허용) — 수집기 미등록(예천 소재 한정 공고라 우선순위 낮음)",
       "grade": "C",
       "gradeReason": "공고일 기준 예천군 소재 업체 한정",
-      "checkedAt": "2026-12-11"
+      "checkedAt": "2026-12-11",
+      "collectStatus": {
+        "class": "manual",
+        "channel": "https://www.yctf.kr/notice",
+        "evidence": "예천문화관광재단 공지(yctf.kr, robots 허용) — 수집기 미등록(예천 소재 한정 공고라 우선순위 낮음)",
+        "checkedAt": "2026-12-11"
+      }
     }
   ]
 }

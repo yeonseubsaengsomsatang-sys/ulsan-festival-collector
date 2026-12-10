@@ -3895,5 +3895,29 @@
   "https://www.sangsangmadang.com/support/detail/365": {
     "firstSeen": "2026-12-10T12:59:39.049Z",
     "org": "KT&G 상상마당 부산"
+  },
+  "https://www.adcc.or.kr/bbs/board.php?bo_table=notice&wr_id=299": {
+    "firstSeen": "2026-12-10T15:46:22.372Z",
+    "org": "안동문화원"
+  },
+  "https://www.adcc.or.kr/bbs/board.php?bo_table=notice&wr_id=298": {
+    "firstSeen": "2026-12-10T15:46:22.529Z",
+    "org": "안동문화원"
+  },
+  "https://www.adcc.or.kr/bbs/board.php?bo_table=notice&wr_id=293": {
+    "firstSeen": "2026-12-10T15:46:22.650Z",
+    "org": "안동문화원"
+  },
+  "https://www.usc.go.kr/ko/page.do?mnu_uid=157&not_ancmt_mgt_no=41197&cmd=2": {
+    "firstSeen": "2026-12-10T15:46:41.926Z",
+    "org": "경상북도 의성군청"
+  },
+  "https://www.usc.go.kr/ko/page.do?mnu_uid=156&bod_uid=152308&cmd=258": {
+    "firstSeen": "2026-12-10T15:46:45.842Z",
+    "org": "경상북도 의성군청"
+  },
+  "https://eminwon.uljin.go.kr/emwp/gov/mogaha/ntis/web/ofr/action/OfrAction.do?pageIndex=&jndinm=OfrNotAncmtEJB&context=NTIS&method=selectOfrNotAncmt&methodnm=selectOfrNotAncmtRegst&not_ancmt_mgt_no=36710&homepage_pbs_yn=Y&subCheck=Y&ofr_pageSize=10&not_ancmt_se_code=&title=&cha_dep_code_nm=&initValue=Y&countYn=Y&list_gubun=&not_ancmt_sj=": {
+    "firstSeen": "2026-12-10T15:47:53.589Z",
+    "org": "경상북도 울진군청"
   }
 }

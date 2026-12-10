@@ -803,6 +803,45 @@ const SEOMUN_BOARDS = [
     extractor: extractSeomunCandidates,
   },
 ];
+// 2026-12-11 신설(요청사항 — 운영업체 공식 모집 채널 감시): 안동문화원 공지(그누보드, robots.txt 없음). 매년 3월 중순
+// 「차전장군노국공주축제」(5월 초 5일간) 상가 모집 공고(2026: 제2026-7호, 3/16~3/31 — 사업자등록증 소지자 누구나, 안동 사업장 우선,
+// 체험상가·플리마켓·일반상가 등)와 대형 먹거리존 부스 운영자 모집(제2026-6호)이 올라온다. 문화원 행사(사투리 대회·공모전 등)도
+// 같은 게시판이라 모집·공모 + 상가·부스·먹거리·플리·판매·입점·셀러·매대·체험 제목만 담는다.
+const ANDONG_CC_TOPIC_RE = /상가|부스|먹거리|플리|판매|입점|셀러|매대|체험/;
+function extractAndongCcCandidates(html) {
+  const out = [];
+  const seenUrls = new Set();
+  const re = /<a\b[^>]*href="([^"]*bo_table=notice&(?:amp;)?wr_id=(\d+)[^"]*)"[^>]*>([\s\S]{0,600}?)<\/a>/g;
+  let m;
+  while ((m = re.exec(html))) {
+    const title = cleanTitle(decodeEntities(m[3].replace(/<[^>]+>/g, " ")).replace(/\s+/g, " ").trim());
+    if (title.length < 6 || title.length > 200) continue;
+    if (!/모집|공모/.test(title) || !ANDONG_CC_TOPIC_RE.test(title)) continue;
+    const url = `https://www.adcc.or.kr/bbs/board.php?bo_table=notice&wr_id=${m[2]}`;
+    if (seenUrls.has(url)) continue;
+    seenUrls.add(url);
+    out.push({ title, url, postedDate: null });
+  }
+  return out;
+}
+const ANDONG_CC_BOARDS = [
+  {
+    org: "안동문화원",
+    sourceOrg: "안동문화원 공지(차전장군노국공주축제)",
+    url: "https://www.adcc.or.kr/bbs/board.php?bo_table=notice",
+    region: "경북",
+    city: "안동시",
+    extractor: extractAndongCcCandidates,
+  },
+  {
+    org: "안동문화원",
+    sourceOrg: "안동문화원 공지(차전장군노국공주축제)",
+    url: "https://www.adcc.or.kr/bbs/board.php?bo_table=notice&page=2",
+    region: "경북",
+    city: "안동시",
+    extractor: extractAndongCcCandidates,
+  },
+];
 // KT&G 상상마당 공모/지원사업: 목록 화면(/support/list)이 POST JSON(/support/selectSupportList/ALL)으로 채워진다(robots 전체 허용).
 // 부산 공간(spaceCd "BS")의 셀러·마켓 모집만 담는다(실측: '상상하는 마케트' 매월 셀러 모집 — 10월분 9/1~9/20, 11월분 10/14~11/1).
 // 상세(/support/detail/{seq})는 GET으로 열린다. 홍대(HD) 등 수집 지역 밖 공간은 담지 않는다.
@@ -5057,14 +5096,22 @@ function findCrossSourceDuplicate(item, others) {
 // "2026년 11월 26일~12월 25일"만 있어 같은 줄만 보던 예전 판정이 라벨 없음 → 모집기간으로 저장했음).
 // 날짜 바로 앞(윗줄 포함 최대 60자)에서 가장 가까운 기간 라벨을 찾아 "apply"(모집·접수·신청·제출·공모 기간/기한/일정/마감)
 // / "event"(운영·행사·개최·축제·영업·판매·사용·허가 기간, 일시·일정·일자) / null(라벨 없음)로 돌려준다.
-const APPLY_PERIOD_LABEL_RE = /(?:모집|접수|신청|제출|공모)\s*(?:기\s*간|기\s*한|일\s*정|마\s*감)?/g;
+// 2026-12-11 보완(실측 — 안동문화원 상가 모집 공고 본문 "「…축제」가 2026년 5월 1일부터 5월 5일(5일간)까지 개최함에 따라
+// 상가 모집을…": 윗줄 제목의 "상가 모집"을 모집 라벨로 보고 행사 기간을 모집기간으로 읽었음).
+//   - 날짜 범위 바로 뒤(같은 줄 15자 안)에 개최·운영·진행·열리 같은 행사 서술이 오면 행사 날짜로 본다(matchLength를 넘길 때).
+//   - 기간·기한·일정·마감이 붙지 않은 "모집/접수/신청" 한 단어는 날짜 바로 앞(사이에 기호·공백만)일 때만 모집 라벨로 인정한다.
+const APPLY_PERIOD_LABEL_RE = /(?:모집|접수|신청|제출|공모)\s*(기\s*간|기\s*한|일\s*정|마\s*감)?/g;
 const EVENT_PERIOD_LABEL_RE =
   /(?:운영|행사|개최|축제|영업|판매|사용|허가|대회|공연|전시)\s*(?:기\s*간|일\s*시|일\s*정|일\s*자)|(?<!(?:모집|접수|신청|제출|공모)\s*)일\s*[시정자]/g;
-function periodLabelBefore(text, index) {
+const EVENT_VERB_AFTER_RE = /^[^\n]{0,15}?(?:개최|운영|진행|열리|열린|열립|펼쳐)/;
+function periodLabelBefore(text, index, matchLength = 0) {
+  if (matchLength && EVENT_VERB_AFTER_RE.test(text.slice(index + matchLength, index + matchLength + 30))) return "event";
   const before = text.slice(Math.max(0, index - 60), index).split("\n").slice(-2).join("\n");
-  const last = (re) => [...before.matchAll(new RegExp(re.source, "g"))].pop();
-  const ap = last(APPLY_PERIOD_LABEL_RE);
-  const ev = last(EVENT_PERIOD_LABEL_RE);
+  const all = (re) => [...before.matchAll(new RegExp(re.source, "g"))];
+  const ap = all(APPLY_PERIOD_LABEL_RE)
+    .filter((m) => m[1] || /^[\s:：)\]】>·•\-]*$/.test(before.slice(m.index + m[0].length)))
+    .pop();
+  const ev = all(EVENT_PERIOD_LABEL_RE).pop();
   if (!ap && !ev) return null;
   if (ap && (!ev || ap.index > ev.index)) return "apply";
   return "event";
@@ -5154,7 +5201,7 @@ function extractDateRange(bodyText, postedDate) {
   // "O월 O일 ~ O월 O일"은 바로 앞에 운영·행사·개최 기간 라벨이 붙어 있으면 행사 날짜이므로 모집기간 후보에서 뺀다.
   // 2026-12-10 강화(요청사항 — 모집기간 추정 금지): 이 범위는 모집·접수·신청 라벨이 바로 앞(윗줄 포함)에 있을 때만
   // 모집기간으로 인정한다. 라벨이 없거나 행사·운영 라벨이면 건너뛰고, 끝까지 못 찾으면 모집기간을 비워 "확인 필요"로 둔다.
-  const kmdMatch = [...bodyText.matchAll(new RegExp(KOREAN_MONTH_DAY_RANGE_RE.source, "g"))].find((m) => periodLabelBefore(bodyText, m.index) === "apply") || null;
+  const kmdMatch = [...bodyText.matchAll(new RegExp(KOREAN_MONTH_DAY_RANGE_RE.source, "g"))].find((m) => periodLabelBefore(bodyText, m.index, m[0].length) === "apply") || null;
   if (kmdMatch) {
     const start = resolveYearlessMonthDay(kmdMatch[1], kmdMatch[2], referenceDate);
     const end = resolveYearlessMonthDay(kmdMatch[3], kmdMatch[4], referenceDate);
@@ -6862,6 +6909,7 @@ async function main() {
     ...SCRIPT_LINK_BOARDS,
     ...SEOMUN_BOARDS,
     ...SANGSANG_BOARDS,
+    ...ANDONG_CC_BOARDS,
     ...GYEONGJU_GIMHAE_BOARDS,
     ...MIRYANG_BOARDS,
     ...YEONGJU_GYEONGSAN_BOARDS,
@@ -7890,6 +7938,7 @@ const ALL_BOARDS = [
   ...FOUNDATION_BOARDS,
   ...SCRIPT_LINK_BOARDS,
   ...SEOMUN_BOARDS,
+  ...ANDONG_CC_BOARDS,
   ...GYEONGJU_GIMHAE_BOARDS,
   ...MIRYANG_BOARDS,
   ...YEONGJU_GYEONGSAN_BOARDS,
@@ -7947,6 +7996,8 @@ module.exports = {
   extractSangsangCandidates,
   loadSangsangSupportList,
   SANGSANG_BOARDS,
+  extractAndongCcCandidates,
+  ANDONG_CC_BOARDS,
   ALL_BOARDS,
   buildFleamoaItem,
   extractDocLinks,

@@ -1,54 +1,5 @@
 [
   {
-    "at": "2026-12-07T09:14:52.753Z",
-    "runId": "local",
-    "event": "local",
-    "retryOf": null,
-    "retryReason": null,
-    "govAllFailed": false,
-    "retryResult": null,
-    "okOrgs": 28,
-    "failedOrgs": [],
-    "newItems": 4
-  },
-  {
-    "at": "2026-12-07T09:17:35.788Z",
-    "runId": "local",
-    "event": "local",
-    "retryOf": null,
-    "retryReason": null,
-    "govAllFailed": false,
-    "retryResult": null,
-    "okOrgs": 15,
-    "failedOrgs": [],
-    "newItems": 1
-  },
-  {
-    "at": "2026-12-07T17:41:24.526Z",
-    "runId": "47877281986",
-    "event": "schedule",
-    "retryOf": null,
-    "retryReason": null,
-    "govAllFailed": false,
-    "retryResult": null,
-    "okOrgs": 37,
-    "failedOrgs": [
-      {
-        "org": "부산광역시 수영구청",
-        "cause": "기타"
-      },
-      {
-        "org": "부산광역시 사상구청",
-        "cause": "접속 시간 초과"
-      },
-      {
-        "org": "부산광역시 기장군청",
-        "cause": "접속 시간 초과"
-      }
-    ],
-    "newItems": 0
-  },
-  {
     "at": "2026-12-08T01:00:08.650Z",
     "runId": "47956412243",
     "event": "schedule",
@@ -852,5 +803,70 @@
     "okOrgs": 31,
     "failedOrgs": [],
     "newItems": 2
+  },
+  {
+    "at": "2026-12-10T16:33:18.858Z",
+    "runId": "local",
+    "event": "local",
+    "retryOf": null,
+    "retryReason": null,
+    "govAllFailed": false,
+    "retryResult": null,
+    "okOrgs": 27,
+    "failedOrgs": [],
+    "newItems": 1
+  },
+  {
+    "at": "2026-12-10T16:49:11.499Z",
+    "runId": "local",
+    "event": "local",
+    "retryOf": null,
+    "retryReason": null,
+    "govAllFailed": false,
+    "retryResult": null,
+    "okOrgs": 11,
+    "failedOrgs": [
+      {
+        "org": "대구광역시청",
+        "cause": "접속 시간 초과"
+      },
+      {
+        "org": "대구광역시 동구청",
+        "cause": "접속 시간 초과"
+      },
+      {
+        "org": "대구광역시 서구청",
+        "cause": "접속 시간 초과"
+      },
+      {
+        "org": "대구광역시 남구청",
+        "cause": "접속 시간 초과"
+      },
+      {
+        "org": "대구광역시 달성군청",
+        "cause": "접속 시간 초과"
+      },
+      {
+        "org": "대구광역시 수성구청",
+        "cause": "접속 시간 초과"
+      },
+      {
+        "org": "대구광역시 군위군청",
+        "cause": "기타"
+      }
+    ],
+    "newItems": 1
+  },
+  {
+    "at": "2026-12-10T16:56:14.684Z",
+    "runId": "local",
+    "event": "local",
+    "retryOf": null,
+    "retryReason": null,
+    "govAllFailed": false,
+    "retryResult": null,
+    "okOrgs": 32,
+    "failedOrgs": [],
+    "newItems": 4
   }
 ]

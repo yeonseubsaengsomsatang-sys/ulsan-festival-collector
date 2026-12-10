@@ -89,6 +89,14 @@ for (const [name, text, s, e] of cases) {
 {
   const ev = c.extractEventPeriod("행사기간: 2026 . 6 . 5 .(금) ~ 6 . 28 .(일)");
   check("행사기간 추출", ev.festivalStart === "2026-06-05" && ev.festivalEnd === "2026-06-28", JSON.stringify(ev));
+  const ko = c.extractEventPeriod("일시: 2026년 6월 13일(토) 오전 10시 ~ 오후 3시");
+  check("한글 단일 행사일(침산 실측)", ko.festivalStart === "2026-06-13" && ko.festivalEnd === "2026-06-13", JSON.stringify(ko));
+  const md = c.extractEventPeriod("■ 부스운영일시 : 2026년 6월 19일(금) ~ 21일(일) / 3일간 (오전 10시~21시)");
+  check("한글 날짜 끝 일만 있는 범위(마두희 실측)", md.festivalStart === "2026-06-19" && md.festivalEnd === "2026-06-21", JSON.stringify(md));
+  const mm = c.extractEventPeriod("행사 일시: 2026년 12월 30일(수) ~ 1월 2일(토)");
+  check("한글 날짜 연도 넘김 범위", mm.festivalStart === "2026-12-30" && mm.festivalEnd === "2027-01-02", JSON.stringify(mm));
+  const pdf = c.extractEventPeriod("m \t기 \t간 \t: \t2026. \t9. \t26.(토) \t~ \t2026. \t10. \t18.(일)");
+  check("PDF 탭 구분 행사기간(비짓부산 실측)", pdf.festivalStart === "2026-09-26" && pdf.festivalEnd === "2026-10-18", JSON.stringify(pdf));
 }
 
 console.log(fail ? `실패 ${fail}건` : "전부 통과");

@@ -842,6 +842,89 @@ const ANDONG_CC_BOARDS = [
     extractor: extractAndongCcCandidates,
   },
 ];
+// 2026-12-11 신설(요청사항): 비짓부산(부산관광공사 관광 포털) 공지사항 — robots 전체 허용. 별바다부산 나이트마켓 푸드부스 입점
+// 공개모집(2026: 8/19~9/6, 첨부 공고문 PDF)이 부산관광공사 bto.or.kr 게시판에는 없고 여기만 올라왔다(실측). 목록 링크는
+// "/ja/board/view.do?...&dataSid=N" 형태(제목 전체는 title 속성, 등록일은 같은 행의 날짜 칸)라 한국어 상세 주소로 바꿔 담는다.
+// 공모전·교육 공지가 대부분이라 모집·공모 + 판매·입점·부스·셀러·마켓·푸드·플리 제목만 담는다.
+const VISITBUSAN_TOPIC_RE = /입점|부스|셀러|마켓|푸드|플리|판매|참가\s*업체|운영\s*(?:업체|자)/;
+function extractVisitBusanCandidates(html) {
+  const out = [];
+  const seenUrls = new Set();
+  const re = /<a\b[^>]*href="[^"]*board\/view\.do\?[^"]*dataSid=(\d+)[^"]*"[^>]*title="([^"]+)"[^>]*>[\s\S]{0,400}?<\/a>\s*<\/td>[\s\S]{0,300}?(\d{4}\.\d{2}\.\d{2})/g;
+  let m;
+  while ((m = re.exec(html))) {
+    const title = cleanTitle(decodeEntities(m[2]).replace(/\s+/g, " ").trim());
+    if (!/모집|공모/.test(title) || !VISITBUSAN_TOPIC_RE.test(title)) continue;
+    const url = `https://www.visitbusan.net/board/view.do?boardId=BBS_0000001&menuCd=DOM_000000204001000000&dataSid=${m[1]}`;
+    if (seenUrls.has(url)) continue;
+    seenUrls.add(url);
+    out.push({ title, url, postedDate: m[3].replace(/\./g, "-") });
+  }
+  return out;
+}
+const VISITBUSAN_BOARDS = [1, 2, 3, 4].map((page) => ({
+  org: "비짓부산(부산관광공사 관광 포털)",
+  sourceOrg: "비짓부산 공지사항",
+  url: `https://www.visitbusan.net/board/list.do?boardId=BBS_0000001&menuCd=DOM_000000204001000000&paging=ok&startPage=${page}`,
+  region: "부산",
+  city: "부산",
+  extractor: extractVisitBusanCandidates,
+}));
+// 2026-12-11 신설(요청사항): 대구 북구도시재생지원센터 '홍보모집' 갤러리 게시판(그누보드, robots 허용 — /adm만 금지).
+// 침산오봉산길장터 셀러 모집 등 도시재생 마을 장터 셀러 모집이 올라온다(교육·수강생·입주기업 모집 글이 더 많음).
+// 제목은 class="pic_li_tit" 링크 안(주석 뒤)에 있다. 모집·공모 + 셀러·장터·마켓·판매·플리·부스 제목만 담는다.
+const DGBG_TOPIC_RE = /셀러|장터|마켓|판매|플리|부스/;
+function extractDgbgCandidates(html) {
+  const out = [];
+  const seenUrls = new Set();
+  const re = /<a\b[^>]*href="[^"]*bo_table=prShare&(?:amp;)?wr_id=(\d+)[^"]*"[^>]*class="pic_li_tit"[^>]*>([\s\S]{0,600}?)<\/a>/g;
+  let m;
+  while ((m = re.exec(html))) {
+    const title = cleanTitle(decodeEntities(m[2].replace(/<!--[\s\S]*?-->/g, " ").replace(/<[^>]+>/g, " ")).replace(/\s+/g, " ").trim());
+    if (title.length < 4 || !/모집|공모/.test(title) || !DGBG_TOPIC_RE.test(title)) continue;
+    const url = `https://newdgbg.or.kr/bbs/board.php?bo_table=prShare&wr_id=${m[1]}`;
+    if (seenUrls.has(url)) continue;
+    seenUrls.add(url);
+    out.push({ title, url, postedDate: null });
+  }
+  return out;
+}
+const DGBG_BOARDS = [1, 2].map((page) => ({
+  org: "대구 북구도시재생지원센터",
+  sourceOrg: "대구 북구도시재생지원센터 홍보모집",
+  url: `https://newdgbg.or.kr/bbs/board.php?bo_table=prShare&page=${page}`,
+  region: "대구",
+  city: "북구",
+  extractor: extractDgbgCandidates,
+}));
+// 2026-12-11 신설(요청사항 — 수동 확인 대상 중 공개 경로): 예천문화관광재단 공지(robots: /admin·/home·/gallery만 금지).
+// 예천활축제(가을) 먹거리부스·푸드트럭, 삼강나루주막축제 푸드트럭, 용궁순대축제 보물장터 모집이 올라온다. 목록은
+// <a href="/notice/{uuid}">제목</a> + <time datetime="YYYY-MM-DD ..."> 형태. 공고문 PDF가 스캔 이미지인 경우가 있어(2026 예천활축제
+// 먹거리부스 실측 — 추출 글자 없음) 조건은 첨부 원문 확인이 필요할 수 있다(메모에 자동 표시). 예천 소재 한정 공고가 많다.
+const YCTF_TOPIC_RE = /먹거리|부스|푸드|장터|플리|셀러|판매|입점|마켓/;
+function extractYctfCandidates(html) {
+  const out = [];
+  const seenUrls = new Set();
+  const re = /<a\b[^>]*href="\/notice\/([0-9a-f-]{36})"[^>]*>([\s\S]{0,300}?)<\/a>[\s\S]{0,200}?<time\s+datetime="(\d{4}-\d{2}-\d{2})/g;
+  let m;
+  while ((m = re.exec(html))) {
+    const title = cleanTitle(decodeEntities(m[2].replace(/<[^>]+>/g, " ")).replace(/\s+/g, " ").trim());
+    if (!/모집|공모/.test(title) || !YCTF_TOPIC_RE.test(title)) continue;
+    const url = `https://www.yctf.kr/notice/${m[1]}`;
+    if (seenUrls.has(url)) continue;
+    seenUrls.add(url);
+    out.push({ title, url, postedDate: m[3] });
+  }
+  return out;
+}
+const YCTF_BOARDS = [1, 2].map((page) => ({
+  org: "예천문화관광재단",
+  sourceOrg: "예천문화관광재단 공지사항",
+  url: page === 1 ? "https://www.yctf.kr/notice" : `https://www.yctf.kr/notice?page=${page}`,
+  region: "경북",
+  city: "예천군",
+  extractor: extractYctfCandidates,
+}));
 // KT&G 상상마당 공모/지원사업: 목록 화면(/support/list)이 POST JSON(/support/selectSupportList/ALL)으로 채워진다(robots 전체 허용).
 // 부산 공간(spaceCd "BS")의 셀러·마켓 모집만 담는다(실측: '상상하는 마케트' 매월 셀러 모집 — 10월분 9/1~9/20, 11월분 10/14~11/1).
 // 상세(/support/detail/{seq})는 GET으로 열린다. 홍대(HD) 등 수집 지역 밖 공간은 담지 않는다.
@@ -3432,6 +3515,9 @@ function extractEventName(text) {
 // 가리키는 라벨로만 한정한다.
 const EVENT_SINGLE_DATE_RE =
   /(?:행사\s*일시|행사\s*일자|개최\s*일시|개최\s*일자|축제\s*일시|일\s*시)\s*(?:[:：]|\))\s*(\d{4})[.\-/]\s*(\d{1,2})[.\-/]\s*(\d{1,2})/;
+// 끝 날짜가 이어지면("부스운영일시 : 2026년 6월 19일(금) ~ 21일(일)" — 마두희축제 실측) 그것까지 읽는다(그룹 4 월·5 일).
+const EVENT_SINGLE_DATE_KO_RE =
+  /(?:행사\s*일시|행사\s*일자|개최\s*일시|개최\s*일자|축제\s*일시|일\s*시)\s*(?:[:：]|\))\s*(\d{4})\s*년\s*(\d{1,2})\s*월\s*(\d{1,2})\s*일(?:\s*\([^)]{0,4}\))?(?:\s*(?:~|-|부터)\s*(?:(\d{1,2})\s*월\s*)?(\d{1,2})\s*일)?/;
 function extractEventPeriod(text) {
   text = normalizeDateSpacing(text);
   const re = new RegExp(LABELED_DATE_RANGE_RE.source, "g");
@@ -3448,9 +3534,17 @@ function extractEventPeriod(text) {
       festivalEnd: `${endYear}-${endMonth.padStart(2, "0")}-${ed.padStart(2, "0")}`,
     };
   }
-  const single = text.match(EVENT_SINGLE_DATE_RE);
+  // 2026-12-11: 한글 표기 단일 날짜도 같은 라벨 조건으로 읽는다(실측 — 대구 북구 침산오봉산길장터 "일시: 2026년 6월 13일(토)").
+  const single = text.match(EVENT_SINGLE_DATE_RE) || text.match(EVENT_SINGLE_DATE_KO_RE);
   if (single) {
     const d = `${single[1]}-${String(single[2]).padStart(2, "0")}-${String(single[3]).padStart(2, "0")}`;
+    if (single[5]) {
+      let y = +single[1];
+      const em = single[4] ? +single[4] : +single[2];
+      if (em < +single[2]) y += 1;
+      const e = `${y}-${String(em).padStart(2, "0")}-${String(single[5]).padStart(2, "0")}`;
+      if (e >= d) return { festivalStart: d, festivalEnd: e };
+    }
     return { festivalStart: d, festivalEnd: d };
   }
   return { festivalStart: null, festivalEnd: null };
@@ -5495,7 +5589,15 @@ function extractAttachmentPdfUrls(html, pageUrl) {
   const fileWrapIdx = html.search(/class="file(_wrap|_zone|")/);
   const candidates = [attachKeywordIdx, fileWrapIdx].filter((i) => i !== -1);
   const attachIdx = candidates.length ? Math.min(...candidates) : -1;
-  const searchHtml = attachIdx !== -1 ? html.slice(attachIdx, attachIdx + 2000) : html;
+  // 2026-12-11 보완(실측 — 비짓부산 별바다부산 나이트마켓 공고: 본문 "첨부된 신청서 작성 후"의 "첨부"가 먼저 나오고, 실제 첨부
+  // 목록(class="view_attach")은 카드뉴스 이미지 3개 뒤에 공고문 PDF가 있어 2000자 범위 밖으로 밀렸음): 첨부 목록 영역 표시
+  // (view_attach·file_down)가 있으면 그 지점부터 2000자도 함께 본다(기존 범위는 그대로 유지).
+  const listIdx = html.search(/class="(?:view_attach|file_down)"/);
+  const extraFrom = listIdx !== -1 ? Math.max(listIdx, attachIdx + 2000) : -1;
+  const searchHtml =
+    attachIdx !== -1
+      ? html.slice(attachIdx, attachIdx + 2000) + (extraFrom !== -1 && extraFrom < listIdx + 4000 ? html.slice(extraFrom, listIdx + 4000) : "")
+      : html;
   const direct = new RegExp(DIRECT_ATTACHMENT_LINK_RE.source, "gi");
   while ((m = direct.exec(searchHtml))) {
     try {
@@ -5507,13 +5609,18 @@ function extractAttachmentPdfUrls(html, pageUrl) {
   if (out.length) return out.slice(0, 2);
 
   const textLink = new RegExp(ATTACHMENT_TEXT_LINK_RE.source, "gi");
+  const named = [];
   while ((m = textLink.exec(searchHtml))) {
     try {
-      out.push({ url: new URL(decodeEntities(m[1]), pageUrl).href, kind: attachmentKindOf(m[2]) });
+      named.push({ url: new URL(decodeEntities(m[1]), pageUrl).href, kind: attachmentKindOf(m[2]), name: m[2] });
     } catch {
       /* ignore malformed href */
     }
   }
+  // 2026-12-11: 2개만 읽으므로 조건이 적힌 공고문·모집요강을 먼저, 신청서·양식·서식은 뒤로 보낸다(같은 순위는 원래 순서 유지).
+  const rank = (n) => (/공고|모집\s*요강|안내/.test(n) ? 0 : /신청서|양식|서식|동의서/.test(n) ? 2 : 1);
+  named.sort((a, b) => rank(a.name) - rank(b.name));
+  for (const a of named) out.push({ url: a.url, kind: a.kind });
   if (out.length) return out.slice(0, 2);
 
   const openDl = new RegExp(OPENDOWNLOADFILES_RE.source, "gi");
@@ -6041,9 +6148,13 @@ async function fetchAttachmentPdfText(html, pageUrl) {
       if (!text && att._cookie) text = await fetchHwpText(att.url, { referer: pageUrl });
     }
     if (text) texts.push(text);
-    if (texts.join("\n").length > 8000) break; // 과도하게 긴 첨부파일은 앞부분만
   }
-  return texts.length ? texts.join("\n").slice(0, 8000) : null;
+  // 2026-12-11 보완(실측 — 예천문화관광재단: 첨부 [신청서 HWP, 공고문 PDF] 순서라 신청서만으로 8000자가 차 공고문 조건을 못 읽음):
+  // 첨부(최대 2개)를 모두 읽은 뒤 공고문(모집 기간·대상·참가 자격 등)을 앞에, 신청서·서약서·동의서 양식을 뒤에 두고 자른다.
+  const docRank = (t) =>
+    /모집\s*(?:기간|개요|대상|분야)|참가\s*자격|공\s*고\s*문|공고\s*제/.test(t.slice(0, 3000)) ? 0 : /신청서|서약서|동의서|양식/.test(t.slice(0, 300)) ? 2 : 1;
+  texts.sort((a, b) => docRank(a) - docRank(b));
+  return texts.length ? texts.join("\n").slice(0, 8000) : null; // 과도하게 긴 첨부파일은 앞부분만
 }
 
 async function fetchAndClassifyDetail(detailUrl, title, region, postedDate, preloadedHtml = null, opts = {}) {
@@ -6190,10 +6301,25 @@ async function fetchAndClassifyDetail(detailUrl, title, region, postedDate, prel
   result.saleTerms = detectSaleTerms(combinedText);
 
   const attachments = [...bodyText.matchAll(ATTACHMENT_RE)].map((m) => m[1]);
+  // 2026-12-11(요청사항 — 안동문화원 등 첨부 공고문 확인 필요 표시): 본문에 "파일명 다운로드" 표기가 없고 첨부 링크에
+  // 파일명만 있는 게시판(그누보드 등)도 첨부 공고문을 못 읽었으면 메모에 확인 필요로 남긴다.
+  if (!attachments.length && !result.attachmentParsed && rawHtml) {
+    // 링크 안에 <strong> 등 태그가 끼는 경우(안동문화원 실측)가 있어 태그 사이 텍스트 중 문서 확장자로 끝나는 파일명을 찾는다.
+    for (const m of rawHtml.matchAll(/>\s*([^<>"']{1,150}?\.(?:hwpx|hwp|pdf))\s*</gi)) {
+      const name = decodeEntities(m[1]).trim();
+      if (!attachments.includes(name)) attachments.push(name);
+      if (attachments.length >= 3) break;
+    }
+  }
   const eligNote = eligInfo.eligibility
     ? ` 참가자격 근거: "${eligInfo.eligibility}"${eligInfo.restrictedRegion ? ` (제한 지역: ${eligInfo.restrictedRegion})` : ""}.`
     : "";
-  const pdfNote = result.attachmentParsed
+  // 2026-12-11: 읽힌 첨부가 신청서·서약서 양식뿐이고 공고문 내용(모집기간·대상·참가자격 등)이 없으면(예천 실측 — 공고문 PDF가
+  // 스캔 이미지라 글자가 없음) "확인함"이라고 쓰지 않고 공고문 원문 확인이 필요하다고 남긴다.
+  const pdfHasNotice = pdfText && /모집\s*(?:기간|개요|대상|분야)|참가\s*자격|공\s*고\s*문|공고\s*제|접수\s*기간|신청\s*기간/.test(pdfText);
+  const pdfNote = result.attachmentParsed && !pdfHasNotice
+    ? " 첨부 중 신청서·서약서 양식만 읽혔고 공고문(스캔 이미지 등)은 자동 분석하지 못함 — 모집기간·참가자격·참가비는 첨부 공고문 원문 확인 필요."
+    : result.attachmentParsed
     ? " 첨부 PDF·HWPX·HWP 공고문에서 세부정보를 추가로 확인함."
     : attachments.length
       ? ` 첨부파일(${attachments.join(", ")})이 있으나 자동분석에 실패했거나 지원하지 않는 형식(이미지 등)이라 직접 확인이 필요함.`
@@ -6910,6 +7036,9 @@ async function main() {
     ...SEOMUN_BOARDS,
     ...SANGSANG_BOARDS,
     ...ANDONG_CC_BOARDS,
+    ...VISITBUSAN_BOARDS,
+    ...DGBG_BOARDS,
+    ...YCTF_BOARDS,
     ...GYEONGJU_GIMHAE_BOARDS,
     ...MIRYANG_BOARDS,
     ...YEONGJU_GYEONGSAN_BOARDS,
@@ -7939,6 +8068,9 @@ const ALL_BOARDS = [
   ...SCRIPT_LINK_BOARDS,
   ...SEOMUN_BOARDS,
   ...ANDONG_CC_BOARDS,
+  ...VISITBUSAN_BOARDS,
+  ...DGBG_BOARDS,
+  ...YCTF_BOARDS,
   ...GYEONGJU_GIMHAE_BOARDS,
   ...MIRYANG_BOARDS,
   ...YEONGJU_GYEONGSAN_BOARDS,
@@ -7998,6 +8130,12 @@ module.exports = {
   SANGSANG_BOARDS,
   extractAndongCcCandidates,
   ANDONG_CC_BOARDS,
+  extractVisitBusanCandidates,
+  VISITBUSAN_BOARDS,
+  extractDgbgCandidates,
+  DGBG_BOARDS,
+  extractYctfCandidates,
+  YCTF_BOARDS,
   ALL_BOARDS,
   buildFleamoaItem,
   extractDocLinks,

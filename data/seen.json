@@ -3919,5 +3919,33 @@
   "https://eminwon.uljin.go.kr/emwp/gov/mogaha/ntis/web/ofr/action/OfrAction.do?pageIndex=&jndinm=OfrNotAncmtEJB&context=NTIS&method=selectOfrNotAncmt&methodnm=selectOfrNotAncmtRegst&not_ancmt_mgt_no=36710&homepage_pbs_yn=Y&subCheck=Y&ofr_pageSize=10&not_ancmt_se_code=&title=&cha_dep_code_nm=&initValue=Y&countYn=Y&list_gubun=&not_ancmt_sj=": {
     "firstSeen": "2026-12-10T15:47:53.589Z",
     "org": "경상북도 울진군청"
+  },
+  "https://www.visitbusan.net/board/view.do?boardId=BBS_0000001&menuCd=DOM_000000204001000000&dataSid=6332": {
+    "firstSeen": "2026-12-10T16:23:28.865Z",
+    "org": "비짓부산(부산관광공사 관광 포털)"
+  },
+  "https://newdgbg.or.kr/bbs/board.php?bo_table=prShare&wr_id=117": {
+    "firstSeen": "2026-12-10T16:33:20.419Z",
+    "org": "대구 북구도시재생지원센터"
+  },
+  "https://eminwon.buk.daegu.kr/emwp/gov/mogaha/ntis/web/ofr/action/OfrAction.do?pageIndex=&jndinm=OfrNotAncmtEJB&context=NTIS&method=selectOfrNotAncmt&methodnm=selectOfrNotAncmtRegst&not_ancmt_mgt_no=69774&homepage_pbs_yn=Y&subCheck=Y&ofr_pageSize=10&not_ancmt_se_code=&title=&cha_dep_code_nm=&initValue=Y&countYn=Y&list_gubun=&not_ancmt_sj=": {
+    "firstSeen": "2026-12-10T16:41:00.189Z",
+    "org": "대구광역시 북구청"
+  },
+  "https://www.yctf.kr/notice/01a10a2d-42d7-74d1-bf5f-08a45c422d88": {
+    "firstSeen": "2026-12-10T16:49:27.606Z",
+    "org": "예천문화관광재단"
+  },
+  "https://www.yctf.kr/notice/01a10a2a-901c-7c66-aae8-74c6248b2637": {
+    "firstSeen": "2026-12-10T16:49:29.397Z",
+    "org": "예천문화관광재단"
+  },
+  "https://www.yctf.kr/notice/01a10a1f-f2c7-70a8-93fb-3b4c9703a35d": {
+    "firstSeen": "2026-12-10T16:49:30.718Z",
+    "org": "예천문화관광재단"
+  },
+  "https://www.yctf.kr/notice/01a10a17-a8a4-79bd-868f-62e1df5c2cc8": {
+    "firstSeen": "2026-12-10T16:49:32.166Z",
+    "org": "예천문화관광재단"
   }
 }

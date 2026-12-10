@@ -1006,12 +1006,12 @@
       },
       "foodSellers": null,
       "dessertSellers": null,
-      "checkedAt": "2026-12-10",
+      "checkedAt": "2026-12-11",
       "id": "chimsan-obong",
       "name": "침산오봉협동조합(대구 북구)",
       "type": "마을 장터",
       "aliases": "침산오봉",
-      "recruitPage": "대구 북구도시재생지원센터 홍보모집 게시판",
+      "recruitPage": "대구 북구도시재생지원센터 홍보모집(https://newdgbg.or.kr/bbs/board.php?bo_table=prShare)",
       "regions": [
         "대구"
       ],
@@ -1021,13 +1021,13 @@
       "feePublic": "미확인",
       "pastRecord": "1회",
       "reliability": "중",
-      "autoCollect": "수동 확인 필요 — 대구 북구도시재생지원센터 게시판 공개 — 목록 형식 달라 미등록",
+      "autoCollect": "자동 — 공식 모집 채널 수집 중",
       "grade": "C",
       "gradeReason": "마을 단위 소규모 장터, 1회 확인",
       "collectStatus": {
-        "class": "manual",
-        "channel": "대구 북구도시재생지원센터 홍보모집 게시판",
-        "evidence": "대구 북구도시재생지원센터 게시판 공개 — 목록 형식 달라 미등록",
+        "class": "auto-official",
+        "channel": "https://newdgbg.or.kr/bbs/board.php?bo_table=prShare",
+        "evidence": "대구 북구도시재생지원센터 홍보모집 2쪽 수집 — 2026-12-11 대구 범위 실행에서 접속 성공, 침산오봉산길장터 셀러 모집 저장(행사일·장소 추출)",
         "checkedAt": "2026-12-11"
       }
     },
@@ -1184,7 +1184,7 @@
       },
       "foodSellers": true,
       "dessertSellers": null,
-      "checkedAt": "2026-12-10",
+      "checkedAt": "2026-12-11",
       "id": "messe-korea-foodfair",
       "name": "(주)메세코리아(부산 FOOD FAIR)",
       "type": "전시회 주최",
@@ -1199,13 +1199,13 @@
       "feePublic": "미확인(전시 부스 유료 추정 금지 — 원문 확인 필요)",
       "pastRecord": "2026-11-26~29 개최",
       "reliability": "중",
-      "autoCollect": "수동 확인 필요 — foodfair.co.kr 게시판 공개 — 수집기 미등록",
+      "autoCollect": "수동 확인 필요 — 참가 모집은 고정 안내 페이지(부스 소진 시 마감, 신청 시 부스비 50% 선납)이고 공지사항(sub41)은 지자체 박람회 참가 지원사업·이벤트 글뿐 — 셀러 모집 게시글 목록이 없어 수집기 미등록",
       "grade": "B",
       "gradeReason": "식품 전문 박람회 — 판매 가능 여부·부스비 확인 필요",
       "collectStatus": {
         "class": "manual",
         "channel": "https://foodfair.co.kr/board/?id=sub21",
-        "evidence": "foodfair.co.kr 게시판 공개 — 수집기 미등록",
+        "evidence": "참가 모집은 고정 안내 페이지(부스 소진 시 마감, 신청 시 부스비 50% 선납)이고 공지사항(sub41)은 지자체 박람회 참가 지원사업·이벤트 글뿐 — 셀러 모집 게시글 목록이 없어 수집기 미등록",
         "checkedAt": "2026-12-11"
       }
     },
@@ -2917,15 +2917,15 @@
       "feePublic": "공개 — 주당 80만원(VAT 별도, 1주차 2일 40만원), 결제 수수료 약 5%(지정 QR결제만), 3×3m 부스·현수막·전기 3kW·테이블 제공, 추가 1kW당 5만원",
       "pastRecord": "2026 가을 시즌 공고문(PDF) 원문 확인: 사업자등록·한시적 영업신고 가능, 보건증·위생교육수료증, '단순가열식품 등 기계생산품' 판매 불가, 전 기간 참여 우대",
       "reliability": "상 — 비짓부산 공지 원문·첨부 공고문",
-      "autoCollect": "수동 확인 필요 — 비짓부산 공지(robots 허용, 공개) — 수집기 미등록(부산관광공사 bto.or.kr 게시판은 수집 중이나 이 모집은 올라오지 않음)",
+      "autoCollect": "자동 — 공식 모집 채널 수집 중",
       "grade": "B",
       "gradeReason": "현장 조리 먹거리 부스·지역 제한 없음·비용 공개로 조건은 좋으나 확인된 공개 모집 1회. 솜사탕 기계 제조가 '기계생산품' 금지에 해당하는지 문의 필요",
       "contact": "nightmarket@beople.co.kr(공고문 접수처)",
       "checkedAt": "2026-12-11",
       "collectStatus": {
-        "class": "manual",
-        "channel": "비짓부산 공지사항(https://www.visitbusan.net/board/list.do?boardId=BBS_0000001&menuCd=DOM_000000204001000000)",
-        "evidence": "비짓부산 공지(robots 허용, 공개) — 수집기 미등록(부산관광공사 bto.or.kr 게시판은 수집 중이나 이 모집은 올라오지 않음)",
+        "class": "auto-official",
+        "channel": "https://www.visitbusan.net/board/list.do?boardId=BBS_0000001&menuCd=DOM_000000204001000000",
+        "evidence": "비짓부산 공지 4쪽 수집 — 2026-12-11 부산 범위 실행에서 접속 성공, 2026 푸드부스 공고의 모집기간·행사기간·참가비·신청방법·지역 제한 없음을 첨부 PDF에서 자동 추출(원문과 일치)",
         "checkedAt": "2026-12-11"
       }
     },
@@ -2996,7 +2996,7 @@
       "collectStatus": {
         "class": "auto-official",
         "channel": "https://www.adcc.or.kr/bbs/board.php?bo_table=notice",
-        "evidence": "안동문화원 공지(adcc.or.kr, robots.txt 없음) — 2026-12-11 경북 범위 수집에서 접속·추출 성공",
+        "evidence": "안동문화원 공지(adcc.or.kr, robots.txt 없음) — 2026-12-11 경북 범위 수집에서 접속·추출 성공 / 첨부 공고문(HWP)은 세션 쿠키가 필요해 자동 분석 실패 시 메모에 '첨부파일 직접 확인 필요'를 자동 표시(2026-12-11)",
         "checkedAt": "2026-12-11"
       }
     },
@@ -3006,7 +3006,7 @@
       "type": "지역 축제(공공 재단)",
       "aliases": "예천문화관광재단|용궁순대축제|보물장터",
       "homepage": null,
-      "recruitPage": "예천문화관광재단 홈페이지 알림마당 공지사항(기사 기준)",
+      "recruitPage": "예천문화관광재단 공지사항(https://www.yctf.kr/notice)",
       "sns": [],
       "regions": [
         "경북"
@@ -3014,7 +3014,7 @@
       "venues": "예천 용궁면",
       "frequency": "연 1회(4~5월)",
       "regular": true,
-      "pattern": "3월 하순 보물장터 참여업체 모집(2026: ~4/3, 이메일·방문)",
+      "pattern": "8~9월 예천활축제 먹거리부스·푸드트럭, 삼강나루주막축제 푸드트럭, 금당야행 식음부스 모집 / 3월 용궁순대축제 보물장터(예천 소재 한정)",
       "nextExpected": {
         "text": "2027년 3월경(추정)",
         "confirmed": false
@@ -3024,14 +3024,14 @@
       "feePublic": "공개 — 무료",
       "pastRecord": "2026 보물장터 15팀 내외(헤럴드경제 2026-03-25)",
       "reliability": "중 — 언론 보도",
-      "autoCollect": "수동 확인 필요 — 예천문화관광재단 공지(yctf.kr, robots 허용) — 수집기 미등록(예천 소재 한정 공고라 우선순위 낮음)",
+      "autoCollect": "자동 — 공식 모집 채널 수집 중",
       "grade": "C",
-      "gradeReason": "공고일 기준 예천군 소재 업체 한정",
+      "gradeReason": "공고 다수가 예천 소재 업체 한정(보물장터 확인) — 먹거리부스 자격은 공고문(스캔 PDF) 원문 확인 필요",
       "checkedAt": "2026-12-11",
       "collectStatus": {
-        "class": "manual",
+        "class": "auto-official",
         "channel": "https://www.yctf.kr/notice",
-        "evidence": "예천문화관광재단 공지(yctf.kr, robots 허용) — 수집기 미등록(예천 소재 한정 공고라 우선순위 낮음)",
+        "evidence": "예천문화관광재단 공지 2쪽 수집 — 2026-12-11 경북 범위 실행에서 접속 성공. 공고문 PDF가 스캔 이미지인 경우 조건 자동 추출 불가(메모에 첨부 확인 필요 표시)",
         "checkedAt": "2026-12-11"
       }
     }

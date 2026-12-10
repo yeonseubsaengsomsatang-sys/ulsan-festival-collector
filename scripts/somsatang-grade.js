@@ -1,0 +1,289 @@
+// 2026-12-10 신설(요청사항 — 솜사탕연구소 참가 가능성 등급 자동 분류): 공고 하나를 A·B·C·마감으로 나눈다.
+// collect.js가 매 실행 저장 직전에 전체 공고(신규+기존)에 gradeAll()을 돌려, 모집기간·참가자격이 바뀌면 등급도 같이 바뀐다.
+//
+// 판정 원칙(추측 금지 — 원문 문구가 있을 때만 확정, 나머지는 B와 그 이유):
+//   마감 — 모집 마감일 경과·모집 종료 확인·행사 종료, 또는 사람이 원문으로 마감을 확인(somsatangManual.grade "closed")
+//   C    — 울산 사업자가 신청할 수 없는 지역 제한, 솜사탕 판매 제외 명시, 식품 판매 불가, 수집 대상 아님,
+//          또는 사람이 원문으로 사업 목적과 맞지 않다고 확인(somsatangManual.grade "C")
+//   A    — 확인된 모집공고(recruit)·지금 모집 중·울산 사업자 신청 가능·신청방법 확인·솜사탕 판매 확인
+//          (원문에 솜사탕이 모집·판매 가능 품목으로 나오거나, 사람이 주최 측에 확인 — somsatangManual.somsatangConfirmed)
+//          디저트·먹거리 모집만으로는 솜사탕 판매가 확정된 것으로 보지 않는다(요청사항).
+//   B    — 그 밖의 전부. 무엇이 확인되지 않았는지 이유를 함께 남긴다.
+//
+// 식품 관련 구분(saleTerms): food(식품 판매)·packaged(포장식품)·onsite(현장 조리·제조)·somsatang(솜사탕 언급)·
+// electricity(전기)·regionFree(지역 무관) — 값은 "allowed"/"prohibited"/"unknown"(somsatang은 "allowed"/"excluded"/"unknown",
+// electricity는 "provided"/"none"/"unknown", regionFree는 true/false). 근거 문구(evidence)를 함께 저장한다.
+
+const CLAUSE = "[^.\\n。!?]"; // 한 문장(줄) 안에서만 문맥을 본다
+
+const re = (s, flags = "") => new RegExp(s.replace(/C\{(\d+)\}/g, (_, n) => `${CLAUSE}{0,${n}}`), flags);
+
+const PATTERNS = {
+  // 솜사탕: 제외가 먼저(같은 문장에 판매 제외·불가·금지)
+  somsatangExcluded: re("(?:판매\\s*)?(?:제외|불가|금지|제한)C{30}솜사탕|솜사탕C{12}(?:제외|불가|금지|제한)"),
+  somsatangAllowed: re("(?:모집|판매|가능|품목|메뉴|분야)C{25}솜사탕|솜사탕C{20}(?:가능|모집|판매|환영)"),
+  // 현장 조리·제조
+  onsiteProhibited: re(
+    "즉석\\s*(?:조리|먹거리|식품)C{15}(?:불가|금지|제한|안\\s*됨)|즉석\\s*조리가?\\s*불가능|(?:제한|금지)\\s*품목\\s*[:：]?C{10}즉석|현장\\s*(?:조리|제조)C{10}(?:불가|금지)|조리\\s*(?:불가|금지)|밀키트만|포장\\s*완제품만|완제품만"
+  ),
+  onsiteAllowed: re("(?:현장|직접|즉석)\\s*(?:조리|제조)C{12}(?:가능|하는\\s*자|판매)|트럭\\s*내에서\\s*직접\\s*조리|조리\\s*가능"),
+  // 포장식품
+  packagedAllowed: re("(?:포장|완제품|밀키트|가공\\s*식품)C{15}(?:가능|허용|모집)|밀키트만\\s*가능|포장\\s*완제품"),
+  packagedProhibited: re("(?:포장|완제품|가공)\\s*(?:식품|제품)?C{8}(?:불가|금지)"),
+  // 식품 판매 전체 — 즉석·조리 수식어가 붙은 금지는 현장 조리 금지로만 본다
+  foodProhibited: re(
+    "(?<!즉석\\s?)(?<![가-힣])(?:식음료|먹거리|음식|식품|식음)\\s*(?:판매\\s*)?(?:참여\\s*)?(?:불가|금지|제외)|참여\\s*제한\\s*[:：]?\\s*식음료|(?:판매\\s*)?제외\\s*품목\\s*[:：]?C{10}(?:식음료|먹거리|식품)"
+  ),
+  foodAllowed: re(
+    "(?:먹거리|식품|디저트|음식|식음료|간식|베이커리|수제청|밀키트|푸드)C{15}(?:가능|모집|판매자|환영|부스)|(?:모집\\s*(?:분야|품목|대상)|판매\\s*품목)C{40}(?:먹거리|식품|디저트|간식|음식)|먹거리\\s*판매가\\s*가능한|먹거리\\s*부스|푸드\\s*트럭|음식판매자동차|(?:디저트|먹거리|간식)\\s*[·,/]\\s*(?:먹거리|디저트|간식|식품)"
+  ),
+  electricityNone: re("전기C{12}(?:불가|어렵|없음|되지\\s*않|미제공|제공\\s*안)|필요\\s*전력\\s*자체\\s*수급|자가\\s*발전|발전기\\s*(?:자체|지참)"),
+  electricityProvided: re("전기C{8}(?:제공|지원|사용\\s*가능)|전기\\s*\\(\\s*\\d+\\s*k?w\\s*\\)", "i"),
+  regionFree: re("지역\\s*(?:무관|제한\\s*없)|전국\\s*(?:누구나|셀러|단위|에서\\s*모이)|누구나\\s*(?:참여|신청)\\s*가능|지역\\s*제한\\s*문구\\s*없"),
+};
+
+function firstMatch(pattern, text) {
+  const m = pattern.exec(text);
+  return m ? m[0].replace(/\s+/g, " ").trim().slice(0, 60) : null;
+}
+
+// 원문(또는 저장된 칸) 글에서 판매 조건 근거를 찾는다. 금지·제외 문구가 허용 문구보다 우선한다.
+function detectSaleTerms(text) {
+  const t = text || "";
+  const ev = {};
+  const pick = (key, pairs, fallback) => {
+    for (const [value, pattern] of pairs) {
+      const hit = firstMatch(pattern, t);
+      if (hit) {
+        ev[key] = hit;
+        return value;
+      }
+    }
+    return fallback;
+  };
+  const terms = {
+    somsatang: pick("somsatang", [["excluded", PATTERNS.somsatangExcluded], ["allowed", PATTERNS.somsatangAllowed]], "unknown"),
+    onsite: pick("onsite", [["prohibited", PATTERNS.onsiteProhibited], ["allowed", PATTERNS.onsiteAllowed]], "unknown"),
+    packaged: pick("packaged", [["prohibited", PATTERNS.packagedProhibited], ["allowed", PATTERNS.packagedAllowed]], "unknown"),
+    food: pick("food", [["prohibited", PATTERNS.foodProhibited], ["allowed", PATTERNS.foodAllowed]], "unknown"),
+    electricity: pick("electricity", [["none", PATTERNS.electricityNone], ["provided", PATTERNS.electricityProvided]], "unknown"),
+    regionFree: !!pick("regionFree", [[true, PATTERNS.regionFree]], false),
+  };
+  // 포장식품이 가능하면 식품 판매 자체는 가능(현장 조리만 제한일 수 있음)
+  if (terms.food === "unknown" && terms.packaged === "allowed") terms.food = "allowed";
+  return { ...terms, evidence: ev };
+}
+
+// 두 근거를 합친다: 금지·제외 > 허용 > 미확인
+const RANK = { prohibited: 3, excluded: 3, none: 3, allowed: 2, provided: 2, unknown: 0 };
+function mergeTerms(a, b) {
+  if (!a) return b;
+  if (!b) return a;
+  const out = { evidence: { ...(b.evidence || {}), ...(a.evidence || {}) } };
+  for (const k of ["somsatang", "onsite", "packaged", "food", "electricity"]) {
+    const [x, y] = [a[k] || "unknown", b[k] || "unknown"];
+    out[k] = (RANK[x] || 0) >= (RANK[y] || 0) ? x : y;
+    if (out[k] === y && b.evidence && b.evidence[k]) out.evidence[k] = b.evidence[k];
+  }
+  out.regionFree = !!(a.regionFree || b.regionFree);
+  return out;
+}
+
+const ULSAN_WHOLE_RE = /^울산(?:광역시|시)?$/;
+const ULSAN_DISTRICT_RE = /^(?:울산\s*)?(?:울산광역시\s*)?(?:중구|남구|동구|북구|울주군?)$/;
+// 울산 사업자 신청 가능 여부: "yes"/"no"/"unknown" + 이유
+function ulsanApplicability(item, terms) {
+  const rr = (item.restrictedRegion || "").trim();
+  if (item.eligibilityCategory === "local_only" && rr) {
+    const parts = rr.split(/[·,/]|및/).map((s) => s.trim()).filter(Boolean);
+    if (parts.some((p) => ULSAN_WHOLE_RE.test(p))) return { value: "yes", why: `참가자격 울산 한정(${rr})` };
+    if (item.region === "울산" && parts.some((p) => ULSAN_DISTRICT_RE.test(p))) {
+      return { value: "unknown", why: `참가자격 울산 ${rr} 한정 — 사업장 소재 구·군 확인 필요` };
+    }
+    return { value: "no", why: `참가자격 ${rr} 한정(원문: "${(item.eligibility || rr).slice(0, 40)}")` };
+  }
+  if (item.eligibilityCategory === "nationwide") return { value: "yes", why: "참가자격 전국(원문 근거 있음)" };
+  if (terms && terms.regionFree) return { value: "yes", why: `지역 제한 없음(원문: "${(terms.evidence.regionFree || "").slice(0, 30)}")` };
+  return { value: "unknown", why: "참가자격(지역 제한) 미확인" };
+}
+
+// 공고에 저장된 글 칸을 모은다(상세 원문 근거 item.saleTerms가 있으면 그것과 합친다).
+// somsatangNote(이 모듈이 쓰는 칸)·사람 판정 메모(somsatangManual.note)는 넣지 않는다 — 판정 문장("솜사탕 판매 모집 아님")을
+// 원문 근거로 잘못 읽지 않게.
+function storedText(item) {
+  return [item.name, item.boothType, item.eligibility, item.fee, item.facilities, item.applyMethod, item.memo]
+    .filter(Boolean)
+    .join("\n");
+}
+
+function isClosedByDate(item, today) {
+  if (item.applyEnd) return item.applyEnd < today;
+  if (item.recruitStatus === "closed") return true;
+  if (item.festivalEnd && item.festivalEnd < today) return true;
+  return false;
+}
+
+function gradeItem(item, today) {
+  const terms = mergeTerms(item.saleTerms || null, detectSaleTerms(storedText(item)));
+  const ulsan = ulsanApplicability(item, terms);
+  const manual = item.somsatangManual || {};
+  const reasons = [];
+  const facts = [];
+
+  const termLabel = {
+    food: { allowed: "식품 판매 가능", prohibited: "식품 판매 불가" },
+    packaged: { allowed: "포장식품 가능", prohibited: "포장식품 불가" },
+    onsite: { allowed: "현장 조리·제조 가능", prohibited: "현장 조리·제조 불가" },
+    electricity: { provided: "전기 제공", none: "전기 없음(자체 수급)" },
+  };
+  for (const k of ["food", "packaged", "onsite", "electricity"]) {
+    const v = terms[k];
+    if (termLabel[k][v]) facts.push(`${termLabel[k][v]}${terms.evidence[k] ? `("${terms.evidence[k]}")` : ""}`);
+  }
+  if (terms.somsatang === "allowed") facts.push(`솜사탕 언급("${terms.evidence.somsatang}")`);
+
+  let grade;
+  if (manual.grade === "closed" || isClosedByDate(item, today) || item.applyLinkStatus === "form_closed") {
+    grade = "closed";
+    reasons.push(
+      item.applyLinkStatus === "form_closed"
+        ? `신청 폼이 응답을 받지 않음(${item.applyLinkCheckedAt || "-"} 확인)`
+        : manual.grade === "closed"
+        ? "원문 확인 결과 모집 종료"
+        : item.applyEnd
+          ? `모집 마감(${item.applyEnd})`
+          : item.recruitStatus === "closed"
+            ? "모집 종료 표시"
+            : `행사 종료(${item.festivalEnd})`
+    );
+  } else if (item.outOfScope || item.noticeType === "general") {
+    grade = "C";
+    reasons.push(item.outOfScope ? `수집 대상 아님(${item.outOfScope})` : "부스 모집이 아닌 일반 소식");
+  } else if (ulsan.value === "no") {
+    grade = "C";
+    reasons.push(`울산 사업자 신청 불가 — ${ulsan.why}`);
+  } else if (terms.somsatang === "excluded") {
+    grade = "C";
+    reasons.push(`솜사탕 판매 제외 명시("${terms.evidence.somsatang}")`);
+  } else if (terms.food === "prohibited") {
+    grade = "C";
+    reasons.push(`식품 판매 불가("${terms.evidence.food}")`);
+  } else if (manual.grade === "C") {
+    grade = "C";
+    reasons.push("원문 확인 결과 사업 목적과 맞지 않음");
+  } else {
+    // A 후보 조건 — 하나라도 빠지면 B와 그 이유
+    const openNow = item.applyEnd ? item.applyEnd >= today : item.recruitStatus === "open";
+    if (item.noticeType !== "recruit") reasons.push("모집공고 원문 확인 전(모음 사이트·SNS 등)");
+    if (!openNow) reasons.push(item.applyEnd ? "" : "모집 마감일 미확인");
+    if (ulsan.value !== "yes") reasons.push(ulsan.why);
+    if (!(item.applyMethod || item.applyLink)) reasons.push("신청방법 미확인");
+    if (/^error/.test(item.applyLinkStatus || "")) reasons.push(`신청 링크가 열리지 않음(${item.applyLinkStatus.replace(/^error:?/, "")}, ${item.applyLinkCheckedAt || "-"})`);
+    const somsatangOk = terms.somsatang === "allowed" || manual.somsatangConfirmed === true;
+    if (!somsatangOk) {
+      if (terms.food === "allowed") {
+        reasons.push(
+          terms.onsite === "prohibited"
+            ? "식품 판매는 가능하나 현장 조리 불가 — 포장 솜사탕 허용 여부 확인 필요"
+            : "식품(디저트·먹거리) 판매 모집은 확인됐지만 솜사탕 품목 허용 여부는 미확인"
+        );
+      } else {
+        reasons.push("식품(솜사탕) 판매 가능 여부 미확인");
+      }
+    }
+    if (/푸드\s*트럭|음식판매자동차/.test(item.boothType || "") && !/부스/.test(item.boothType || "")) {
+      reasons.push("푸드트럭 차량·영업신고 필요");
+    }
+    if (terms.electricity === "none") reasons.push("전기 없음 — 솜사탕 기계 전원 자체 준비 필요");
+    const blockers = reasons.filter(Boolean);
+    reasons.length = 0;
+    reasons.push(...blockers);
+    // 전기 없음·푸드트럭은 A를 막는 조건은 아니지만 알린다(솜사탕 판매 확인·나머지 충족 시 A)
+    const hardBlockers = blockers.filter((r) => !/^전기 없음|^푸드트럭/.test(r));
+    grade = hardBlockers.length === 0 ? "A" : "B";
+  }
+
+  const head = grade === "B" ? "추가 확인: " : "";
+  const parts = [`${head}${reasons.join(" / ")}`];
+  if (facts.length) parts.push(`원문 근거: ${facts.join(", ")}`);
+  if (manual.note) parts.push(`사람 확인(${manual.checkedAt || "-"}): ${manual.note}`);
+  return {
+    grade,
+    note: parts.filter((p) => p && p !== head).join(" · "),
+    ulsanApplicable: ulsan.value,
+    saleTerms: terms,
+  };
+}
+
+// 전체 공고 등급 갱신. 값이 바뀐 공고만 somsatangCheckedAt을 오늘로 바꾼다(바뀐 건수 반환).
+function gradeAll(items, today) {
+  let changed = 0;
+  for (const item of items) {
+    const r = gradeItem(item, today);
+    const before = `${item.somsatangGrade}|${item.somsatangNote}`;
+    item.somsatangGrade = r.grade;
+    item.somsatangNote = r.note;
+    item.ulsanApplicable = r.ulsanApplicable;
+    item.foodSale = r.saleTerms.food;
+    item.packagedFood = r.saleTerms.packaged;
+    item.onsiteCooking = r.saleTerms.onsite;
+    item.somsatangMention = r.saleTerms.somsatang;
+    item.electricity = r.saleTerms.electricity;
+    if (before !== `${item.somsatangGrade}|${item.somsatangNote}`) {
+      item.somsatangCheckedAt = today;
+      changed++;
+    }
+  }
+  return changed;
+}
+
+// ---- 신청 링크 확인(요청사항 — 실제 신청 링크·모집 진행 여부 검증) ----
+// 모집 중(또는 마감일 미확인)인 A·B 공고의 신청 링크를 열어 본다. 로그인이 필요한 곳(인스타그램·스레드·네이버 카페/블로그)은
+// 열지 않고 "login"으로 둔다(접근 제한 우회 금지). 구글폼이 "응답을 받지 않습니다"면 모집 종료(form_closed)로 본다.
+const LOGIN_HOST_RE = /(?:^|\.)(?:instagram\.com|threads\.(?:net|com)|cafe\.naver\.com|blog\.naver\.com|m\.blog\.naver\.com|band\.us|kakao\.com|open\.kakao\.com)$/i;
+const FORM_CLOSED_RE = /더 이상 응답을 받지 않습니다|no longer accepting responses|응답을 받지 않습니다|설문이 종료|마감된 (?:폼|설문)/;
+async function checkApplyLink(url, { timeoutMs = 15000, userAgent = "Mozilla/5.0" } = {}) {
+  let host;
+  try {
+    host = new URL(url).hostname;
+  } catch {
+    return "error:주소 형식 오류";
+  }
+  if (LOGIN_HOST_RE.test(host)) return "login";
+  try {
+    const res = await fetch(url, { headers: { "User-Agent": userAgent }, redirect: "follow", signal: AbortSignal.timeout(timeoutMs) });
+    if (res.status >= 400) return `error:HTTP ${res.status}`;
+    const text = /text\/html/.test(res.headers.get("content-type") || "") ? await res.text() : "";
+    if (FORM_CLOSED_RE.test(text) && /docs\.google\.com\/forms|forms\.gle/.test(`${url} ${res.url}`)) return "form_closed";
+    // tally.so 폼은 마감되면 제목·본문이 "… 모집 마감"으로 바뀐다(실측 2026-12-10: 느린물결마켓 폼 2개).
+    if (/(?:^|\.)tally\.so$/.test(new URL(res.url || url).hostname) && /모집\s*마감|마감되었습니다|This form is (?:now )?closed/i.test(text)) return "form_closed";
+    return "ok";
+  } catch (err) {
+    return `error:${err.name === "TimeoutError" ? "응답 시간 초과" : "접속 실패"}`;
+  }
+}
+// 확인 대상만 골라 동시 4개씩 확인한다. 확인한 공고 수를 돌려준다.
+async function checkApplyLinks(items, today, opts = {}) {
+  const targets = items.filter(
+    (i) =>
+      !i.outOfScope &&
+      !i.duplicateOf &&
+      i.status !== "rejected" &&
+      i.applyLink &&
+      (i.somsatangGrade === "A" || i.somsatangGrade === "B" || !i.somsatangGrade) &&
+      (!i.applyEnd || i.applyEnd >= today) &&
+      !(i.festivalEnd && i.festivalEnd < today)
+  );
+  let idx = 0;
+  const worker = async () => {
+    while (idx < targets.length) {
+      const item = targets[idx++];
+      item.applyLinkStatus = await checkApplyLink(item.applyLink, opts);
+      item.applyLinkCheckedAt = today;
+    }
+  };
+  await Promise.all(Array.from({ length: 4 }, worker));
+  return targets.length;
+}
+
+module.exports = { detectSaleTerms, mergeTerms, ulsanApplicability, gradeItem, gradeAll, checkApplyLink, checkApplyLinks };

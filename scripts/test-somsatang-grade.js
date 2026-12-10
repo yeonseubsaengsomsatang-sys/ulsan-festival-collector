@@ -1,0 +1,66 @@
+// somsatang-grade.js 회귀 시험 — node scripts/test-somsatang-grade.js (실패 시 종료 코드 1)
+// 문구는 실제 수집 공고에서 옮긴 것(핀틀·플리마켓닷컴·울산MBC 공고문 등).
+const assert = require("assert");
+const { detectSaleTerms, gradeItem } = require("./somsatang-grade");
+
+const T = (text) => detectSaleTerms(text);
+const cases = [
+  ["판매 제외: 키캡·키꾸·뽑기·솜사탕·헤어악세사리", { somsatang: "excluded" }],
+  ["참여 제한: 대량 생산된 기성 공산품 참여 제한: 식음료", { food: "prohibited" }],
+  ["제한 품목: 즉석 먹거리, 인형 품목", { onsite: "prohibited", food: "unknown" }],
+  ["모집 대상은 즉석조리가 불가능한 품목입니다.", { onsite: "prohibited" }],
+  ["간단한 먹거리 판매 가능, 전기 사용 불가", { food: "allowed", electricity: "none" }],
+  ["✔ 디저트 · 먹거리 (관련 인허가 및 판매 기준 충족 품목)", { food: "allowed" }],
+  ["디저트·먹거리 분야는 밀키트만 가능", { onsite: "prohibited", packaged: "allowed", food: "allowed" }],
+  ["핸드메이드·사입 품목(단일 품목), 포장된 완제품 디저트·식품 가능", { packaged: "allowed", food: "allowed" }],
+  ["모집 품목: 솜사탕, 팝콘 등 간식 판매 가능", { somsatang: "allowed" }],
+  ["전기: 전기 지원은 어렵습니다.", { electricity: "none" }],
+  ["전기(3kw), 가스, 오폐수 처리 등 조리를 위한 기본 제반시설 제공", { electricity: "provided" }],
+  ["즉석 먹거리 판매 불가", { onsite: "prohibited", food: "unknown" }],
+  ["트럭 내에서 직접 조리/판매하는 자, 필요 전력 자체 수급", { onsite: "allowed", electricity: "none" }],
+  ["모집 지역: 지역 무관", { regionFree: true }],
+  ["여성의류, 빈티지, 액세서리, 핸드메이드, 잡화", { food: "unknown", somsatang: "unknown" }],
+  ["솜사탕 만들기 무료 체험 제공", { somsatang: "unknown" }],
+  // 동성로 놀장 공식 신청 페이지 — "혐오식품 제외"는 식품 판매 불가가 아님(2026-12-10 오판 사례)
+  ["모집분야: 지역특화·간편·글로벌·트렌드 먹거리, 디저트 등(혐오식품 제외)", { food: "allowed" }],
+  ["단순 가열식품·기계생산품·주류 판매 금지", { food: "unknown" }],
+  ["식음료 판매 불가", { food: "prohibited" }],
+];
+let fail = 0;
+for (const [text, expect] of cases) {
+  const got = T(text);
+  for (const [k, v] of Object.entries(expect)) {
+    if (got[k] !== v) {
+      fail++;
+      console.log(`FAIL "${text}" ${k}: 기대 ${v}, 실제 ${got[k]}`);
+    }
+  }
+}
+
+const TODAY = "2026-12-10";
+const base = { name: "테스트 마켓 셀러 모집", region: "울산", noticeType: "recruit", status: "approved", applyEnd: "2026-12-20", applyMethod: "이메일" };
+const g = (extra) => gradeItem({ ...base, ...extra }, TODAY).grade;
+const gradeCases = [
+  ["마감일 경과", { applyEnd: "2026-12-01" }, "closed"],
+  ["타 지역 한정", { eligibilityCategory: "local_only", restrictedRegion: "부산광역시", eligibility: "부산광역시 소재 업체" }, "C"],
+  ["울산 한정 + 솜사탕 명시", { eligibilityCategory: "local_only", restrictedRegion: "울산광역시", eligibility: "모집 품목: 솜사탕 판매 가능" }, "A"],
+  ["디저트만 확인(요청: 디저트만으로 A 금지)", { eligibility: "모집분야: 디저트·먹거리, 지역 무관" }, "B"],
+  ["솜사탕 제외", { eligibility: "판매 제외: 솜사탕 지역 무관" }, "C"],
+  ["사람이 솜사탕 허용 확인", { eligibility: "지역 무관", somsatangManual: { somsatangConfirmed: true, note: "주최 측 전화 확인", checkedAt: TODAY } }, "A"],
+  ["모음 사이트 글(review)", { noticeType: "review", eligibility: "솜사탕 판매 가능, 지역 무관" }, "B"],
+  ["사람이 사업 목적 불일치 확인", { somsatangManual: { grade: "C", note: "케이터링 주문" } }, "C"],
+  ["수집 대상 아님", { outOfScope: "일자리 모집" }, "C"],
+  ["상시 모집 + 솜사탕 + 지역 무관", { applyEnd: null, recruitStatus: "open", eligibility: "솜사탕 판매 가능, 지역 무관" }, "A"],
+  ["구글폼 응답 마감", { applyLinkStatus: "form_closed", eligibility: "솜사탕 판매 가능, 지역 무관" }, "closed"],
+  ["신청 링크 열리지 않음", { applyLinkStatus: "error:HTTP 404", eligibility: "솜사탕 판매 가능, 지역 무관" }, "B"],
+  ["혐오식품 제외 문구(동성로 놀장)", { eligibility: "먹거리 판매가 가능한 소상공인, 디저트 등(혐오식품 제외)" }, "B"],
+];
+for (const [label, extra, want] of gradeCases) {
+  const got = g(extra);
+  if (got !== want) {
+    fail++;
+    console.log(`FAIL 등급 [${label}] 기대 ${want}, 실제 ${got} — ${gradeItem({ ...base, ...extra }, TODAY).note}`);
+  }
+}
+console.log(fail ? `실패 ${fail}건` : `통과 (판매 조건 ${cases.length}건, 등급 ${gradeCases.length}건)`);
+process.exit(fail ? 1 : 0);

@@ -28,6 +28,8 @@ const path = require("path");
 // 울산옹기축제 플리마켓 모집 공고 실제 .hwp로 실측 검증).
 const { PDFParse } = require("pdf-parse");
 const zlib = require("zlib");
+// 2026-12-10 신설(요청사항 — 솜사탕연구소 참가 가능성 등급 자동 분류): 판정 규칙은 별도 모듈(scripts/somsatang-grade.js).
+const { gradeAll, detectSaleTerms, checkApplyLinks } = require("./somsatang-grade");
 // 2026-10-23 신설: 북구청·동구청·남구청의 eminwon(새올전자민원) "고시공고" 목록은
 // 페이지 로드 시 JS가 자동으로 서버에 POST를 보내 채우는 구조라 순수 fetch()로는
 // 빈 틀만 받아진다 — 목록 "발견"에만 헤드리스 브라우저(Playwright)를 쓰고, 상세 조회·
@@ -5892,6 +5894,8 @@ async function fetchAndClassifyDetail(detailUrl, title, region, postedDate, prel
   result.ulsanEligible = eligInfo.ulsanEligible;
   result.eligibilityCategory = eligInfo.eligibilityCategory;
   result.restrictedRegion = eligInfo.restrictedRegion;
+  // 2026-12-10: 식품·포장식품·현장 조리·솜사탕·전기·지역 무관 근거를 본문+첨부 전체 글에서 찾아 둔다(등급 판정용).
+  result.saleTerms = detectSaleTerms(combinedText);
 
   const attachments = [...bodyText.matchAll(ATTACHMENT_RE)].map((m) => m[1]);
   const eligNote = eligInfo.eligibility
@@ -7383,6 +7387,22 @@ async function main() {
   } catch (err) {
     console.log(`[추적] 확인 실패 — ${describeFetchError(err)}`);
   }
+
+  // 2026-12-10 신설(요청사항): 저장 직전에 전체 공고(신규+기존)의 솜사탕연구소 참가 등급을 다시 매긴다 —
+  // 모집기간·참가자격이 바뀐 공고도 이번 실행에서 등급이 같이 바뀐다(한국 날짜 기준).
+  const gradeToday = new Date(Date.now() + 9 * 3600e3).toISOString().slice(0, 10);
+  // 모집 중인 A·B 공고의 신청 링크를 먼저 열어 본다(열리지 않음·구글폼 응답 마감은 등급에 반영). 실패해도 저장은 계속.
+  try {
+    const linkChecked = await checkApplyLinks(merged, gradeToday, { userAgent: BROWSER_UA });
+    const linkBad = merged.filter((i) => i.applyLinkCheckedAt === gradeToday && /^(error|form_closed)/.test(i.applyLinkStatus || ""));
+    console.log(`신청 링크 확인 ${linkChecked}건 — 열리지 않음·응답 마감 ${linkBad.length}건${linkBad.length ? ": " + linkBad.map((i) => `${i.name.slice(0, 20)}(${i.applyLinkStatus})`).join(", ") : ""}`);
+  } catch (err) {
+    console.log(`신청 링크 확인 실패 — ${describeFetchError(err)}`);
+  }
+  const gradeChanged = gradeAll(merged, gradeToday);
+  const gradeCount = {};
+  for (const i of merged) if (!i.outOfScope && !i.duplicateOf) gradeCount[i.somsatangGrade] = (gradeCount[i.somsatangGrade] || 0) + 1;
+  console.log(`솜사탕연구소 참가 등급(공개 대상): A ${gradeCount.A || 0} · B ${gradeCount.B || 0} · C ${gradeCount.C || 0} · 마감 ${gradeCount.closed || 0} (이번에 바뀐 공고 ${gradeChanged}건)\n`);
 
   fs.mkdirSync(DATA_DIR, { recursive: true });
   fs.writeFileSync(SEEN_PATH, JSON.stringify(seen, null, 2));

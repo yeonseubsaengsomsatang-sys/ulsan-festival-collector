@@ -5876,6 +5876,7 @@ async function fetchAndClassifyDetail(detailUrl, title, region, postedDate, prel
   const dateInfo = extractDateRange(combinedText, postedDate || null);
   result.applyStart = dateInfo.applyStart;
   result.applyEnd = dateInfo.applyEnd;
+  result.applyEndTime = extractApplyEndTime(combinedText, dateInfo.applyEnd);
   result.recruitStatus = dateInfo.recruitStatus;
 
   const eventPeriod = extractEventPeriod(lineAwareText);
@@ -5938,6 +5939,25 @@ async function fetchAndClassifyDetail(detailUrl, title, region, postedDate, prel
     result.memo = `${reason} 모집기간(${periodText}) 확인됨.${eligNote}${pdfNote}`;
   }
   return result;
+}
+
+// 2026-12-10 신설(3시간 작업 — 신청 마감 시간 추출): 마감일(applyEnd) 바로 뒤에 붙은 시각을 읽는다.
+// 실측 표기: "12. 15.(화) 18:00까지", "2026.12.21.(월) 17:00까지", "12월 11일(금) 16:00까지", "~ 2027. 2. 5. 18시".
+// 날짜가 applyEnd와 같은 경우만 쓴다(행사 시간·접수 시작 시각을 마감 시각으로 오인하지 않게).
+function extractApplyEndTime(text, applyEnd) {
+  if (!text || !applyEnd) return null;
+  const [, mm, dd] = applyEnd.split("-").map(Number);
+  const re = /(\d{1,2})\s*(?:[.\/]|월)\s*(\d{1,2})\s*(?:\.|일)?\s*(?:\([^)]{1,4}\))?\s*,?\s*(?:오후\s*)?(\d{1,2})\s*(?::\s*(\d{2})|시(?:\s*(\d{2})\s*분)?)\s*(?:까지|마감|限)/g;
+  let m;
+  while ((m = re.exec(text))) {
+    if (Number(m[1]) !== mm || Number(m[2]) !== dd) continue;
+    let h = Number(m[3]);
+    if (/오후/.test(m[0]) && h < 12) h += 12;
+    const min = m[4] || m[5] || "00";
+    if (h > 24 || Number(min) > 59) continue;
+    return `${String(h).padStart(2, "0")}:${min.padStart(2, "0")}`;
+  }
+  return null;
 }
 
 function decodeEntities(s) {
@@ -6879,6 +6899,75 @@ async function main() {
     }
   }
 
+  // ---- 2026-12-10 신설(3시간 작업 — 민간 누락 확인): 트럭공고 사이트맵(robots 허용)의 전체 공고 ----
+  // 지역 페이지는 최신 일부만 보여 준다(실측 12/10: 사이트맵 공고 225건 중 192건이 미확인 — 창원과학체험관·마산 아파트·김천
+  // 배구 홈경기 등 수집 지역 공고 포함). 아직 안 본 공고만 상세를 열어 장소로 지역을 정한다.
+  //   - 이번 실행 범위의 지역 → 담는다(지역 페이지와 같은 판정·중복 확인)
+  //   - 7개 수집 지역이지만 이번 범위 밖 → seen에 pendingRegion으로 남겨 그 지역 실행에서 담는다
+  //   - 수집 지역 밖이거나 행사일이 지난 공고 → seen(다시 열지 않음)
+  {
+    const boards = TRUCKGONGGO_BOARDS.filter(inScope);
+    if (boards.length) {
+      const counts = { added: 0, dup: 0, outside: 0, past: 0, otherScope: 0, opened: 0 };
+      try {
+        const xml = await fetchText("https://www.truckgonggo.com/sitemap.xml");
+        const urls = [...xml.matchAll(/<loc>(https:\/\/(?:www\.)?truckgonggo\.com\/notice\/[^<]+)<\/loc>/g)].map((m) =>
+          m[1].replace("://truckgonggo.com", "://www.truckgonggo.com")
+        );
+        const known = new Set([...existingCollected, ...newItems].map((i) => i.sourceUrl));
+        const today = new Date(Date.now() + 9 * 3600e3).toISOString().slice(0, 10);
+        for (const url of urls) {
+          const prev = seen[url];
+          if (known.has(url)) continue;
+          if (prev && !(prev.pendingRegion && boards.some((b) => b.region === prev.pendingRegion))) continue;
+          const html = await fetchText(url);
+          counts.opened++;
+          const detail = parseTruckgonggoDetail(html);
+          const title = decodeEntities((html.match(/<meta property="og:title" content="([^"]*)"/) || [])[1] || "")
+            .replace(/\s*·\s*[^·]*·\s*트럭공고\s*$/, "")
+            .replace(/\s*·\s*트럭공고\s*$/, "")
+            .trim();
+          const place = detail.fields["장소"] || "";
+          const board = boards.find((b) => isTruckgonggoPlaceInRegion(place, b));
+          if (!board) {
+            const pending = TRUCKGONGGO_BOARDS.find((b) => isTruckgonggoPlaceInRegion(place, b));
+            if (pending) {
+              seen[url] = { firstSeen: (prev && prev.firstSeen) || new Date().toISOString(), org: pending.org, pendingRegion: pending.region, note: "사이트맵 — 해당 지역 수집 때 담음" };
+              counts.otherScope++;
+            } else {
+              seen[url] = { firstSeen: new Date().toISOString(), org: "트럭공고", note: "사이트맵 — 수집 지역 밖·지역 불명확" };
+              counts.outside++;
+            }
+            continue;
+          }
+          const item = buildTruckgonggoItem({ url, title: title || url.split("/").filter(Boolean).pop(), sub: place }, detail, undefined, board);
+          seen[url] = { firstSeen: new Date().toISOString(), org: board.org };
+          const lastDay = item.festivalEnd || item.festivalStart;
+          // 마감일이 지났거나(지자체 공고는 행사일 없이 마감일만 있음 — 실측 양산·합천·진주) 마감일 없이 행사일이 지난 공고는 담지 않는다.
+          if ((item.applyEnd && item.applyEnd < today) || (!item.applyEnd && lastDay && lastDay < today)) {
+            seen[url].note = "사이트맵 — 지난 행사·마감 공고";
+            counts.past++;
+            continue;
+          }
+          item.memo = `${item.memo} [사이트맵에서 발견 — 지역 페이지 목록에는 없던 공고]`;
+          const d = findCrossSourceDuplicate(item, [...existingCollected, ...newItems]);
+          if (d) {
+            counts.dup++;
+            console.log(`  [중복 건너뜀] 트럭공고(사이트맵) "${item.name}" = 기존 "${d.name}" (${d.sourceOrg})`);
+            continue;
+          }
+          newItems.push(item);
+          counts.added++;
+        }
+        perBoardCounts.push(
+          `트럭공고 사이트맵: 공고 ${urls.length}건 중 상세 ${counts.opened}건 확인 → 신규 ${counts.added}건, 중복 ${counts.dup}건, 지난 행사 ${counts.past}건, 다른 수집 지역(다음 실행) ${counts.otherScope}건, 수집 지역 밖 ${counts.outside}건`
+        );
+      } catch (err) {
+        perBoardCounts.push(`트럭공고 사이트맵: FETCH FAILED — ${describeFetchError(err)}`);
+      }
+    }
+  }
+
   // ---- 2026-12-03 신설(요청사항 — 핀틀 자동 수집): 지역별 "모집 중" 목록(공개 JSON) ----
   // 이미 있는 핀틀 항목(수동 등록분은 /events/{slug} 주소)은 비어 있는 마감일만 채운다 — 사람이 정한 값은 그대로.
   for (const board of PINTL_BOARDS.filter(inScope)) {
@@ -7622,6 +7711,7 @@ module.exports = {
   describeFetchError,
   checkCollectTarget,
   fetchAndClassifyDetail,
+  extractApplyEndTime,
   extractDateRange,
   extractEventPeriod,
   detectEligibility,

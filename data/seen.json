@@ -2817,5 +2817,994 @@
   "https://eminwon.pohang.go.kr/emwp/gov/mogaha/ntis/web/ofr/action/OfrAction.do?pageIndex=&jndinm=OfrNotAncmtEJB&context=NTIS&method=selectOfrNotAncmt&methodnm=selectOfrNotAncmtRegst&not_ancmt_mgt_no=77116&homepage_pbs_yn=Y&subCheck=Y&ofr_pageSize=10&not_ancmt_se_code=&title=&cha_dep_code_nm=&initValue=Y&countYn=Y&list_gubun=&not_ancmt_sj=": {
     "firstSeen": "2026-12-10T08:35:29.588Z",
     "org": "경상북도 포항시청"
+  },
+  "https://www.truckgonggo.com/notice/masanapateu-peulma-jangteo-pudeuteureok-haengsa-1219/": {
+    "firstSeen": "2026-12-10T09:45:07.342Z",
+    "org": "트럭공고(경남)"
+  },
+  "https://www.truckgonggo.com/notice/cafe-origin-ansan-cheonnyeonui-jong-2612/": {
+    "firstSeen": "2026-12-10T09:45:07.903Z",
+    "org": "트럭공고",
+    "note": "사이트맵 — 수집 지역 밖·지역 불명확"
+  },
+  "https://www.truckgonggo.com/notice/hanam-hacheon-jajeongeohyugeso-2612/": {
+    "firstSeen": "2026-12-10T09:45:08.489Z",
+    "org": "트럭공고",
+    "note": "사이트맵 — 수집 지역 밖·지역 불명확"
+  },
+  "https://www.truckgonggo.com/notice/jeonbuk-keiteoring-godeunghakgyo-1218/": {
+    "firstSeen": "2026-12-10T09:45:08.980Z",
+    "org": "트럭공고",
+    "note": "사이트맵 — 수집 지역 밖·지역 불명확"
+  },
+  "https://www.truckgonggo.com/notice/naver-kbchakhan-sijeun2-jangaein-saeopju-jiwonsaeop-0a9744/": {
+    "firstSeen": "2026-12-10T09:45:09.465Z",
+    "org": "트럭공고",
+    "note": "사이트맵 — 수집 지역 밖·지역 불명확"
+  },
+  "https://www.truckgonggo.com/notice/00haengsa-1220/": {
+    "firstSeen": "2026-12-10T09:45:09.920Z",
+    "org": "트럭공고",
+    "note": "사이트맵 — 수집 지역 밖·지역 불명확"
+  },
+  "https://www.truckgonggo.com/notice/12-24-pudeuteureok-mojip-1224/": {
+    "firstSeen": "2026-12-10T09:45:10.504Z",
+    "org": "트럭공고",
+    "note": "사이트맵 — 수집 지역 밖·지역 불명확"
+  },
+  "https://www.truckgonggo.com/notice/12-24-pudeuteureok-teureok-guham-1224/": {
+    "firstSeen": "2026-12-10T09:45:10.966Z",
+    "org": "트럭공고",
+    "note": "사이트맵 — 수집 지역 밖·지역 불명확"
+  },
+  "https://www.truckgonggo.com/notice/bupyeong-1700sedae-apt-keuriseumaseu-haengsa-1225/": {
+    "firstSeen": "2026-12-10T09:45:11.420Z",
+    "org": "트럭공고",
+    "note": "사이트맵 — 수집 지역 밖·지역 불명확"
+  },
+  "https://www.truckgonggo.com/notice/changwongwahakcheheomgwan-1219/": {
+    "firstSeen": "2026-12-10T09:45:11.914Z",
+    "org": "트럭공고(경남)"
+  },
+  "https://www.truckgonggo.com/notice/chwalyeongjangseopoteocharyangmojip-1225/": {
+    "firstSeen": "2026-12-10T09:45:12.443Z",
+    "org": "트럭공고",
+    "note": "사이트맵 — 수집 지역 밖·지역 불명확"
+  },
+  "https://www.truckgonggo.com/notice/daegieopeseo-jugwanhaneun-haengsa-0126/": {
+    "firstSeen": "2026-12-10T09:45:12.780Z",
+    "org": "트럭공고",
+    "note": "사이트맵 — 수집 지역 밖·지역 불명확"
+  },
+  "https://www.truckgonggo.com/notice/daejeonjiyeok-eomuk-bungeoppang-keiteoring-1223/": {
+    "firstSeen": "2026-12-10T09:45:13.219Z",
+    "org": "트럭공고",
+    "note": "사이트맵 — 수집 지역 밖·지역 불명확"
+  },
+  "https://www.truckgonggo.com/notice/dongdaemungu-nunseolmaejang-pudeuteureok-1215/": {
+    "firstSeen": "2026-12-10T09:45:13.702Z",
+    "org": "트럭공고",
+    "note": "사이트맵 — 수집 지역 밖·지역 불명확"
+  },
+  "https://www.truckgonggo.com/notice/eorinijipkeiteoring-1223/": {
+    "firstSeen": "2026-12-10T09:45:14.342Z",
+    "org": "트럭공고",
+    "note": "사이트맵 — 수집 지역 밖·지역 불명확"
+  },
+  "https://www.truckgonggo.com/notice/gangreunggunbudae-1218/": {
+    "firstSeen": "2026-12-10T09:45:14.787Z",
+    "org": "트럭공고",
+    "note": "사이트맵 — 수집 지역 밖·지역 불명확"
+  },
+  "https://www.truckgonggo.com/notice/gangwon-hwacheon-gunbudae-haengsa-1224/": {
+    "firstSeen": "2026-12-10T09:45:15.284Z",
+    "org": "트럭공고",
+    "note": "사이트맵 — 수집 지역 밖·지역 불명확"
+  },
+  "https://www.truckgonggo.com/notice/gangwondo-wonjusi-aiseuringkeujang-pudeuteureok-1218/": {
+    "firstSeen": "2026-12-10T09:45:15.807Z",
+    "org": "트럭공고",
+    "note": "사이트맵 — 수집 지역 밖·지역 불명확"
+  },
+  "https://www.truckgonggo.com/notice/gimpo-gochon-2300sedae-daedanji-apt-jeonggihaengsa-1226/": {
+    "firstSeen": "2026-12-10T09:45:16.245Z",
+    "org": "트럭공고",
+    "note": "사이트맵 — 수집 지역 밖·지역 불명확"
+  },
+  "https://www.truckgonggo.com/notice/gochonapt-3500sedae-keuriseumaseu-haengsa-1224/": {
+    "firstSeen": "2026-12-10T09:45:16.677Z",
+    "org": "트럭공고",
+    "note": "사이트맵 — 수집 지역 밖·지역 불명확"
+  },
+  "https://www.truckgonggo.com/notice/gogopeurimaket-1211/": {
+    "firstSeen": "2026-12-10T09:45:17.173Z",
+    "org": "트럭공고",
+    "note": "사이트맵 — 수집 지역 밖·지역 불명확"
+  },
+  "https://www.truckgonggo.com/notice/gunbudaehaengsa-1224/": {
+    "firstSeen": "2026-12-10T09:45:17.658Z",
+    "org": "트럭공고",
+    "note": "사이트맵 — 수집 지역 밖·지역 불명확"
+  },
+  "https://www.truckgonggo.com/notice/gwangju-barbecue-catering-12wol/": {
+    "firstSeen": "2026-12-10T09:45:18.201Z",
+    "org": "트럭공고",
+    "note": "사이트맵 — 수집 지역 밖·지역 불명확"
+  },
+  "https://www.truckgonggo.com/notice/gyeonggi-ansan-haengsa-1218/": {
+    "firstSeen": "2026-12-10T09:45:18.635Z",
+    "org": "트럭공고",
+    "note": "사이트맵 — 수집 지역 밖·지역 불명확"
+  },
+  "https://www.truckgonggo.com/notice/gyeonggi-goyang-ilsan-wichi-imateu-oksang-8cheung-9017da/": {
+    "firstSeen": "2026-12-10T09:45:19.106Z",
+    "org": "트럭공고",
+    "note": "사이트맵 — 수집 지역 밖·지역 불명확"
+  },
+  "https://www.truckgonggo.com/notice/gyeonggi-guri-haengsa-1212/": {
+    "firstSeen": "2026-12-10T09:45:19.662Z",
+    "org": "트럭공고",
+    "note": "사이트맵 — 수집 지역 밖·지역 불명확"
+  },
+  "https://www.truckgonggo.com/notice/gyeonggi-nambu-gieop-keiteoring-1222/": {
+    "firstSeen": "2026-12-10T09:45:20.262Z",
+    "org": "트럭공고",
+    "note": "사이트맵 — 수집 지역 밖·지역 불명확"
+  },
+  "https://www.truckgonggo.com/notice/gyeonggi-nambu-gukje-maratondaehoe-1212/": {
+    "firstSeen": "2026-12-10T09:45:20.738Z",
+    "org": "트럭공고",
+    "note": "사이트맵 — 수집 지역 밖·지역 불명확"
+  },
+  "https://www.truckgonggo.com/notice/gyeonggi-on-it-maket-1218/": {
+    "firstSeen": "2026-12-10T09:45:21.258Z",
+    "org": "트럭공고",
+    "note": "사이트맵 — 수집 지역 밖·지역 불명확"
+  },
+  "https://www.truckgonggo.com/notice/gyeonggi-on-it-maket-1218-2/": {
+    "firstSeen": "2026-12-10T09:45:21.745Z",
+    "org": "트럭공고",
+    "note": "사이트맵 — 수집 지역 밖·지역 불명확"
+  },
+  "https://www.truckgonggo.com/notice/gyeonggi-siheung-mokgam-haengsa-1224/": {
+    "firstSeen": "2026-12-10T09:45:22.231Z",
+    "org": "트럭공고",
+    "note": "사이트맵 — 수집 지역 밖·지역 불명확"
+  },
+  "https://www.truckgonggo.com/notice/gyeonggido-pocheonsi-nunsseolmaejang-buseuunyeong-1215/": {
+    "firstSeen": "2026-12-10T09:45:22.735Z",
+    "org": "트럭공고",
+    "note": "사이트맵 — 수집 지역 밖·지역 불명확"
+  },
+  "https://www.truckgonggo.com/notice/gyeonggido-yangjusi-nunsseolmaejang-buseuunyeong-1215/": {
+    "firstSeen": "2026-12-10T09:45:23.177Z",
+    "org": "트럭공고",
+    "note": "사이트맵 — 수집 지역 밖·지역 불명확"
+  },
+  "https://www.truckgonggo.com/notice/gyeonggidogwangmyeongapateuhaengsa-1226/": {
+    "firstSeen": "2026-12-10T09:45:23.641Z",
+    "org": "트럭공고",
+    "note": "사이트맵 — 수집 지역 밖·지역 불명확"
+  },
+  "https://www.truckgonggo.com/notice/gyeonggidogwon-bingeochukje-0117/": {
+    "firstSeen": "2026-12-10T09:45:24.109Z",
+    "org": "트럭공고",
+    "note": "사이트맵 — 수집 지역 밖·지역 불명확"
+  },
+  "https://www.truckgonggo.com/notice/gyeonggigwon-silnaehaengsa-1225/": {
+    "firstSeen": "2026-12-10T09:45:25.019Z",
+    "org": "트럭공고",
+    "note": "사이트맵 — 수집 지역 밖·지역 불명확"
+  },
+  "https://www.truckgonggo.com/notice/hwaseongsi-haeneomihaengsa-1231/": {
+    "firstSeen": "2026-12-10T09:45:25.510Z",
+    "org": "트럭공고",
+    "note": "사이트맵 — 수집 지역 밖·지역 불명확"
+  },
+  "https://www.truckgonggo.com/notice/icheonjjok-haengsa-1211/": {
+    "firstSeen": "2026-12-10T09:45:26.025Z",
+    "org": "트럭공고",
+    "note": "사이트맵 — 수집 지역 밖·지역 불명확"
+  },
+  "https://www.truckgonggo.com/notice/ilsan-janghangdong-pudeu-mojip/": {
+    "firstSeen": "2026-12-10T09:45:26.447Z",
+    "org": "트럭공고",
+    "note": "사이트맵 — 수집 지역 밖·지역 불명확"
+  },
+  "https://www.truckgonggo.com/notice/jeonnam-gwangju-winteo-peseuta-1218/": {
+    "firstSeen": "2026-12-10T09:45:26.917Z",
+    "org": "트럭공고",
+    "note": "사이트맵 — 수집 지역 밖·지역 불명확"
+  },
+  "https://www.truckgonggo.com/notice/jeonnamgwon-keuriseumaseu-haengsa-1218/": {
+    "firstSeen": "2026-12-10T09:45:27.358Z",
+    "org": "트럭공고",
+    "note": "사이트맵 — 수집 지역 밖·지역 불명확"
+  },
+  "https://www.truckgonggo.com/notice/jeonragwangju-babekyu-keiteoring-1224/": {
+    "firstSeen": "2026-12-10T09:45:27.818Z",
+    "org": "트럭공고",
+    "note": "사이트맵 — 수집 지역 밖·지역 불명확"
+  },
+  "https://www.truckgonggo.com/notice/keiteoring-bungeoppang-pija-1215/": {
+    "firstSeen": "2026-12-10T09:45:28.285Z",
+    "org": "트럭공고",
+    "note": "사이트맵 — 수집 지역 밖·지역 불명확"
+  },
+  "https://www.truckgonggo.com/notice/keiteoring-eumryo-1219/": {
+    "firstSeen": "2026-12-10T09:45:28.705Z",
+    "org": "트럭공고",
+    "note": "사이트맵 — 수집 지역 밖·지역 불명확"
+  },
+  "https://www.truckgonggo.com/notice/keuriseumaseu-chukje-1224/": {
+    "firstSeen": "2026-12-10T09:45:29.475Z",
+    "org": "트럭공고",
+    "note": "사이트맵 — 수집 지역 밖·지역 불명확"
+  },
+  "https://www.truckgonggo.com/notice/keuriseumaseu-chukje-1224-2/": {
+    "firstSeen": "2026-12-10T09:45:30.005Z",
+    "org": "트럭공고",
+    "note": "사이트맵 — 수집 지역 밖·지역 불명확"
+  },
+  "https://www.truckgonggo.com/notice/keuriseumaseuchukje-1217/": {
+    "firstSeen": "2026-12-10T09:45:30.431Z",
+    "org": "트럭공고",
+    "note": "사이트맵 — 수집 지역 밖·지역 불명확"
+  },
+  "https://www.truckgonggo.com/notice/keuriseumaseuibeuhaengsa-1224/": {
+    "firstSeen": "2026-12-10T09:45:30.997Z",
+    "org": "트럭공고",
+    "note": "사이트맵 — 수집 지역 밖·지역 불명확"
+  },
+  "https://www.truckgonggo.com/notice/keuriseumaseuibeuhaengsa-1224-2/": {
+    "firstSeen": "2026-12-10T09:45:31.454Z",
+    "org": "트럭공고",
+    "note": "사이트맵 — 수집 지역 밖·지역 불명확"
+  },
+  "https://www.truckgonggo.com/notice/mapo-ateusenteo-keuriseumaseu-gwangjang-1208/": {
+    "firstSeen": "2026-12-10T09:45:31.970Z",
+    "org": "트럭공고",
+    "note": "사이트맵 — 수집 지역 밖·지역 불명확"
+  },
+  "https://www.truckgonggo.com/notice/mapo-ateusenteo-keuriseumaseu-gwangjang-1209/": {
+    "firstSeen": "2026-12-10T09:45:32.495Z",
+    "org": "트럭공고",
+    "note": "사이트맵 — 수집 지역 밖·지역 불명확"
+  },
+  "https://www.truckgonggo.com/notice/namdaemunnaiteumaket-anjuryubuseu-mojip/": {
+    "firstSeen": "2026-12-10T09:45:32.940Z",
+    "org": "트럭공고",
+    "note": "사이트맵 — 수집 지역 밖·지역 불명확"
+  },
+  "https://www.truckgonggo.com/notice/olresijang-yeongsujeungibenteu-1223/": {
+    "firstSeen": "2026-12-10T09:45:33.386Z",
+    "org": "트럭공고",
+    "note": "사이트맵 — 수집 지역 밖·지역 불명확"
+  },
+  "https://www.truckgonggo.com/notice/pudeuteureokkeiteoring-1224/": {
+    "firstSeen": "2026-12-10T09:45:33.932Z",
+    "org": "트럭공고",
+    "note": "사이트맵 — 수집 지역 밖·지역 불명확"
+  },
+  "https://www.truckgonggo.com/notice/pungmu-2500sedae-apt-keuriseumaseu-peseutibeol-a4129d/": {
+    "firstSeen": "2026-12-10T09:45:34.425Z",
+    "org": "트럭공고",
+    "note": "사이트맵 — 수집 지역 밖·지역 불명확"
+  },
+  "https://www.truckgonggo.com/notice/retcheureonpakeu-gyeoulchukje-1219/": {
+    "firstSeen": "2026-12-10T09:45:34.961Z",
+    "org": "트럭공고",
+    "note": "사이트맵 — 수집 지역 밖·지역 불명확"
+  },
+  "https://www.truckgonggo.com/notice/sejong-keiteoring-eumryo-gansik-eomuk-1224/": {
+    "firstSeen": "2026-12-10T09:45:35.394Z",
+    "org": "트럭공고",
+    "note": "사이트맵 — 수집 지역 밖·지역 불명확"
+  },
+  "https://www.truckgonggo.com/notice/seoul-keiteoring-tteok-0104/": {
+    "firstSeen": "2026-12-10T09:45:35.980Z",
+    "org": "트럭공고",
+    "note": "사이트맵 — 수집 지역 밖·지역 불명확"
+  },
+  "https://www.truckgonggo.com/notice/songdo-1200sedae-apt-yeonmal-jeomdeungsik-haengsa-1212/": {
+    "firstSeen": "2026-12-10T09:45:36.425Z",
+    "org": "트럭공고",
+    "note": "사이트맵 — 수집 지역 밖·지역 불명확"
+  },
+  "https://www.truckgonggo.com/notice/vrigeuyeojabu-gimcheon-ce45ad/": {
+    "firstSeen": "2026-12-10T09:45:36.532Z",
+    "org": "트럭공고(경북)",
+    "pendingRegion": "경북",
+    "note": "사이트맵 — 해당 지역 수집 때 담음"
+  },
+  "https://www.truckgonggo.com/notice/yangjuokjeongsindosi-1300sedae-apateu-wol-1hoe-3d2f75/": {
+    "firstSeen": "2026-12-10T09:45:36.976Z",
+    "org": "트럭공고",
+    "note": "사이트맵 — 수집 지역 밖·지역 불명확"
+  },
+  "https://www.truckgonggo.com/notice/yukgunbudae-haengsa-1222/": {
+    "firstSeen": "2026-12-10T09:45:37.412Z",
+    "org": "트럭공고",
+    "note": "사이트맵 — 수집 지역 밖·지역 불명확"
+  },
+  "https://www.truckgonggo.com/notice/daejeon-haengsa/": {
+    "firstSeen": "2026-12-10T09:45:37.838Z",
+    "org": "트럭공고",
+    "note": "사이트맵 — 수집 지역 밖·지역 불명확"
+  },
+  "https://www.truckgonggo.com/notice/keuriseumaseu-chukje/": {
+    "firstSeen": "2026-12-10T09:45:38.282Z",
+    "org": "트럭공고",
+    "note": "사이트맵 — 수집 지역 밖·지역 불명확"
+  },
+  "https://www.truckgonggo.com/notice/daehakgyo-haengsa-1203/": {
+    "firstSeen": "2026-12-10T09:45:38.695Z",
+    "org": "트럭공고",
+    "note": "사이트맵 — 수집 지역 밖·지역 불명확"
+  },
+  "https://www.truckgonggo.com/notice/tteok-teureok-guham/": {
+    "firstSeen": "2026-12-10T09:45:39.324Z",
+    "org": "트럭공고(경북)",
+    "pendingRegion": "경북",
+    "note": "사이트맵 — 해당 지역 수집 때 담음"
+  },
+  "https://www.truckgonggo.com/notice/yangsan-yangsansi-gukgahacheon-2611/": {
+    "firstSeen": "2026-12-10T09:45:39.800Z",
+    "org": "트럭공고(경남)"
+  },
+  "https://www.truckgonggo.com/notice/sangju-gyeongcheonseom-mit-2611/": {
+    "firstSeen": "2026-12-10T09:45:40.297Z",
+    "org": "트럭공고(경북)",
+    "pendingRegion": "경북",
+    "note": "사이트맵 — 해당 지역 수집 때 담음"
+  },
+  "https://www.truckgonggo.com/notice/gumi-gumisi-saehuimang-2611/": {
+    "firstSeen": "2026-12-10T09:45:40.793Z",
+    "org": "트럭공고(경북)",
+    "pendingRegion": "경북",
+    "note": "사이트맵 — 해당 지역 수집 때 담음"
+  },
+  "https://www.truckgonggo.com/notice/pocheon-hantangang-midieo-ateupakeu-2611/": {
+    "firstSeen": "2026-12-10T09:45:41.445Z",
+    "org": "트럭공고",
+    "note": "사이트맵 — 수집 지역 밖·지역 불명확"
+  },
+  "https://www.truckgonggo.com/notice/shinan-imdaesaeop-gonggae-2611/": {
+    "firstSeen": "2026-12-10T09:45:42.064Z",
+    "org": "트럭공고",
+    "note": "사이트맵 — 수집 지역 밖·지역 불명확"
+  },
+  "https://www.truckgonggo.com/notice/gp-banryeodongmul-munhwagyosil-2611/": {
+    "firstSeen": "2026-12-10T09:45:42.544Z",
+    "org": "트럭공고",
+    "note": "사이트맵 — 수집 지역 밖·지역 불명확"
+  },
+  "https://www.truckgonggo.com/notice/hc-suryeohanhapcheon-chugye-2610/": {
+    "firstSeen": "2026-12-10T09:45:43.409Z",
+    "org": "트럭공고(경남)"
+  },
+  "https://www.truckgonggo.com/notice/pocheon-hantangang-midieo-ateupakeu-2610/": {
+    "firstSeen": "2026-12-10T09:45:43.908Z",
+    "org": "트럭공고",
+    "note": "사이트맵 — 수집 지역 밖·지역 불명확"
+  },
+  "https://www.truckgonggo.com/notice/yangsan-sahoeyeondaegyeongjehanmadan-2610/": {
+    "firstSeen": "2026-12-10T09:45:44.357Z",
+    "org": "트럭공고(경남)"
+  },
+  "https://www.truckgonggo.com/notice/jinju-jinjupyeongsaenghakseupchukj-2610/": {
+    "firstSeen": "2026-12-10T09:45:44.815Z",
+    "org": "트럭공고(경남)"
+  },
+  "https://www.truckgonggo.com/notice/cj-yukgeori/": {
+    "firstSeen": "2026-12-10T09:45:45.390Z",
+    "org": "트럭공고(충북)",
+    "pendingRegion": "충북",
+    "note": "사이트맵 — 해당 지역 수집 때 담음"
+  },
+  "https://www.truckgonggo.com/notice/11-14-bunsik-seuteikeu-teureok-guham-1114/": {
+    "firstSeen": "2026-12-10T09:45:45.825Z",
+    "org": "트럭공고",
+    "note": "사이트맵 — 수집 지역 밖·지역 불명확"
+  },
+  "https://www.truckgonggo.com/notice/11-21-bap-teureok-guham-1121/": {
+    "firstSeen": "2026-12-10T09:45:46.254Z",
+    "org": "트럭공고(부산)",
+    "pendingRegion": "부산",
+    "note": "사이트맵 — 해당 지역 수집 때 담음"
+  },
+  "https://www.truckgonggo.com/notice/11wol21il-daegu-keiteoring-mojip-1121/": {
+    "firstSeen": "2026-12-10T09:45:46.797Z",
+    "org": "트럭공고(대구)",
+    "pendingRegion": "대구",
+    "note": "사이트맵 — 해당 지역 수집 때 담음"
+  },
+  "https://www.truckgonggo.com/notice/2026daehanminguk-jeongbuhyeoksin-bakramhoe-1125/": {
+    "firstSeen": "2026-12-10T09:45:47.272Z",
+    "org": "트럭공고",
+    "note": "사이트맵 — 수집 지역 밖·지역 불명확"
+  },
+  "https://www.truckgonggo.com/notice/2026daehanminguk-jugeobakramhoe-1112/": {
+    "firstSeen": "2026-12-10T09:45:47.731Z",
+    "org": "트럭공고",
+    "note": "사이트맵 — 수집 지역 밖·지역 불명확"
+  },
+  "https://www.truckgonggo.com/notice/beolgyokkomakchukje-1118/": {
+    "firstSeen": "2026-12-10T09:45:48.275Z",
+    "org": "트럭공고",
+    "note": "사이트맵 — 수집 지역 밖·지역 불명확"
+  },
+  "https://www.truckgonggo.com/notice/beolgyokkomakchukje-1118-2/": {
+    "firstSeen": "2026-12-10T09:45:48.714Z",
+    "org": "트럭공고",
+    "note": "사이트맵 — 수집 지역 밖·지역 불명확"
+  },
+  "https://www.truckgonggo.com/notice/busan-3junyeon-apateu-gaeulhaengsa-1121/": {
+    "firstSeen": "2026-12-10T09:45:49.188Z",
+    "org": "트럭공고(부산)",
+    "pendingRegion": "부산",
+    "note": "사이트맵 — 해당 지역 수집 때 담음"
+  },
+  "https://www.truckgonggo.com/notice/busan-apateu-haengsa-1114/": {
+    "firstSeen": "2026-12-10T09:45:49.669Z",
+    "org": "트럭공고(부산)",
+    "pendingRegion": "부산",
+    "note": "사이트맵 — 해당 지역 수집 때 담음"
+  },
+  "https://www.truckgonggo.com/notice/busan-apateu-haengsa-1121/": {
+    "firstSeen": "2026-12-10T09:45:50.165Z",
+    "org": "트럭공고(부산)",
+    "pendingRegion": "부산",
+    "note": "사이트맵 — 해당 지역 수집 때 담음"
+  },
+  "https://www.truckgonggo.com/notice/busan-apateu-haengsa-gopchangcha-daecha-guhapnida-1113/": {
+    "firstSeen": "2026-12-10T09:45:50.585Z",
+    "org": "트럭공고(부산)",
+    "pendingRegion": "부산",
+    "note": "사이트맵 — 해당 지역 수집 때 담음"
+  },
+  "https://www.truckgonggo.com/notice/busan-apateu-haengsa-gopchangcha-daecha-guhapnida-1114/": {
+    "firstSeen": "2026-12-10T09:45:51.106Z",
+    "org": "트럭공고(부산)",
+    "pendingRegion": "부산",
+    "note": "사이트맵 — 해당 지역 수집 때 담음"
+  },
+  "https://www.truckgonggo.com/notice/busan-apateu-haengsa-guhapnida-1114/": {
+    "firstSeen": "2026-12-10T09:45:51.675Z",
+    "org": "트럭공고(부산)",
+    "pendingRegion": "부산",
+    "note": "사이트맵 — 해당 지역 수집 때 담음"
+  },
+  "https://www.truckgonggo.com/notice/busan-apateu-halrowinchukje-1114/": {
+    "firstSeen": "2026-12-10T09:45:52.065Z",
+    "org": "트럭공고(부산)",
+    "pendingRegion": "부산",
+    "note": "사이트맵 — 해당 지역 수집 때 담음"
+  },
+  "https://www.truckgonggo.com/notice/busan-baegudan-1124/": {
+    "firstSeen": "2026-12-10T09:45:52.589Z",
+    "org": "트럭공고(부산)",
+    "pendingRegion": "부산",
+    "note": "사이트맵 — 해당 지역 수집 때 담음"
+  },
+  "https://www.truckgonggo.com/notice/busan-banryeogyeonhaengsa-1114/": {
+    "firstSeen": "2026-12-10T09:45:53.032Z",
+    "org": "트럭공고(부산)",
+    "pendingRegion": "부산",
+    "note": "사이트맵 — 해당 지역 수집 때 담음"
+  },
+  "https://www.truckgonggo.com/notice/busan-haengsa-1112/": {
+    "firstSeen": "2026-12-10T09:45:53.475Z",
+    "org": "트럭공고(부산)",
+    "pendingRegion": "부산",
+    "note": "사이트맵 — 해당 지역 수집 때 담음"
+  },
+  "https://www.truckgonggo.com/notice/busan3850sedae-1-2-3-danji-halrowinchukje-1114/": {
+    "firstSeen": "2026-12-10T09:45:54.276Z",
+    "org": "트럭공고(부산)",
+    "pendingRegion": "부산",
+    "note": "사이트맵 — 해당 지역 수집 때 담음"
+  },
+  "https://www.truckgonggo.com/notice/busanapateu-haengsa-1128/": {
+    "firstSeen": "2026-12-10T09:45:54.733Z",
+    "org": "트럭공고(부산)",
+    "pendingRegion": "부산",
+    "note": "사이트맵 — 해당 지역 수집 때 담음"
+  },
+  "https://www.truckgonggo.com/notice/busanapateu-haengsa-1219/": {
+    "firstSeen": "2026-12-10T09:45:55.201Z",
+    "org": "트럭공고(부산)",
+    "pendingRegion": "부산",
+    "note": "사이트맵 — 해당 지역 수집 때 담음"
+  },
+  "https://www.truckgonggo.com/notice/busanapateu-ipjuminhaengsa-1114/": {
+    "firstSeen": "2026-12-10T09:45:55.720Z",
+    "org": "트럭공고(부산)",
+    "pendingRegion": "부산",
+    "note": "사이트맵 — 해당 지역 수집 때 담음"
+  },
+  "https://www.truckgonggo.com/notice/busanapateu-maekjuchukje-1114/": {
+    "firstSeen": "2026-12-10T09:45:56.171Z",
+    "org": "트럭공고(부산)",
+    "pendingRegion": "부산",
+    "note": "사이트맵 — 해당 지역 수집 때 담음"
+  },
+  "https://www.truckgonggo.com/notice/busanapateuhaengsa-1107/": {
+    "firstSeen": "2026-12-10T09:45:56.589Z",
+    "org": "트럭공고(부산)",
+    "pendingRegion": "부산",
+    "note": "사이트맵 — 해당 지역 수집 때 담음"
+  },
+  "https://www.truckgonggo.com/notice/busanapateuhaengsa-1114/": {
+    "firstSeen": "2026-12-10T09:45:57.070Z",
+    "org": "트럭공고(부산)",
+    "pendingRegion": "부산",
+    "note": "사이트맵 — 해당 지역 수집 때 담음"
+  },
+  "https://www.truckgonggo.com/notice/busanapateuipjuminchukje-1114/": {
+    "firstSeen": "2026-12-10T09:45:57.517Z",
+    "org": "트럭공고(부산)",
+    "pendingRegion": "부산",
+    "note": "사이트맵 — 해당 지역 수집 때 담음"
+  },
+  "https://www.truckgonggo.com/notice/changwon-konseoteu-baendeu-gyeongyeondaehoe-1121/": {
+    "firstSeen": "2026-12-10T09:45:58.284Z",
+    "org": "트럭공고(경남)",
+    "note": "사이트맵 — 지난 행사"
+  },
+  "https://www.truckgonggo.com/notice/changwonapateu-900sedae-isang-1114/": {
+    "firstSeen": "2026-12-10T09:45:58.964Z",
+    "org": "트럭공고(경남)",
+    "note": "사이트맵 — 지난 행사"
+  },
+  "https://www.truckgonggo.com/notice/changwonapateu-haengsa-1128/": {
+    "firstSeen": "2026-12-10T09:45:59.412Z",
+    "org": "트럭공고(경남)",
+    "note": "사이트맵 — 지난 행사"
+  },
+  "https://www.truckgonggo.com/notice/cheongjuabateu-haengsa-1111/": {
+    "firstSeen": "2026-12-10T09:45:59.825Z",
+    "org": "트럭공고(충북)",
+    "pendingRegion": "충북",
+    "note": "사이트맵 — 해당 지역 수집 때 담음"
+  },
+  "https://www.truckgonggo.com/notice/cheongjuapateu-haengsa-1118/": {
+    "firstSeen": "2026-12-10T09:46:00.278Z",
+    "org": "트럭공고(충북)",
+    "pendingRegion": "충북",
+    "note": "사이트맵 — 해당 지역 수집 때 담음"
+  },
+  "https://www.truckgonggo.com/notice/chungbuk-gunbudae-keopicha-mojip-1210/": {
+    "firstSeen": "2026-12-10T09:46:00.801Z",
+    "org": "트럭공고(충북)",
+    "pendingRegion": "충북",
+    "note": "사이트맵 — 해당 지역 수집 때 담음"
+  },
+  "https://www.truckgonggo.com/notice/chungbuk-okcheon-chungbukokcheon-keiteoring-eumryo-95f77c/": {
+    "firstSeen": "2026-12-10T09:46:01.539Z",
+    "org": "트럭공고(충북)",
+    "pendingRegion": "충북",
+    "note": "사이트맵 — 해당 지역 수집 때 담음"
+  },
+  "https://www.truckgonggo.com/notice/chungcheonggwondaehakgyo-bakramhoehaengsa-1201/": {
+    "firstSeen": "2026-12-10T09:46:01.953Z",
+    "org": "트럭공고",
+    "note": "사이트맵 — 수집 지역 밖·지역 불명확"
+  },
+  "https://www.truckgonggo.com/notice/chungju-gongwon-haengsa-1114/": {
+    "firstSeen": "2026-12-10T09:46:02.480Z",
+    "org": "트럭공고(충북)",
+    "pendingRegion": "충북",
+    "note": "사이트맵 — 해당 지역 수집 때 담음"
+  },
+  "https://www.truckgonggo.com/notice/daegu-keiteoring-bap-1022/": {
+    "firstSeen": "2026-12-10T09:46:03.090Z",
+    "org": "트럭공고(대구)",
+    "pendingRegion": "대구",
+    "note": "사이트맵 — 해당 지역 수집 때 담음"
+  },
+  "https://www.truckgonggo.com/notice/daejeon-haengsa-1111/": {
+    "firstSeen": "2026-12-10T09:46:03.553Z",
+    "org": "트럭공고",
+    "note": "사이트맵 — 수집 지역 밖·지역 불명확"
+  },
+  "https://www.truckgonggo.com/notice/daejeon-keiteoring-1205/": {
+    "firstSeen": "2026-12-10T09:46:03.986Z",
+    "org": "트럭공고",
+    "note": "사이트맵 — 수집 지역 밖·지역 불명확"
+  },
+  "https://www.truckgonggo.com/notice/daejeon-woldeukeopgyeonggijang-haengsa-1111/": {
+    "firstSeen": "2026-12-10T09:46:04.494Z",
+    "org": "트럭공고",
+    "note": "사이트맵 — 수집 지역 밖·지역 불명확"
+  },
+  "https://www.truckgonggo.com/notice/gangwon-donghae-gunbudae-keiteoring-eomuk-3c77aa/": {
+    "firstSeen": "2026-12-10T09:46:04.949Z",
+    "org": "트럭공고",
+    "note": "사이트맵 — 수집 지역 밖·지역 불명확"
+  },
+  "https://www.truckgonggo.com/notice/gangwondobukbucheyukdaehoe-1127/": {
+    "firstSeen": "2026-12-10T09:46:05.420Z",
+    "org": "트럭공고",
+    "note": "사이트맵 — 수집 지역 밖·지역 불명확"
+  },
+  "https://www.truckgonggo.com/notice/geomdan-1100sedae-apt-pudeupeulri-gaeul-ipjumin-e0edba/": {
+    "firstSeen": "2026-12-10T09:46:05.876Z",
+    "org": "트럭공고",
+    "note": "사이트맵 — 수집 지역 밖·지역 불명확"
+  },
+  "https://www.truckgonggo.com/notice/gieopkeiteoring-1114/": {
+    "firstSeen": "2026-12-10T09:46:06.314Z",
+    "org": "트럭공고",
+    "note": "사이트맵 — 수집 지역 밖·지역 불명확"
+  },
+  "https://www.truckgonggo.com/notice/gimhaeapateu-haengsa-1129/": {
+    "firstSeen": "2026-12-10T09:46:06.803Z",
+    "org": "트럭공고(경남)",
+    "note": "사이트맵 — 지난 행사"
+  },
+  "https://www.truckgonggo.com/notice/gimpo-gochon-2300sedae-daedanji-apt-pudeupeulri-563fa2/": {
+    "firstSeen": "2026-12-10T09:46:07.230Z",
+    "org": "트럭공고",
+    "note": "사이트맵 — 수집 지역 밖·지역 불명확"
+  },
+  "https://www.truckgonggo.com/notice/gocheokbyeoksanbeseuteubeulruming-singyuopeun-1202/": {
+    "firstSeen": "2026-12-10T09:46:07.924Z",
+    "org": "트럭공고",
+    "note": "사이트맵 — 수집 지역 밖·지역 불명확"
+  },
+  "https://www.truckgonggo.com/notice/gogopeurimaketpeseuta-1128/": {
+    "firstSeen": "2026-12-10T09:46:08.377Z",
+    "org": "트럭공고",
+    "note": "사이트맵 — 수집 지역 밖·지역 불명확"
+  },
+  "https://www.truckgonggo.com/notice/gunbudae-cheyukdaehoe-keopicha-mojip-1111/": {
+    "firstSeen": "2026-12-10T09:46:08.812Z",
+    "org": "트럭공고",
+    "note": "사이트맵 — 수집 지역 밖·지역 불명확"
+  },
+  "https://www.truckgonggo.com/notice/gunbudae-keopicha-mojip-1112/": {
+    "firstSeen": "2026-12-10T09:46:09.278Z",
+    "org": "트럭공고(충북)",
+    "pendingRegion": "충북",
+    "note": "사이트맵 — 해당 지역 수집 때 담음"
+  },
+  "https://www.truckgonggo.com/notice/gyeongbuk-andong-keiteoring-keopi-eumryo-sotteok-1120/": {
+    "firstSeen": "2026-12-10T09:46:09.727Z",
+    "org": "트럭공고(경북)",
+    "pendingRegion": "경북",
+    "note": "사이트맵 — 해당 지역 수집 때 담음"
+  },
+  "https://www.truckgonggo.com/notice/gyeongbuk-goryeong-keiteoring-keopi-eumryo-1113/": {
+    "firstSeen": "2026-12-10T09:46:10.338Z",
+    "org": "트럭공고(경북)",
+    "pendingRegion": "경북",
+    "note": "사이트맵 — 해당 지역 수집 때 담음"
+  },
+  "https://www.truckgonggo.com/notice/gyeonggi-anyang-haengsa-1128/": {
+    "firstSeen": "2026-12-10T09:46:10.758Z",
+    "org": "트럭공고",
+    "note": "사이트맵 — 수집 지역 밖·지역 불명확"
+  },
+  "https://www.truckgonggo.com/notice/gyeonggi-bukbu-apateu-ipjumin-chukje-1121/": {
+    "firstSeen": "2026-12-10T09:46:11.219Z",
+    "org": "트럭공고",
+    "note": "사이트맵 — 수집 지역 밖·지역 불명확"
+  },
+  "https://www.truckgonggo.com/notice/gyeonggi-dongducheon-gunbudae-haengsa-1126/": {
+    "firstSeen": "2026-12-10T09:46:11.900Z",
+    "org": "트럭공고",
+    "note": "사이트맵 — 수집 지역 밖·지역 불명확"
+  },
+  "https://www.truckgonggo.com/notice/gyeonggi-gimpo-jiyeokhaengsa-1114/": {
+    "firstSeen": "2026-12-10T09:46:12.598Z",
+    "org": "트럭공고",
+    "note": "사이트맵 — 수집 지역 밖·지역 불명확"
+  },
+  "https://www.truckgonggo.com/notice/gyeonggi-guri-haengsa-1114/": {
+    "firstSeen": "2026-12-10T09:46:13.087Z",
+    "org": "트럭공고",
+    "note": "사이트맵 — 수집 지역 밖·지역 불명확"
+  },
+  "https://www.truckgonggo.com/notice/gyeonggi-guri-haengsa-1121/": {
+    "firstSeen": "2026-12-10T09:46:13.542Z",
+    "org": "트럭공고",
+    "note": "사이트맵 — 수집 지역 밖·지역 불명확"
+  },
+  "https://www.truckgonggo.com/notice/gyeonggi-guri-haengsa-1204/": {
+    "firstSeen": "2026-12-10T09:46:13.978Z",
+    "org": "트럭공고",
+    "note": "사이트맵 — 수집 지역 밖·지역 불명확"
+  },
+  "https://www.truckgonggo.com/notice/gyeonggi-gyeongjegwahakjinheungwon-1124/": {
+    "firstSeen": "2026-12-10T09:46:14.807Z",
+    "org": "트럭공고",
+    "note": "사이트맵 — 수집 지역 밖·지역 불명확"
+  },
+  "https://www.truckgonggo.com/notice/gyeonggi-haengsa-1210/": {
+    "firstSeen": "2026-12-10T09:46:15.236Z",
+    "org": "트럭공고",
+    "note": "사이트맵 — 수집 지역 밖·지역 불명확"
+  },
+  "https://www.truckgonggo.com/notice/gyeonggi-namyangju-byeolnaeapateu-haengsa-0105/": {
+    "firstSeen": "2026-12-10T09:46:15.732Z",
+    "org": "트럭공고",
+    "note": "사이트맵 — 수집 지역 밖·지역 불명확"
+  },
+  "https://www.truckgonggo.com/notice/gyeonggi-namyangju-deoksoapateu-byeolnaeapateu-haengsa-0105/": {
+    "firstSeen": "2026-12-10T09:46:16.210Z",
+    "org": "트럭공고",
+    "note": "사이트맵 — 수집 지역 밖·지역 불명확"
+  },
+  "https://www.truckgonggo.com/notice/gyeonggi-paju-keiteoring-bunsik-1118/": {
+    "firstSeen": "2026-12-10T09:46:16.674Z",
+    "org": "트럭공고",
+    "note": "사이트맵 — 수집 지역 밖·지역 불명확"
+  },
+  "https://www.truckgonggo.com/notice/gyeonggibukbu-apateu-haengsa-1204/": {
+    "firstSeen": "2026-12-10T09:46:17.345Z",
+    "org": "트럭공고",
+    "note": "사이트맵 — 수집 지역 밖·지역 불명확"
+  },
+  "https://www.truckgonggo.com/notice/gyeonggido-gwanggyo-gbsa-pudeuteureok-1123/": {
+    "firstSeen": "2026-12-10T09:46:17.796Z",
+    "org": "트럭공고",
+    "note": "사이트맵 — 수집 지역 밖·지역 불명확"
+  },
+  "https://www.truckgonggo.com/notice/gyeonggido-gyeongjegwahak-jinheungwon-pudeuteureok-1120/": {
+    "firstSeen": "2026-12-10T09:46:18.222Z",
+    "org": "트럭공고",
+    "note": "사이트맵 — 수집 지역 밖·지역 불명확"
+  },
+  "https://www.truckgonggo.com/notice/gyeonggigwon-daehakgyo-keiteoring-gansik-dakkkochi-bap-1114/": {
+    "firstSeen": "2026-12-10T09:46:18.631Z",
+    "org": "트럭공고",
+    "note": "사이트맵 — 수집 지역 밖·지역 불명확"
+  },
+  "https://www.truckgonggo.com/notice/gyeonggigwon-silnaehaengsa-1111/": {
+    "firstSeen": "2026-12-10T09:46:19.076Z",
+    "org": "트럭공고",
+    "note": "사이트맵 — 수집 지역 밖·지역 불명확"
+  },
+  "https://www.truckgonggo.com/notice/gyeongginambugwon-daehakgyo-2026nyeon-gimalgosa-d2853e/": {
+    "firstSeen": "2026-12-10T09:46:19.494Z",
+    "org": "트럭공고",
+    "note": "사이트맵 — 수집 지역 밖·지역 불명확"
+  },
+  "https://www.truckgonggo.com/notice/gyeongnam-changwon-keiteoring-keopi-eumryo-1121/": {
+    "firstSeen": "2026-12-10T09:46:19.927Z",
+    "org": "트럭공고(경남)",
+    "note": "사이트맵 — 지난 행사"
+  },
+  "https://www.truckgonggo.com/notice/gyeongnam-gimhae-keiteoring-chyureoseu-1114/": {
+    "firstSeen": "2026-12-10T09:46:20.452Z",
+    "org": "트럭공고(경남)",
+    "note": "사이트맵 — 지난 행사"
+  },
+  "https://www.truckgonggo.com/notice/gyeongnam-gimhae-keiteoring-keopi-1019/": {
+    "firstSeen": "2026-12-10T09:46:20.918Z",
+    "org": "트럭공고(경남)",
+    "note": "사이트맵 — 지난 행사"
+  },
+  "https://www.truckgonggo.com/notice/gyeongnam-seobugyeongnam-keiteoring-dakkkochi-70cd56/": {
+    "firstSeen": "2026-12-10T09:46:21.362Z",
+    "org": "트럭공고(경남)",
+    "note": "사이트맵 — 지난 행사"
+  },
+  "https://www.truckgonggo.com/notice/gyohoehaengsa-1114/": {
+    "firstSeen": "2026-12-10T09:46:21.768Z",
+    "org": "트럭공고",
+    "note": "사이트맵 — 수집 지역 밖·지역 불명확"
+  },
+  "https://www.truckgonggo.com/notice/gyotongjangaein-buluiutdopgi-bajahoe-1123/": {
+    "firstSeen": "2026-12-10T09:46:22.189Z",
+    "org": "트럭공고",
+    "note": "사이트맵 — 수집 지역 밖·지역 불명확"
+  },
+  "https://www.truckgonggo.com/notice/hadong-wangui-nokcha-chamsungeo-sobichokjin-daechukje-1113/": {
+    "firstSeen": "2026-12-10T09:46:22.590Z",
+    "org": "트럭공고(경남)",
+    "note": "사이트맵 — 지난 행사"
+  },
+  "https://www.truckgonggo.com/notice/incheonsojae-gyohoehaengsa-1205/": {
+    "firstSeen": "2026-12-10T09:46:23.090Z",
+    "org": "트럭공고",
+    "note": "사이트맵 — 수집 지역 밖·지역 불명확"
+  },
+  "https://www.truckgonggo.com/notice/jangaein-buluiutdopgihaengsa-1123/": {
+    "firstSeen": "2026-12-10T09:46:23.551Z",
+    "org": "트럭공고",
+    "note": "사이트맵 — 수집 지역 밖·지역 불명확"
+  },
+  "https://www.truckgonggo.com/notice/jeonbuk-iksan-keiteoring-eumryo-1209/": {
+    "firstSeen": "2026-12-10T09:46:23.983Z",
+    "org": "트럭공고",
+    "note": "사이트맵 — 수집 지역 밖·지역 불명확"
+  },
+  "https://www.truckgonggo.com/notice/jeonbukdaehakgyo-haengsa-1210/": {
+    "firstSeen": "2026-12-10T09:46:24.468Z",
+    "org": "트럭공고",
+    "note": "사이트맵 — 수집 지역 밖·지역 불명확"
+  },
+  "https://www.truckgonggo.com/notice/jeonbuksojae-daehakgyo-seonggwagongyuhaengsa-1114/": {
+    "firstSeen": "2026-12-10T09:46:24.959Z",
+    "org": "트럭공고",
+    "note": "사이트맵 — 수집 지역 밖·지역 불명확"
+  },
+  "https://www.truckgonggo.com/notice/jeonju-daehakgyo-seonggwagongyuhaengsa-1114/": {
+    "firstSeen": "2026-12-10T09:46:25.470Z",
+    "org": "트럭공고",
+    "note": "사이트맵 — 수집 지역 밖·지역 불명확"
+  },
+  "https://www.truckgonggo.com/notice/jeonrado-nongeop-jinheungwon-keiteoring-eumryo-gansik-1210/": {
+    "firstSeen": "2026-12-10T09:46:25.854Z",
+    "org": "트럭공고",
+    "note": "사이트맵 — 수집 지역 밖·지역 불명확"
+  },
+  "https://www.truckgonggo.com/notice/jeonradogwon-haengsa-1113/": {
+    "firstSeen": "2026-12-10T09:46:26.358Z",
+    "org": "트럭공고",
+    "note": "사이트맵 — 수집 지역 밖·지역 불명확"
+  },
+  "https://www.truckgonggo.com/notice/jeonradogwon-haengsa-1121/": {
+    "firstSeen": "2026-12-10T09:46:26.828Z",
+    "org": "트럭공고",
+    "note": "사이트맵 — 수집 지역 밖·지역 불명확"
+  },
+  "https://www.truckgonggo.com/notice/jinju-hyeoksindosi-apateu-pudeuteureok-mojip-1201/": {
+    "firstSeen": "2026-12-10T09:46:27.287Z",
+    "org": "트럭공고(경남)",
+    "note": "사이트맵 — 지난 행사"
+  },
+  "https://www.truckgonggo.com/notice/keiteoring-osan-1202/": {
+    "firstSeen": "2026-12-10T09:46:27.718Z",
+    "org": "트럭공고",
+    "note": "사이트맵 — 수집 지역 밖·지역 불명확"
+  },
+  "https://www.truckgonggo.com/notice/krigeu1gimcheonsangmu-homgyeonggi-1205/": {
+    "firstSeen": "2026-12-10T09:46:28.177Z",
+    "org": "트럭공고",
+    "note": "사이트맵 — 수집 지역 밖·지역 불명확"
+  },
+  "https://www.truckgonggo.com/notice/mapo-ateusenteo-keuriseumaseu-gwangjang-1205/": {
+    "firstSeen": "2026-12-10T09:46:28.879Z",
+    "org": "트럭공고",
+    "note": "사이트맵 — 수집 지역 밖·지역 불명확"
+  },
+  "https://www.truckgonggo.com/notice/namyangjudeoksoapateu-haengsa-1111/": {
+    "firstSeen": "2026-12-10T09:46:29.387Z",
+    "org": "트럭공고",
+    "note": "사이트맵 — 수집 지역 밖·지역 불명확"
+  },
+  "https://www.truckgonggo.com/notice/namyangjudeoksoapateu-haengsa-1119/": {
+    "firstSeen": "2026-12-10T09:46:29.906Z",
+    "org": "트럭공고",
+    "note": "사이트맵 — 수집 지역 밖·지역 불명확"
+  },
+  "https://www.truckgonggo.com/notice/namyangjuhopyeongapateu-haengsa-1112/": {
+    "firstSeen": "2026-12-10T09:46:30.337Z",
+    "org": "트럭공고",
+    "note": "사이트맵 — 수집 지역 밖·지역 불명확"
+  },
+  "https://www.truckgonggo.com/notice/namyangjuhopyeongapateu-haengsa-1120/": {
+    "firstSeen": "2026-12-10T09:46:30.747Z",
+    "org": "트럭공고",
+    "note": "사이트맵 — 수집 지역 밖·지역 불명확"
+  },
+  "https://www.truckgonggo.com/notice/osansema-apateu-haengsa-1113/": {
+    "firstSeen": "2026-12-10T09:46:31.159Z",
+    "org": "트럭공고",
+    "note": "사이트맵 — 수집 지역 밖·지역 불명확"
+  },
+  "https://www.truckgonggo.com/notice/paju-cheyukdaehoe-keopicha-mojip-1111/": {
+    "firstSeen": "2026-12-10T09:46:31.653Z",
+    "org": "트럭공고",
+    "note": "사이트맵 — 수집 지역 밖·지역 불명확"
+  },
+  "https://www.truckgonggo.com/notice/paju-cheyukdaehoe-keopicha-mojip-1120/": {
+    "firstSeen": "2026-12-10T09:46:32.467Z",
+    "org": "트럭공고",
+    "note": "사이트맵 — 수집 지역 밖·지역 불명확"
+  },
+  "https://www.truckgonggo.com/notice/pajugunbudae-1120/": {
+    "firstSeen": "2026-12-10T09:46:32.916Z",
+    "org": "트럭공고",
+    "note": "사이트맵 — 수집 지역 밖·지역 불명확"
+  },
+  "https://www.truckgonggo.com/notice/pyeongtaek-yasijang-1112/": {
+    "firstSeen": "2026-12-10T09:46:33.390Z",
+    "org": "트럭공고",
+    "note": "사이트맵 — 수집 지역 밖·지역 불명확"
+  },
+  "https://www.truckgonggo.com/notice/queue-finish-15sadan/": {
+    "firstSeen": "2026-12-10T09:46:33.832Z",
+    "org": "트럭공고",
+    "note": "사이트맵 — 수집 지역 밖·지역 불명확"
+  },
+  "https://www.truckgonggo.com/notice/retcheureonpakeu-seoul-daesanggyeongju-1206/": {
+    "firstSeen": "2026-12-10T09:46:34.287Z",
+    "org": "트럭공고",
+    "note": "사이트맵 — 수집 지역 밖·지역 불명확"
+  },
+  "https://www.truckgonggo.com/notice/seochodong-apateu-haengsa-1121/": {
+    "firstSeen": "2026-12-10T09:46:34.728Z",
+    "org": "트럭공고",
+    "note": "사이트맵 — 수집 지역 밖·지역 불명확"
+  },
+  "https://www.truckgonggo.com/notice/seoul-haengsa-1202/": {
+    "firstSeen": "2026-12-10T09:46:35.362Z",
+    "org": "트럭공고",
+    "note": "사이트맵 — 수집 지역 밖·지역 불명확"
+  },
+  "https://www.truckgonggo.com/notice/seoul-jijachehaengsa-1120/": {
+    "firstSeen": "2026-12-10T09:46:35.794Z",
+    "org": "트럭공고",
+    "note": "사이트맵 — 수집 지역 밖·지역 불명확"
+  },
+  "https://www.truckgonggo.com/notice/seoul-keiteoring-eumryo-1114/": {
+    "firstSeen": "2026-12-10T09:46:36.377Z",
+    "org": "트럭공고",
+    "note": "사이트맵 — 수집 지역 밖·지역 불명확"
+  },
+  "https://www.truckgonggo.com/notice/seoulgwon-daehakgyo-haengsa-1109/": {
+    "firstSeen": "2026-12-10T09:46:36.971Z",
+    "org": "트럭공고",
+    "note": "사이트맵 — 수집 지역 밖·지역 불명확"
+  },
+  "https://www.truckgonggo.com/notice/seoulilsan-cj-enm-chwalyeongjang-keiteoring-keopi-1202/": {
+    "firstSeen": "2026-12-10T09:46:37.382Z",
+    "org": "트럭공고",
+    "note": "사이트맵 — 수집 지역 밖·지역 불명확"
+  },
+  "https://www.truckgonggo.com/notice/seupocheugyeonggi-1121/": {
+    "firstSeen": "2026-12-10T09:46:37.893Z",
+    "org": "트럭공고",
+    "note": "사이트맵 — 수집 지역 밖·지역 불명확"
+  },
+  "https://www.truckgonggo.com/notice/seupocheuhaengsa-1128/": {
+    "firstSeen": "2026-12-10T09:46:38.311Z",
+    "org": "트럭공고",
+    "note": "사이트맵 — 수집 지역 밖·지역 불명확"
+  },
+  "https://www.truckgonggo.com/notice/songdo-1400sedae-sinchukapateu-pudeuteureok-haengsa-1128/": {
+    "firstSeen": "2026-12-10T09:46:38.721Z",
+    "org": "트럭공고",
+    "note": "사이트맵 — 수집 지역 밖·지역 불명확"
+  },
+  "https://www.truckgonggo.com/notice/suncheon-robotpeseuta-1121/": {
+    "firstSeen": "2026-12-10T09:46:39.159Z",
+    "org": "트럭공고",
+    "note": "사이트맵 — 수집 지역 밖·지역 불명확"
+  },
+  "https://www.truckgonggo.com/notice/uijeongbu-gyeonggidaehoe-1128/": {
+    "firstSeen": "2026-12-10T09:46:39.559Z",
+    "org": "트럭공고",
+    "note": "사이트맵 — 수집 지역 밖·지역 불명확"
+  },
+  "https://www.truckgonggo.com/notice/vrigeuyeojabu-hangukdorogongsahaipaeseubaegudan-30f48c/": {
+    "firstSeen": "2026-12-10T09:46:39.951Z",
+    "org": "트럭공고(경북)",
+    "pendingRegion": "경북",
+    "note": "사이트맵 — 해당 지역 수집 때 담음"
+  },
+  "https://www.truckgonggo.com/notice/yangdongbaektudeojang-1112/": {
+    "firstSeen": "2026-12-10T09:46:40.561Z",
+    "org": "트럭공고",
+    "note": "사이트맵 — 수집 지역 밖·지역 불명확"
+  },
+  "https://www.truckgonggo.com/notice/yangju-okjeong-sindosi-yak-1300sedae-apt-2danji-wol-d55838/": {
+    "firstSeen": "2026-12-10T09:46:41.264Z",
+    "org": "트럭공고",
+    "note": "사이트맵 — 수집 지역 밖·지역 불명확"
+  },
+  "https://www.truckgonggo.com/notice/yangju-okjeong-sindosi-yak-1300sedae-apt-2danji-wol-6850d1/": {
+    "firstSeen": "2026-12-10T09:46:41.755Z",
+    "org": "트럭공고",
+    "note": "사이트맵 — 수집 지역 밖·지역 불명확"
+  },
+  "https://www.truckgonggo.com/notice/yeonsu-songdo-haengsa-1120/": {
+    "firstSeen": "2026-12-10T09:46:42.468Z",
+    "org": "트럭공고",
+    "note": "사이트맵 — 수집 지역 밖·지역 불명확"
   }
 }

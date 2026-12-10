@@ -1,17 +1,5 @@
 [
   {
-    "at": "2026-12-03T13:49:56.001Z",
-    "runId": "local",
-    "event": "local",
-    "retryOf": null,
-    "retryReason": null,
-    "govAllFailed": false,
-    "retryResult": null,
-    "okOrgs": 14,
-    "failedOrgs": [],
-    "newItems": 1
-  },
-  {
     "at": "2026-12-03T13:58:13.738Z",
     "runId": "local",
     "event": "local",
@@ -859,5 +847,17 @@
     "okOrgs": 20,
     "failedOrgs": [],
     "newItems": 0
+  },
+  {
+    "at": "2026-12-10T09:46:46.866Z",
+    "runId": "local",
+    "event": "local",
+    "retryOf": null,
+    "retryReason": null,
+    "govAllFailed": false,
+    "retryResult": null,
+    "okOrgs": 26,
+    "failedOrgs": [],
+    "newItems": 6
   }
 ]

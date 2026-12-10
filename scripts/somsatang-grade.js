@@ -118,6 +118,82 @@ function storedText(item) {
     .join("\n");
 }
 
+// ---- 2026-12-10(운영 방향 전환 — 수익형 행사 정보) ----
+// 사업자 조건: data/business_profile.json의 값과 공고의 참가 조건을 비교한다. 값이 null(확인 안 됨)이면 충족으로 가정하지 않는다.
+let BUSINESS_PROFILE = {};
+try {
+  BUSINESS_PROFILE = JSON.parse(require("fs").readFileSync(require("path").join(__dirname, "..", "data", "business_profile.json"), "utf8"));
+} catch {
+  BUSINESS_PROFILE = {};
+}
+const BIZ_CONDITIONS = [
+  { key: "hasFoodTruck", label: "푸드트럭 보유·영업신고", re: /영업신고된\s*푸드트럭|푸드트럭(?:을)?\s*보유|음식판매자동차|푸드트럭\s*영업(?:허가|신고)|트럭\s*내에서\s*직접\s*조리/ },
+  { key: "eventExperienceYears", label: "운영·행사 경력", re: /운영\s*경력\s*(\d+)\s*년|경력\s*(\d+)\s*년\s*이상|행사\s*참여\s*경력/ },
+  { key: "hasFoodBusinessReport", label: "식품 영업신고(허가)", re: /영업\s*신고(?:증|서류)|식품\s*(?:영업|위생)\s*(?:신고|허가)|한시적\s*영업\s*허가|휴게음식점\s*영업신고/ },
+];
+function bizConditionGaps(text) {
+  const gaps = [];
+  for (const c of BIZ_CONDITIONS) {
+    const m = c.re.exec(text || "");
+    if (!m) continue;
+    const v = BUSINESS_PROFILE[c.key];
+    if (c.key === "eventExperienceYears") {
+      const need = Number(m[1] || m[2]) || 1;
+      if (typeof v === "number" ? v < need : true) gaps.push(`${c.label}${m[1] || m[2] ? ` ${need}년 이상` : ""}("${m[0]}")`);
+    } else if (v !== true) {
+      gaps.push(`${c.label}("${m[0]}")${v === false ? " — 미보유" : ""}`);
+    }
+  }
+  return gaps;
+}
+// 모집 상태 4단계(원문 기준): before 모집 시작 전 / open 모집 중 / unknown 모집 여부 미확인 / closed 모집 마감
+// 마감일이 없는 공고는 원문에서 상시 모집이 확인된 모집공고(recruit + recruitStatus open)만 모집 중으로 본다.
+function recruitPhase(item, today, closed) {
+  if (closed) return "closed";
+  if (item.applyStart && item.applyStart > today) return "before";
+  if (item.applyEnd && item.applyEnd >= today) return "open";
+  if (!item.applyEnd && item.noticeType === "recruit" && item.recruitStatus === "open") return "open";
+  return "unknown";
+}
+// 판매 방식 6종: allowed(원문 허용) / likely(해당 분야 모집 확인 — 솜사탕 자체는 미확인) / prohibited / unknown
+function saleModes(terms, text) {
+  const no = terms.somsatang === "excluded" || terms.food === "prohibited";
+  const somsatang = terms.somsatang === "allowed";
+  const onsite = no || terms.onsite === "prohibited" ? "prohibited" : somsatang && terms.onsite === "allowed" ? "allowed" : terms.onsite === "allowed" ? "likely" : "unknown";
+  const packaged = no || terms.packaged === "prohibited" ? "prohibited" : somsatang && terms.packaged === "allowed" ? "allowed" : somsatang || terms.packaged === "allowed" || terms.food === "allowed" ? "likely" : "unknown";
+  const experience = terms.somsatang === "excluded" ? "prohibited" : /솜사탕\s*(?:만들기\s*)?체험/.test(text) ? "allowed" : /체험\s*(?:부스|프로그램|셀러|팀|분야)|키즈\s*[·/]?\s*체험|어린이\s*체험/.test(text) ? "likely" : "unknown";
+  return {
+    onsiteCharacter: onsite,
+    onsitePlain: onsite,
+    packaged,
+    experience,
+    catering: /케이터링|출장\s*(?:행사|이벤트)/.test(text) ? "likely" : "unknown",
+    vending: /자판기/.test(text) ? "likely" : "unknown",
+  };
+}
+// 수익성 판단에 필요한 정보(원문에 있는 값만): 참가비·행사기간·운영시간·장소·실내외·전기·테이블/텐트·방문객 수
+function profitInfo(item, terms, text) {
+  const has = {
+    fee: !!(item.fee && /\d|무료|없음|수수료/.test(item.fee) && !/원문 확인$|운영자 문의$/.test(item.fee)),
+    period: !!item.festivalStart,
+    hours: /\d{1,2}\s*[:시]\s*\d{0,2}\s*[~∼-]\s*\d{1,2}\s*[:시]|운영\s*시간/.test(text),
+    place: !!item.venue,
+    indoorOutdoor: /실내|실외|야외|옥외|옥상/.test(text),
+    electricity: terms.electricity !== "unknown",
+    equipment: /테이블|텐트|천막|캐노피|파라솔|매대|부스\s*\d+\s*[m×x]/i.test(text),
+    visitors: /(?:방문객|관람객|유동\s*인구|방문\s*인원)[^.\n]{0,20}\d/.test(text),
+  };
+  const missing = [];
+  if (!has.fee) missing.push("참가비");
+  if (!has.period) missing.push("행사기간");
+  if (!has.hours) missing.push("운영시간");
+  if (!has.electricity) missing.push("전기");
+  return { has, ready: has.fee && has.period && has.hours, status: has.fee ? (missing.length ? `일부 정보 부족(${missing.join("·")})` : "검토 가능") : "수익성 판단 보류(참가비 미확인)" };
+}
+const KIDS_RE = /어린이|가족|키즈|아이와|유아|아동|패밀리|베이비페어/;
+const TOURIST_RE = /관광지|관광객|해수욕장|테마파크|리조트|관광단지|관광|휴양림|빛축제|해맞이/;
+const REGULAR_RE = /매주|매월|격주|정기|상시|연간\s*계약|시즌|월\s*단위|매\s*주말/;
+
 function isClosedByDate(item, today) {
   if (item.applyEnd) return item.applyEnd < today;
   if (item.recruitStatus === "closed") return true;
@@ -181,10 +257,13 @@ function gradeItem(item, today) {
     //   A+ : 공통 조건 + 솜사탕 판매·체험이 원문에 허용(또는 사람이 주최 측에 확인)
     //   A  : 공통 조건 + 디저트·먹거리·포장식품 등 관련 모집 분야 명시 — 솜사탕 허용 여부는 별도 확인 필요(판매 확정 아님)
     //   공통 조건: 확인된 모집공고 원문(recruit) · 지금 모집 중 · 울산 사업자 신청 가능 · 신청방법 확인(링크 오류 없음)
-    const openNow = item.applyEnd ? item.applyEnd >= today : item.recruitStatus === "open";
+    const phase = recruitPhase(item, today, false);
     const common = [];
     if (item.noticeType !== "recruit") common.push("모집공고 원문 확인 전(모음 사이트·SNS 등 — 원문 확인 제한)");
-    if (!openNow) common.push("모집기간(마감일) 미확인");
+    if (phase === "before") common.push(`모집 시작 전(${item.applyStart}부터)`);
+    else if (phase !== "open") common.push("모집 여부 미확인(마감일·상시 모집 표기 없음)");
+    // 2026-12-10(운영 방향 전환): 확인되지 않은 사업자 조건(푸드트럭·경력·식품 영업신고)은 충족으로 가정하지 않는다.
+    for (const gap of bizConditionGaps(storedText(item))) common.push(`사업자 조건 확인 필요: ${gap}`);
     if (ulsan.value !== "yes") common.push(ulsan.why);
     if (!(item.applyMethod || item.applyLink)) common.push("신청방법 미확인");
     if (/^error/.test(item.applyLinkStatus || "")) common.push(`신청 링크가 열리지 않음(${item.applyLinkStatus.replace(/^error:?/, "")}, ${item.applyLinkCheckedAt || "-"})`);
@@ -219,11 +298,18 @@ function gradeItem(item, today) {
   const parts = [`${head}${reasons.join(" / ")}`];
   if (facts.length) parts.push(`원문 근거: ${facts.join(", ")}`);
   if (manual.note) parts.push(`사람 확인(${manual.checkedAt || "-"}): ${manual.note}`);
+  const text = storedText(item);
   return {
     grade,
     note: parts.filter((p) => p && p !== head).join(" · "),
     ulsanApplicable: ulsan.value,
     saleTerms: terms,
+    phase: grade === "excluded" ? null : recruitPhase(item, today, grade === "closed"),
+    saleModes: saleModes(terms, text),
+    profit: profitInfo(item, terms, text),
+    kidsFamily: KIDS_RE.test(text),
+    tourist: TOURIST_RE.test(text),
+    regular: REGULAR_RE.test(text),
   };
 }
 
@@ -241,6 +327,12 @@ function gradeAll(items, today) {
     item.onsiteCooking = r.saleTerms.onsite;
     item.somsatangMention = r.saleTerms.somsatang;
     item.electricity = r.saleTerms.electricity;
+    item.recruitPhase = r.phase;
+    item.saleModes = r.saleModes;
+    item.profitInfo = r.profit;
+    item.kidsFamily = r.kidsFamily;
+    item.touristSpot = r.tourist;
+    item.regularEvent = r.regular;
     if (before !== `${item.somsatangGrade}|${item.somsatangNote}`) {
       item.somsatangCheckedAt = today;
       changed++;

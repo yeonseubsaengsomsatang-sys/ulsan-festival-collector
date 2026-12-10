@@ -60,6 +60,11 @@ const gradeCases = [
   ["구글폼 응답 마감", { applyLinkStatus: "form_closed", eligibility: "솜사탕 판매 가능, 지역 무관" }, "closed"],
   ["신청 링크 열리지 않음", { applyLinkStatus: "error:HTTP 404", eligibility: "솜사탕 판매 가능, 지역 무관" }, "B"],
   ["혐오식품 제외 문구(동성로 놀장)", { eligibility: "먹거리 판매가 가능한 소상공인, 디저트 등(혐오식품 제외)" }, "B"],
+  // 2026-12-10(운영 방향 전환): 확인 안 된 사업자 조건은 충족으로 가정하지 않음, 모집 시작 전은 A가 아님
+  ["푸드트럭 보유 조건(간절곶)", { eligibility: "울산광역시 내 영업신고된 푸드트럭, 디저트·먹거리 모집, 지역 무관" }, "B"],
+  ["운영 경력 조건", { eligibility: "운영경력 2년이상, 디저트·먹거리 모집, 지역 무관" }, "B"],
+  ["모집 시작 전", { applyStart: "2026-12-16", eligibility: "디저트·먹거리 모집, 지역 무관" }, "B"],
+  ["마감일 없음 + 상시 모집 아님", { applyEnd: null, recruitStatus: "unknown", eligibility: "디저트·먹거리 모집, 지역 무관" }, "B"],
 ];
 for (const [label, extra, want] of gradeCases) {
   const got = g(extra);

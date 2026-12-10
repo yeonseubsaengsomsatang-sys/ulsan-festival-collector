@@ -1,0 +1,12 @@
+{
+  "description": "솜사탕연구소 사업자 조건. scripts/somsatang-grade.js가 공고의 참가 조건과 비교한다. null = 확인 안 됨(충족한 것으로 가정하지 않음 — 해당 조건이 붙은 공고는 B). 사용자가 확인되는 대로 true/false·숫자로 고쳐 넣는다.",
+  "updatedAt": "2026-12-10",
+  "name": "솜사탕연구소",
+  "businessRegion": "울산",
+  "hasBusinessRegistration": true,
+  "hasFoodBusinessReport": null,
+  "hasFoodTruck": null,
+  "eventExperienceYears": null,
+  "operatingModes": ["캐릭터 솜사탕 현장 제조", "일반 솜사탕 현장 제조", "통·포장 완제품 판매", "어린이 솜사탕 체험", "출장 솜사탕 이벤트", "솜사탕 자판기"],
+  "notes": "hasBusinessRegistration은 사용자가 '울산 사업자'라고 밝혀 true로 둠. 나머지는 사용자 확인 전."
+}

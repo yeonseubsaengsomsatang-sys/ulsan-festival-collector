@@ -396,6 +396,8 @@ const EMINWON_PLAYWRIGHT_BOARDS = [
     ["충청북도 단양군청", "단양군청", "eminwon.danyang.go.kr", "단양", "충북"],
   ].map(([org, short, host, city, region]) => ({
     org, sourceOrg: `${short} 고시공고(eminwon)`, host, city, region, query: "?list_gubun=A&not_ancmt_se_code=01,02,04", pages: 3,
+    // 2026-12-10: 천안은 목록 조회가 느려(실측 17초~40초 초과) 대기 한도를 70초로.
+    ...(host === "eminwon.cheonan.go.kr" ? { timeoutMs: 70000 } : {}),
   })),
   // 2026-12-03: 기존 울산·부산·대구 고시공고도 여러 쪽을 읽는다 — 1쪽 10건이 하루치도 안 됨(실측 12/3: 울산 북구·중구,
   // 대구 달서구·북구는 1쪽 10건이 모두 당일 글). GitHub 예약 실행이 하루 이상 밀리기도 해 울산(핵심 지역)은 5쪽.
@@ -623,6 +625,40 @@ const ULSAN_YOUTH_BOARDS = [1, 2].map((page) => ({
   city: null,
   extractor: extractYesulsanCandidates,
 }));
+
+// ---- 2026-12-10 신설(요청사항 — 수집 누락 최소화): 울산MBC "문화행사 안내" ----
+// 실측: 2027 간절곶 해맞이 푸드트럭 공모(주최 울산MBC)의 공식 원문이 이 게시판에만 올라왔다(트럭공고 표기 "울산MBC
+// 문화행사 안내에 올라온 글"). robots.txt 전체 허용, 서버 렌더링 목록(한 쪽 10건, 전체 3쪽 — 글이 적어 1쪽만 읽음).
+// 목록에 날짜가 없어 게시일은 비워 둔다. 첨부(…/download{번호}-0, 링크 글자에 파일명)는 기존 첨부 패턴으로 읽힌다.
+const USMBC_ITEM_RE = /<a href="(\/CulturalEventGuide\/\d+\/view(\d+))"[^>]*>[\s\S]{0,600}?<p class="desc">([^<]+)<\/p>/g;
+function extractUsmbcCandidates(html, pageUrl) {
+  const out = [];
+  const re = new RegExp(USMBC_ITEM_RE.source, "g");
+  let m;
+  while ((m = re.exec(html))) {
+    const title = cleanTitle(decodeEntities(m[3]).replace(/\s+/g, " ").trim());
+    if (title.length < 4 || title.length > 200) continue;
+    if (!NEW_SITE_KEYWORD_RE.test(title) || NOISE_RE.test(title)) continue;
+    let absUrl;
+    try {
+      absUrl = new URL(`/CulturalEventGuide/view${m[2]}`, pageUrl).href;
+    } catch {
+      continue;
+    }
+    out.push({ title, url: absUrl, postedDate: null });
+  }
+  return out;
+}
+const USMBC_BOARDS = [
+  {
+    org: "울산MBC",
+    sourceOrg: "울산MBC 문화행사 안내",
+    url: "https://www.usmbc.co.kr/CulturalEventGuide",
+    region: "울산",
+    city: null,
+    extractor: extractUsmbcCandidates,
+  },
+];
 
 // ---- 경주시·김해시 확대 (2026-10-15 수동 검증) ----
 // 조사 방법: 각 사이트를 직접 fetch해서 실제 서버 렌더링 HTML에 글 목록이 나오는지
@@ -3056,8 +3092,9 @@ const APPLY_PERIOD_ANNOUNCE_RE =
 //     신청서 서식의 "사업장 소재지: 울산광역시 남구 …" 같은 주소 칸은 걸리지 않는다.
 // 앞뒤의 우선·우대·가점 문구는 findLocalBizEligibility가 걸러낸다(불분명하면 판단하지 않음).
 // 2026-12-03: "공고일 현재 의령군에 주민등록이 되어있는 자"·"창녕군 관내 주민등록자"(지자체 푸드트럭 공고 실측)도 관내 한정 자격.
+// 2026-12-10: "울산광역시 내 영업신고된 푸드트럭"(2027 간절곶 해맞이 푸드트럭 공모 첨부 hwp 실측)도 관내 한정 자격(아홉째 대안).
 const ELIGIBILITY_LOCAL_BIZ_RE =
-  /([가-힣]{2,6}(?:시|군|구))에\s*사업(?:장|자)[을를]\s*(?:둔|두고|두거나)|([가-힣]{2,6}(?:특별시|광역시|시|군|구))\s*(?:(?:관내|內|내)\s*)?거주(?:자|하는)?\s*(?:및\s*사업자)?|([가-힣]{2,6})\s*지역\s*거주(?:자|하는)?|([가-힣]{2,6}(?:특별시|광역시|시|군|구))에\s*[^.\n]{0,20}?사업자\s*등록이?\s*된|([가-힣]{2,6}(?:특별시|광역시|시|군|구))\s*(?:(?:관내|內|내)\s*)?소재(?:한|하는|하고\s*있는|의)?\s*(?:[가-힣()]{0,10}?)(?:업체|사업자|사업장|기업|단체)|([가-힣]{2,6}(?:특별시|광역시|시|군|구))\s*(?:관내|內|내)\s*(?:에\s*)?(?:사업자|사업장|업체|단체)[을를가이]?\s*(?:소재|등록|두고|둔|있는)|사업장\s*(?:소재지|주소지?)\s*(?:가|이|[:：])?\s*([가-힣]{2,6}(?:특별시|광역시|시|군|구))\s*(?:인|이며|관내|內|내)|([가-힣]{2,6}(?:특별시|광역시|시|군|구))(?:에|\s*(?:관내|內|내))\s*주민등록(?:이|을)?\s*(?:되어\s*있는\s*자|돼\s*있는\s*자|된\s*자|되어|된|돼|두고|둔|자)/;
+  /([가-힣]{2,6}(?:시|군|구))에\s*사업(?:장|자)[을를]\s*(?:둔|두고|두거나)|([가-힣]{2,6}(?:특별시|광역시|시|군|구))\s*(?:(?:관내|內|내)\s*)?거주(?:자|하는)?\s*(?:및\s*사업자)?|([가-힣]{2,6})\s*지역\s*거주(?:자|하는)?|([가-힣]{2,6}(?:특별시|광역시|시|군|구))에\s*[^.\n]{0,20}?사업자\s*등록이?\s*된|([가-힣]{2,6}(?:특별시|광역시|시|군|구))\s*(?:(?:관내|內|내)\s*)?소재(?:한|하는|하고\s*있는|의)?\s*(?:[가-힣()]{0,10}?)(?:업체|사업자|사업장|기업|단체)|([가-힣]{2,6}(?:특별시|광역시|시|군|구))\s*(?:관내|內|내)\s*(?:에\s*)?(?:사업자|사업장|업체|단체)[을를가이]?\s*(?:소재|등록|두고|둔|있는)|사업장\s*(?:소재지|주소지?)\s*(?:가|이|[:：])?\s*([가-힣]{2,6}(?:특별시|광역시|시|군|구))\s*(?:인|이며|관내|內|내)|([가-힣]{2,6}(?:특별시|광역시|시|군|구))(?:에|\s*(?:관내|內|내))\s*주민등록(?:이|을)?\s*(?:되어\s*있는\s*자|돼\s*있는\s*자|된\s*자|되어|된|돼|두고|둔|자)|([가-힣]{2,6}(?:특별시|광역시|시|군|구))\s*(?:관내|內|내)\s*(?:에\s*)?영업\s*신고(?:가|를)?\s*(?:된|되어\s*있는|돼\s*있는|한)/;
 // 2026-12-01 신설(요청사항 — 참가자격 오판정): "연제구 거주 영업자를 우선 선정"처럼 우대 조건에 나오는
 // 지역 문구를 참가자격 한정으로 오인했다(실제 자격은 앞 문단의 "부산광역시 소재 업체"). 문구 바로 앞뒤에
 // 우선·우대·가점·가산점이 있으면 건너뛰고 다음 후보를 본다.
@@ -3481,7 +3518,8 @@ function parseFleamoaDates(text, todayIso) {
   const none = { festivalStart: null, festivalEnd: null };
   // 2026-12-03: 끝 날짜의 연도 표기(실측 "12/4(금)~2027.1/31(토)")와 일만 적은 끝 날짜(실측 "1/16(토)~17(일)")도
   // 읽는다 — 예전엔 둘 다 끝 날짜를 놓쳐 시작일로 채웠고, 행사 중인 공고가 첫날 다음 날 마감으로 보였다.
-  const m = (text || "").match(/(\d{1,2})\/(\d{1,2})(?:\(([일월화수목금토])\))?(?:\s*~\s*(?:(\d{4})\.\s*)?(?:(\d{1,2})\/)?(\d{1,2})(?![\d:]))?/);
+  // 2026-12-10: 범위 구분자로 하이픈·대시도 읽는다(실측 "11/20-22(금~일)" — 예전엔 끝 날짜를 놓쳐 행사 종료일이 첫날로 저장됨).
+  const m = (text || "").match(/(\d{1,2})\/(\d{1,2})(?:\(([일월화수목금토])\))?(?:\s*[~\-–]\s*(?:(\d{4})\.\s*)?(?:(\d{1,2})\/)?(\d{1,2})(?![\d:]))?/);
   if (!m) return none;
   const start = resolveYearlessMonthDay(m[1], m[2], todayIso);
   if (!start) return none;
@@ -4485,10 +4523,16 @@ const FLEAMARKET_COM_BOARD = {
   sourceCategory: "aggregator",
   url: "https://xn--oy2b2b112gxof.com/",
 };
-const FLEAMARKET_COM_REGION_RE = RSS_REGION_PREFIX.map(([region, re]) => [region, new RegExp(re.source.replace(/^\^/, ""))]);
-// 제목에 5개 지역 밖 지명이 함께 있으면(예: "[수원 망포]") 지역 불명확으로 본다.
+// 2026-12-10 확대(요청사항 — 충남·충북 수집): 충남·충북 글도 담는다(실측: 청주 문화제조창 크리스마스 마켓 운영사 원문이
+// 이 게시판에 있었음). 일반 단어와 겹치는 지명(공주·예산·음성·보은·부여·영동)은 오판 방지를 위해 넣지 않는다.
+const FLEAMARKET_COM_REGION_RE = [
+  ...RSS_REGION_PREFIX.map(([region, re]) => [region, new RegExp(re.source.replace(/^\^/, ""))]),
+  ["충남", /충남|충청남도|천안|보령|아산|서산|논산|계룡|당진|금산|서천|청양|홍성|태안/],
+  ["충북", /충북|충청북도|청주|충주|제천|옥천|증평|진천|괴산|단양/],
+];
+// 제목에 수집 지역 밖 지명이 함께 있으면(예: "[수원 망포]") 지역 불명확으로 본다.
 const FLEAMARKET_COM_OTHER_AREA_RE =
-  /서울|경기|인천|수원|화성|부천|일산|고양|성남|용인|파주|김포|평택|안산|안양|송파|관악|강남|건대|홍대|상암|연남|대전|광주|세종|강원|춘천|원주|강릉|제주|충북|충남|청주|천안|전북|전남|전주|여수|순천|목포/;
+  /서울|경기|인천|수원|화성|부천|일산|고양|성남|용인|파주|김포|평택|안산|안양|송파|관악|강남|건대|홍대|상암|연남|대전|광주|세종|강원|춘천|원주|강릉|제주|전북|전남|전주|여수|순천|목포/;
 function decodeFleamarketComHtml(raw) {
   return raw
     .replace(/\\u([0-9a-fA-F]{4})/g, (_, x) => String.fromCharCode(parseInt(x, 16)))
@@ -6541,6 +6585,7 @@ async function main() {
     ...ULSAN_FOUNDATION_BOARDS,
     ...ULSAN_FACILITIES_BOARDS,
     ...ULSAN_YOUTH_BOARDS,
+    ...USMBC_BOARDS,
     ...GYEONGJU_GIMHAE_BOARDS,
     ...MIRYANG_BOARDS,
     ...YEONGJU_GYEONGSAN_BOARDS,
@@ -6654,7 +6699,7 @@ async function main() {
   // 나머지 수집은 그대로 진행되도록 기관별 try/catch로 감싼다.
   // 2026-10-24 리팩터: 표준 보드와 동일한 이유로 함수화 — 맨 뒤 지연 재시도 패스에서 재사용.
   async function processEminwonBoard(board) {
-    const candidates = await fetchEminwonCandidates(board.listUrl, NEW_SITE_KEYWORD_RE, NOISE_RE, { pages: board.pages, abort: board.abort, formSubmit: board.formSubmit });
+    const candidates = await fetchEminwonCandidates(board.listUrl, NEW_SITE_KEYWORD_RE, NOISE_RE, { pages: board.pages, abort: board.abort, formSubmit: board.formSubmit, timeoutMs: board.timeoutMs });
     recordBoardResult(board, true);
 
       // 2026-10-24 신설: 다른 두 반복문과 동일하게 신규/중복 건수를 구분해 로그에 남김.
@@ -6992,7 +7037,7 @@ async function main() {
   // 5개 지역 밖 글·모집글 아닌 글은 seen에 넣어 다시 읽지 않고, 이번 실행 범위 밖 지역 글은 다른 범위 실행에서 담도록 남긴다.
   {
     const board = FLEAMARKET_COM_BOARD;
-    const regionsInRun = ["울산", "부산", "대구", "경남", "경북"].filter((r) => inScope({ org: board.org, region: r }));
+    const regionsInRun = ["울산", "부산", "대구", "경남", "경북", "충남", "충북"].filter((r) => inScope({ org: board.org, region: r }));
     if (regionsInRun.length) {
       try {
         const posts = extractFleamarketComList(await fetchText(board.url));
@@ -7474,6 +7519,7 @@ const ALL_BOARDS = [
   ...ULSAN_FOUNDATION_BOARDS,
   ...ULSAN_FACILITIES_BOARDS,
   ...ULSAN_YOUTH_BOARDS,
+  ...USMBC_BOARDS,
   ...GYEONGJU_GIMHAE_BOARDS,
   ...MIRYANG_BOARDS,
   ...YEONGJU_GYEONGSAN_BOARDS,
@@ -7518,6 +7564,8 @@ module.exports = {
   ULSAN_FACILITIES_BOARDS,
   extractYesulsanCandidates,
   ULSAN_YOUTH_BOARDS,
+  extractUsmbcCandidates,
+  USMBC_BOARDS,
   ALL_BOARDS,
   buildFleamoaItem,
   extractDocLinks,

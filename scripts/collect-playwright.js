@@ -62,7 +62,9 @@ async function fetchEminwonCandidatesOnce(listUrl, keywordRe, noiseRe, options =
     const page = await browser.newPage();
     // options.abort: 서버에서 응답이 오지 않아 화면을 멈추게 하는 부속 파일 주소(밀양 /emwp/js/common.js) — 기다리지 않는다.
     for (const pattern of options.abort || []) await page.route(pattern, (route) => route.abort());
-    const res = await page.goto(listUrl, { waitUntil: "networkidle", timeout: LIST_WAIT_TIMEOUT_MS });
+    // options.timeoutMs: 목록 조회 자체가 느린 서버(천안 실측 — 목록 POST 하나에 15초 안팎, 수집 때 40초 초과)만 대기 한도를 늘린다.
+    const waitMs = options.timeoutMs || LIST_WAIT_TIMEOUT_MS;
+    const res = await page.goto(listUrl, { waitUntil: "networkidle", timeout: waitMs });
     if (res && res.status() >= 400) throw new Error(`eminwon 목록 HTTP ${res.status()} 오류 화면`);
     // 400 화면은 첫 응답(200)이 아니라 페이지가 목록을 채우려고 보내는 자동 요청에서 나온다(실측: 기장·영도) —
     // 화면 글자로 확인한다.
@@ -72,7 +74,7 @@ async function fetchEminwonCandidatesOnce(listUrl, keywordRe, noiseRe, options =
     // 목록 자동 조회가 실행되지 않는 곳 — 화면의 조회 폼을 화면 함수(srchList·goPage)와 같은 값으로 직접 제출한다.
     const submitListForm = (n) =>
       Promise.all([
-        page.waitForNavigation({ waitUntil: "networkidle", timeout: LIST_WAIT_TIMEOUT_MS }),
+        page.waitForNavigation({ waitUntil: "networkidle", timeout: waitMs }),
         page.evaluate((n) => {
           const f = document.querySelector("input[name=pageIndex]").form;
           f.action = "/emwp/gov/mogaha/ntis/web/ofr/action/OfrAction.do";
@@ -109,7 +111,7 @@ async function fetchEminwonCandidatesOnce(listUrl, keywordRe, noiseRe, options =
           document.querySelector("input[name=pageIndex]").value = n;
           goPage(); // eslint-disable-line no-undef — 목록 화면 자체 함수
         }, pageNo);
-        await page.waitForLoadState("networkidle", { timeout: LIST_WAIT_TIMEOUT_MS });
+        await page.waitForLoadState("networkidle", { timeout: waitMs });
         await page.waitForSelector(fromCells ? CELL_SELECTOR : LINK_SELECTOR, { timeout: 15000 });
         await page.waitForTimeout(500);
         rows = rows.concat(await readRows(fromCells ? CELL_SELECTOR : LINK_SELECTOR));

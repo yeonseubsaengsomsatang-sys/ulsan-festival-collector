@@ -2781,5 +2781,29 @@
   "https://app.flitunion.com/recruitments/06dbac7c-5ee2-4ba9-9a57-931705d3a860": {
     "firstSeen": "2026-12-10T07:06:26.273Z",
     "org": "플릿(충북)"
+  },
+  "https://www.usmbc.co.kr/CulturalEventGuide/view265": {
+    "firstSeen": "2026-12-10T07:54:21.472Z",
+    "org": "울산MBC",
+    "note": "기존 항목 gh-VMM6U8924zmebQ6r(트럭공고 수집 → 2026-12-10 이 원문으로 정정·승인)과 같은 글"
+  },
+  "https://eminwon.ulsannamgu.go.kr/emwp/gov/mogaha/ntis/web/ofr/action/OfrAction.do?pageIndex=&jndinm=OfrNotAncmtEJB&context=NTIS&method=selectOfrNotAncmt&methodnm=selectOfrNotAncmtRegst&not_ancmt_mgt_no=55410&homepage_pbs_yn=Y&subCheck=Y&ofr_pageSize=10&not_ancmt_se_code=&title=&cha_dep_code_nm=&initValue=Y&countYn=Y&list_gubun=&not_ancmt_sj=": {
+    "firstSeen": "2026-12-10T07:58:33.141Z",
+    "org": "울산광역시 남구청"
+  },
+  "https://xn--oy2b2b112gxof.com/forum/view/370688": {
+    "firstSeen": "2026-12-10T08:08:42.021Z",
+    "org": "플리마켓 닷컴",
+    "note": "5개 지역 밖"
+  },
+  "https://xn--oy2b2b112gxof.com/forum/view/370687": {
+    "firstSeen": "2026-12-10T08:08:42.022Z",
+    "org": "플리마켓 닷컴",
+    "note": "5개 지역 밖"
+  },
+  "https://xn--oy2b2b112gxof.com/forum/view/368172": {
+    "firstSeen": "2026-12-10T08:08:58.962Z",
+    "org": "플리마켓 닷컴",
+    "note": "기존 항목 gh-rfDPLMr5oKX(플리모아 수집, 이 글을 원문으로 확인·승인)과 같은 글"
   }
 }

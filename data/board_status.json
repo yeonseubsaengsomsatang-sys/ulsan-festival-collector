@@ -50,34 +50,16 @@
     "checkedAt": "2026-10-24T05:57:56.587Z"
   },
   {
-    "org": "충청남도 보령시청",
+    "org": "충청남도 천안시청",
     "region": "충남",
     "status": "fetch_failed",
     "boards": 1,
     "okBoards": 0,
     "failedBoards": 1,
-    "lastError": "fetch failed (원인: UND_ERR_CONNECT_TIMEOUT)",
-    "checkedAt": "2026-10-24T05:57:56.587Z"
-  },
-  {
-    "org": "충청북도청",
-    "region": "충북",
-    "status": "fetch_failed",
-    "boards": 1,
-    "okBoards": 0,
-    "failedBoards": 1,
-    "lastError": "fetch failed (원인: ECONNRESET)",
-    "checkedAt": "2026-10-24T05:57:56.587Z"
-  },
-  {
-    "org": "충청북도 청주시청",
-    "region": "충북",
-    "status": "fetch_failed",
-    "boards": 1,
-    "okBoards": 0,
-    "failedBoards": 1,
-    "lastError": "fetch failed (원인: UND_ERR_CONNECT_TIMEOUT)",
-    "checkedAt": "2026-10-24T05:57:56.587Z"
+    "lastError": "page.goto: Timeout 40000ms exceeded.\nCall log:\n\u001b[2m  - navigating to \"https://eminwon.cheonan.go.kr/emwp/jsp/ofr/OfrNotAncmtLSub.jsp?list_gubun=A&not_ancmt_se_code=01,02,04\", waiting until \"networkidle\"\u001b[22m\n",
+    "failureType": "접속 시간 초과",
+    "checkedAt": "2026-12-10T06:57:15.854Z",
+    "collectedBy": "local"
   },
   {
     "org": "강원특별자치도청",
@@ -1484,13 +1466,322 @@
     "checkedAt": "2026-10-24T05:57:56.587Z"
   },
   {
+    "org": "충청남도 보령시청",
+    "region": "충남",
+    "status": "ok",
+    "boards": 2,
+    "okBoards": 2,
+    "failedBoards": 0,
+    "lastError": null,
+    "checkedAt": "2026-12-10T06:57:15.853Z",
+    "collectedBy": "local"
+  },
+  {
     "org": "충청남도 공주시청",
     "region": "충남",
     "status": "ok",
-    "boards": 8,
-    "okBoards": 8,
+    "boards": 9,
+    "okBoards": 9,
     "failedBoards": 0,
     "lastError": null,
-    "checkedAt": "2026-10-24T05:57:56.587Z"
+    "checkedAt": "2026-12-10T06:57:15.853Z",
+    "collectedBy": "local"
+  },
+  {
+    "org": "충청남도 아산시청",
+    "region": "충남",
+    "status": "ok",
+    "boards": 1,
+    "okBoards": 1,
+    "failedBoards": 0,
+    "lastError": null,
+    "checkedAt": "2026-12-10T06:57:15.854Z",
+    "collectedBy": "local"
+  },
+  {
+    "org": "충청남도 서산시청",
+    "region": "충남",
+    "status": "ok",
+    "boards": 1,
+    "okBoards": 1,
+    "failedBoards": 0,
+    "lastError": null,
+    "checkedAt": "2026-12-10T06:57:15.854Z",
+    "collectedBy": "local"
+  },
+  {
+    "org": "충청남도 계룡시청",
+    "region": "충남",
+    "status": "ok",
+    "boards": 1,
+    "okBoards": 1,
+    "failedBoards": 0,
+    "lastError": null,
+    "checkedAt": "2026-12-10T06:57:15.854Z",
+    "collectedBy": "local"
+  },
+  {
+    "org": "충청남도 당진시청",
+    "region": "충남",
+    "status": "ok",
+    "boards": 1,
+    "okBoards": 1,
+    "failedBoards": 0,
+    "lastError": null,
+    "checkedAt": "2026-12-10T06:57:15.854Z",
+    "collectedBy": "local"
+  },
+  {
+    "org": "충청남도 부여군청",
+    "region": "충남",
+    "status": "ok",
+    "boards": 1,
+    "okBoards": 1,
+    "failedBoards": 0,
+    "lastError": null,
+    "checkedAt": "2026-12-10T06:57:15.854Z",
+    "collectedBy": "local"
+  },
+  {
+    "org": "충청남도 서천군청",
+    "region": "충남",
+    "status": "ok",
+    "boards": 1,
+    "okBoards": 1,
+    "failedBoards": 0,
+    "lastError": null,
+    "checkedAt": "2026-12-10T06:57:15.854Z",
+    "collectedBy": "local"
+  },
+  {
+    "org": "충청남도 청양군청",
+    "region": "충남",
+    "status": "ok",
+    "boards": 1,
+    "okBoards": 1,
+    "failedBoards": 0,
+    "lastError": null,
+    "checkedAt": "2026-12-10T06:57:15.854Z",
+    "collectedBy": "local"
+  },
+  {
+    "org": "충청남도 홍성군청",
+    "region": "충남",
+    "status": "ok",
+    "boards": 1,
+    "okBoards": 1,
+    "failedBoards": 0,
+    "lastError": null,
+    "checkedAt": "2026-12-10T06:57:15.854Z",
+    "collectedBy": "local"
+  },
+  {
+    "org": "충청남도 예산군청",
+    "region": "충남",
+    "status": "ok",
+    "boards": 1,
+    "okBoards": 1,
+    "failedBoards": 0,
+    "lastError": null,
+    "checkedAt": "2026-12-10T06:57:15.854Z",
+    "collectedBy": "local"
+  },
+  {
+    "org": "플리모아(충남)",
+    "region": "충남",
+    "status": "ok",
+    "boards": 1,
+    "okBoards": 1,
+    "failedBoards": 0,
+    "lastError": null,
+    "checkedAt": "2026-12-10T06:57:15.854Z",
+    "collectedBy": "local"
+  },
+  {
+    "org": "트럭공고(충남)",
+    "region": "충남",
+    "status": "ok",
+    "boards": 1,
+    "okBoards": 1,
+    "failedBoards": 0,
+    "lastError": null,
+    "checkedAt": "2026-12-10T06:57:15.854Z",
+    "collectedBy": "local"
+  },
+  {
+    "org": "핀틀(충남)",
+    "region": "충남",
+    "status": "ok",
+    "boards": 1,
+    "okBoards": 1,
+    "failedBoards": 0,
+    "lastError": null,
+    "checkedAt": "2026-12-10T06:57:15.854Z",
+    "collectedBy": "local"
+  },
+  {
+    "org": "플릿(충남)",
+    "region": "충남",
+    "status": "ok",
+    "boards": 1,
+    "okBoards": 1,
+    "failedBoards": 0,
+    "lastError": null,
+    "checkedAt": "2026-12-10T06:57:15.854Z",
+    "collectedBy": "local"
+  },
+  {
+    "org": "플릿(충북)",
+    "region": "충북",
+    "status": "ok",
+    "boards": 1,
+    "okBoards": 1,
+    "failedBoards": 0,
+    "lastError": null,
+    "checkedAt": "2026-12-10T07:06:26.294Z",
+    "collectedBy": "local"
+  },
+  {
+    "org": "충청북도청",
+    "region": "충북",
+    "status": "ok",
+    "boards": 1,
+    "okBoards": 1,
+    "failedBoards": 0,
+    "lastError": null,
+    "checkedAt": "2026-12-10T07:06:26.293Z",
+    "collectedBy": "local"
+  },
+  {
+    "org": "충청북도 청주시청",
+    "region": "충북",
+    "status": "ok",
+    "boards": 2,
+    "okBoards": 2,
+    "failedBoards": 0,
+    "lastError": null,
+    "checkedAt": "2026-12-10T07:06:26.293Z",
+    "collectedBy": "local"
+  },
+  {
+    "org": "충청북도 충주시청",
+    "region": "충북",
+    "status": "ok",
+    "boards": 1,
+    "okBoards": 1,
+    "failedBoards": 0,
+    "lastError": null,
+    "checkedAt": "2026-12-10T07:06:26.293Z",
+    "collectedBy": "local"
+  },
+  {
+    "org": "충청북도 옥천군청",
+    "region": "충북",
+    "status": "ok",
+    "boards": 1,
+    "okBoards": 1,
+    "failedBoards": 0,
+    "lastError": null,
+    "checkedAt": "2026-12-10T07:06:26.293Z",
+    "collectedBy": "local"
+  },
+  {
+    "org": "충청북도 영동군청",
+    "region": "충북",
+    "status": "ok",
+    "boards": 1,
+    "okBoards": 1,
+    "failedBoards": 0,
+    "lastError": null,
+    "checkedAt": "2026-12-10T07:06:26.293Z",
+    "collectedBy": "local"
+  },
+  {
+    "org": "충청북도 증평군청",
+    "region": "충북",
+    "status": "ok",
+    "boards": 1,
+    "okBoards": 1,
+    "failedBoards": 0,
+    "lastError": null,
+    "checkedAt": "2026-12-10T07:06:26.293Z",
+    "collectedBy": "local"
+  },
+  {
+    "org": "충청북도 진천군청",
+    "region": "충북",
+    "status": "ok",
+    "boards": 1,
+    "okBoards": 1,
+    "failedBoards": 0,
+    "lastError": null,
+    "checkedAt": "2026-12-10T07:06:26.293Z",
+    "collectedBy": "local"
+  },
+  {
+    "org": "충청북도 괴산군청",
+    "region": "충북",
+    "status": "ok",
+    "boards": 1,
+    "okBoards": 1,
+    "failedBoards": 0,
+    "lastError": null,
+    "checkedAt": "2026-12-10T07:06:26.293Z",
+    "collectedBy": "local"
+  },
+  {
+    "org": "충청북도 음성군청",
+    "region": "충북",
+    "status": "ok",
+    "boards": 1,
+    "okBoards": 1,
+    "failedBoards": 0,
+    "lastError": null,
+    "checkedAt": "2026-12-10T07:06:26.293Z",
+    "collectedBy": "local"
+  },
+  {
+    "org": "충청북도 단양군청",
+    "region": "충북",
+    "status": "ok",
+    "boards": 1,
+    "okBoards": 1,
+    "failedBoards": 0,
+    "lastError": null,
+    "checkedAt": "2026-12-10T07:06:26.294Z",
+    "collectedBy": "local"
+  },
+  {
+    "org": "플리모아(충북)",
+    "region": "충북",
+    "status": "ok",
+    "boards": 1,
+    "okBoards": 1,
+    "failedBoards": 0,
+    "lastError": null,
+    "checkedAt": "2026-12-10T07:06:26.294Z",
+    "collectedBy": "local"
+  },
+  {
+    "org": "트럭공고(충북)",
+    "region": "충북",
+    "status": "ok",
+    "boards": 1,
+    "okBoards": 1,
+    "failedBoards": 0,
+    "lastError": null,
+    "checkedAt": "2026-12-10T07:06:26.294Z",
+    "collectedBy": "local"
+  },
+  {
+    "org": "핀틀(충북)",
+    "region": "충북",
+    "status": "ok",
+    "boards": 1,
+    "okBoards": 1,
+    "failedBoards": 0,
+    "lastError": null,
+    "checkedAt": "2026-12-10T07:06:26.294Z",
+    "collectedBy": "local"
   }
 ]

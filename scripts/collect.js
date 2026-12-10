@@ -369,6 +369,34 @@ const EMINWON_PLAYWRIGHT_BOARDS = [
     org: "경상북도 포항시청", sourceOrg: "포항시청 고시공고(eminwon)", host: "eminwon.pohang.go.kr", city: "포항", region: "경북",
     query: "?list_gubun=A&not_ancmt_se_code=01,02,04", pages: 3, formSubmit: true,
   },
+  // 2026-12-10 추가(요청사항 — 충남·충북 수집): 시·군청 고시공고(같은 eminwon 화면). 헤드리스 브라우저로 2쪽씩 실측해
+  // 목록이 읽히는 곳만 등록(충남 12·충북 9). 영동군은 eminwon.yd21.go.kr(eminwon.yd.go.kr은 경북 영덕).
+  // SKIPPED: 논산·제천(접속 시간 초과)·태안·보은(목록 HTTP 500)·금산(목록에 2020년 글만 나옴 — 갱신 안 되는 화면으로 보임).
+  ...[
+    ["충청남도 천안시청", "천안시청", "eminwon.cheonan.go.kr", "천안", "충남"],
+    ["충청남도 공주시청", "공주시청", "eminwon.gongju.go.kr", "공주", "충남"],
+    ["충청남도 보령시청", "보령시청", "eminwon.brcn.go.kr", "보령", "충남"],
+    ["충청남도 아산시청", "아산시청", "eminwon.asan.go.kr", "아산", "충남"],
+    ["충청남도 서산시청", "서산시청", "eminwon.seosan.go.kr", "서산", "충남"],
+    ["충청남도 계룡시청", "계룡시청", "eminwon.gyeryong.go.kr", "계룡", "충남"],
+    ["충청남도 당진시청", "당진시청", "eminwon.dangjin.go.kr", "당진", "충남"],
+    ["충청남도 부여군청", "부여군청", "eminwon.buyeo.go.kr", "부여", "충남"],
+    ["충청남도 서천군청", "서천군청", "eminwon.seocheon.go.kr", "서천", "충남"],
+    ["충청남도 청양군청", "청양군청", "eminwon.cheongyang.go.kr", "청양", "충남"],
+    ["충청남도 홍성군청", "홍성군청", "eminwon.hongseong.go.kr", "홍성", "충남"],
+    ["충청남도 예산군청", "예산군청", "eminwon.yesan.go.kr", "예산", "충남"],
+    ["충청북도 청주시청", "청주시청", "eminwon.cheongju.go.kr", "청주", "충북"],
+    ["충청북도 충주시청", "충주시청", "eminwon.chungju.go.kr", "충주", "충북"],
+    ["충청북도 옥천군청", "옥천군청", "eminwon.oc.go.kr", "옥천", "충북"],
+    ["충청북도 영동군청", "영동군청", "eminwon.yd21.go.kr", "영동", "충북"],
+    ["충청북도 증평군청", "증평군청", "eminwon.jp.go.kr", "증평", "충북"],
+    ["충청북도 진천군청", "진천군청", "eminwon.jincheon.go.kr", "진천", "충북"],
+    ["충청북도 괴산군청", "괴산군청", "eminwon.goesan.go.kr", "괴산", "충북"],
+    ["충청북도 음성군청", "음성군청", "eminwon.eumseong.go.kr", "음성", "충북"],
+    ["충청북도 단양군청", "단양군청", "eminwon.danyang.go.kr", "단양", "충북"],
+  ].map(([org, short, host, city, region]) => ({
+    org, sourceOrg: `${short} 고시공고(eminwon)`, host, city, region, query: "?list_gubun=A&not_ancmt_se_code=01,02,04", pages: 3,
+  })),
   // 2026-12-03: 기존 울산·부산·대구 고시공고도 여러 쪽을 읽는다 — 1쪽 10건이 하루치도 안 됨(실측 12/3: 울산 북구·중구,
   // 대구 달서구·북구는 1쪽 10건이 모두 당일 글). GitHub 예약 실행이 하루 이상 밀리기도 해 울산(핵심 지역)은 5쪽.
 ].map((b) => ({
@@ -3438,7 +3466,8 @@ const FLEAMOA_BOARD = {
 // 경북 17건, 원문은 대부분 네이버 블로그·카페; 2026-12-03 대구 추가). 기관 상태(board_status)가 기관 이름 단위라 지역별로 이름을 나눈다.
 const FLEAMOA_BOARDS = [
   FLEAMOA_BOARD,
-  ...["부산", "경남", "경북", "대구"].map((region) => ({
+  // 2026-12-10 충남·충북 추가(실측: 지역 필터 "충남"·"충북" 각 17건).
+  ...["부산", "경남", "경북", "대구", "충남", "충북"].map((region) => ({
     ...FLEAMOA_BOARD,
     org: `플리모아(${region})`,
     sourceOrg: `플리모아 외부마켓소식(${region})`,
@@ -3928,6 +3957,9 @@ const TRUCKGONGGO_BOARDS = [
     ["경남", "gyeongnam", /경남|경상남도|창원|진주|통영|사천|김해|밀양|거제|양산|의령|함안|창녕|고성|남해|하동|산청|함양|거창|합천/],
     ["경북", "gyeongbuk", /경북|경상북도|포항|경주|김천|안동|구미|영주|영천|상주|문경|경산|의성|청송|영양|영덕|청도|고령|성주|칠곡|예천|봉화|울진|울릉/],
     ["대구", "daegu", /대구|달성|군위/],
+    // 2026-12-10 추가(요청사항 — 충남·충북 수집): /region/chungnam/·/region/chungbuk/ 실측 200.
+    ["충남", "chungnam", /충남|충청남도|천안|공주|보령|아산|서산|논산|계룡|당진|금산|부여|서천|청양|홍성|예산|태안/],
+    ["충북", "chungbuk", /충북|충청북도|청주|충주|제천|보은|옥천|영동|증평|진천|괴산|음성|단양/],
   ].map(([region, slug, placeRe]) => ({
     ...TRUCKGONGGO_BOARD,
     org: `트럭공고(${region})`,
@@ -4048,6 +4080,8 @@ const PINTL_BOARDS = [
   ["경남", "gyeongnam"],
   ["경북", "gyeongbuk"],
   ["대구", "daegu"],
+  ["충남", "chungnam"], // 2026-12-10 추가(요청사항 — 충남·충북 수집)
+  ["충북", "chungbuk"],
 ].map(([region, slug]) => ({
   org: region === "울산" ? "핀틀" : `핀틀(${region})`,
   sourceOrg: `핀틀 행사 모집(${region})`, // 2026-12-02~03 수동 등록 항목과 같은 이름
@@ -4206,6 +4240,8 @@ const FLIT_BOARDS = [
   ["경남", "gyeongnam"],
   ["경북", "gyeongbuk"],
   ["대구", "daegu"],
+  ["충남", "chungnam"], // 2026-12-10 추가(요청사항 — 충남·충북 수집)
+  ["충북", "chungbuk"],
 ].map(([region, slug]) => ({
   org: `플릿(${region})`,
   sourceOrg: `플릿 셀러 모집(${region})`,
@@ -5762,7 +5798,8 @@ async function fetchAndClassifyDetail(detailUrl, title, region, postedDate, prel
   // 2026-12-03 확대(요청사항 — 신청기간·방법·자격 확인): 경남·경북·대구 review도 같은 방식으로 추출한다(실측: 문경
   // "가은아자개장터 입점자 모집" 본문에 "접수기간 : 2026. 12. 03.(목) ~ 12. 14.(월)"이 있는데 비어 있었음). 값만 채우고
   // 승인 판정은 그대로(decideAutoPublishStatus는 recruit만 승인, 첨부 기반 review 승격은 울산만).
-  const extractReviewFields = opts.attachmentReview || ["부산", "경남", "경북", "대구"].includes(region);
+  // 2026-12-10: 충남·충북도 같은 방식으로 추출.
+  const extractReviewFields = opts.attachmentReview || ["부산", "경남", "경북", "대구", "충남", "충북"].includes(region);
   // 2026-12-03 신설(요청사항 — 수집 대상 변경): 본문·첨부에 판매자·부스 운영자를 "모집·신청·접수"하는 문맥이
   // 있는지 — 저장 직전 checkCollectTarget()이 이 값으로 수집 여부를 정한다. general은 본문에 부스 표현조차 없어
   // (classifyNotice) 첨부를 열지 않고 false.
@@ -6143,6 +6180,9 @@ const GYEONGNAM_ONLY = process.env.COLLECT_SCOPE === "gyeongnam";
 const GYEONGBUK_ONLY = process.env.COLLECT_SCOPE === "gyeongbuk";
 // 2026-12-02 신설(요청사항 — 대구 수집): COLLECT_SCOPE=daegu — 대구 게시판만(수동 실행 전용). cron 범위는 그대로.
 const DAEGU_ONLY = process.env.COLLECT_SCOPE === "daegu";
+// 2026-12-10 신설(요청사항 — 충남·충북 수집): COLLECT_SCOPE=chungnam / chungbuk — 해당 지역 게시판만(수동 실행 전용). cron 범위는 그대로.
+const CHUNGNAM_ONLY = process.env.COLLECT_SCOPE === "chungnam";
+const CHUNGBUK_ONLY = process.env.COLLECT_SCOPE === "chungbuk";
 // 2026-11-12 신설(요청사항 — 울산 실패 3곳 복구): 아래 기관들은 해외 IP(GitHub Actions)를
 // 호스팅사 방화벽에서 막아 등록 후 한 번도 Actions 수집에 성공한 적이 없음(로컬 한국 IP에서는
 // 200 정상 — 2026-11-12 실측). 그래서 사용자 PC에서 COLLECT_SCOPE=kr-local로 이 기관들만
@@ -6168,6 +6208,8 @@ function inScope(board) {
   if (GYEONGNAM_ONLY) return board.region === "경남";
   if (GYEONGBUK_ONLY) return board.region === "경북";
   if (DAEGU_ONLY) return board.region === "대구";
+  if (CHUNGNAM_ONLY) return board.region === "충남";
+  if (CHUNGBUK_ONLY) return board.region === "충북";
   return true;
 }
 function isBukguRelatedBoard(board) {
@@ -6271,6 +6313,12 @@ async function main() {
   }
   if (DAEGU_ONLY) {
     console.log("=== COLLECT_SCOPE=daegu — 대구 게시판만 수집합니다 ===\n");
+  }
+  if (CHUNGNAM_ONLY) {
+    console.log("=== COLLECT_SCOPE=chungnam — 충남 게시판만 수집합니다 ===\n");
+  }
+  if (CHUNGBUK_ONLY) {
+    console.log("=== COLLECT_SCOPE=chungbuk — 충북 게시판만 수집합니다 ===\n");
   }
   if (KR_LOCAL_ONLY) {
     console.log(`=== COLLECT_SCOPE=kr-local — 해외 IP 차단 기관(${[...KR_IP_ONLY_ORGS].join(", ")})만 수집합니다 ===\n`);
@@ -6869,7 +6917,7 @@ async function main() {
         seen[url] = { firstSeen: new Date().toISOString(), org: board.org };
         // 지역 화면에 다른 지역 글이 섞이면 담지 않는다(제목 앞 "[경북 경주]"·주소의 지역 표기로 확인).
         const regionText = `${detail.title || ""} ${(detail.event && detail.event.location && JSON.stringify(detail.event.location)) || ""}`;
-        const regionAlias = { 울산: /울산/, 부산: /부산/, 대구: /대구/, 경남: /경남|경상남도/, 경북: /경북|경상북도/ }[board.region];
+        const regionAlias = { 울산: /울산/, 부산: /부산/, 대구: /대구/, 경남: /경남|경상남도/, 경북: /경북|경상북도/, 충남: /충남|충청남도/, 충북: /충북|충청북도/ }[board.region];
         if (!regionAlias.test(regionText)) {
           outside++;
           console.log(`  [지역 불명확 제외] 플릿 "${item.name}"`);
@@ -7247,7 +7295,7 @@ async function main() {
     // 2026-11-03 수정(요청사항 — 기존 데이터 삭제 금지): 부분 범위(ulsan/bukgu) 실행에서는
     // 45일 정리를 하지 않고, 전체 실행에서도 사람이 승인한(approved) 항목은 지우지 않는다.
     [...existingCollected, ...newItems].filter(
-      (i) => ULSAN_ONLY || ULSAN_BUSAN || BUSAN_ONLY || GYEONGNAM_ONLY || GYEONGBUK_ONLY || DAEGU_ONLY || BUKGU_ONLY || KR_LOCAL_ONLY || i.status === "approved" || new Date(i.collectedAt).getTime() >= cutoff
+      (i) => ULSAN_ONLY || ULSAN_BUSAN || BUSAN_ONLY || GYEONGNAM_ONLY || GYEONGBUK_ONLY || DAEGU_ONLY || CHUNGNAM_ONLY || CHUNGBUK_ONLY || BUKGU_ONLY || KR_LOCAL_ONLY || i.status === "approved" || new Date(i.collectedAt).getTime() >= cutoff
     ).map((i) => refineNoticeByTitle(i))
   );
 

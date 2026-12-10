@@ -1,41 +1,5 @@
 [
   {
-    "at": "2026-12-03T09:47:50.035Z",
-    "runId": "local",
-    "event": "local",
-    "retryOf": null,
-    "retryReason": null,
-    "govAllFailed": false,
-    "retryResult": null,
-    "okOrgs": 23,
-    "failedOrgs": [],
-    "newItems": 0
-  },
-  {
-    "at": "2026-12-03T11:07:57.972Z",
-    "runId": "local",
-    "event": "local",
-    "retryOf": null,
-    "retryReason": null,
-    "govAllFailed": false,
-    "retryResult": null,
-    "okOrgs": 23,
-    "failedOrgs": [],
-    "newItems": 0
-  },
-  {
-    "at": "2026-12-03T11:15:08.687Z",
-    "runId": "local",
-    "event": "local",
-    "retryOf": null,
-    "retryReason": null,
-    "govAllFailed": false,
-    "retryResult": null,
-    "okOrgs": 26,
-    "failedOrgs": [],
-    "newItems": 0
-  },
-  {
     "at": "2026-12-03T11:26:33.402Z",
     "runId": "local",
     "event": "local",
@@ -852,6 +816,52 @@
     "govAllFailed": false,
     "retryResult": null,
     "okOrgs": 15,
+    "failedOrgs": [],
+    "newItems": 0
+  },
+  {
+    "at": "2026-12-10T06:57:15.888Z",
+    "runId": "local",
+    "event": "local",
+    "retryOf": null,
+    "retryReason": null,
+    "govAllFailed": false,
+    "retryResult": null,
+    "okOrgs": 15,
+    "failedOrgs": [
+      {
+        "org": "충청남도 천안시청",
+        "cause": "접속 시간 초과"
+      }
+    ],
+    "newItems": 31
+  },
+  {
+    "at": "2026-12-10T07:01:15.228Z",
+    "runId": "local",
+    "event": "local",
+    "retryOf": null,
+    "retryReason": null,
+    "govAllFailed": false,
+    "retryResult": null,
+    "okOrgs": 13,
+    "failedOrgs": [
+      {
+        "org": "플릿(충북)",
+        "cause": "기타"
+      }
+    ],
+    "newItems": 22
+  },
+  {
+    "at": "2026-12-10T07:06:26.330Z",
+    "runId": "local",
+    "event": "local",
+    "retryOf": null,
+    "retryReason": null,
+    "govAllFailed": false,
+    "retryResult": null,
+    "okOrgs": 14,
     "failedOrgs": [],
     "newItems": 0
   }

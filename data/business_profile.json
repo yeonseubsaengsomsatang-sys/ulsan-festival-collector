@@ -12,7 +12,7 @@
   "hasProductLiabilityInsurance": true,
   "hasHealthCertificate": true,
   "hasFoodTruck": false,
-  "foodTruckExperienceYears": null,
+  "foodTruckExperienceYears": 0,
   "eventExperienceYears": 12,
   "operatingModes": [
     "캐릭터 솜사탕 현장 제조 및 판매",
@@ -24,5 +24,5 @@
     "관광지 정기 판매",
     "민간 플리마켓 판매부스"
   ],
-  "notes": "푸드트럭 미보유 — 푸드트럭 필수 공고는 C. 푸드트럭과 일반 판매·체험부스를 함께 모집하는 공고는 부스 분야로 따로 판단. 행사 경력 12년(사용자 확정 2026-12-10). 푸드트럭 영업 경력은 별도 미확인."
+  "notes": "푸드트럭 미보유 — 푸드트럭 필수 공고는 C. 푸드트럭과 일반 판매·체험부스를 함께 모집하는 공고는 부스 분야로 따로 판단. 행사 경력 12년(사용자 확정 2026-12-10). 푸드트럭 영업 경력 없음(사용자 확정 2026-12-10)."
 }

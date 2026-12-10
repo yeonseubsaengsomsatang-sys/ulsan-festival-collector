@@ -3394,6 +3394,7 @@ function extractEventName(text) {
 const EVENT_SINGLE_DATE_RE =
   /(?:행사\s*일시|행사\s*일자|개최\s*일시|개최\s*일자|축제\s*일시|일\s*시)\s*(?:[:：]|\))\s*(\d{4})[.\-/]\s*(\d{1,2})[.\-/]\s*(\d{1,2})/;
 function extractEventPeriod(text) {
+  text = normalizeDateSpacing(text);
   const re = new RegExp(LABELED_DATE_RANGE_RE.source, "g");
   let m;
   while ((m = re.exec(text))) {
@@ -5056,7 +5057,16 @@ function isEventPeriodLabeledAt(text, index) {
   if (/모집|접수|신청|제출/.test(before)) return false;
   return /(운영|행사|개최|축제|영업)\s*(기\s*간|일\s*시|일\s*정|일\s*자)\s*[:：)]?\s*(?:\d{4}\s*년\s*)?$/.test(before);
 }
+// 2026-12-10 신설(요청사항 — 서문야시장 "접수기간: 2026.  4 . 29.(수) ~ 5. 13.(수)" 미추출): 숫자와 "." 사이에 공백이
+// 끼거나 "." 뒤 공백이 두 칸 이상인 날짜 표기를 "2026. 4. 29."로 맞춘 뒤 날짜 정규식에 넘긴다. 연도(4자리)로 시작하는
+// 날짜와, "~"/"-" 바로 뒤의 "월. 일" 끝 날짜에만 적용해 소수점(3.5m 등) 같은 다른 숫자는 건드리지 않는다.
+function normalizeDateSpacing(text) {
+  return String(text || "")
+    .replace(/(\d{4})[ \t]*\.[ \t]*(\d{1,2})[ \t]*\.[ \t]*(\d{1,2})(?!\d)(?:[ \t]*(\.))?/g, "$1. $2. $3$4")
+    .replace(/([~\-][ \t]*)(\d{1,2})[ \t]*\.[ \t]*(\d{1,2})(?!\d)(?:[ \t]*(\.))?/g, "$1$2. $3$4");
+}
 function extractDateRange(bodyText, postedDate) {
+  bodyText = normalizeDateSpacing(bodyText);
   const out = { applyStart: null, applyEnd: null, recruitStatus: "unknown" };
   const today = new Date();
   // 2026-10-22: 연도 없는 "O월 O일" 날짜를 해석할 기준점 — 목록에서 못 가져왔으면
@@ -5090,7 +5100,7 @@ function extractDateRange(bodyText, postedDate) {
     const labeledRe = new RegExp(LABELED_DATE_RANGE_RE.source, "g");
     let lm;
     while ((lm = labeledRe.exec(bodyText))) {
-      const label = lm[1].replace(/s+/g, "");
+      const label = lm[1].replace(/\s+/g, "");
       if (!/모집|접수|신청|제출/.test(label)) continue;
       const [, , y, mo, d, ey, emo, ed] = lm;
       let endYear = ey ? +ey : +y;
@@ -7941,6 +7951,7 @@ module.exports = {
   extractApplyEndTime,
   extractDateRange,
   extractEventPeriod,
+  normalizeDateSpacing,
   detectEligibility,
   extractVenue,
   extractEventCity,

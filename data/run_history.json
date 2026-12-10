@@ -1,53 +1,5 @@
 [
   {
-    "at": "2026-12-03T12:54:48.160Z",
-    "runId": "local",
-    "event": "local",
-    "retryOf": null,
-    "retryReason": null,
-    "govAllFailed": false,
-    "retryResult": null,
-    "okOrgs": 7,
-    "failedOrgs": [],
-    "newItems": 0
-  },
-  {
-    "at": "2026-12-03T12:55:58.029Z",
-    "runId": "local",
-    "event": "local",
-    "retryOf": null,
-    "retryReason": null,
-    "govAllFailed": false,
-    "retryResult": null,
-    "okOrgs": 7,
-    "failedOrgs": [],
-    "newItems": 0
-  },
-  {
-    "at": "2026-12-03T13:13:19.619Z",
-    "runId": "local",
-    "event": "local",
-    "retryOf": null,
-    "retryReason": null,
-    "govAllFailed": false,
-    "retryResult": null,
-    "okOrgs": 42,
-    "failedOrgs": [],
-    "newItems": 0
-  },
-  {
-    "at": "2026-12-03T13:24:07.157Z",
-    "runId": "local",
-    "event": "local",
-    "retryOf": null,
-    "retryReason": null,
-    "govAllFailed": false,
-    "retryResult": null,
-    "okOrgs": 23,
-    "failedOrgs": [],
-    "newItems": 0
-  },
-  {
     "at": "2026-12-03T13:31:40.056Z",
     "runId": "local",
     "event": "local",
@@ -857,6 +809,54 @@
     "govAllFailed": false,
     "retryResult": null,
     "okOrgs": 20,
+    "failedOrgs": [],
+    "newItems": 0
+  },
+  {
+    "at": "2026-12-10T08:30:31.837Z",
+    "runId": "local",
+    "event": "local",
+    "retryOf": null,
+    "retryReason": null,
+    "govAllFailed": false,
+    "retryResult": null,
+    "okOrgs": 26,
+    "failedOrgs": [],
+    "newItems": 1
+  },
+  {
+    "at": "2026-12-10T08:36:39.051Z",
+    "runId": "local",
+    "event": "local",
+    "retryOf": null,
+    "retryReason": null,
+    "govAllFailed": false,
+    "retryResult": null,
+    "okOrgs": 28,
+    "failedOrgs": [],
+    "newItems": 0
+  },
+  {
+    "at": "2026-12-10T08:39:28.999Z",
+    "runId": "local",
+    "event": "local",
+    "retryOf": null,
+    "retryReason": null,
+    "govAllFailed": false,
+    "retryResult": null,
+    "okOrgs": 15,
+    "failedOrgs": [],
+    "newItems": 0
+  },
+  {
+    "at": "2026-12-10T08:43:21.048Z",
+    "runId": "local",
+    "event": "local",
+    "retryOf": null,
+    "retryReason": null,
+    "govAllFailed": false,
+    "retryResult": null,
+    "okOrgs": 15,
     "failedOrgs": [],
     "newItems": 0
   }

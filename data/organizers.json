@@ -3452,6 +3452,74 @@
         "checkedAt": "2026-12-12"
       },
       "autoCollect": "자동 — 공식 모집 채널 수집 중(첨부 공고문의 '(기간)'·'(신청기한)' 표기는 자동 추출 안 될 수 있어 사람 확인 필요)"
+    },
+    {
+      "id": "cheonan-heungtaryeong",
+      "name": "(재)천안문화재단 — 천안흥타령춤축제 푸드존·체험부스",
+      "type": "지역 축제(공공 주최)",
+      "aliases": "천안흥타령|흥타령춤축제|cheonanfestival",
+      "homepage": "https://www.cheonanfestival.com",
+      "recruitPage": "https://www.cheonanfestival.com/ko/board/index.php?table_nm=notice",
+      "sns": [],
+      "regions": [
+        "충남"
+      ],
+      "venues": "천안종합운동장·천안삼거리공원",
+      "frequency": "연 1회(10월 초)",
+      "regular": true,
+      "pattern": "2026: 5/29 체험부스 참여 단체 모집(조건은 첨부 HWP), 7/22 푸드존 참가 업소 모집(7/20~31 접수, 종합운동장 지역업소 15·푸드트럭 10, 삼거리공원 푸드트럭 10, 천안시청 식품안전과 접수), 축제 10/1~5",
+      "nextExpected": {
+        "text": "2027년 5월 말(체험부스)·7월 하순(푸드존) — 2026 패턴 기준 추정",
+        "confirmed": false
+      },
+      "foodSellers": "지역업소·푸드트럭 한정",
+      "feePublic": "미확인",
+      "pastRecord": "공식 공지 2건(2026) 원문 확인",
+      "reliability": "상 — 축제 공식 누리집",
+      "grade": "C",
+      "gradeReason": "푸드존이 천안 지역업소·푸드트럭 한정이라 울산 사업자 참가 불가. 체험부스 자격은 첨부 확인 필요",
+      "checkedAt": "2026-12-12",
+      "collectStatus": {
+        "class": "manual",
+        "channel": "cheonanfestival.com 공지(robots 없음)",
+        "evidence": "원문 확인만 — 등급 C라 자동 수집 등록 안 함",
+        "checkedAt": "2026-12-12"
+      },
+      "autoCollect": "수동 확인 필요"
+    },
+    {
+      "id": "daegu-chimac-festival",
+      "name": "대구치맥페스티벌 조직위원회((사)한국치맥산업협회)",
+      "type": "지역 축제(민간 조직위)",
+      "aliases": "치맥페스티벌|chimacfestival",
+      "homepage": "https://www.chimacfestival.com",
+      "recruitPage": "chimacfestival.com 공지(부스 참여업체 모집 공고 — 2025 #432, 2026 #447)",
+      "sns": [],
+      "regions": [
+        "대구"
+      ],
+      "venues": "두류공원 일대",
+      "frequency": "연 1회(7월 초)",
+      "regular": true,
+      "pattern": "해마다 공지에 '부스 참여업체 모집 공고' 게시(2025·2026 제목 확인). 치킨·맥주 브랜드 중심 축제(보도)",
+      "nextExpected": {
+        "text": "2027년 상반기(2025·2026 게시 순서 기준 추정)",
+        "confirmed": false
+      },
+      "foodSellers": null,
+      "feePublic": "미확인",
+      "pastRecord": "공지 목록 제목만 확인(본문 미열람)",
+      "reliability": "중 — 공식 누리집이나 본문 미확인",
+      "grade": "C",
+      "gradeReason": "robots.txt가 ClaudeBot 전체 금지라 본문을 확인하지 않음. 치킨·맥주 업체 중심이라 솜사탕 적합성 낮음 — 근거 부족",
+      "checkedAt": "2026-12-12",
+      "collectStatus": {
+        "class": "inaccessible",
+        "channel": "chimacfestival.com(robots: ClaudeBot Disallow /)",
+        "evidence": "robots 금지 — 자동 수집·본문 열람 안 함, 사람이 직접 확인",
+        "checkedAt": "2026-12-12"
+      },
+      "autoCollect": "수동 확인 필요(robots 금지)"
     }
   ]
 }

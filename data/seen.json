@@ -4169,15 +4169,92 @@
     "org": "경상남도 함안군청"
   },
   "https://www.truckgonggo.com/notice/2027-yeongdonggotgamchukje-pudeuteureok-gonggae-mojip/": {
-    "firstSeen": "2026-12-11T04:58:17.225Z",
+    "firstSeen": "2026-12-11T15:14:47.042Z",
     "org": "트럭공고(충북)",
-    "pendingRegion": "충북",
-    "note": "사이트맵 — 해당 지역 수집 때 담음"
+    "note": "사이트맵 — 지난 행사·마감 공고"
   },
   "https://www.truckgonggo.com/notice/changwon-keopi-eumryo-1224/": {
-    "firstSeen": "2026-12-11T04:58:17.353Z",
-    "org": "트럭공고(경남)",
-    "pendingRegion": "경남",
-    "note": "사이트맵 — 해당 지역 수집 때 담음"
+    "firstSeen": "2026-12-11T14:49:10.209Z",
+    "org": "트럭공고(경남)"
+  },
+  "https://www.yeongdo.go.kr/00000/00007/00008.web?gcode=1136&idx=335052&amode=view&": {
+    "firstSeen": "2026-12-11T14:21:57.888Z",
+    "org": "부산광역시 영도구청"
+  },
+  "https://eminwon.ulsannamgu.go.kr/emwp/gov/mogaha/ntis/web/ofr/action/OfrAction.do?pageIndex=&jndinm=OfrNotAncmtEJB&context=NTIS&method=selectOfrNotAncmt&methodnm=selectOfrNotAncmtRegst&not_ancmt_mgt_no=55437&homepage_pbs_yn=Y&subCheck=Y&ofr_pageSize=10&not_ancmt_se_code=&title=&cha_dep_code_nm=&initValue=Y&countYn=Y&list_gubun=&not_ancmt_sj=": {
+    "firstSeen": "2026-12-11T14:24:27.741Z",
+    "org": "울산광역시 남구청"
+  },
+  "https://www.truckgonggo.com/notice/daejeon-medialist-meri-hanbit-keuriseumaseu-2612/": {
+    "firstSeen": "2026-12-11T14:36:33.196Z",
+    "org": "트럭공고",
+    "note": "사이트맵 — 수집 지역 밖·지역 불명확"
+  },
+  "https://www.truckgonggo.com/notice/gungpyeonghang-haeneomi-haengsa/": {
+    "firstSeen": "2026-12-11T14:36:34.015Z",
+    "org": "트럭공고",
+    "note": "사이트맵 — 수집 지역 밖·지역 불명확"
+  },
+  "https://www.truckgonggo.com/notice/chungnam-seosan-haengsa-1214/": {
+    "firstSeen": "2026-12-11T15:09:19.815Z",
+    "org": "트럭공고(충남)"
+  },
+  "https://www.truckgonggo.com/notice/daegu-tteokboki-keiteoring-1218/": {
+    "firstSeen": "2026-12-11T15:00:06.117Z",
+    "org": "트럭공고(대구)"
+  },
+  "https://www.truckgonggo.com/notice/yangpyeong-cheongunmyeon-keopi-keiteoring-1214/": {
+    "firstSeen": "2026-12-11T14:36:36.320Z",
+    "org": "트럭공고",
+    "note": "사이트맵 — 수집 지역 밖·지역 불명확"
+  },
+  "https://xn--oy2b2b112gxof.com/forum/view/370769": {
+    "firstSeen": "2026-12-11T14:36:40.419Z",
+    "org": "플리마켓 닷컴",
+    "note": "5개 지역 밖"
+  },
+  "https://www.changwon.go.kr/cwportal/10310/10429/10432.web?gcode=1011&idx=888912&amode=view&": {
+    "firstSeen": "2026-12-11T14:36:51.840Z",
+    "org": "경상남도 창원특례시청"
+  },
+  "https://www.sacheon.go.kr/news/00009/00010.web?gcode=2187&idx=2111440&amode=view&": {
+    "firstSeen": "2026-12-11T14:36:54.582Z",
+    "org": "경상남도 사천시청"
+  },
+  "https://www.sacheon.go.kr/news/00009/00010.web?gcode=2187&idx=2111427&amode=view&": {
+    "firstSeen": "2026-12-11T14:36:55.033Z",
+    "org": "경상남도 사천시청"
+  },
+  "https://www.namhae.go.kr/news/pgnews/View.do?seq=35071&pCate1=1000&pageCd=SM0102010000&siteGubun=socialm": {
+    "firstSeen": "2026-12-11T14:37:03.046Z",
+    "org": "경상남도 남해군청"
+  },
+  "https://eminwon.yangsan.go.kr/emwp/gov/mogaha/ntis/web/ofr/action/OfrAction.do?pageIndex=&jndinm=OfrNotAncmtEJB&context=NTIS&method=selectOfrNotAncmt&methodnm=selectOfrNotAncmtRegst&not_ancmt_mgt_no=80894&homepage_pbs_yn=Y&subCheck=Y&ofr_pageSize=10&not_ancmt_se_code=&title=&cha_dep_code_nm=&initValue=Y&countYn=Y&list_gubun=&not_ancmt_sj=": {
+    "firstSeen": "2026-12-11T14:42:02.426Z",
+    "org": "경상남도 양산시청"
+  },
+  "https://www.usc.go.kr/ko/page.do?mnu_uid=157&not_ancmt_mgt_no=41231&cmd=2": {
+    "firstSeen": "2026-12-11T14:49:57.261Z",
+    "org": "경상북도 의성군청"
+  },
+  "https://eminwon.uljin.go.kr/emwp/gov/mogaha/ntis/web/ofr/action/OfrAction.do?pageIndex=&jndinm=OfrNotAncmtEJB&context=NTIS&method=selectOfrNotAncmt&methodnm=selectOfrNotAncmtRegst&not_ancmt_mgt_no=36732&homepage_pbs_yn=Y&subCheck=Y&ofr_pageSize=10&not_ancmt_se_code=&title=&cha_dep_code_nm=&initValue=Y&countYn=Y&list_gubun=&not_ancmt_sj=": {
+    "firstSeen": "2026-12-11T14:51:11.439Z",
+    "org": "경상북도 울진군청"
+  },
+  "https://eminwon.andong.go.kr/emwp/gov/mogaha/ntis/web/ofr/action/OfrAction.do?pageIndex=&jndinm=OfrNotAncmtEJB&context=NTIS&method=selectOfrNotAncmt&methodnm=selectOfrNotAncmtRegst&not_ancmt_mgt_no=65984&homepage_pbs_yn=Y&subCheck=Y&ofr_pageSize=10&not_ancmt_se_code=&title=&cha_dep_code_nm=&initValue=Y&countYn=Y&list_gubun=&not_ancmt_sj=": {
+    "firstSeen": "2026-12-11T14:51:24.121Z",
+    "org": "경상북도 안동시청"
+  },
+  "https://eminwon.gongju.go.kr/emwp/gov/mogaha/ntis/web/ofr/action/OfrAction.do?pageIndex=&jndinm=OfrNotAncmtEJB&context=NTIS&method=selectOfrNotAncmt&methodnm=selectOfrNotAncmtRegst&not_ancmt_mgt_no=61175&homepage_pbs_yn=Y&subCheck=Y&ofr_pageSize=10&not_ancmt_se_code=&title=&cha_dep_code_nm=&initValue=Y&countYn=Y&list_gubun=&not_ancmt_sj=": {
+    "firstSeen": "2026-12-11T15:03:12.327Z",
+    "org": "충청남도 공주시청"
+  },
+  "https://fleamoa.com/market-detail.html?id=jhOnEIcz20wpHEUdTTKp": {
+    "firstSeen": "2026-12-11T15:09:18.981Z",
+    "org": "플리모아(충남)"
+  },
+  "https://eminwon.oc.go.kr/emwp/gov/mogaha/ntis/web/ofr/action/OfrAction.do?pageIndex=&jndinm=OfrNotAncmtEJB&context=NTIS&method=selectOfrNotAncmt&methodnm=selectOfrNotAncmtRegst&not_ancmt_mgt_no=44348&homepage_pbs_yn=Y&subCheck=Y&ofr_pageSize=10&not_ancmt_se_code=&title=&cha_dep_code_nm=&initValue=Y&countYn=Y&list_gubun=&not_ancmt_sj=": {
+    "firstSeen": "2026-12-11T15:10:45.848Z",
+    "org": "충청북도 옥천군청"
   }
 }

@@ -1,127 +1,5 @@
 [
   {
-    "at": "2026-12-08T23:16:21.432Z",
-    "runId": "48178134191",
-    "event": "schedule",
-    "retryOf": null,
-    "retryReason": null,
-    "govAllFailed": true,
-    "retryResult": null,
-    "okOrgs": 33,
-    "failedOrgs": [
-      {
-        "org": "울산광역시 북구청",
-        "cause": "접속 시간 초과"
-      },
-      {
-        "org": "울산광역시 중구청",
-        "cause": "접속 시간 초과"
-      },
-      {
-        "org": "울산광역시 동구청",
-        "cause": "접속 시간 초과"
-      },
-      {
-        "org": "울산광역시 남구청",
-        "cause": "접속 시간 초과"
-      },
-      {
-        "org": "울산광역시 울주군청",
-        "cause": "접속 시간 초과"
-      },
-      {
-        "org": "울산광역시청",
-        "cause": "접속 시간 초과"
-      },
-      {
-        "org": "부산광역시 사상구청",
-        "cause": "접속 시간 초과"
-      }
-    ],
-    "newItems": 0
-  },
-  {
-    "at": "2026-12-08T23:36:44.023Z",
-    "runId": "48185051422",
-    "event": "workflow_dispatch",
-    "retryOf": "48178134191",
-    "retryReason": "접속 시간 초과",
-    "govAllFailed": false,
-    "retryResult": "재실행 성공",
-    "okOrgs": 38,
-    "failedOrgs": [
-      {
-        "org": "부산광역시 해운대구청",
-        "cause": "접속 시간 초과"
-      },
-      {
-        "org": "부산광역시 사상구청",
-        "cause": "기타"
-      }
-    ],
-    "newItems": 0
-  },
-  {
-    "at": "2026-12-09T09:54:31.233Z",
-    "runId": "local",
-    "event": "local",
-    "retryOf": null,
-    "retryReason": null,
-    "govAllFailed": false,
-    "retryResult": null,
-    "okOrgs": 7,
-    "failedOrgs": [],
-    "newItems": 0
-  },
-  {
-    "at": "2026-12-09T10:07:13.110Z",
-    "runId": "local",
-    "event": "local",
-    "retryOf": null,
-    "retryReason": null,
-    "govAllFailed": false,
-    "retryResult": null,
-    "okOrgs": 46,
-    "failedOrgs": [],
-    "newItems": 0
-  },
-  {
-    "at": "2026-12-09T10:21:56.294Z",
-    "runId": "local",
-    "event": "local",
-    "retryOf": null,
-    "retryReason": null,
-    "govAllFailed": false,
-    "retryResult": null,
-    "okOrgs": 25,
-    "failedOrgs": [],
-    "newItems": 1
-  },
-  {
-    "at": "2026-12-09T10:29:36.118Z",
-    "runId": "local",
-    "event": "local",
-    "retryOf": null,
-    "retryReason": null,
-    "govAllFailed": false,
-    "retryResult": null,
-    "okOrgs": 28,
-    "failedOrgs": [],
-    "newItems": 0
-  },
-  {
-    "at": "2026-12-09T15:11:32.421Z",
-    "runId": "local",
-    "event": "local",
-    "retryOf": null,
-    "retryReason": null,
-    "govAllFailed": false,
-    "retryResult": null,
-    "okOrgs": 15,
-    "failedOrgs": [],
-    "newItems": 0
-  },
-  {
     "at": "2026-12-09T15:22:34.554Z",
     "runId": "local",
     "event": "local",
@@ -877,6 +755,95 @@
         "cause": "기타"
       }
     ],
+    "newItems": 0
+  },
+  {
+    "at": "2026-12-11T14:20:15.758Z",
+    "runId": "local",
+    "event": "local",
+    "retryOf": null,
+    "retryReason": null,
+    "govAllFailed": false,
+    "retryResult": null,
+    "okOrgs": 7,
+    "failedOrgs": [],
+    "newItems": 0
+  },
+  {
+    "at": "2026-12-11T14:36:44.282Z",
+    "runId": "local",
+    "event": "local",
+    "retryOf": null,
+    "retryReason": null,
+    "govAllFailed": false,
+    "retryResult": null,
+    "okOrgs": 49,
+    "failedOrgs": [],
+    "newItems": 0
+  },
+  {
+    "at": "2026-12-11T14:49:13.536Z",
+    "runId": "local",
+    "event": "local",
+    "retryOf": null,
+    "retryReason": null,
+    "govAllFailed": false,
+    "retryResult": null,
+    "okOrgs": 27,
+    "failedOrgs": [],
+    "newItems": 2
+  },
+  {
+    "at": "2026-12-11T14:57:04.532Z",
+    "runId": "local",
+    "event": "local",
+    "retryOf": null,
+    "retryReason": null,
+    "govAllFailed": false,
+    "retryResult": null,
+    "okOrgs": 34,
+    "failedOrgs": [],
+    "newItems": 1
+  },
+  {
+    "at": "2026-12-11T15:00:10.248Z",
+    "runId": "local",
+    "event": "local",
+    "retryOf": null,
+    "retryReason": null,
+    "govAllFailed": false,
+    "retryResult": null,
+    "okOrgs": 17,
+    "failedOrgs": [],
+    "newItems": 1
+  },
+  {
+    "at": "2026-12-11T15:09:24.019Z",
+    "runId": "local",
+    "event": "local",
+    "retryOf": null,
+    "retryReason": null,
+    "govAllFailed": false,
+    "retryResult": null,
+    "okOrgs": 19,
+    "failedOrgs": [
+      {
+        "org": "충청남도 천안시청",
+        "cause": "접속 시간 초과"
+      }
+    ],
+    "newItems": 3
+  },
+  {
+    "at": "2026-12-11T15:14:50.416Z",
+    "runId": "local",
+    "event": "local",
+    "retryOf": null,
+    "retryReason": null,
+    "govAllFailed": false,
+    "retryResult": null,
+    "okOrgs": 15,
+    "failedOrgs": [],
     "newItems": 0
   }
 ]

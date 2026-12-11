@@ -4167,5 +4167,17 @@
   "https://eminwon.haman.go.kr/emwp/gov/mogaha/ntis/web/ofr/action/OfrAction.do?pageIndex=&jndinm=OfrNotAncmtEJB&context=NTIS&method=selectOfrNotAncmt&methodnm=selectOfrNotAncmtRegst&not_ancmt_mgt_no=43720&homepage_pbs_yn=Y&subCheck=Y&ofr_pageSize=10&not_ancmt_se_code=&title=&cha_dep_code_nm=&initValue=Y&countYn=Y&list_gubun=&not_ancmt_sj=": {
     "firstSeen": "2026-12-10T18:32:03.249Z",
     "org": "경상남도 함안군청"
+  },
+  "https://www.truckgonggo.com/notice/2027-yeongdonggotgamchukje-pudeuteureok-gonggae-mojip/": {
+    "firstSeen": "2026-12-11T04:58:17.225Z",
+    "org": "트럭공고(충북)",
+    "pendingRegion": "충북",
+    "note": "사이트맵 — 해당 지역 수집 때 담음"
+  },
+  "https://www.truckgonggo.com/notice/changwon-keopi-eumryo-1224/": {
+    "firstSeen": "2026-12-11T04:58:17.353Z",
+    "org": "트럭공고(경남)",
+    "pendingRegion": "경남",
+    "note": "사이트맵 — 해당 지역 수집 때 담음"
   }
 }

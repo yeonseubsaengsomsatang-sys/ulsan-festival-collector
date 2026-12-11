@@ -948,6 +948,37 @@ function extractDnf25Candidates(html) {
   }
   return out;
 }
+// 2026-12-12 신설(요청사항 — 울산 사업자가 자격을 충족하는 판매전): 울산지방중소벤처기업청 공지사항(mss.go.kr, robots 전체 허용).
+// 동행축제 '소상공인 제품 상생판매전'(2026: 현대백화점 울산동구점 광장 5/8~10·롯데백화점 울산점 광장 5/4~6 — 3/27 공고, 4/10 마감)
+// 참가기업 모집이 여기 올라온다(울산지역 소재 소상공인 대상, 부스·전기·테이블 무료, 식품 완제품·먹거리 조리 업체 가능 — 첨부 공고문
+// 실측). 수출·R&D 지원 공고가 대부분이라 모집·공고 + 동행축제·판매전·페스타·축제·마켓·장터·부스 제목만 담는다. 목록 행은
+// <tr onclick="doBbsFView('254','{번호}',…)" title="제목"> … <td>YYYY.MM.DD</td>, 상세는 View.do GET.
+const ULSAN_SME_TOPIC_RE = /동행\s*축제|판매전|페스타|축제|마켓|장터|부스|입점|셀러/;
+function extractUlsanSmeCandidates(html) {
+  const out = [];
+  const seenUrls = new Set();
+  const re = /doBbsFView\('254','(\d+)'[^"]*"\s*title="([^"]{4,200})"[\s\S]{0,12000}?<td>(\d{4})\.(\d{2})\.(\d{2})<\/td>/g; // 행 안 공백이 길다(실측 제목→등록일 5.6천 자)
+  let m;
+  while ((m = re.exec(html))) {
+    const title = cleanTitle(decodeEntities(m[2]).replace(/\s+/g, " ").trim());
+    if (!/모집|공고|공모/.test(title) || !ULSAN_SME_TOPIC_RE.test(title)) continue;
+    const url = `https://www.mss.go.kr/site/ulsan/ex/bbs/View.do?cbIdx=254&bcIdx=${m[1]}&parentSeq=${m[1]}`;
+    if (seenUrls.has(url)) continue;
+    seenUrls.add(url);
+    out.push({ title, url, postedDate: `${m[3]}-${m[4]}-${m[5]}` });
+  }
+  return out;
+}
+const ULSAN_SME_BOARDS = [
+  {
+    org: "울산지방중소벤처기업청",
+    sourceOrg: "울산지방중소벤처기업청 공지사항(동행축제 판매전)",
+    url: "https://www.mss.go.kr/site/ulsan/ex/bbs/List.do?cbIdx=254",
+    region: "울산",
+    city: null,
+    extractor: extractUlsanSmeCandidates,
+  },
+];
 const DNF25_BOARDS = [
   {
     org: "동성로 놀장 운영사무국",
@@ -7219,6 +7250,7 @@ async function main() {
     ...DGBG_BOARDS,
     ...YCTF_BOARDS,
     ...DNF25_BOARDS,
+    ...ULSAN_SME_BOARDS,
     ...POHANG_GOSI_BOARDS,
     ...GYEONGJU_NOTICE_SEARCH_BOARDS,
     ...GIJANG_NOTICE_BOARDS,
@@ -8261,6 +8293,7 @@ const ALL_BOARDS = [
   ...DGBG_BOARDS,
   ...YCTF_BOARDS,
   ...DNF25_BOARDS,
+  ...ULSAN_SME_BOARDS,
   ...POHANG_GOSI_BOARDS,
   ...GYEONGJU_NOTICE_SEARCH_BOARDS,
   ...GIJANG_NOTICE_BOARDS,
@@ -8332,6 +8365,8 @@ module.exports = {
   YCTF_BOARDS,
   extractDnf25Candidates,
   DNF25_BOARDS,
+  extractUlsanSmeCandidates,
+  ULSAN_SME_BOARDS,
   extractPohangGosiCandidates,
   POHANG_GOSI_BOARDS,
   extractGyeongjuNoticeSearchCandidates,

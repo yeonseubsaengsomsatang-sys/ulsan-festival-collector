@@ -780,7 +780,7 @@
     "okBoards": 2,
     "failedBoards": 0,
     "lastError": null,
-    "checkedAt": "2026-12-11T15:00:08.965Z",
+    "checkedAt": "2026-12-11T19:31:58.920Z",
     "collectedBy": "local"
   },
   {
@@ -791,7 +791,7 @@
     "okBoards": 2,
     "failedBoards": 0,
     "lastError": null,
-    "checkedAt": "2026-12-11T15:00:08.965Z",
+    "checkedAt": "2026-12-11T19:31:58.920Z",
     "collectedBy": "local"
   },
   {
@@ -802,7 +802,7 @@
     "okBoards": 3,
     "failedBoards": 0,
     "lastError": null,
-    "checkedAt": "2026-12-11T15:00:08.965Z",
+    "checkedAt": "2026-12-11T19:31:58.920Z",
     "collectedBy": "local"
   },
   {
@@ -813,7 +813,7 @@
     "okBoards": 2,
     "failedBoards": 0,
     "lastError": null,
-    "checkedAt": "2026-12-11T15:00:08.965Z",
+    "checkedAt": "2026-12-11T19:31:58.920Z",
     "collectedBy": "local"
   },
   {
@@ -824,7 +824,7 @@
     "okBoards": 2,
     "failedBoards": 0,
     "lastError": null,
-    "checkedAt": "2026-12-11T15:00:08.965Z",
+    "checkedAt": "2026-12-11T19:31:58.920Z",
     "collectedBy": "local"
   },
   {
@@ -835,7 +835,7 @@
     "okBoards": 1,
     "failedBoards": 0,
     "lastError": null,
-    "checkedAt": "2026-12-11T15:00:08.965Z",
+    "checkedAt": "2026-12-11T19:31:58.920Z",
     "collectedBy": "local"
   },
   {
@@ -846,7 +846,7 @@
     "okBoards": 3,
     "failedBoards": 0,
     "lastError": null,
-    "checkedAt": "2026-12-11T15:00:08.965Z",
+    "checkedAt": "2026-12-11T19:31:58.920Z",
     "collectedBy": "local"
   },
   {
@@ -857,7 +857,7 @@
     "okBoards": 1,
     "failedBoards": 0,
     "lastError": null,
-    "checkedAt": "2026-12-11T15:00:08.965Z",
+    "checkedAt": "2026-12-11T19:31:58.920Z",
     "collectedBy": "local"
   },
   {
@@ -868,7 +868,7 @@
     "okBoards": 1,
     "failedBoards": 0,
     "lastError": null,
-    "checkedAt": "2026-12-11T15:00:08.965Z",
+    "checkedAt": "2026-12-11T19:31:58.920Z",
     "collectedBy": "local"
   },
   {
@@ -879,7 +879,7 @@
     "okBoards": 1,
     "failedBoards": 0,
     "lastError": null,
-    "checkedAt": "2026-12-11T15:00:08.965Z",
+    "checkedAt": "2026-12-11T19:31:58.920Z",
     "collectedBy": "local"
   },
   {
@@ -890,7 +890,7 @@
     "okBoards": 1,
     "failedBoards": 0,
     "lastError": null,
-    "checkedAt": "2026-12-11T15:00:08.965Z",
+    "checkedAt": "2026-12-11T19:31:58.920Z",
     "collectedBy": "local"
   },
   {
@@ -901,7 +901,7 @@
     "okBoards": 1,
     "failedBoards": 0,
     "lastError": null,
-    "checkedAt": "2026-12-11T15:00:08.965Z",
+    "checkedAt": "2026-12-11T19:31:58.920Z",
     "collectedBy": "local"
   },
   {
@@ -912,7 +912,7 @@
     "okBoards": 1,
     "failedBoards": 0,
     "lastError": null,
-    "checkedAt": "2026-12-11T15:00:08.965Z",
+    "checkedAt": "2026-12-11T19:31:58.920Z",
     "collectedBy": "local"
   },
   {
@@ -923,7 +923,7 @@
     "okBoards": 1,
     "failedBoards": 0,
     "lastError": null,
-    "checkedAt": "2026-12-11T15:00:08.965Z",
+    "checkedAt": "2026-12-11T19:31:58.920Z",
     "collectedBy": "local"
   },
   {
@@ -934,7 +934,7 @@
     "okBoards": 1,
     "failedBoards": 0,
     "lastError": null,
-    "checkedAt": "2026-12-11T15:00:08.965Z",
+    "checkedAt": "2026-12-11T19:31:58.920Z",
     "collectedBy": "local"
   },
   {
@@ -945,7 +945,18 @@
     "okBoards": 2,
     "failedBoards": 0,
     "lastError": null,
-    "checkedAt": "2026-12-11T15:00:08.965Z",
+    "checkedAt": "2026-12-11T19:31:58.920Z",
+    "collectedBy": "local"
+  },
+  {
+    "org": "동성로 놀장 운영사무국",
+    "region": "대구",
+    "status": "ok",
+    "boards": 1,
+    "okBoards": 1,
+    "failedBoards": 0,
+    "lastError": null,
+    "checkedAt": "2026-12-11T19:31:58.920Z",
     "collectedBy": "local"
   },
   {
@@ -1576,7 +1587,7 @@
     "okBoards": 1,
     "failedBoards": 0,
     "lastError": null,
-    "checkedAt": "2026-12-11T15:14:49.134Z",
+    "checkedAt": "2026-12-11T19:31:58.920Z",
     "collectedBy": "local"
   },
   {

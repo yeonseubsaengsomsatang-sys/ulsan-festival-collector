@@ -925,6 +925,39 @@ const YCTF_BOARDS = [1, 2].map((page) => ({
   city: "예천군",
   extractor: extractYctfCandidates,
 }));
+// 2026-12-12 신설(요청사항 — 정기 주말 판매처 공식 모집 경로): 동성로 놀장 운영사무국 누리집 공지사항(dnf25.com/notice, robots는
+// /admin·/home·/gallery·/login 등만 금지). 2026년 연중 매주 토·일 동성로(대구 중구) 판매 부스를 매달 "N월 부스 참가자 모집"으로
+// 올리고(실측: 8·9·10·11·12월·2027 설날), 연간 먹거리 부스(2027: 11/23~2027-02-05, '디저트' 명시)·문화예술 체험부스 공고도 여기
+// 올라온다. 목록은 <a class="title" href="/board/view/{번호}/1326"><span class="title-text">제목</span> + board-date 칸.
+const DNF25_TOPIC_RE = /부스|셀러|먹거리|판매|참가자/;
+function extractDnf25Candidates(html) {
+  const out = [];
+  const seenUrls = new Set();
+  const re = /<a class="title" href="\/board\/view\/(\d+)\/(\d+)"><span class="title-text">([^<]{4,200})<\/span>[\s\S]{0,300}?board-date">(\d{4}-\d{2}-\d{2})/g;
+  let m;
+  while ((m = re.exec(html))) {
+    const title = cleanTitle(decodeEntities(m[3]).replace(/\s+/g, " ").trim());
+    if (!/모집|공모/.test(title) || !DNF25_TOPIC_RE.test(title)) continue;
+    // 지난달 회차 공고("2026 동성로놀장 8월 부스 참가자 모집")는 이미 끝난 운영분이라 담지 않는다(제목의 연·월 기준).
+    const ym = title.match(/(20\d{2})\s*년?[^\d]{0,12}?(\d{1,2})\s*월/);
+    if (ym && `${ym[1]}-${ym[2].padStart(2, "0")}` < new Date(Date.now() + 9 * 3600e3).toISOString().slice(0, 7)) continue;
+    const url = `https://dnf25.com/board/view/${m[1]}/${m[2]}`;
+    if (seenUrls.has(url)) continue;
+    seenUrls.add(url);
+    out.push({ title, url, postedDate: m[4] });
+  }
+  return out;
+}
+const DNF25_BOARDS = [
+  {
+    org: "동성로 놀장 운영사무국",
+    sourceOrg: "동성로 놀장 공지사항",
+    url: "https://dnf25.com/notice",
+    region: "대구",
+    city: "중구",
+    extractor: extractDnf25Candidates,
+  },
+];
 // 2026-12-11 신설(요청사항 — 포항 집중 조사): 포항시 누리집 고시/일반 공고(www.pohang.go.kr/portal/saeol/gosi, robots 허용).
 // 포항시 축제 부스 모집(해병대문화축제 플리마켓·먹거리, 미앤미 페스티벌, 낙화의 밤, 해뜨면 국수축제, 10미 야장축제, 포항독서대전
 // 북마켓·체험부스, 철길숲야행, 동해면 막걸리축제, 달빛포차 등 — 2026년만 10건 이상)이 여기에 올라오지만, 기존 eminwon 목록 수집은
@@ -7185,6 +7218,7 @@ async function main() {
     ...VISITBUSAN_BOARDS,
     ...DGBG_BOARDS,
     ...YCTF_BOARDS,
+    ...DNF25_BOARDS,
     ...POHANG_GOSI_BOARDS,
     ...GYEONGJU_NOTICE_SEARCH_BOARDS,
     ...GIJANG_NOTICE_BOARDS,
@@ -8226,6 +8260,7 @@ const ALL_BOARDS = [
   ...VISITBUSAN_BOARDS,
   ...DGBG_BOARDS,
   ...YCTF_BOARDS,
+  ...DNF25_BOARDS,
   ...POHANG_GOSI_BOARDS,
   ...GYEONGJU_NOTICE_SEARCH_BOARDS,
   ...GIJANG_NOTICE_BOARDS,
@@ -8295,6 +8330,8 @@ module.exports = {
   DGBG_BOARDS,
   extractYctfCandidates,
   YCTF_BOARDS,
+  extractDnf25Candidates,
+  DNF25_BOARDS,
   extractPohangGosiCandidates,
   POHANG_GOSI_BOARDS,
   extractGyeongjuNoticeSearchCandidates,

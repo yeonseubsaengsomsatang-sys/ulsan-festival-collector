@@ -1,6 +1,6 @@
 {
   "description": "민간 행사 운영업체·수집처 데이터베이스(수집처 품질 등급 S/A/B/C — 공고의 참가 가능성 등급과 별개). 사람이 확인한 근거로 작성하고, 공고 수·유효 공고·최근 게시일은 홈페이지가 collected.json에서 aliases로 매번 다시 센다. 'nextExpected'는 과거 패턴에서 본 예상이며 확정 일정이 아니다(confirmed=false).",
-  "updatedAt": "2026-12-11",
+  "updatedAt": "2026-12-12",
   "gradeGuide": {
     "S": "실제 유효 모집공고가 반복적으로 올라오고 원문까지 검증된 핵심 수집처",
     "A": "모집공고가 꾸준하고 사업 활용 가치가 높음(원문 일부 로그인 등으로 완전 검증 전)",
@@ -125,34 +125,35 @@
       "type": "민간 축제 운영업체(시 지원 정기 행사)",
       "aliases": "동성로 놀장|대구아트파크|dnf25",
       "homepage": "https://dnf25.com",
-      "recruitPage": "https://dnf25.com/food (먹거리), https://dnf25.com/exp (문화예술 체험·판매)",
+      "recruitPage": "https://dnf25.com/notice (공지사항 — 월별 부스 모집), https://dnf25.com/booth (일반 부스 신청·일정), https://dnf25.com/food (2027 먹거리), https://dnf25.com/exp (2027 문화예술 체험)",
       "sns": [],
       "regions": [
         "대구"
       ],
       "venues": "대구 동성로 일원",
-      "frequency": "2027년 2~12월 매주 토·일 13~21시(연 25~30회)",
+      "frequency": "2026~2027 연중 매주 토·일 13~21시(혹서기·혹한기·우천 휴장, 2027 연 25~30회)",
       "regular": true,
-      "pattern": "연간 계약 셀러를 전년도 11~2월에 모집",
+      "pattern": "① 일반 부스(먹거리(디저트)·악세사리·예술·홍보 등 모든 업종) — 매달 'N월 부스 참가자 모집' 공지(2026: 7/3 8월, 9/3 9월, 9/8 10월, 10/14 11월, 11/27 12월, 12/3 2027 설날), 상시 모집·네이버폼 신청. ② 연간 계약 먹거리 부스 8곳 내외 — 2026-11-23~2027-02-05. ③ 문화예술 체험부스 — 대구·경북 활동 문화예술인 한정(2026-12-07~2027-02-05)",
       "nextExpected": {
-        "text": "2028년분 모집은 2027년 11월경(올해 11/23 시작 기준 추정)",
+        "text": "2027년 3월 이후 회차는 전월 말~당월 초 'N월 부스 참가자 모집' 공지(2026 패턴 기준 추정). 2028 연간 먹거리 모집은 2027년 11월경(추정)",
         "confirmed": false
       },
       "foodSellers": true,
       "dessertSellers": true,
-      "feePublic": "비공개 — 연간계약금·회차별 참가비 운영사무국 문의",
-      "pastRecord": "2027 먹거리 부스 8개 업체 내외 모집(접수 ~2027-02-05 18:00)",
-      "reliability": "상 — 공식 신청 페이지",
-      "autoCollect": "수동 확인 필요 — 공식 신청 페이지 dnf25.com(공개) — 연 1회 페이지라 자동 수집 미등록, 사람 확인",
-      "grade": "A",
-      "gradeReason": "공식 페이지·연간 정기 행사·디저트 모집 명시. 참가비 비공개, 해마다 1회 모집이라 S 아님",
-      "checkedAt": "2026-12-10",
+      "feePublic": "비공개 — 일반 부스 참가비는 신청서(네이버폼, robots상 자동 열람 안 함) 참조, 연간 먹거리는 계약금·회차별 참가비 운영사무국 문의(010-9351-7702). 위치 지정은 추가 비용(원문)",
+      "pastRecord": "공식 공지 판매 부스 모집 6건(2026-07~12) + 2027 먹거리·체험 공고 2건. 2026-12 일반 부스 '먹거리(디저트)' 분야 명시",
+      "reliability": "상 — 운영사무국 공식 누리집",
+      "autoCollect": "자동 — 공식 모집 채널 수집 중(dnf25.com/notice)",
+      "grade": "S",
+      "gradeReason": "공식 누리집에 매달 판매 부스 모집이 반복 게시(2026-07~12 6건)되고 원문 확인함 — 매주 토·일 정기 판매처, 먹거리(디저트) 모집 명시, 지역 제한 문구 없음(일반·먹거리 부스). 참가비 비공개·솜사탕 허용은 문의 필요",
+      "checkedAt": "2026-12-12",
       "collectStatus": {
-        "class": "manual",
-        "channel": "https://dnf25.com/food (먹거리), https://dnf25.com/exp (문화예술 체험·판매)",
-        "evidence": "공식 신청 페이지 dnf25.com(공개) — 연 1회 페이지라 자동 수집 미등록, 사람 확인",
-        "checkedAt": "2026-12-11"
-      }
+        "class": "auto-official",
+        "channel": "https://dnf25.com/notice (DNF25_BOARDS)",
+        "evidence": "동성로 놀장 공지사항 — 2026-12-12 대구 범위 실행 결과로 갱신",
+        "checkedAt": "2026-12-12"
+      },
+      "schedulePublished": "dnf25.com/booth(2026-12-12 확인): 12월 11~13·18~20·24~27(크리스마스 놀장), 2027-01 혹한기 휴장, 2월 6~9(설날 놀장)·13~14·20~21·27~3/1"
     },
     {
       "id": "olpick",
@@ -3307,6 +3308,114 @@
         "checkedAt": "2026-12-11"
       },
       "autoCollect": "자동 — 공식 모집 채널 수집 중"
+    },
+    {
+      "id": "able24-park-ocean-market",
+      "name": "에이블24(부산 영도 피아크 오션 마켓)",
+      "type": "민간 마켓 운영업체(대형 카페·복합문화공간 행사)",
+      "aliases": "에이블24|피아크|P.ARK|오션 마켓",
+      "homepage": null,
+      "recruitPage": "플리마켓 닷컴 게시판에 운영사 직접 게시(문자 신청 010-9996-1128)",
+      "sns": [],
+      "regions": [
+        "부산"
+      ],
+      "venues": "부산 영도구 해양로195번길 180 피아크(P.ARK) 2층 실외 행사장",
+      "frequency": "명절·월 단위 회차(2026: 9월 추석, 10월 3회차)",
+      "regular": true,
+      "pattern": "회차별 금·토·일 3일 전일 참여 필수, 회차별 약 50팀(10월 총 150팀), 11~20시",
+      "nextExpected": {
+        "text": "미확인(2026 추석·10월 개최 — 2027 설·봄 회차 여부 확인 필요)",
+        "confirmed": false
+      },
+      "foodSellers": null,
+      "dessertSellers": null,
+      "feePublic": "공개 — 매출 수수료 17% + 보증금 20만원(노쇼 방지, 정상 종료 후 반환), 1800 매대·파라솔 제공, 전기 사전신청 가능",
+      "pastRecord": "플리마켓 닷컴 360670(2026-10 3회차 150팀 모집, 원문 확인), 플리모아 경유 수집 1건",
+      "reliability": "중 — 운영사 직접 게시글(원문 확인)",
+      "grade": "B",
+      "gradeReason": "대형 공간·대규모 회차 모집이 반복되나 모집 품목이 핸드메이드·패션·잡화·리빙(먹거리 언급 없음) — 식품 가능 여부 확인 필요",
+      "checkedAt": "2026-12-12",
+      "collectStatus": {
+        "class": "auto-direct-post",
+        "channel": "플리마켓 닷컴 게시판(제목에 '부산' 포함 시 자동 수집)",
+        "evidence": "운영사 원문 확인(2026-12-12) — 플리마켓 닷컴 첫 화면 수집 중(최근 실행 접속 성공)",
+        "checkedAt": "2026-12-12"
+      },
+      "autoCollect": "자동 — 운영사가 플리마켓 닷컴에 직접 게시한 글 수집"
+    },
+    {
+      "id": "bukyungmom-market",
+      "name": "부경맘 플리마켓(네이버 카페 부경맘 — 양산 라피에스타 등)",
+      "type": "맘카페 주최 정기 플리마켓",
+      "aliases": "부경맘|pusanmom|라피에스타",
+      "homepage": null,
+      "recruitPage": "네이버 카페 pusanmom(로그인 필요)",
+      "sns": [],
+      "regions": [
+        "경남",
+        "부산"
+      ],
+      "venues": "경남 양산시 라피에스타(2026 제19회)",
+      "frequency": "비정기 반복(2026년 제19회)",
+      "regular": true,
+      "pattern": "회차제 플리마켓(제19회 — 양산 라피에스타). 가족 방문객 대상",
+      "nextExpected": {
+        "text": "미확인",
+        "confirmed": false
+      },
+      "foodSellers": null,
+      "dessertSellers": null,
+      "feePublic": "미확인(플리모아 표기 '운영자 문의')",
+      "pastRecord": "플리모아 경유 수집 1건(제19회, 원문 네이버 카페 4276267)",
+      "reliability": "하 — 원문 로그인 채널",
+      "grade": "C",
+      "gradeReason": "회차는 길지만 원문(카페) 확인 불가·참가 조건·식품 허용 미확인 — 근거 부족으로 낮게 둠",
+      "checkedAt": "2026-12-12",
+      "collectStatus": {
+        "class": "auto-platform-only",
+        "channel": "네이버 카페 pusanmom(로그인 필요)",
+        "evidence": "플랫폼(플리모아) 경유 수집 1건 — 공식 채널 로그인 필요",
+        "checkedAt": "2026-12-12"
+      },
+      "autoCollect": "부분 자동 — 공식 채널은 로그인 필요, 플랫폼에 올라온 공고만 수집(실적 있음)"
+    },
+    {
+      "id": "noryter-daegu",
+      "name": "노리:터 대구(반월당 복합문화공간 플리마켓)",
+      "type": "복합문화공간(실내) 상시 플리마켓",
+      "aliases": "노리터|노리:터|noryter",
+      "homepage": null,
+      "recruitPage": "플리마켓 닷컴 게시글 · 구글폼 · noryter01@naver.com",
+      "sns": [
+        "https://www.instagram.com/noryter"
+      ],
+      "regions": [
+        "대구"
+      ],
+      "venues": "대구 반월당역 14번 출구 노리터(400평 규모 실내)",
+      "frequency": "상시 모집(2024 기준)",
+      "regular": true,
+      "pattern": "2024-03: 3일(금~일) 12~19시, 개인 사업자, 먹거리 가능(별도 문의), 3일 55,000원(VAT 포함)·매출 수수료 없음, 테이블·의자 제공, 주차 4시간",
+      "nextExpected": {
+        "text": "미확인 — 2024년 이후 모집 게시 확인 안 됨(운영 여부 확인 필요)",
+        "confirmed": false
+      },
+      "foodSellers": true,
+      "dessertSellers": null,
+      "feePublic": "공개(2024) — 3일 55,000원, 수수료 없음",
+      "pastRecord": "플리마켓 닷컴 275225(2024-03 행사, 원문 확인). 2025~2026 게시 미확인",
+      "reliability": "중하 — 과거 운영사 원문만 확인",
+      "grade": "C",
+      "gradeReason": "조건은 좋으나(실내·먹거리 가능·수수료 없음) 2024년 이후 모집 근거 없음 — 근거 없이 높이지 않음",
+      "checkedAt": "2026-12-12",
+      "collectStatus": {
+        "class": "manual",
+        "channel": "인스타그램 @noryter(로그인 필요)·플리마켓 닷컴(다시 올리면 자동 수집 가능)",
+        "evidence": "2024년 운영사 원문만 확인 — 최근 공고 없음",
+        "checkedAt": "2026-12-12"
+      },
+      "autoCollect": "수동 확인 필요"
     }
   ]
 }

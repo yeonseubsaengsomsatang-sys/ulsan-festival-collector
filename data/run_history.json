@@ -1,17 +1,5 @@
 [
   {
-    "at": "2026-12-09T15:47:47.074Z",
-    "runId": "local",
-    "event": "local",
-    "retryOf": null,
-    "retryReason": null,
-    "govAllFailed": false,
-    "retryResult": null,
-    "okOrgs": 27,
-    "failedOrgs": [],
-    "newItems": 2
-  },
-  {
     "at": "2026-12-09T15:50:37.894Z",
     "runId": "local",
     "event": "local",
@@ -845,5 +833,106 @@
     "okOrgs": 24,
     "failedOrgs": [],
     "newItems": 2
+  },
+  {
+    "at": "2026-12-11T23:24:45.164Z",
+    "runId": "48886447228",
+    "event": "schedule",
+    "retryOf": null,
+    "retryReason": null,
+    "govAllFailed": true,
+    "retryResult": null,
+    "okOrgs": 22,
+    "failedOrgs": [
+      {
+        "org": "울산광역시 북구청",
+        "cause": "접속 시간 초과"
+      },
+      {
+        "org": "울산광역시 중구청",
+        "cause": "접속 시간 초과"
+      },
+      {
+        "org": "울산광역시 동구청",
+        "cause": "접속 시간 초과"
+      },
+      {
+        "org": "울산광역시 남구청",
+        "cause": "접속 시간 초과"
+      },
+      {
+        "org": "울산광역시 울주군청",
+        "cause": "접속 시간 초과"
+      },
+      {
+        "org": "울산광역시청",
+        "cause": "접속 시간 초과"
+      },
+      {
+        "org": "울산지방중소벤처기업청",
+        "cause": "접속 시간 초과"
+      },
+      {
+        "org": "기장군 알림사항(제목 검색)",
+        "cause": "접속 시간 초과"
+      },
+      {
+        "org": "부산광역시 서구청",
+        "cause": "접속 시간 초과"
+      },
+      {
+        "org": "부산광역시 동구청",
+        "cause": "접속 시간 초과"
+      },
+      {
+        "org": "부산광역시 영도구청",
+        "cause": "접속 시간 초과"
+      },
+      {
+        "org": "부산광역시 동래구청",
+        "cause": "접속 시간 초과"
+      },
+      {
+        "org": "부산광역시 북구청",
+        "cause": "접속 시간 초과"
+      },
+      {
+        "org": "부산광역시 해운대구청",
+        "cause": "접속 시간 초과"
+      },
+      {
+        "org": "부산광역시 사하구청",
+        "cause": "접속 시간 초과"
+      },
+      {
+        "org": "부산광역시 금정구청",
+        "cause": "접속 시간 초과"
+      },
+      {
+        "org": "부산광역시 연제구청",
+        "cause": "접속 시간 초과"
+      },
+      {
+        "org": "부산광역시 수영구청",
+        "cause": "접속 시간 초과"
+      },
+      {
+        "org": "부산광역시 사상구청",
+        "cause": "접속 시간 초과"
+      },
+      {
+        "org": "부산광역시 남구청",
+        "cause": "접속 시간 초과"
+      },
+      {
+        "org": "부산광역시 강서구청",
+        "cause": "접속 시간 초과"
+      },
+      {
+        "org": "부산광역시 기장군청",
+        "cause": "접속 시간 초과"
+      }
+    ],
+    "newItems": 0
   }
 ]

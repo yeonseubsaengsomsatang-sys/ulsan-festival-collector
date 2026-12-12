@@ -4285,5 +4285,13 @@
     "firstSeen": "2026-12-12T15:12:17.490Z",
     "org": "트럭공고",
     "note": "사이트맵 — 수집 지역 밖·지역 불명확"
+  },
+  "https://www.changwon.go.kr/cwportal/depart/11063/11090/13030.web?gcode=1329&idx=874076&amode=view": {
+    "firstSeen": "2026-12-12T17:27:56.897Z",
+    "org": "창원시 진해군항제 공지사항"
+  },
+  "https://www.changwon.go.kr/cwportal/depart/11063/11090/13030.web?gcode=1329&idx=873890&amode=view": {
+    "firstSeen": "2026-12-12T17:27:58.650Z",
+    "org": "창원시 진해군항제 공지사항"
   }
 }

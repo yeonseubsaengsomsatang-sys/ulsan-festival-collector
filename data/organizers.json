@@ -3555,6 +3555,116 @@
         "checkedAt": "2026-12-13"
       },
       "autoCollect": "자동 — 공식 모집 채널 수집 중"
+    },
+    {
+      "id": "jinhae-gunhangje-committee",
+      "name": "(사)이충무공선양군항제위원회 — 진해군항제 한시적 영업시설(중원로터리·여좌천·경화역 판매 부스)",
+      "type": "지역 축제(공공 위원회 주관)",
+      "aliases": "진해군항제|군항제위원회|이충무공선양군항제위원회|한시적 영업시설|한시적영업시설|군항브랜드페어|군항빌리지|벚꽃향토마켓|벚꽃푸드마켓",
+      "homepage": "http://www.jgfestival.or.kr (2026-12-13 HTTPS 인증서 만료·HTTP 503 — 접근 불가)",
+      "recruitPage": "https://www.changwon.go.kr/cwportal/depart/11063/11090/13030.web?gcode=1329 (창원시 군항제 공지사항 — 같은 공고 게시)",
+      "sns": [],
+      "regions": [
+        "경남"
+      ],
+      "venues": "창원시 진해구 중원로터리(1~4지구)·여좌천·경화역, 속천항(감성포차)",
+      "frequency": "연 1회(3월 말~4월 초 10일간)",
+      "regular": true,
+      "pattern": "한시적 영업시설 입점 공고 2월 중순~3월 중순(2024 추가 3/16~18, 2025 2/18~25, 2026 원공고 2/24·추가 3/10~13), 모집 기간 3~8일로 짧음. 이메일 접수",
+      "nextExpected": {
+        "text": "제65회(2027-03-26~04-04 예정) 한시적 영업시설 공고 2027년 2월 중순~3월 중순 예상(2024~2026 패턴 기준 추정)",
+        "confirmed": false
+      },
+      "foodSellers": "식당·패스트푸드·잡화(식품을 조리하는) 업종 모집 — 음식물 책임배상보험·위생교육·보건증 필요",
+      "dessertSellers": null,
+      "feePublic": "공개 — 잡화 4×4: 2024 300만·2025 250만·2026(추가) 150만원, 3×3 200만원(2025). 부가세 10%·환경부담금 20만·확약보증금 50만(2024은 입점비와 동일) 별도, 전기 2kW 기본(추가 1kW 10만원)",
+      "pastRecord": "원문 확인(창원시 군항제 공지 첨부 공고문): 2024-03-16 제62회 추가 모집, 2025-02-18 제63회 입점 모집, 2026-03-10 제64회 입점 모집(추가). 신청 자격: 창원시 6개월 이상 주민등록·사업장 우선, 그 외 지역 개인사업자도 신청 가능. 푸드트럭은 별도 공고(수집 제외)",
+      "reliability": "상 — 주관 위원회 공고문(PDF·HWP) 원문",
+      "grade": "A",
+      "gradeReason": "3년 연속 판매 부스 공고 원문 확인, 대형 봄 축제, 울산 사업자도 신청 자격 있음(창원 우선 — 선정 순위 불리). 부스비가 높아(150~300만원+부대비) 수익성 계산 필수 — S 아님",
+      "checkedAt": "2026-12-13",
+      "autoCollect": "자동 — 공식 모집 채널 수집 중(창원시 군항제 공지사항)",
+      "collectStatus": {
+        "class": "auto-official",
+        "channel": "https://www.changwon.go.kr/cwportal/depart/11063/11090/13030.web?gcode=1329",
+        "evidence": "2026-12-13 등록(CHANGWON_GUNHANG_BOARDS, 경남 범위) — 첨부 공고문(파일 크기 표기 링크) 읽기 보완",
+        "checkedAt": "2026-12-13"
+      }
+    },
+    {
+      "id": "jinhae-gunhang-sangkwon-center",
+      "name": "창원시상권활성화재단 진해군항상권활성화센터 — 진해군항상권 벚꽃 플리마켓(화천상가 골목)",
+      "type": "상권활성화 사업(공공 재단)",
+      "aliases": "진해군항상권|군항상권 벚꽃플리마켓|벚꽃 플리마켓|진해벚꽃플리마켓|진해벚꽃장|화천상가|진해중앙시장|ccpa03|창원시상권활성화재단",
+      "homepage": "https://www.ccpa.kr (재단 — 셀러 모집 글 게시 안 함), jhmp.kr(진해군항상권 — 2026-12-13 접속 불가)",
+      "recruitPage": "https://pf.kakao.com/_KmxhFG (센터 카카오 채널) / 신청 채널 '군항상권 벚꽃플리마켓'",
+      "sns": [
+        "https://pf.kakao.com/_KmxhFG",
+        "https://blog.naver.com/ccpa03",
+        "https://www.instagram.com/ccpa_jinhae",
+        "https://www.facebook.com/ccpa03"
+      ],
+      "regions": [
+        "경남"
+      ],
+      "venues": "진해 화천상가 골목(대도골목) 일대·진해중앙시장",
+      "frequency": "벚꽃장(4월 초 3일)·4~6·9월 토요일 회차(2024~2025)",
+      "regular": true,
+      "pattern": "벚꽃장 연계 셀러 모집 3월 초~중순(2025: 3/7~3/20), 회차 플리마켓은 월별 소식 글로 안내",
+      "nextExpected": {
+        "text": "상권활성화사업 5차년도(2025) 이후 2026 게시 없음 — 2027 운영 여부 미확인",
+        "confirmed": false
+      },
+      "foodSellers": "미확인 — 2025 벚꽃장 플리마켓 '지역특산물·청년창업자 제품' 보도, 참가 품목·자격은 신청 채널에서 안내",
+      "dessertSellers": null,
+      "feePublic": "비공개(공개 글·포스터에 없음)",
+      "pastRecord": "카카오 채널 공개 글 125건(2024-03~2025-11) 확인: 2025-03-19 5차년도 벚꽃 플리마켓 셀러 모집(3/7~3/20, 행사 4/4~6). 플리마켓 개최 2024-04-27·06월, 2025-04-26·05-24·06-28·09-27. 2025-11-24 이후 글 없음",
+      "reliability": "중 — 공공 재단 센터 채널 원문, 참가 조건 비공개",
+      "grade": "B",
+      "gradeReason": "유효 셀러 모집 1건(2025) 원문 확인뿐, 2026 모집·운영 미확인, 참가비·자격 비공개",
+      "checkedAt": "2026-12-13",
+      "autoCollect": "자동 — 센터 카카오 채널 공개 글 목록 수집(셀러 모집 글만). 신청 채널 '군항상권 벚꽃플리마켓'은 공개 ID 미확인 — 수동",
+      "collectStatus": {
+        "class": "auto-official",
+        "channel": "https://pf.kakao.com/_KmxhFG",
+        "evidence": "2026-12-13 등록(KAKAO_CHANNEL_BOARDS, 경남 범위) — 채널 공개 JSON(robots 전체 허용)",
+        "checkedAt": "2026-12-13"
+      }
+    },
+    {
+      "id": "gn-tourism-popup-village",
+      "name": "경남관광기업지원센터(경남관광재단) — 진해 벚꽃 팝업 빌리지",
+      "type": "공공 판로지원 팝업(관광기업)",
+      "aliases": "벚꽃 팝업 빌리지|팝업빌리지|경남관광기업지원센터|경남관광재단",
+      "homepage": null,
+      "recruitPage": "경남관광재단·경남관광기업지원센터 협력기업 공고(도내 관광기업)",
+      "sns": [],
+      "regions": [
+        "경남"
+      ],
+      "venues": "진해역 일원(2026 군항제 기간)",
+      "frequency": "연 1회(군항제 기간)",
+      "regular": true,
+      "pattern": "센터 협력기업(도내 관광 관련 기업)에 팝업 판로 지원",
+      "nextExpected": {
+        "text": "미확인",
+        "confirmed": false
+      },
+      "foodSellers": "미확인",
+      "dessertSellers": null,
+      "feePublic": "미확인",
+      "pastRecord": "보도(경향신문 2026-04-08): 2026 진해역 일원, 도내 16개 관광기업·주민사업체 참여, 방문 18만명·매출 1.3억(주최 발표)",
+      "reliability": "중 — 보도",
+      "grade": "C",
+      "gradeReason": "참여 대상이 경남 도내 관광기업·주민사업체 — 울산 사업자 해당 안 됨",
+      "checkedAt": "2026-12-13",
+      "autoCollect": "수동 확인 필요 — 도내 기업 대상이라 수집 대상 아님",
+      "collectStatus": {
+        "class": "manual",
+        "channel": "경남관광재단 공고",
+        "evidence": "보도만 확인, 공개 셀러 모집 아님",
+        "checkedAt": "2026-12-13"
+      }
     }
   ]
 }

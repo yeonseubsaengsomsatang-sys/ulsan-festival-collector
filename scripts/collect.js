@@ -1112,6 +1112,97 @@ const CHANGWON_NEWS_BOARDS = ["부스", "셀러", "플리마켓", "프리마켓"
   city: "창원시",
   extractor: extractChangwonNewsCandidates,
 }));
+// 2026-12-13 신설(요청사항 — 진해구 최우선 집중 조사, 2027 진해군항제 참가 목표): 창원시 누리집 '군항제 > 공지사항'(gcode=1329,
+// 관광과). 진해군항제 공식 누리집(jgfestival.or.kr)은 2026-12-13 실측 HTTPS 인증서 만료(2026-04-13)·HTTP 503이라 읽지 않고, 같은
+// 공고가 함께 게시되는 이 게시판을 쓴다(실측: 『제62회』 한시적 영업시설 추가 모집 2024-03-16, 『제63회』 입점 모집 2025-02-18,
+// 『제64회』 입점 모집(추가공고) 2026-03-10 — 공고문은 첨부 PDF·HWP). 판매·입점·부스·마켓 모집만 담고, 푸드트럭 전용 모집·행사 대행
+// 용역·평가위원·봉사자·공연/경연 참가자 모집은 뺀다(요청사항: 푸드트럭 전용 제외).
+const CHANGWON_GUNHANG_TOPIC_RE = /영업\s*시설|입점|부스|마켓|플리|셀러|판매|향토|브랜드\s*페어|빌리지|포차|장터/;
+const CHANGWON_GUNHANG_EXCLUDE_RE = /용역|평가\s*위원|봉사자|통역|공모전|경연|가요|예선|퍼레이드|주관\s*단체|심포니|문화행사\s*참여자/;
+function extractChangwonGunhangCandidates(html) {
+  const out = [];
+  const seenUrls = new Set();
+  // 행 안 공백이 길어 제목~등록일 사이가 600자를 넘는 행이 있다(실측) — 같은 행(</tr> 전) 안에서 1500자까지 본다.
+  const re = /href="\?gcode=1329&(?:amp;)?idx=(\d+)&(?:amp;)?amode=view[^"]*"[^>]*>([\s\S]{0,400}?)<\/a>(?:(?!<\/tr>)[\s\S]){0,1500}?<td>\s*(\d{4}-\d{2}-\d{2})\s*<\/td>/g;
+  let m;
+  while ((m = re.exec(html))) {
+    const title = cleanTitle(decodeEntities(m[2].replace(/<[^>]+>/g, " ")).replace(/\s+/g, " ").trim());
+    if (!/모집|공모|공고/.test(title) || !CHANGWON_GUNHANG_TOPIC_RE.test(title) || CHANGWON_GUNHANG_EXCLUDE_RE.test(title)) continue;
+    // 푸드트럭만 모집하는 공고는 제외(제목에 부스·입점·영업시설 등 다른 판매 형태가 함께 있으면 담는다)
+    if (/푸드\s*트럭/.test(title) && !/영업\s*시설|입점|부스|셀러|플리/.test(title)) continue;
+    if (m[3] < new Date(Date.now() - 3 * 365 * 864e5).toISOString().slice(0, 10)) continue;
+    const url = `https://www.changwon.go.kr/cwportal/depart/11063/11090/13030.web?gcode=1329&idx=${m[1]}&amode=view`;
+    if (seenUrls.has(url)) continue;
+    seenUrls.add(url);
+    out.push({ title, url, postedDate: m[3] });
+  }
+  return out;
+}
+const CHANGWON_GUNHANG_BOARDS = [1, 2, 3, 4].map((page) => ({
+  org: "창원시 진해군항제 공지사항",
+  sourceOrg: "창원시 진해군항제 공지사항(관광과)",
+  url: `https://www.changwon.go.kr/cwportal/depart/11063/11090/13030.web?gcode=1329&amode=list&cpage=${page}`,
+  region: "경남",
+  city: "창원시 진해구",
+  extractor: extractChangwonGunhangCandidates,
+}));
+// 2026-12-13 신설(요청사항 — 진해군항상권 벚꽃 플리마켓): 창원시상권활성화재단 진해군항상권활성화센터 카카오톡 채널(pf.kakao.com/_KmxhFG,
+// robots.txt 전체 허용)의 공개 글 목록. 채널 화면이 쓰는 공개 JSON(로그인 불필요)을 읽는다. 실측: 2025-03-19 '5차년도 진해군항상권 벚꽃
+// 플리마켓 셀러 모집'(모집 3/7~3/20 17:00, 행사 4/4~6 화천상가 골목, 신청 카카오톡채널 '군항상권 벚꽃플리마켓')은 월별 소식 글 안에
+// 들어 있어 본문까지 보고 고른다. 셀러·판매자·부스 모집 줄이 있는 글만 담고(강사·수강생·공연 참가자 모집 제외), 그 줄을 이름으로 쓴다.
+const KAKAO_SELLER_LINE_RE = /^.*(?:셀러|판매자|판매\s*부스|입점|참가\s*업체|플리마켓\s*참가)[^\n]{0,30}(?:모집|공모)[^\n]*$/m;
+async function loadKakaoChannelPosts(board) {
+  let lastErr;
+  for (let attempt = 0; attempt <= FETCH_MAX_RETRIES; attempt++) {
+    try {
+      const res = await fetch(`https://pf.kakao.com/rocket-web/web/profiles/${board.kakaoChannel}/posts?includePinnedPost=true`, {
+        headers: { "User-Agent": BROWSER_UA, Referer: board.url },
+        signal: AbortSignal.timeout(FETCH_TIMEOUT_MS),
+      });
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      return await res.text();
+    } catch (err) {
+      lastErr = err;
+      if (attempt < FETCH_MAX_RETRIES) await sleep(FETCH_RETRY_DELAY_MS);
+    }
+  }
+  throw lastErr;
+}
+function extractKakaoChannelCandidates(text, boardUrl) {
+  const items = JSON.parse(text).items;
+  if (!Array.isArray(items)) throw new Error("카카오 채널 글 목록 형식 변경 의심");
+  const esc = (s) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+  const out = [];
+  for (const p of items) {
+    const body = (p.contents || []).map((c) => c.v || "").join("\n");
+    // 모집 줄이 여러 개면 "…셀러 모집"처럼 모집으로 끝나는 공고 제목 줄을 고른다("…모집했습니다~" 같은 소개 문장보다 우선).
+    const lines = body.split("\n").filter((l) => new RegExp(KAKAO_SELLER_LINE_RE.source).test(l));
+    const line = lines.find((l) => /(?:모집|공모)\s*$/.test(l.trim())) || lines[0];
+    if (!line) continue;
+    const title = cleanTitle(line.replace(/[^\p{L}\p{N}\s()·,.\-~:]/gu, " ").replace(/\s+/g, " ").trim()) || p.title;
+    const postedDate = p.published_at ? new Date(p.published_at + 9 * 3600e3).toISOString().slice(0, 10) : null;
+    out.push({
+      title,
+      url: `${boardUrl.replace(/\/$/, "")}/${p.id}`,
+      postedDate,
+      detailHtml: `<div class="post"><h1>${esc(p.title || title)}</h1><p>${esc(body).replace(/\n/g, "<br>")}</p></div>`,
+    });
+  }
+  return out;
+}
+const KAKAO_CHANNEL_BOARDS = [
+  {
+    org: "진해군항상권활성화센터(카카오 채널)",
+    sourceOrg: "진해군항상권활성화센터 카카오톡 채널",
+    url: "https://pf.kakao.com/_KmxhFG",
+    kakaoChannel: "_KmxhFG",
+    region: "경남",
+    city: "창원시 진해구",
+    sourceCategory: "organizer",
+    listLoader: loadKakaoChannelPosts,
+    extractor: extractKakaoChannelCandidates,
+  },
+];
 // 2026-12-11 신설(robots 준수 점검 — 등록 URL 298개를 각 사이트 robots.txt "User-agent: *" 규칙과 대조): 아래 사이트는 일반 수집기에
 // 사이트 전체(Disallow: /) 또는 해당 게시판 경로를 금지한다 — 충북도청·세종시청·대구시 뉴스룸·부산 남구청·대구 달서구청·산청군청·
 // 서귀포시청·마포구청(전체 금지), 부산관광공사(전체 + /*Board.do), 남양주시청(/*selectBbsNttList.do*), 송파구청(/www/selectBbsNttList.do).
@@ -3619,12 +3710,22 @@ const ELIGIBILITY_LOCAL_BIZ_RE =
 // 지역 문구를 참가자격 한정으로 오인했다(실제 자격은 앞 문단의 "부산광역시 소재 업체"). 문구 바로 앞뒤에
 // 우선·우대·가점·가산점이 있으면 건너뛰고 다음 후보를 본다.
 const ELIGIBILITY_PREFERENCE_RE = /우선|우대|가점|가산점/;
+// 2026-12-13 보완(실측 — 진해군항제 한시적 영업시설 공고문 2024~2026: "1) …창원시 내 사업장 소재)에 우선 입점 자격 부여 ※ 단, 식당 업종은
+// …1년 이상 창원시 내 사업장 소재 2) 그 외 지역 개인 사업자 및 단체…"): 우선 자격의 단서 줄은 '우선'이 멀어 지역 한정으로 오인됐다.
+// 바로 뒤(200자 안)에 "그 외 지역·타 지역 사업자도 신청" 자격 줄이 이어지면 한정이 아니라 우선순위로 보고 건너뛴다.
+const ELIGIBILITY_OTHER_REGION_ALLOWED_RE = /(?:그\s*외|그\s*밖의|타|기타)\s*지역\s*(?:의\s*)?(?:개인\s*)?(?:사업자|업체|단체)/;
 function findLocalBizEligibility(text) {
   const re = new RegExp(ELIGIBILITY_LOCAL_BIZ_RE.source, "g");
   let m;
   while ((m = re.exec(text))) {
     const around = text.slice(Math.max(0, m.index - 15), m.index + m[0].length + 30);
-    if (!ELIGIBILITY_PREFERENCE_RE.test(around)) return m;
+    if (ELIGIBILITY_PREFERENCE_RE.test(around)) continue;
+    // 2026-12-13(실측 — 진해군항제 참가규정 PDF "…우선 입점 자격을 부여(공고일 기준 6개월 이상 … 창원시 내 사업장 소재 시)하며"):
+    // 같은 문장 안 앞쪽(80자까지, 마침표·빈 줄에서 끊음)에 우선·우대가 있으면 우선순위 조건으로 본다.
+    const backSentence = text.slice(Math.max(0, m.index - 80), m.index).split(/[.。!?]\s|\n\s*\n/).pop();
+    if (ELIGIBILITY_PREFERENCE_RE.test(backSentence)) continue;
+    if (ELIGIBILITY_OTHER_REGION_ALLOWED_RE.test(text.slice(m.index + m[0].length, m.index + m[0].length + 200))) continue;
+    return m;
   }
   return null;
 }
@@ -5711,7 +5812,9 @@ const DIRECT_ATTACHMENT_LINK_RE = /<a[^>]+href="([^"]+\.(pdf|hwpx|hwp))"[^>]*>/g
 // 이런 구조라, 이 규칙이 없으면 onclick을 무시하고 쓸모없는 "#downFiles_NNN"을
 // 다운로드 URL로 잘못 채택해 더 구체적인 OPENDOWNLOADFILES_RE 분기까지 못 갔음
 // (영주시청 자원재활용 한마당 모집 공고 실측으로 발견).
-const ATTACHMENT_TEXT_LINK_RE = /<a[^>]+href="([^"#][^"]*)"[^>]*>\s*([^<]{1,200}?\.(pdf|hwpx|hwp))\s*<\/a>/gi;
+// 2026-12-13 보완(실측 — 창원시 누리집 첨부 링크 글자가 "공고문.pdf(561.2 KB)"처럼 파일 크기를 덧붙여 확장자 뒤에서 끝나지 않아 못 읽었음):
+// 확장자 뒤 "(숫자 KB/MB)" 크기 표기는 허용한다(이름 묶음에는 넣지 않음).
+const ATTACHMENT_TEXT_LINK_RE = /<a[^>]+href="([^"#][^"]*)"[^>]*>\s*([^<]{1,200}?\.(pdf|hwpx|hwp))\s*(?:\(\s*[\d.,]+\s*[KMG]?B\s*\))?\s*<\/a>/gi;
 // eminwon(경주 등 NTIS 계열 게시판)의 첨부파일은 onclick="goDownLoad('표시이름','저장이름',
 // '경로',파일ID)"로 다운로드되고, 실제 다운로드 URL은 그 사이트의 외부 js(utility.js)에
 // 박혀 있는 "eminwon.<도메인>/emwp/jsp/ofr/FileDown.jsp?..." 패턴으로 역추적해 확인함
@@ -7272,6 +7375,8 @@ async function main() {
     ...GYEONGJU_NOTICE_SEARCH_BOARDS,
     ...GIJANG_NOTICE_BOARDS,
     ...CHANGWON_NEWS_BOARDS,
+    ...CHANGWON_GUNHANG_BOARDS,
+    ...KAKAO_CHANNEL_BOARDS,
     ...GYEONGJU_GIMHAE_BOARDS,
     ...MIRYANG_BOARDS,
     ...YEONGJU_GYEONGSAN_BOARDS,
@@ -8315,6 +8420,8 @@ const ALL_BOARDS = [
   ...GYEONGJU_NOTICE_SEARCH_BOARDS,
   ...GIJANG_NOTICE_BOARDS,
   ...CHANGWON_NEWS_BOARDS,
+  ...CHANGWON_GUNHANG_BOARDS,
+  ...KAKAO_CHANNEL_BOARDS,
   ...GYEONGJU_GIMHAE_BOARDS,
   ...MIRYANG_BOARDS,
   ...YEONGJU_GYEONGSAN_BOARDS,
@@ -8392,6 +8499,10 @@ module.exports = {
   GIJANG_NOTICE_BOARDS,
   extractChangwonNewsCandidates,
   CHANGWON_NEWS_BOARDS,
+  extractChangwonGunhangCandidates,
+  CHANGWON_GUNHANG_BOARDS,
+  extractKakaoChannelCandidates,
+  KAKAO_CHANNEL_BOARDS,
   ROBOTS_DISALLOWED_URL_RE,
   expandDocumentWriteBlocks,
   ALL_BOARDS,

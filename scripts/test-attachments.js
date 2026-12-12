@@ -48,5 +48,15 @@ const PAGE = "https://www.example.go.kr/news/view.web?idx=1";
   check("이름 링크: 공고 먼저", got.join(",") === "2,1", got.join(","));
 }
 
+// 5) 창원시 누리집: 링크 글자 끝에 파일 크기 "(561.2 KB)"가 붙는 형식(2026-12-13 실측) — 공고문 먼저, 크기 표기는 이름에서 뺌
+{
+  const a = (idx, n) =>
+    `<a href="/cwportal/cmsfile/download.do?idx=${idx}&amp;&amp;fsiz=1" onclick="return confirm('x');" class="filename">\n\t\t${n}\n\t</a>`;
+  const html = `<div>첨부파일</div>${a(1, "제64회 한시적영업시설 신청서.hwp(63.0 KB)")}${a(2, "제64회 진해군항제 한시적영업시설 입점 모집 공고문(추가).pdf(561.2 KB)")}`;
+  const got = c.extractAttachmentPdfUrls(html, PAGE);
+  check("크기 표기 붙은 링크 인식", got.length === 2, String(got.length));
+  check("크기 표기 링크도 공고문 먼저", /idx=2/.test((got[0] || {}).url || "") && (got[0] || {}).kind === "pdf", JSON.stringify(got));
+}
+
 console.log(fail ? `실패 ${fail}건` : "전부 통과");
 process.exit(fail ? 1 : 0);

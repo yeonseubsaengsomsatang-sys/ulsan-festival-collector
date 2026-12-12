@@ -72,3 +72,11 @@
   콘솔 오류 0, 가로 넘침 0, 사천 선진리성 공고 홈·#biz(A, 마감 2027.01.15)·#organizers 노출 확인
 - 대구 재수집은 하지 않음: 대구 구·군 eminwon·시청이 야간마다 접속 불가 — 같은 시간대 반복은 무의미, 오늘 14:30 PC 예약 수집(주간)에 맡김
 - 사천 eminwon은 인증서 기간 오류(ERR_CERT_DATE_INVALID)가 재시도 중 섞여 나옴 — 인증서 검증을 끄지 않음(금지 사항)
+
+# 승인 항목 1·2·3 적용(사용자 승인 — 01:56 시작, 실측)
+- ① scripts/collect-kr-local.ps1: 수집 중 유휴 절전 방지(SetThreadExecutionState) — 실패해도 수집 계속, 끝나면 해제(로그 '유휴 절전 방지 해제')
+- ② 범위별 진행 기록 %LOCALAPPDATA%\FestivalCollector\progress-날짜.txt — 같은 날 재실행 시 끝난 범위 건너뜀, 전부 끝나고 push됐으면 즉시 종료,
+  실패 범위는 기록 안 해 다음 실행에서 재시도. 중단 실행이 남긴 data 변경은 시작 시 커밋 후 구조 병합(Merge-Origin) — 7일 지난 기록 자동 삭제
+- ③ 작업 스케줄러 FestivalKrLocalCollect에 매일 21:00 트리거 추가(14:30 유지). 실행 한도 1시간·배터리 조건·WakeToRun은 승인 범위 밖이라 그대로
+- 시험(시험용 기록 폴더 FESTIVAL_STATE_DIR — 실제 기록 안 건드림): A 전부 완료 → 1초 만에 생략(exit 0) / B push 전 단계만 → 수집 없이 push 단계(exit 0, pushed 기록) /
+  C 충북만 남김 → 충북 실제 수집(15곳 성공·신규 0) → 커밋·병합·push(703048e) → pushed 기록, 절전 방지 켬·해제 확인. 공고 644건 유지

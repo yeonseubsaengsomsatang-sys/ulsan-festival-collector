@@ -8,12 +8,28 @@
 # merge로 바꾸고, data/*.json이 충돌하면 scripts/merge-data.js가 JSON 구조 단위(공고 id·기관별)로 병합한다.
 # 2026-12-10 추가(요청사항): 충남·충북(chungnam·chungbuk)도 이어서 수집한다(cron에는 없음). 실측: 기존 5개 범위 31분 +
 # 충남 약 7.5분 + 충북 약 4분 ≈ 43분 — 작업 실행 시간 한도(1시간) 안.
-# 윈도우 작업 스케줄러가 매일 1회 실행 — PC가 꺼져 있었으면 다음에 켜질 때 실행된다.
+# 윈도우 작업 스케줄러가 매일 실행 — PC가 꺼져 있었으면 다음에 켜질 때 실행된다.
+# 2026-12-13 추가(사용자 승인 — 12-12 수집 중 절전으로 경남~충북 누락):
+#   ① 수집하는 동안 유휴 절전 방지(SetThreadExecutionState). 이 프로세스가 끝나면 Windows가 자동으로 풀어 평소 절전으로 돌아간다.
+#      사람이 직접 누르는 절전·덮개 닫기는 막지 않는다. 호출이 실패해도 수집은 그대로 진행한다.
+#   ② 범위별 진행 기록(%LOCALAPPDATA%\FestivalCollector\progress-날짜.txt): 같은 날 다시 실행되면 끝난 범위는 건너뛰고
+#      남은 범위만 수집한다. 모든 범위가 끝나고 push까지 됐으면 바로 끝낸다. collect.js가 실패한 범위는 기록하지 않아 다음 실행에서 다시 한다.
+#   ③ 중단된 실행이 남긴 data 변경(커밋 전)은 시작할 때 먼저 커밋해 두고 origin/main과 구조 병합한다(이전: git pull --rebase).
 $ErrorActionPreference = "Stop"
 $repo = Split-Path -Parent $PSScriptRoot
 Set-Location $repo
 $log = Join-Path $env:TEMP "festival-kr-local.log"
 Start-Transcript -Path $log -Append | Out-Null
+
+$scopes = @("kr-local", "ulsan-busan", "gyeongnam", "gyeongbuk", "daegu", "chungnam", "chungbuk")
+$dataFiles = @("data/collected.json", "data/seen.json", "data/board_status.json", "data/run_history.json", "data/tracked.json")
+# FESTIVAL_STATE_DIR: 시험할 때만 진행 기록 위치를 바꾼다(평소에는 비어 있음).
+$stateDir = if ($env:FESTIVAL_STATE_DIR) { $env:FESTIVAL_STATE_DIR } else { Join-Path $env:LOCALAPPDATA "FestivalCollector" }
+New-Item -ItemType Directory -Force -Path $stateDir | Out-Null
+$today = Get-Date -Format "yyyy-MM-dd"
+$progress = Join-Path $stateDir "progress-$today.txt"
+function Get-Done { if (Test-Path $progress) { @(Get-Content $progress -Encoding UTF8 | Where-Object { $_ }) } else { @() } }
+function Add-Done($line) { Add-Content -Path $progress -Value $line -Encoding UTF8 }
 
 # origin/main을 합친다. data/*.json 충돌은 구조 병합, 그 밖의 충돌이면 merge를 취소하고 실패로 끝낸다.
 function Merge-Origin {
@@ -28,25 +44,56 @@ function Merge-Origin {
   }
 }
 
+# data 변경이 있으면 커밋한다. 커밋했으면 $true.
+function Save-Data($message) {
+  git add @dataFiles
+  git diff --cached --quiet
+  if ($LASTEXITCODE -eq 0) { return $false }
+  git commit -m $message | Out-Null
+  if ($LASTEXITCODE -ne 0) { throw "커밋 실패" }
+  return $true
+}
+
+$awake = $null
 try {
   Write-Host "=== $(Get-Date -Format 'yyyy-MM-dd HH:mm:ss') kr-local·울산·부산·경남·경북·대구·충남·충북 수집 시작 ==="
-  git pull --rebase --autostash origin main
-  if ($LASTEXITCODE -ne 0) { throw "git pull 실패" }
+  Get-ChildItem -Path $stateDir -Filter "progress-*.txt" | Where-Object { $_.LastWriteTime -lt (Get-Date).AddDays(-7) } | Remove-Item -Force
+  $done = Get-Done
+  $remaining = @($scopes | Where-Object { $done -notcontains $_ })
+  if ($remaining.Count -eq 0 -and $done -contains "pushed") {
+    Write-Host "오늘($today) 모든 범위 수집·push 완료 — 이번 실행은 생략"
+    return
+  }
+  if ($done.Count -gt 0) { Write-Host "오늘 이미 끝난 범위: $(@($done | Where-Object { $_ -ne 'pushed' }) -join ', ') — 남은 범위만 수집: $($remaining -join ', ')" }
+
+  # ① 유휴 절전 방지(ES_CONTINUOUS | ES_SYSTEM_REQUIRED) — 실패해도 수집은 계속
+  try {
+    $sig = '[DllImport("kernel32.dll")] public static extern uint SetThreadExecutionState(uint esFlags);'
+    $awake = Add-Type -MemberDefinition $sig -Name PowerRequest -Namespace FestivalCollector -PassThru
+    if ($awake::SetThreadExecutionState([uint32]"0x80000001") -eq 0) { Write-Host "절전 방지 설정 실패(반환 0) — 수집은 계속"; $awake = $null }
+    else { Write-Host "수집 중 유휴 절전 방지 켬" }
+  } catch { Write-Host "절전 방지 설정 실패($($_.Exception.Message)) — 수집은 계속"; $awake = $null }
+
+  # ③ 중단된 실행이 남긴 data 변경을 먼저 커밋한 뒤 origin/main과 합친다
+  if (Save-Data "chore: local collection data left by an interrupted run $today") { Write-Host "이전 중단 실행의 data 변경을 커밋함" }
+  Merge-Origin
 
   $failedScopes = @()
-  foreach ($scope in @("kr-local", "ulsan-busan", "gyeongnam", "gyeongbuk", "daegu", "chungnam", "chungbuk")) {
+  foreach ($scope in $remaining) {
     Write-Host "--- COLLECT_SCOPE=$scope ---"
     $env:COLLECT_SCOPE = $scope
     node scripts/collect.js
     if ($LASTEXITCODE -ne 0) { Write-Host "collect.js 실패 ($scope, exit $LASTEXITCODE)"; $failedScopes += $scope }
+    else { Add-Done $scope }
   }
 
-  git add data/collected.json data/seen.json data/board_status.json data/run_history.json data/tracked.json
-  git diff --cached --quiet
-  if ($LASTEXITCODE -eq 0) {
+  Save-Data "chore: local kr-only + ulsan/busan/gyeongnam/gyeongbuk/daegu/chungnam/chungbuk collection $today" | Out-Null
+  git fetch origin main
+  if ($LASTEXITCODE -ne 0) { throw "git fetch 실패" }
+  $ahead = [int](git rev-list --count origin/main..HEAD)
+  if ($ahead -eq 0) {
     Write-Host "변경 없음 — push 생략"
   } else {
-    git commit -m "chore: local kr-only + ulsan/busan/gyeongnam/gyeongbuk/daegu/chungnam/chungbuk collection $(Get-Date -Format 'yyyy-MM-dd')"
     # Actions가 그사이 push했을 수 있으니 합친 뒤 push. push 직전에 또 push가 끼어들면 한 번 더 합쳐서 재시도.
     $pushed = $false
     foreach ($attempt in 1..2) {
@@ -58,7 +105,9 @@ try {
     if (-not $pushed) { throw "git push 실패" }
     Write-Host "push 완료"
   }
-  if ($failedScopes.Count -gt 0) { throw "collect.js 실패 범위: $($failedScopes -join ', ')" }
+  if ($failedScopes.Count -eq 0) { Add-Done "pushed" }
+  if ($failedScopes.Count -gt 0) { throw "collect.js 실패 범위: $($failedScopes -join ', ') — 같은 날 다음 실행에서 다시 수집" }
 } finally {
+  if ($awake) { $awake::SetThreadExecutionState([uint32]"0x80000000") | Out-Null; Write-Host "유휴 절전 방지 해제" }
   Stop-Transcript | Out-Null
 }

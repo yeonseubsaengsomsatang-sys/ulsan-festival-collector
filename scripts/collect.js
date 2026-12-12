@@ -3521,8 +3521,11 @@ const NUMERIC_MONTH_DAY_RANGE_RE =
 // 처럼 날짜와 "까지" 사이에 요일 괄호가 끼는 표현(덕신온마켓 셀러모집 실측 사례)을
 // 날짜 끝의 "."과 "(요일)"을 선택적으로 허용해 잡는다.
 const NON_APPLY_PERIOD_BEFORE_RE = /(허가|사용|수익|영업|운영|행사|축제|개최|계약|임대|대부|공사|사업|운행)\s*기간/;
+// 2026-12-13 보완(실측 — 울산중소벤처기업청 동행축제 판매전 공고문 2건: "(신청기한) 2026. 4. 10.(금) 18:00까지"는 "기한"이
+// 마감 라벨인데 뒤에 "마감"이 없고 날짜와 "까지" 사이에 시각이 끼어 마감일을 못 읽었음): "신청/접수/제출 기한" 바로 뒤의 날짜
+// 하나를 마감일로 본다(셋째 묶음). 뒤에 "~"가 이어지는 범위(시작일)는 마감일로 읽지 않는다.
 const DATE_DEADLINE_ONLY_RE =
-  /(?:신청|접수|모집)\s*(?:기간|기한)?\s*\)?\s*(?:마감|종료)\s*[:：]?\s*(\d{4}[.\-/]\s?\d{1,2}[.\-/]\s?\d{1,2})|(\d{4}[.\-/]\s?\d{1,2}[.\-/]\s?\d{1,2})\.?\s*(?:\([^)]{1,4}\))?\s*까지/;
+  /(?:신청|접수|모집)\s*(?:기간|기한)?\s*\)?\s*(?:마감|종료)\s*[:：]?\s*(\d{4}[.\-/]\s?\d{1,2}[.\-/]\s?\d{1,2})|(\d{4}[.\-/]\s?\d{1,2}[.\-/]\s?\d{1,2})\.?\s*(?:\([^)]{1,4}\))?\s*까지|(?:신청|접수|제출)\s*기\s*한\s*\)?\s*[:：]?\s*(\d{4}[.\-/]\s?\d{1,2}[.\-/]\s?\d{1,2})(?!\d|\.?\s*(?:\([^)]{1,4}\))?\s*(?:\d{1,2}\s*:\s*\d{2}\s*)?[~∼〜-])/;
 // 2026-10-22 신설: "모집기간 : ~5월 31일까지"처럼 연도 없이 한글 월/일로만 마감일을
 // 적은 경우(울주군 덕신온마켓 셀러모집 실측 사례) — KOREAN_MONTH_DAY_RANGE_RE와 같은
 // 전제(연도 없으면 수집 시점의 연도로 가정)로 마감일만 뽑는다.
@@ -5537,7 +5540,7 @@ function extractDateRange(bodyText, postedDate) {
   };
   const deadlineMatch = [...bodyText.matchAll(new RegExp(DATE_DEADLINE_ONLY_RE.source, "g"))].find((m) => !isOtherPeriodDate(m));
   if (deadlineMatch) {
-    const raw = deadlineMatch[1] || deadlineMatch[2];
+    const raw = deadlineMatch[1] || deadlineMatch[2] || deadlineMatch[3];
     const end = parseKoDate(raw);
     if (end) {
       out.applyEnd = normalizePostedDate(raw); // 형식 통일(위 DATE_RANGE_RE와 같은 이유)
@@ -5786,27 +5789,40 @@ function extractAttachmentPdfUrls(html, pageUrl) {
   // (실측 확인). "첨부"와 "file_wrap"(또는 class="file") 중 더 앞쪽에 있는 지점을
   // 기준으로 삼아 이런 순서 역전에도 영역을 놓치지 않게 한다.
   const attachKeywordIdx = html.indexOf("첨부");
-  const fileWrapIdx = html.search(/class="file(_wrap|_zone|")/);
+  // 2026-12-13 보완(실측 — 사천시청 공지 상세: "첨부" 글자·file 클래스가 없어 전체 HTML에서 찾다가 사이드바 민원서식(.hwp)을
+  // 첨부로 읽었고, 실제 첨부 목록(class="attach1")의 공고 안내문은 못 읽었음): attach1 목록 영역도 첨부 영역 표시로 본다.
+  const fileWrapIdx = html.search(/class="file(_wrap|_zone|")|class="attach1"/);
   const candidates = [attachKeywordIdx, fileWrapIdx].filter((i) => i !== -1);
   const attachIdx = candidates.length ? Math.min(...candidates) : -1;
   // 2026-12-11 보완(실측 — 비짓부산 별바다부산 나이트마켓 공고: 본문 "첨부된 신청서 작성 후"의 "첨부"가 먼저 나오고, 실제 첨부
   // 목록(class="view_attach")은 카드뉴스 이미지 3개 뒤에 공고문 PDF가 있어 2000자 범위 밖으로 밀렸음): 첨부 목록 영역 표시
   // (view_attach·file_down)가 있으면 그 지점부터 2000자도 함께 본다(기존 범위는 그대로 유지).
-  const listIdx = html.search(/class="(?:view_attach|file_down)"/);
+  const listIdx = html.search(/class="(?:view_attach|file_down|attach1)"/);
   const extraFrom = listIdx !== -1 ? Math.max(listIdx, attachIdx + 2000) : -1;
   const searchHtml =
     attachIdx !== -1
       ? html.slice(attachIdx, attachIdx + 2000) + (extraFrom !== -1 && extraFrom < listIdx + 4000 ? html.slice(extraFrom, listIdx + 4000) : "")
       : html;
+  // 2026-12-11: 2개만 읽으므로 조건이 적힌 공고문·모집요강을 먼저, 신청서·양식·서식은 뒤로 보낸다(같은 순위는 원래 순서 유지).
+  const rank = (n) => (/공고|모집\s*요강|안내/.test(n) ? 0 : /신청서|양식|서식|동의서/.test(n) ? 2 : 1);
   const direct = new RegExp(DIRECT_ATTACHMENT_LINK_RE.source, "gi");
   while ((m = direct.exec(searchHtml))) {
     try {
-      out.push({ url: new URL(decodeEntities(m[1]), pageUrl).href, kind: attachmentKindOf(m[1]) });
+      const href = decodeEntities(m[1]);
+      let name = href;
+      try {
+        name = decodeURIComponent(href.replace(/\+/g, " "));
+      } catch {
+        /* 잘못된 % 표기 — 원래 문자열로 순위만 매긴다 */
+      }
+      out.push({ url: new URL(href, pageUrl).href, kind: attachmentKindOf(m[1]), name });
     } catch {
       /* ignore malformed href */
     }
   }
-  if (out.length) return out.slice(0, 2);
+  // 2026-12-13(실측 — 사천시청: [공연·체험·판매 신청서, 참가 안내] 순서라 앞 2개 신청서만 읽힘): 확장자가 href에 있는 링크도
+  // 아래 파일 이름 링크와 같은 순위(공고·안내 먼저, 신청서·양식 뒤)로 정렬한다. 같은 순위는 원래 순서 유지.
+  if (out.length) return out.sort((a, b) => rank(a.name) - rank(b.name)).slice(0, 2).map(({ url, kind }) => ({ url, kind }));
 
   const textLink = new RegExp(ATTACHMENT_TEXT_LINK_RE.source, "gi");
   const named = [];
@@ -5817,8 +5833,6 @@ function extractAttachmentPdfUrls(html, pageUrl) {
       /* ignore malformed href */
     }
   }
-  // 2026-12-11: 2개만 읽으므로 조건이 적힌 공고문·모집요강을 먼저, 신청서·양식·서식은 뒤로 보낸다(같은 순위는 원래 순서 유지).
-  const rank = (n) => (/공고|모집\s*요강|안내/.test(n) ? 0 : /신청서|양식|서식|동의서/.test(n) ? 2 : 1);
   named.sort((a, b) => rank(a.name) - rank(b.name));
   for (const a of named) out.push({ url: a.url, kind: a.kind });
   if (out.length) return out.slice(0, 2);
@@ -6891,6 +6905,9 @@ const CHUNGBUK_ONLY = process.env.COLLECT_SCOPE === "chungbuk";
 const KR_IP_ONLY_ORGS = new Set([
   "울산쇠부리축제추진위원회", "태화강마두희축제추진위원회", "울산연극협회",
   "부산광역시청", "부산광역시 중구청", "부산광역시 부산진구청",
+  // 2026-12-13 추가(실측 — GitHub Actions에서 12-10~12-12 매 실행 공지사항·공연/전시/행사·고시공고(eminwon) 3개 게시판 모두
+  // 접속 시간 초과, 같은 날 PC(한국 IP)에서는 정상): 해외 IP 차단으로 보고 PC 수집(kr-local·ulsan-busan)에만 둔다.
+  "부산광역시 사상구청",
 ]);
 const KR_LOCAL_ONLY = process.env.COLLECT_SCOPE === "kr-local";
 const ON_GITHUB_ACTIONS = process.env.GITHUB_ACTIONS === "true";

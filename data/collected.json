@@ -33148,7 +33148,7 @@
     "originalUrl": "https://cafe.naver.com/pandamarket/667419",
     "postedDate": null,
     "applyStart": null,
-    "applyEnd": null,
+    "applyEnd": "2025-12-13",
     "festivalStart": "2026-12-11",
     "festivalEnd": "2026-12-13",
     "applyLink": "https://cafe.naver.com/pandamarket/667419",
@@ -33170,11 +33170,11 @@
     "status": "pending",
     "organizerType": "private",
     "noticeType": "review",
-    "recruitStatus": "unknown",
-    "memo": "자동수집(플리모아 외부마켓소식 — 모음 사이트 공고, 원문: 네이버 카페 (문화상점)). 원문을 사람이 확인하기 전이라 자동 승인하지 않고 관리자 검토 대기로 둠. 플리모아 표시값: 일시 12/11(금)~12/13(일), 장소 부산 기장군 장안읍 정관로 1133 신세계 프리미엄아울렛 1F 야외 중앙광장, 부스비 수수료 베이스, 선정 심사제. 원문 링크: https://cafe.naver.com/pandamarket/667419 [자동 승인 안 함: 원문이 블로그·카페·SNS(cafe.naver.com)라 주최 측 원문인지 확인 불가]",
-    "somsatangGrade": "B",
-    "somsatangNote": "추가 확인: 모집공고 원문 확인 전(모음 사이트·SNS 등 — 원문 확인 제한) / 모집 여부 미확인(마감일·상시 모집 표기 없음) / 참가자격(지역 제한) 미확인 / 식품(솜사탕) 판매 가능 여부 미확인 / 신청 폼·원문이 로그인 필요 — 응답 가능 여부는 직접 확인 · 사람 확인(2026-12-10): 아울렛 라이프마켓(수수료제). 추가 확인: 포장 솜사탕 판매 가능 여부 — 같은 행사 핀틀 공고는 '즉석조리 불가 품목' 대상. 원문(네이버 카페) 로그인 필요.",
-    "somsatangCheckedAt": "2026-12-10",
+    "recruitStatus": "closed",
+    "memo": "자동수집(플리모아 외부마켓소식 — 모음 사이트 공고, 원문: 네이버 카페 (문화상점)). 원문을 사람이 확인하기 전이라 자동 승인하지 않고 관리자 검토 대기로 둠. 플리모아 표시값: 일시 12/11(금)~12/13(일), 장소 부산 기장군 장안읍 정관로 1133 신세계 프리미엄아울렛 1F 야외 중앙광장, 부스비 수수료 베이스, 선정 심사제. 원문 링크: https://cafe.naver.com/pandamarket/667419 [자동 승인 안 함: 원문이 블로그·카페·SNS(cafe.naver.com)라 주최 측 원문인지 확인 불가] [2026-12-12 플리모아 재확인: 모집 마감 반영, applyEnd]",
+    "somsatangGrade": "closed",
+    "somsatangNote": "모집 마감(2025-12-13) · 사람 확인(2026-12-10): 아울렛 라이프마켓(수수료제). 추가 확인: 포장 솜사탕 판매 가능 여부 — 같은 행사 핀틀 공고는 '즉석조리 불가 품목' 대상. 원문(네이버 카페) 로그인 필요.",
+    "somsatangCheckedAt": "2026-12-13",
     "somsatangManual": {
       "note": "아울렛 라이프마켓(수수료제). 추가 확인: 포장 솜사탕 판매 가능 여부 — 같은 행사 핀틀 공고는 '즉석조리 불가 품목' 대상. 원문(네이버 카페) 로그인 필요.",
       "checkedAt": "2026-12-10",
@@ -33188,7 +33188,7 @@
     "electricity": "unknown",
     "applyLinkStatus": "login",
     "applyLinkCheckedAt": "2026-12-13",
-    "recruitPhase": "unknown",
+    "recruitPhase": "closed",
     "saleModes": {
       "onsiteCharacter": "unknown",
       "onsitePlain": "unknown",
@@ -33213,7 +33213,8 @@
     },
     "kidsFamily": false,
     "touristSpot": false,
-    "regularEvent": false
+    "regularEvent": false,
+    "alwaysOpen": false
   },
   {
     "id": "gh-NXt3lpp8U5MrKq-D",

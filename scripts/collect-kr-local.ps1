@@ -14,6 +14,9 @@
 #      사람이 직접 누르는 절전·덮개 닫기는 막지 않는다. 호출이 실패해도 수집은 그대로 진행한다.
 #   ② 범위별 진행 기록(%LOCALAPPDATA%\FestivalCollector\progress-날짜.txt): 같은 날 다시 실행되면 끝난 범위는 건너뛰고
 #      남은 범위만 수집한다. 모든 범위가 끝나고 push까지 됐으면 바로 끝낸다. collect.js가 실패한 범위는 기록하지 않아 다음 실행에서 다시 한다.
+#   ④ (2026-12-13 승인) 작업 스케줄러의 배터리 실행 제한을 풀고 실행 한도를 1시간 30분으로 늘림 — 대신 배터리로 동작 중
+#      남은 양이 25% 미만이면 새 범위를 시작하지 않는다(실행 중인 범위는 끝까지 수집). 기존 작업 설정 백업:
+#      %LOCALAPPDATA%\FestivalCollector\task-backup-2026-12-13_pre-battery-timelimit.xml
 #   ③ 중단된 실행이 남긴 data 변경(커밋 전)은 시작할 때 먼저 커밋해 두고 origin/main과 구조 병합한다(이전: git pull --rebase).
 $ErrorActionPreference = "Stop"
 $repo = Split-Path -Parent $PSScriptRoot
@@ -79,7 +82,20 @@ try {
   Merge-Origin
 
   $failedScopes = @()
+  $lowBattery = $false
   foreach ($scope in $remaining) {
+    # 2026-12-13 추가(사용자 승인 — 작업 스케줄러의 배터리 실행 제한 해제): 배터리로 동작 중이고 남은 양이
+    # 기준(기본 25%) 미만이면 새 범위를 시작하지 않는다. 실행 중인 범위는 끝까지 수집하고, 끝난 범위만 저장·push한다.
+    # 남은 범위는 진행 기록에 없으니 같은 날 다음 실행(충전 후)에서 이어서 수집된다.
+    try {
+      $minBattery = if ($env:FESTIVAL_MIN_BATTERY) { [int]$env:FESTIVAL_MIN_BATTERY } else { 25 }
+      $bat = @(Get-CimInstance Win32_Battery -ErrorAction Stop)
+      if ($bat.Count -gt 0 -and $bat[0].BatteryStatus -eq 1 -and $bat[0].EstimatedChargeRemaining -lt $minBattery) {
+        Write-Host "배터리 부족($($bat[0].EstimatedChargeRemaining)% < $minBattery%, 충전 안 됨) — 남은 범위($scope 부터) 수집 중단, 다음 실행에서 이어서"
+        $lowBattery = $true
+        break
+      }
+    } catch { Write-Host "배터리 상태 확인 실패($($_.Exception.Message)) — 수집은 계속" }
     Write-Host "--- COLLECT_SCOPE=$scope ---"
     $env:COLLECT_SCOPE = $scope
     node scripts/collect.js
@@ -105,6 +121,7 @@ try {
     if (-not $pushed) { throw "git push 실패" }
     Write-Host "push 완료"
   }
+  if ($lowBattery) { throw "배터리 부족으로 일부 범위 수집 안 함 — 같은 날 다음 실행에서 이어서 수집" }
   if ($failedScopes.Count -eq 0) { Add-Done "pushed" }
   if ($failedScopes.Count -gt 0) { throw "collect.js 실패 범위: $($failedScopes -join ', ') — 같은 날 다음 실행에서 다시 수집" }
 } finally {

@@ -4293,5 +4293,26 @@
   "https://www.changwon.go.kr/cwportal/depart/11063/11090/13030.web?gcode=1329&idx=873890&amode=view": {
     "firstSeen": "2026-12-12T17:27:58.650Z",
     "org": "창원시 진해군항제 공지사항"
+  },
+  "https://www.truckgonggo.com/notice/boryeong-gaehwayesulgongwon-keuriseumaseuhaengsa-1225/": {
+    "firstSeen": "2026-12-13T21:09:54.741Z",
+    "org": "트럭공고(충남)",
+    "pendingRegion": "충남",
+    "note": "사이트맵 — 해당 지역 수집 때 담음"
+  },
+  "https://www.truckgonggo.com/notice/gokseong-hakgyo-keiteoring-1222/": {
+    "firstSeen": "2026-12-13T21:09:54.912Z",
+    "org": "트럭공고",
+    "note": "사이트맵 — 수집 지역 밖·지역 불명확"
+  },
+  "https://www.truckgonggo.com/notice/retcheureonpakeu-gyeoulchukje-1219-3/": {
+    "firstSeen": "2026-12-13T21:09:55.007Z",
+    "org": "트럭공고",
+    "note": "사이트맵 — 수집 지역 밖·지역 불명확"
+  },
+  "https://www.truckgonggo.com/notice/seoulapateu-1219/": {
+    "firstSeen": "2026-12-13T21:09:55.095Z",
+    "org": "트럭공고",
+    "note": "사이트맵 — 수집 지역 밖·지역 불명확"
   }
 }

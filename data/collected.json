@@ -17502,7 +17502,7 @@
     "somsatangMention": "unknown",
     "electricity": "unknown",
     "applyLinkStatus": "login",
-    "applyLinkCheckedAt": "2026-12-13",
+    "applyLinkCheckedAt": "2026-12-14",
     "recruitPhase": "open",
     "saleModes": {
       "onsiteCharacter": "unknown",
@@ -24001,7 +24001,7 @@
     "somsatangMention": "unknown",
     "electricity": "unknown",
     "applyLinkStatus": "login",
-    "applyLinkCheckedAt": "2026-12-13",
+    "applyLinkCheckedAt": "2026-12-14",
     "recruitPhase": "unknown",
     "saleModes": {
       "onsiteCharacter": "unknown",
@@ -25947,7 +25947,7 @@
     "somsatangMention": "unknown",
     "electricity": "unknown",
     "applyLinkStatus": "login",
-    "applyLinkCheckedAt": "2026-12-13",
+    "applyLinkCheckedAt": "2026-12-14",
     "recruitPhase": "unknown",
     "saleModes": {
       "onsiteCharacter": "unknown",
@@ -27161,11 +27161,11 @@
     "status": "approved",
     "organizerType": "private",
     "noticeType": "review",
-    "recruitStatus": "unknown",
-    "memo": "자동수집(플리모아 외부마켓소식 — 모음 사이트 공고, 원문: 네이버 블로그). 원문을 사람이 확인하기 전이라 자동 승인하지 않고 관리자 검토 대기로 둠. 플리모아 표시값: 일시 12/4(금)~2027.1/31(토), 장소 부산 중구 광복로, 부스비 운영자 문의, 선정 심사제. 원문 링크: https://blog.naver.com/angers1992/224500698192 [자동 승인 안 함: 원문이 블로그·카페·SNS(blog.naver.com)라 주최 측 원문인지 확인 불가] [2026-12-02 플리모아 재확인: applyEnd, boothCount] [2026-12-03 사용자 요청으로 승인 — 원문 미확인이라 \"확인 필요\"(review) 표시 유지] [2026-12-03 행사 종료일 정정: 일시 표시값의 끝 날짜(12/4(금)~2027.1/31(토)) 반영]",
-    "somsatangGrade": "B",
-    "somsatangNote": "추가 확인: 모집공고 원문 확인 전(모음 사이트·SNS 등 — 원문 확인 제한) / 참가자격(지역 제한) 미확인 / 식품(솜사탕) 판매 가능 여부 미확인 / 신청 폼·원문이 로그인 필요 — 응답 가능 여부는 직접 확인 · 사람 확인(2026-12-13): 모집 마감 12/13. 추가 확인: 참가자격·식품 판매 가능 여부·참가비(원문 네이버 블로그는 수집 차단으로 미확인). [2026-12-13 재확인] 핀틀 행사 상세(주최 부산 중구청, 출처 한국관광공사 축제 정보)에는 셀러 모집 정보 없음(모집 표시 없음). 모집 근거는 플리모아(원문 네이버 블로그 — 수집 차단)뿐, 표기 마감 12/13",
-    "somsatangCheckedAt": "2026-12-13",
+    "recruitStatus": "closed",
+    "memo": "자동수집(플리모아 외부마켓소식 — 모음 사이트 공고, 원문: 네이버 블로그). 원문을 사람이 확인하기 전이라 자동 승인하지 않고 관리자 검토 대기로 둠. 플리모아 표시값: 일시 12/4(금)~2027.1/31(토), 장소 부산 중구 광복로, 부스비 운영자 문의, 선정 심사제. 원문 링크: https://blog.naver.com/angers1992/224500698192 [자동 승인 안 함: 원문이 블로그·카페·SNS(blog.naver.com)라 주최 측 원문인지 확인 불가] [2026-12-02 플리모아 재확인: applyEnd, boothCount] [2026-12-03 사용자 요청으로 승인 — 원문 미확인이라 \"확인 필요\"(review) 표시 유지] [2026-12-03 행사 종료일 정정: 일시 표시값의 끝 날짜(12/4(금)~2027.1/31(토)) 반영] [2026-12-13 플리모아 재확인: 모집 마감 반영]",
+    "somsatangGrade": "closed",
+    "somsatangNote": "모집 마감(2026-12-13) · 사람 확인(2026-12-13): 모집 마감 12/13. 추가 확인: 참가자격·식품 판매 가능 여부·참가비(원문 네이버 블로그는 수집 차단으로 미확인). [2026-12-13 재확인] 핀틀 행사 상세(주최 부산 중구청, 출처 한국관광공사 축제 정보)에는 셀러 모집 정보 없음(모집 표시 없음). 모집 근거는 플리모아(원문 네이버 블로그 — 수집 차단)뿐, 표기 마감 12/13",
+    "somsatangCheckedAt": "2026-12-14",
     "somsatangManual": {
       "note": "모집 마감 12/13. 추가 확인: 참가자격·식품 판매 가능 여부·참가비(원문 네이버 블로그는 수집 차단으로 미확인). [2026-12-13 재확인] 핀틀 행사 상세(주최 부산 중구청, 출처 한국관광공사 축제 정보)에는 셀러 모집 정보 없음(모집 표시 없음). 모집 근거는 플리모아(원문 네이버 블로그 — 수집 차단)뿐, 표기 마감 12/13",
       "checkedAt": "2026-12-13",
@@ -27179,7 +27179,7 @@
     "electricity": "unknown",
     "applyLinkStatus": "login",
     "applyLinkCheckedAt": "2026-12-13",
-    "recruitPhase": "open",
+    "recruitPhase": "closed",
     "saleModes": {
       "onsiteCharacter": "unknown",
       "onsitePlain": "unknown",
@@ -27204,7 +27204,8 @@
     },
     "kidsFamily": false,
     "touristSpot": false,
-    "regularEvent": false
+    "regularEvent": false,
+    "alwaysOpen": false
   },
   {
     "id": "gh-xcDc815ev5FBoQjl",
@@ -27333,7 +27334,7 @@
     "somsatangMention": "unknown",
     "electricity": "unknown",
     "applyLinkStatus": "login",
-    "applyLinkCheckedAt": "2026-12-13",
+    "applyLinkCheckedAt": "2026-12-14",
     "recruitPhase": "unknown",
     "saleModes": {
       "onsiteCharacter": "unknown",
@@ -27411,7 +27412,7 @@
     "somsatangMention": "unknown",
     "electricity": "unknown",
     "applyLinkStatus": "login",
-    "applyLinkCheckedAt": "2026-12-13",
+    "applyLinkCheckedAt": "2026-12-14",
     "recruitPhase": "unknown",
     "saleModes": {
       "onsiteCharacter": "unknown",
@@ -30363,7 +30364,7 @@
     "somsatangMention": "unknown",
     "electricity": "unknown",
     "applyLinkStatus": "login",
-    "applyLinkCheckedAt": "2026-12-13",
+    "applyLinkCheckedAt": "2026-12-14",
     "recruitPhase": "unknown",
     "saleModes": {
       "onsiteCharacter": "unknown",
@@ -30441,7 +30442,7 @@
     "somsatangMention": "unknown",
     "electricity": "unknown",
     "applyLinkStatus": "login",
-    "applyLinkCheckedAt": "2026-12-13",
+    "applyLinkCheckedAt": "2026-12-14",
     "recruitPhase": "unknown",
     "saleModes": {
       "onsiteCharacter": "unknown",
@@ -30676,7 +30677,7 @@
     "somsatangMention": "unknown",
     "electricity": "unknown",
     "applyLinkStatus": "ok",
-    "applyLinkCheckedAt": "2026-12-13",
+    "applyLinkCheckedAt": "2026-12-14",
     "recruitPhase": "open",
     "saleModes": {
       "onsiteCharacter": "unknown",
@@ -30809,9 +30810,9 @@
     "boothEvidence": true,
     "recruitStatus": "unknown",
     "memo": "자동수집(GitHub Actions, 부산광역시 사회적경제지원센터 — 검증된 공식 URL). 제목에 판매·체험업체 모집으로 보이는 표현(먹거리쉼터·운영자·매대·마켓 셀러·부스 분양 등)이 있어 사람 확인 필요(자동 승인 안 함). 모집기간을 확인하지 못함 — 원문을 직접 확인하세요. 참가자격 근거: \"부산시 소재의 사회적경제기업\" (제한 지역: 부산시). 첨부 PDF·HWPX·HWP 공고문에서 세부정보를 추가로 확인함. [2026-12-02 현재 분석 코드로 재확인: applyMethod 보완] [2026-12-10 원문 확인: 신청기간 2026.11.25~모집마감 시까지(선착순), 행사 12/11~13 농심호텔 야외광장, 부산시 소재 사회적경제기업 대상]",
-    "somsatangGrade": "C",
-    "somsatangNote": "울산 사업자 신청 불가 — 참가자격 부산 한정(원문: \"부산시 소재 사회적경제기업 등(원문 신청자격)\") · 사람 확인(2026-12-10): 참가자격 '부산시 소재 사회적경제기업'(원문) — 울산 사업자 신청 불가.",
-    "somsatangCheckedAt": "2026-12-10",
+    "somsatangGrade": "closed",
+    "somsatangNote": "행사 종료(2026-12-13) · 사람 확인(2026-12-10): 참가자격 '부산시 소재 사회적경제기업'(원문) — 울산 사업자 신청 불가.",
+    "somsatangCheckedAt": "2026-12-14",
     "somsatangManual": {
       "note": "참가자격 '부산시 소재 사회적경제기업'(원문) — 울산 사업자 신청 불가.",
       "checkedAt": "2026-12-10",
@@ -30823,7 +30824,7 @@
     "onsiteCooking": "unknown",
     "somsatangMention": "unknown",
     "electricity": "unknown",
-    "recruitPhase": "unknown",
+    "recruitPhase": "closed",
     "saleModes": {
       "onsiteCharacter": "unknown",
       "onsitePlain": "unknown",
@@ -31111,7 +31112,7 @@
     "somsatangMention": "unknown",
     "electricity": "none",
     "applyLinkStatus": "login",
-    "applyLinkCheckedAt": "2026-12-13",
+    "applyLinkCheckedAt": "2026-12-14",
     "recruitPhase": "unknown",
     "saleModes": {
       "onsiteCharacter": "unknown",
@@ -31266,7 +31267,7 @@
     "somsatangMention": "unknown",
     "electricity": "unknown",
     "applyLinkStatus": "login",
-    "applyLinkCheckedAt": "2026-12-13",
+    "applyLinkCheckedAt": "2026-12-14",
     "recruitPhase": "unknown",
     "saleModes": {
       "onsiteCharacter": "unknown",
@@ -31344,7 +31345,7 @@
     "somsatangMention": "unknown",
     "electricity": "unknown",
     "applyLinkStatus": "login",
-    "applyLinkCheckedAt": "2026-12-13",
+    "applyLinkCheckedAt": "2026-12-14",
     "recruitPhase": "unknown",
     "saleModes": {
       "onsiteCharacter": "unknown",
@@ -31498,7 +31499,7 @@
     "somsatangMention": "unknown",
     "electricity": "unknown",
     "applyLinkStatus": "login",
-    "applyLinkCheckedAt": "2026-12-13",
+    "applyLinkCheckedAt": "2026-12-14",
     "recruitPhase": "unknown",
     "saleModes": {
       "onsiteCharacter": "unknown",
@@ -31576,7 +31577,7 @@
     "somsatangMention": "unknown",
     "electricity": "provided",
     "applyLinkStatus": "login",
-    "applyLinkCheckedAt": "2026-12-13",
+    "applyLinkCheckedAt": "2026-12-14",
     "recruitPhase": "unknown",
     "saleModes": {
       "onsiteCharacter": "prohibited",
@@ -32246,7 +32247,7 @@
     "somsatangMention": "unknown",
     "electricity": "unknown",
     "applyLinkStatus": "login",
-    "applyLinkCheckedAt": "2026-12-13",
+    "applyLinkCheckedAt": "2026-12-14",
     "recruitPhase": "unknown",
     "saleModes": {
       "onsiteCharacter": "unknown",
@@ -32309,9 +32310,9 @@
     "noticeType": "review",
     "recruitStatus": "unknown",
     "memo": "자동수집(트럭공고 — 푸드트럭 모집 모음 사이트, 단톡 모집글 · 원문 확인 필요). 원문(단체 대화방 등)을 사람이 확인하기 전이라 자동 승인하지 않고 관리자 검토 대기로 둠. 연락처는 사이트 로그인 필요(수집 안 함). 트럭공고 표시값: 일시 12월13일 일요일, 장소 부산 · 부산아파트, 입점비 전기·가스, 수수료 매출 5%, 시간 오전10시 오후8시까지 (입차 오전10시 · 출차 오후8시), 모집 4대, 참고 플마&장터&푸드트럭 진행. [2026-12-10 재검증: 푸드트럭 모집 공고(플리마켓 셀러 모집 아님) — C]",
-    "somsatangGrade": "C",
-    "somsatangNote": "원문 확인 결과 사업 목적과 맞지 않음 · 원문 근거: 식품 판매 가능(\"푸드트럭\") · 사람 확인(2026-12-10): 트럭공고 상세 재확인: 이 공고는 푸드트럭 모집이고 \"플마&장터\"는 행사 구성 설명 — 플리마켓 셀러 모집 경로는 이 공고에 없음(푸드트럭 미보유)",
-    "somsatangCheckedAt": "2026-12-10",
+    "somsatangGrade": "closed",
+    "somsatangNote": "행사 종료(2026-12-13) · 원문 근거: 식품 판매 가능(\"푸드트럭\") · 사람 확인(2026-12-10): 트럭공고 상세 재확인: 이 공고는 푸드트럭 모집이고 \"플마&장터\"는 행사 구성 설명 — 플리마켓 셀러 모집 경로는 이 공고에 없음(푸드트럭 미보유)",
+    "somsatangCheckedAt": "2026-12-14",
     "somsatangManual": {
       "note": "트럭공고 상세 재확인: 이 공고는 푸드트럭 모집이고 \"플마&장터\"는 행사 구성 설명 — 플리마켓 셀러 모집 경로는 이 공고에 없음(푸드트럭 미보유)",
       "checkedAt": "2026-12-10",
@@ -32326,7 +32327,7 @@
     "electricity": "unknown",
     "applyLinkStatus": "ok",
     "applyLinkCheckedAt": "2026-12-10",
-    "recruitPhase": "unknown",
+    "recruitPhase": "closed",
     "saleModes": {
       "onsiteCharacter": "unknown",
       "onsitePlain": "unknown",
@@ -32558,7 +32559,7 @@
     "somsatangMention": "unknown",
     "electricity": "unknown",
     "applyLinkStatus": "login",
-    "applyLinkCheckedAt": "2026-12-13",
+    "applyLinkCheckedAt": "2026-12-14",
     "recruitPhase": "unknown",
     "saleModes": {
       "onsiteCharacter": "unknown",
@@ -32636,7 +32637,7 @@
     "somsatangMention": "unknown",
     "electricity": "none",
     "applyLinkStatus": "login",
-    "applyLinkCheckedAt": "2026-12-13",
+    "applyLinkCheckedAt": "2026-12-14",
     "recruitPhase": "unknown",
     "saleModes": {
       "onsiteCharacter": "unknown",
@@ -32714,7 +32715,7 @@
     "somsatangMention": "unknown",
     "electricity": "unknown",
     "applyLinkStatus": "login",
-    "applyLinkCheckedAt": "2026-12-13",
+    "applyLinkCheckedAt": "2026-12-14",
     "recruitPhase": "unknown",
     "saleModes": {
       "onsiteCharacter": "unknown",
@@ -32952,7 +32953,7 @@
     "somsatangMention": "unknown",
     "electricity": "unknown",
     "applyLinkStatus": "login",
-    "applyLinkCheckedAt": "2026-12-13",
+    "applyLinkCheckedAt": "2026-12-14",
     "recruitPhase": "unknown",
     "saleModes": {
       "onsiteCharacter": "prohibited",
@@ -33030,7 +33031,7 @@
     "somsatangMention": "unknown",
     "electricity": "unknown",
     "applyLinkStatus": "login",
-    "applyLinkCheckedAt": "2026-12-13",
+    "applyLinkCheckedAt": "2026-12-14",
     "recruitPhase": "unknown",
     "saleModes": {
       "onsiteCharacter": "prohibited",
@@ -33108,7 +33109,7 @@
     "somsatangMention": "unknown",
     "electricity": "unknown",
     "applyLinkStatus": "ok",
-    "applyLinkCheckedAt": "2026-12-13",
+    "applyLinkCheckedAt": "2026-12-14",
     "applyEndTime": "18:00",
     "recruitPhase": "open",
     "saleModes": {
@@ -33266,7 +33267,7 @@
     "somsatangMention": "unknown",
     "electricity": "unknown",
     "applyLinkStatus": "login",
-    "applyLinkCheckedAt": "2026-12-13",
+    "applyLinkCheckedAt": "2026-12-14",
     "recruitPhase": "unknown",
     "saleModes": {
       "onsiteCharacter": "unknown",
@@ -33344,7 +33345,7 @@
     "somsatangMention": "unknown",
     "electricity": "unknown",
     "applyLinkStatus": "login",
-    "applyLinkCheckedAt": "2026-12-13",
+    "applyLinkCheckedAt": "2026-12-14",
     "recruitPhase": "unknown",
     "saleModes": {
       "onsiteCharacter": "unknown",
@@ -33653,7 +33654,7 @@
     "somsatangMention": "unknown",
     "electricity": "unknown",
     "applyLinkStatus": "ok",
-    "applyLinkCheckedAt": "2026-12-13",
+    "applyLinkCheckedAt": "2026-12-14",
     "recruitPhase": "open",
     "saleModes": {
       "onsiteCharacter": "unknown",
@@ -34686,7 +34687,7 @@
     "somsatangMention": "unknown",
     "electricity": "unknown",
     "applyLinkStatus": "login",
-    "applyLinkCheckedAt": "2026-12-13",
+    "applyLinkCheckedAt": "2026-12-14",
     "recruitPhase": "unknown",
     "saleModes": {
       "onsiteCharacter": "unknown",
@@ -36622,7 +36623,7 @@
     "somsatangMention": "unknown",
     "electricity": "unknown",
     "applyLinkStatus": "login",
-    "applyLinkCheckedAt": "2026-12-13",
+    "applyLinkCheckedAt": "2026-12-14",
     "recruitPhase": "unknown",
     "saleModes": {
       "onsiteCharacter": "unknown",
@@ -36780,7 +36781,7 @@
     "somsatangMention": "unknown",
     "electricity": "unknown",
     "applyLinkStatus": "login",
-    "applyLinkCheckedAt": "2026-12-13",
+    "applyLinkCheckedAt": "2026-12-14",
     "recruitPhase": "unknown",
     "saleModes": {
       "onsiteCharacter": "unknown",
@@ -36937,7 +36938,7 @@
     "somsatangMention": "unknown",
     "electricity": "unknown",
     "applyLinkStatus": "login",
-    "applyLinkCheckedAt": "2026-12-13",
+    "applyLinkCheckedAt": "2026-12-14",
     "recruitPhase": "unknown",
     "saleModes": {
       "onsiteCharacter": "unknown",
@@ -37015,7 +37016,7 @@
     "somsatangMention": "unknown",
     "electricity": "unknown",
     "applyLinkStatus": "login",
-    "applyLinkCheckedAt": "2026-12-13",
+    "applyLinkCheckedAt": "2026-12-14",
     "recruitPhase": "unknown",
     "saleModes": {
       "onsiteCharacter": "unknown",
@@ -38028,7 +38029,7 @@
     "somsatangMention": "unknown",
     "electricity": "unknown",
     "applyLinkStatus": "login",
-    "applyLinkCheckedAt": "2026-12-13",
+    "applyLinkCheckedAt": "2026-12-14",
     "recruitPhase": "open",
     "saleModes": {
       "onsiteCharacter": "unknown",
@@ -38106,7 +38107,7 @@
     "somsatangMention": "unknown",
     "electricity": "unknown",
     "applyLinkStatus": "login",
-    "applyLinkCheckedAt": "2026-12-13",
+    "applyLinkCheckedAt": "2026-12-14",
     "recruitPhase": "unknown",
     "saleModes": {
       "onsiteCharacter": "unknown",
@@ -38184,7 +38185,7 @@
     "somsatangMention": "unknown",
     "electricity": "unknown",
     "applyLinkStatus": "login",
-    "applyLinkCheckedAt": "2026-12-13",
+    "applyLinkCheckedAt": "2026-12-14",
     "recruitPhase": "unknown",
     "saleModes": {
       "onsiteCharacter": "unknown",
@@ -38262,7 +38263,7 @@
     "somsatangMention": "unknown",
     "electricity": "unknown",
     "applyLinkStatus": "login",
-    "applyLinkCheckedAt": "2026-12-13",
+    "applyLinkCheckedAt": "2026-12-14",
     "recruitPhase": "unknown",
     "saleModes": {
       "onsiteCharacter": "unknown",
@@ -39342,7 +39343,7 @@
     "recruitStatus": "unknown",
     "memo": "자동수집(GitHub Actions, 경산문화관광재단 — 검증된 공식 URL). 제목만으로는 모집공고 여부가 불분명하지만 본문에 부스 관련 표현이 있어 사람 확인 필요. 모집기간을 확인하지 못함 — 원문을 직접 확인하세요.",
     "applyLinkStatus": "ok",
-    "applyLinkCheckedAt": "2026-12-13",
+    "applyLinkCheckedAt": "2026-12-14",
     "somsatangGrade": "B",
     "somsatangNote": "추가 확인: 모집공고 원문 확인 전(모음 사이트·SNS 등 — 원문 확인 제한) / 모집 여부 미확인(마감일·상시 모집 표기 없음) / 참가자격(지역 제한) 미확인 / 식품(솜사탕) 판매 가능 여부 미확인 · 사람 확인(2026-12-10): 첨부 공고문이 암호화된 배포용 HWPX라 모집기간·참가자격을 읽을 수 없음(게시 2026-09-14). 2025년 행사는 10/17~19였고 2026년 일정은 공개 자료로 미확인 — 이미 지났을 가능성이 높지만 확인 전이라 B 유지",
     "ulsanApplicable": "unknown",
@@ -42931,7 +42932,7 @@
     "recruitStatus": "unknown",
     "memo": "자동수집(GitHub Actions, 경주시청 공지사항(제목 검색) — 검증된 공식 URL). 제목에 판매부스/체험부스/프리마켓/셀러 등 부스 모집 키워드가 명확히 포함됨 — 우선 검토 대상. 모집기간을 확인하지 못함 — 원문을 직접 확인하세요. [2026-12-11 확인: 본문이 포스터 이미지 한 장뿐(텍스트·첨부 없음) — 모집기간·참가자격은 원문 포스터 확인 필요(추정하지 않음)]",
     "applyLinkStatus": "ok",
-    "applyLinkCheckedAt": "2026-12-13",
+    "applyLinkCheckedAt": "2026-12-14",
     "somsatangGrade": "B",
     "somsatangNote": "추가 확인: 모집 여부 미확인(마감일·상시 모집 표기 없음) / 참가자격(지역 제한) 미확인 / 식품(솜사탕) 판매 가능 여부 미확인",
     "ulsanApplicable": "unknown",
@@ -44285,7 +44286,7 @@
     "recruitStatus": "open",
     "memo": "자동수집(GitHub Actions, 경상남도 사천시청 — 검증된 공식 URL). 제목은 일반 참가자·프로그램 모집으로 보이지만 본문에 부스 관련 표현이 있어 사람 확인 필요. 모집기간을 확인하지 못함 — 원문을 직접 확인하세요. 첨부 중 신청서·서약서 양식만 읽혔고 공고문(스캔 이미지 등)은 자동 분석하지 못함 — 모집기간·참가자격·참가비는 첨부 공고문 원문 확인 필요. [2026-12-13 사람 확인(첨부 '제8회 선진리성 벚꽃축제 공연, 판매, 체험 부스 참가 안내.hwpx'): 신청기간 2026. 12. 10. ~ 2027. 1. 15., 행사 벚꽃 개화기(추후 확정), 문의 010-4590-8718·055-831-5111. 이전 신청방법 칸의 '민원의 변경 및 취하…민원 편람(서식)'은 사이드바 민원서식을 첨부로 잘못 읽은 값이라 원문 값으로 바로잡음] [2026-12-13 승인 — 공식 공고 원문(첨부 안내문)에서 모집 분야·신청기간·신청방법 확인(자동 승인 기준과 같음)]",
     "applyLinkStatus": "ok",
-    "applyLinkCheckedAt": "2026-12-13",
+    "applyLinkCheckedAt": "2026-12-14",
     "somsatangGrade": "A",
     "somsatangNote": "관련 모집 분야(디저트·먹거리·포장식품) 명시 — 솜사탕 판매 허용 여부는 주최 측 문의 필요(판매 확정 아님) · 원문 근거: 식품 판매 가능(\"모집 분야(판매 분야): 농특산물·공예·잡화·식품\") · 사람 확인(2026-12-13): [2026-12-13 재확인] 사천시 공식 공지·첨부 안내문 확인: 신청 2026-12-10~2027-01-15(방문·전자우편), 판매부스 분야에 식품, 지역 제한 문구 없음. 행사일(벚꽃 개화기)·참가비 미정 — 솜사탕 품목 허용은 추진위 문의 필요",
     "ulsanApplicable": "yes",
@@ -44654,7 +44655,7 @@
     "recruitStatus": "unknown",
     "memo": "자동수집(플리모아 외부마켓소식 — 모음 사이트 공고, 원문: 네이버 카페 (문화상점)). 원문을 사람이 확인하기 전이라 자동 승인하지 않고 관리자 검토 대기로 둠. 플리모아 표시값: 일시 12/30(수)~1/3(일), 장소 충남 평택시 모다아울렛행담도서평택점, 부스비 운영자 문의, 선정 심사제. 원문 링크: https://cafe.naver.com/pandamarket/667500 [자동 승인 안 함: 원문이 블로그·카페·SNS(cafe.naver.com)라 주최 측 원문인지 확인 불가]",
     "applyLinkStatus": "login",
-    "applyLinkCheckedAt": "2026-12-13",
+    "applyLinkCheckedAt": "2026-12-14",
     "somsatangGrade": "B",
     "somsatangNote": "추가 확인: 모집공고 원문 확인 전(모음 사이트·SNS 등 — 원문 확인 제한) / 모집 여부 미확인(마감일·상시 모집 표기 없음) / 참가자격(지역 제한) 미확인 / 식품(솜사탕) 판매 가능 여부 미확인 / 신청 폼·원문이 로그인 필요 — 응답 가능 여부는 직접 확인",
     "ulsanApplicable": "unknown",
@@ -44872,7 +44873,7 @@
     "recruitStatus": "open",
     "memo": "자동수집(GitHub Actions, 동성로 놀장 운영사무국 — 검증된 공식 URL). 제목에 판매부스/체험부스/프리마켓/셀러 등 부스 모집 키워드가 명확히 포함됨 — 우선 검토 대상. 모집기간을 확인하지 못함 — 원문을 직접 확인하세요. [2026-12-12 사람 확인(dnf25.com/booth): 2027 설날 놀장 2/6(토)~2/9(화) 4일간, 2월 이후 13~14·20~21·27~3/1 회차, 1월 혹한기 휴장, 신청기간 상시 모집]",
     "applyLinkStatus": "ok",
-    "applyLinkCheckedAt": "2026-12-13",
+    "applyLinkCheckedAt": "2026-12-14",
     "somsatangGrade": "A",
     "somsatangNote": "관련 모집 분야(디저트·먹거리·포장식품) 명시 — 솜사탕 판매 허용 여부는 주최 측 문의 필요(판매 확정 아님) · 원문 근거: 식품 판매 가능(\"모집 분야: 먹거리(디저트\") · 사람 확인(2026-12-13): 운영사무국 공식 누리집 원문 확인 — 설날 놀장 2027-02-06~02-09, 신청기간 '상시 모집', 모집 분야 '먹거리(디저트)' 포함, 지역 제한 문구 없음. 참가비·솜사탕 허용·전기는 신청서·운영사무국 확인 필요. [2026-12-13 재확인] 공식 공지(29)·/booth 재확인: 2027 설날 놀장(2/6~9) 회차 부스 상시 모집(설연휴 부스신청 버튼 별도). 2027 연간 먹거리 계약(접수 ~2/5)과 신청 경로가 다른 별개 모집 — 먹거리 부스는 연간계약 업체와 배치가 겹칠 수 있어 문의 필요",
     "ulsanApplicable": "yes",
@@ -44949,7 +44950,7 @@
     "recruitStatus": "open",
     "memo": "자동수집(GitHub Actions, 동성로 놀장 운영사무국 — 검증된 공식 URL). 제목에 판매부스/체험부스/프리마켓/셀러 등 부스 모집 키워드가 명확히 포함됨 — 우선 검토 대상. 모집기간을 확인하지 못함 — 원문을 직접 확인하세요. [2026-12-12 사람 확인(dnf25.com/booth): 12월 운영 11~13일·18~20일·24~27일(크리스마스 놀장), 매주 토·일 13~21시, 신청기간 상시 모집]",
     "applyLinkStatus": "ok",
-    "applyLinkCheckedAt": "2026-12-13",
+    "applyLinkCheckedAt": "2026-12-14",
     "somsatangGrade": "A",
     "somsatangNote": "관련 모집 분야(디저트·먹거리·포장식품) 명시 — 솜사탕 판매 허용 여부는 주최 측 문의 필요(판매 확정 아님) · 원문 근거: 식품 판매 가능(\"모집 분야: 먹거리(디저트\") · 사람 확인(2026-12-13): 운영사무국 공식 누리집 원문 확인 — 신청기간 '상시 모집', 모집 분야 '먹거리(디저트)' 포함, 지역 제한 문구 없음. 남은 회차 12/18~20, 12/24~27. 참가비·솜사탕 허용·전기는 신청서(네이버폼 — robots상 자동 열람 안 함)·운영사무국 확인 필요. [2026-12-13 재확인] 공식 공지(28)·/booth 재확인: 회차별 부스 상시 모집(12월 신청·크리스마스 놀장 신청 버튼 별도). 12/11~13 회차는 13일로 끝, 남은 회차 12/18~20·12/24~27. 2027 연간 먹거리 계약 모집과는 별개",
     "ulsanApplicable": "yes",

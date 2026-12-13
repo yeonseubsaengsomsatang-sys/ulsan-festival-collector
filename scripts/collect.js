@@ -4179,9 +4179,15 @@ function parseFleamoaRecruitState(m, todayIso) {
   if (notice || m.tab === "마감" || /모집\s*마감/.test(m.subtitle || "")) {
     let end = null;
     if (notice) {
+      // 2026-12-13 수정: 이 문구의 날짜는 아직 오지 않은 마감일(대개 행사 마지막 날)일 때도 있다(실측 — 12-12 재확인에서
+      // "12월 13일에 모집이 끝났어요", 행사 12/11~12/13). 예전엔 오늘 이후면 무조건 작년으로 봐서 2025-12-13으로 저장됐다.
+      // 작년·올해·내년 중 오늘+31일을 넘지 않는 가장 늦은 날짜로 본다(연말·연초 경계 포함, 먼 미래는 작년 마감으로 봄).
       const today = parseKoDate(todayIso);
-      end = parseKoMonthDay(notice[1], notice[2], today.getUTCFullYear());
-      if (end && end > today) end = parseKoMonthDay(notice[1], notice[2], today.getUTCFullYear() - 1);
+      const y = today.getUTCFullYear();
+      const limit = today.getTime() + 31 * 24 * 60 * 60 * 1000;
+      for (const cand of [y - 1, y, y + 1].map((yy) => parseKoMonthDay(notice[1], notice[2], yy))) {
+        if (cand && cand.getTime() <= limit && (!end || cand > end)) end = cand;
+      }
     }
     return { recruitStatus: "closed", applyEnd: end ? end.toISOString().slice(0, 10) : null, alwaysOpen: false };
   }
@@ -8257,7 +8263,7 @@ async function main() {
   const gradeToday = new Date(Date.now() + 9 * 3600e3).toISOString().slice(0, 10);
   // 모집 중인 A·B 공고의 신청 링크를 먼저 열어 본다(열리지 않음·구글폼 응답 마감은 등급에 반영). 실패해도 저장은 계속.
   try {
-    const linkChecked = await checkApplyLinks(merged, gradeToday, { userAgent: BROWSER_UA });
+    const linkChecked = await checkApplyLinks(merged, gradeToday, { userAgent: BROWSER_UA, keepRecentOk: !!process.env.GITHUB_ACTIONS });
     const linkBad = merged.filter((i) => i.applyLinkCheckedAt === gradeToday && /^(error|form_closed)/.test(i.applyLinkStatus || ""));
     console.log(`신청 링크 확인 ${linkChecked}건 — 열리지 않음·응답 마감 ${linkBad.length}건${linkBad.length ? ": " + linkBad.map((i) => `${i.name.slice(0, 20)}(${i.applyLinkStatus})`).join(", ") : ""}`);
   } catch (err) {

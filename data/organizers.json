@@ -2108,12 +2108,12 @@
         "text": "미확인",
         "confirmed": false
       },
-      "foodSellers": null,
+      "foodSellers": false,
       "dessertSellers": null,
       "feePublic": "공개 — 팀당 1만원(현장 식사 쿠폰 전환)",
       "reliability": "중",
       "autoCollect": "부분 자동 — 공식 채널은 로그인 필요, 플랫폼에 올라온 공고만 수집(실적 있음)",
-      "checkedAt": "2026-12-10",
+      "checkedAt": "2026-12-13",
       "id": "machi-gongjakso",
       "name": "마치공작소(충주 깊은산속 옹달샘 사과축제)",
       "type": "공간 축제 마켓",
@@ -2126,7 +2126,7 @@
       "frequency": "시즌(12/26)",
       "pastRecord": "핀틀 1건(마감 12/14)",
       "grade": "B",
-      "gradeReason": "아나바다·일반 셀러 — 식품 허용 미확인",
+      "gradeReason": "아나바다·일반 셀러 — 핀틀 공개 상세(2026-12-13) 판매 품목 '의류·도서·장난감·육아용품·생활용품 등'으로 식품 언급 없음(솜사탕 가능성 낮음, 허용 여부 미확인)",
       "collectStatus": {
         "class": "auto-platform-only",
         "channel": "인스타그램(신청 링크)",
@@ -3663,6 +3663,40 @@
         "class": "manual",
         "channel": "경남관광재단 공고",
         "evidence": "보도만 확인, 공개 셀러 모집 아님",
+        "checkedAt": "2026-12-13"
+      }
+    },
+    {
+      "homepage": null,
+      "sns": [],
+      "regular": null,
+      "nextExpected": {
+        "text": "미확인 — 2026년 1회 확인(크리스마스 시즌 행사)",
+        "confirmed": false
+      },
+      "foodSellers": true,
+      "dessertSellers": null,
+      "feePublic": "공개 — 4일 전일 40만원(부가세 별도), 얼리버드(11/3~11/11) 별도(원문 기록은 수집 항목 '경주 크리스마스페어' 참조)",
+      "reliability": "중",
+      "autoCollect": "부분 자동 — 핀틀·플리마켓 닷컴 경유 수집(실적 있음), 주최 측 원문은 SNS",
+      "checkedAt": "2026-12-13",
+      "id": "teumi-gyeongju",
+      "name": "틈이(경주 크리스마스 페어 주최)",
+      "type": "시즌 페어 운영",
+      "aliases": "틈이|경주 크리스마스 페어|경주 크리스마스페어",
+      "recruitPage": "핀틀 모집 상세(pintl.so/recruitments/gyeongbuk-gyeongjusi-20231224)",
+      "regions": [
+        "경북"
+      ],
+      "venues": "경주 화백컨벤션센터(HICO) 1층 전시관(플리마켓 닷컴 공고 표기)",
+      "frequency": "시즌(2026-12-24~27)",
+      "pastRecord": "핀틀 1건 — 2026 경주 크리스마스 페어 판매부스 모집(모집 마감 시까지)",
+      "grade": "B",
+      "gradeReason": "유효 공고 1건(2026-12) — 식품 판매 가능(현장 조리는 인덕션만), 솜사탕 허용 미확인. 반복 개최 여부 확인 전이라 B",
+      "collectStatus": {
+        "class": "auto-platform-only",
+        "channel": "핀틀·플리마켓 닷컴",
+        "evidence": "플랫폼 경유 수집 1건(2026-12) — 공식 채널 SNS",
         "checkedAt": "2026-12-13"
       }
     }

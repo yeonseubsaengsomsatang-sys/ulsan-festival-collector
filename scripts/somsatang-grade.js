@@ -400,6 +400,10 @@ async function checkApplyLink(url, { timeoutMs = 15000, userAgent = "Mozilla/5.0
   }
 }
 // 확인 대상만 골라 동시 4개씩 확인한다. 확인한 공고 수를 돌려준다.
+// 2026-12-13: 열리지 않으면 3초 뒤 한 번 더 열어 본다. opts.keepRecentOk(GitHub Actions — 해외 IP)면 이틀 안에 "ok"로
+// 확인된 링크는 이번 실패로 덮어쓰지 않는다(실측: 공주시 eminwon 공고가 Actions 실행마다 ok·접속 실패·HTTP 400을 오갔고,
+// 같은 날 한국 IP에서는 매번 정상). 실제로 막힌 링크는 매일 PC(한국 IP) 수집에서 오류로 기록된다.
+const isLinkError = (s) => /^error/.test(s || "");
 async function checkApplyLinks(items, today, opts = {}) {
   const targets = items.filter(
     (i) =>
@@ -415,7 +419,17 @@ async function checkApplyLinks(items, today, opts = {}) {
   const worker = async () => {
     while (idx < targets.length) {
       const item = targets[idx++];
-      item.applyLinkStatus = await checkApplyLink(item.applyLink, opts);
+      let status = await checkApplyLink(item.applyLink, opts);
+      if (isLinkError(status)) {
+        await new Promise((r) => setTimeout(r, opts.retryDelayMs ?? 3000));
+        status = await checkApplyLink(item.applyLink, opts);
+      }
+      const recentOk =
+        item.applyLinkStatus === "ok" &&
+        item.applyLinkCheckedAt &&
+        Date.parse(today) - Date.parse(item.applyLinkCheckedAt) <= 2 * 24 * 60 * 60 * 1000;
+      if (isLinkError(status) && opts.keepRecentOk && recentOk) continue;
+      item.applyLinkStatus = status;
       item.applyLinkCheckedAt = today;
     }
   };

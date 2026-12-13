@@ -53,3 +53,9 @@
   - 부산 수영구청: PC(한국 IP) 수집 성공 → GitHub Actions 실패는 해외 IP 문제로 확인
   - 공주 고맛나루 신청 링크: PC 실행에서 ok로 갱신
 - [4단계] 저장 데이터 7건 마감일 연도 정정(백업 data/backup_2026-12-13_pre-year-fix.json): applyEnd·memo·등급 메모 3칸씩 21줄, 646건 유지·누락 0
+
+## 17:20 마무리(실측)
+- push b60f3bb → Pages 배포 성공. 운영 collected 646·organizers 106·board_status·web/index.html 로컬과 완전 일치, 신세계 부산점 마감 2026-12-13 반영
+- Playwright 렌더링(PC 1366·모바일 390, 홈·#biz·#organizers): 콘솔 오류 0, 가로 넘침 0, #organizers에 '틈이' 노출
+- 남은 작업: 대구·충남·충북 오늘 수집(충전 필요 — 21:00 실행), 부산시청·울산 중구청·안동시청(HTTP 400) 실패 원인, 당진 주간 재확인,
+  A+ 근거 확보(솜사탕 허용 원문), 핀틀 미수집 NC 대전유성점(대전 — 지역 범위 결정 필요)

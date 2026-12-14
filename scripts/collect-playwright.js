@@ -16,6 +16,7 @@
 
 const LIST_WAIT_TIMEOUT_MS = 40000; // 2026-11-03: 20s→40s (느린 구청 서버 대응)
 
+const { isClassicTlsHost, routeClassicTls } = require("./tls-classic");
 function loadChromium() {
   return require("playwright").chromium;
 }
@@ -62,6 +63,8 @@ async function fetchEminwonCandidatesOnce(listUrl, keywordRe, noiseRe, options =
     const page = await browser.newPage();
     // options.abort: 서버에서 응답이 오지 않아 화면을 멈추게 하는 부속 파일 주소(밀양 /emwp/js/common.js) — 기다리지 않는다.
     for (const pattern of options.abort || []) await page.route(pattern, (route) => route.abort());
+    // 2026-12-14(사용자 승인): 당진시청·울산 중구청만 기존 TLS 키 교환으로 받는다(scripts/tls-classic.js — 다른 기관은 그대로).
+    if (isClassicTlsHost(listUrl)) await routeClassicTls(page);
     // options.timeoutMs: 목록 조회 자체가 느린 서버(천안 실측 — 목록 POST 하나에 15초 안팎, 수집 때 40초 초과)만 대기 한도를 늘린다.
     const waitMs = options.timeoutMs || LIST_WAIT_TIMEOUT_MS;
     const res = await page.goto(listUrl, { waitUntil: "networkidle", timeout: waitMs });

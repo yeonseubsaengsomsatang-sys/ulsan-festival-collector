@@ -84,3 +84,15 @@
 - 당진시청·울산 중구청 반복 실패 원인: PC의 Node 24(OpenSSL 3.5)·Chromium이 TLS에 양자내성 혼합 키(X25519MLKEM768)를 보내면 두 서버가 응답하지 않음
   (TCP 연결은 정상, TLS 단계에서 멈춤). 같은 PC에서 고전 키 교환(X25519·P-256)만 쓰면 0.1초 만에 연결·인증서 검증 정상(authorized=true), curl(Schannel)도 정상.
   울산 중구청이 GitHub Actions에서는 성공하는 것과 일치(Actions Node 버전 차이로 추정). 대응(키 교환 방식 지정)은 보안 설정 변경에 해당할 수 있어 승인 전까지 변경 안 함
+
+## 2026-12-14 16:41~16:50 당진·울산 중구청 TLS 방식 적용(사용자 승인 — 두 기관 한정)·판정 문구 구분(실측)
+- 백업: data/backup_2026-12-14_pre-tls-classic/(collect.js·collect-playwright.js·somsatang-grade.js)
+- scripts/tls-classic.js 신설: 대상 주소 eminwon.dangjin.go.kr·eminwon.junggu.ulsan.kr·www.junggu.ulsan.kr(울산 중구청 누리집 — 게시판 3개와
+  목록 화면 꾸밈 파일이 같은 문제)만 고전 키 교환(X25519·P-256·P-384)으로 연결. 인증서 검증(rejectUnauthorized true)·호스트명 검증(기본) 유지 —
+  잘못된 호스트명으로 연결 시 ERR_TLS_CERT_ALTNAME_INVALID로 거부 확인. 대상 외 주소는 거부. 전역 TLS·Windows 설정 변경 없음
+  - Node fetch: 이 프로세스의 fetch에서 대상 주소만 우회 경로로 보냄(다른 주소는 원래 fetch — 울산 북구 eminwon·울산시·공주 eminwon·핀틀 200 확인)
+  - Playwright eminwon 목록: 대상 주소 요청만 page.route로 받아 돌려줌(브라우저 TLS 설정은 그대로)
+- 실제 수집 확인(수집기 함수 직접 호출): 당진 목록 10건·상세 200(제목 일치), 울산 중구 목록 10건·상세 200(제목 일치), 중구 누리집 게시판 200,
+  다른 기관 울산 북구 목록 10건 정상. 전체 범위 수집(약 22분)은 시간 부족으로 다음 예약 실행에서 확인
+- 판정 문구 구분(somsatang-grade.js): "…가능/허용 여부 미확인·확인 필요·문의 필요·표기 없음" 구절을 판정 전에 중화, "포장(된) 제품·식품만"→포장 가능+현장 불가,
+  "현장 제작 불가"→현장 불가. 시험 15건(변경 전 코드 8/15 → 15/15). 저장 공고 656건에 적용: 등급·판매 방식·식품 칸 변경 0건

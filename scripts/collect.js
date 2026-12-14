@@ -30,6 +30,8 @@ const { PDFParse } = require("pdf-parse");
 const zlib = require("zlib");
 // 2026-12-10 신설(요청사항 — 솜사탕연구소 참가 가능성 등급 자동 분류): 판정 규칙은 별도 모듈(scripts/somsatang-grade.js).
 const { gradeAll, detectSaleTerms, checkApplyLinks } = require("./somsatang-grade");
+// 2026-12-14(사용자 승인): 당진시청·울산 중구청 주소만 기존 TLS 키 교환으로 연결(scripts/tls-classic.js — 인증서·호스트명 검증 유지).
+require("./tls-classic").installClassicTlsFetch();
 // 2026-10-23 신설: 북구청·동구청·남구청의 eminwon(새올전자민원) "고시공고" 목록은
 // 페이지 로드 시 JS가 자동으로 서버에 POST를 보내 채우는 구조라 순수 fetch()로는
 // 빈 틀만 받아진다 — 목록 "발견"에만 헤드리스 브라우저(Playwright)를 쓰고, 상세 조회·

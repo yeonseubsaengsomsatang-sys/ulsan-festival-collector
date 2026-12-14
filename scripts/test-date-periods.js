@@ -158,5 +158,31 @@ for (const [name, text, s, e] of cases) {
   }
 }
 
+// 2026-12-14 판정 문구 구분 — 가능 / 불가 / 가능 여부 미확인 / 포장 제품만 / 현장 제작 불가
+{
+  const { detectSaleTerms } = require("./somsatang-grade");
+  const wording = [
+    ["솜사탕 판매 가능", "somsatang", "allowed"],
+    ["솜사탕 판매 불가", "somsatang", "excluded"],
+    ["솜사탕 판매 가능 여부 미확인", "somsatang", "unknown"],
+    ["솜사탕 판매 가능 여부는 주최 측 문의 필요", "somsatang", "unknown"],
+    ["포장 제품만 판매 가능", "packaged", "allowed"],
+    ["포장 제품만 판매 가능", "onsite", "prohibited"],
+    ["현장 제작 불가", "onsite", "prohibited"],
+    ["식품 가능 여부는 여전히 미확인", "food", "unknown"], // 실측: 2026-12-14 사람 메모가 식품 가능으로 읽혔던 문장
+    ["식품 판매 가능 여부 미확인 / 먹거리 부스 모집", "food", "allowed"],
+    ["모집 분야: 먹거리(디저트) · 솜사탕 허용 여부 미확인", "food", "allowed"],
+    ["모집 분야: 먹거리(디저트) · 솜사탕 허용 여부 미확인", "somsatang", "unknown"],
+    ["즉석조리 불가", "onsite", "prohibited"],
+    ["현장 조리 가능 여부 확인 필요", "onsite", "unknown"],
+    ["디저트류 등 포장된 완제품만 가능", "packaged", "allowed"],
+    ["식품 판매 불가", "food", "prohibited"],
+  ];
+  for (const [t, k, e] of wording) {
+    const r = detectSaleTerms(t)[k];
+    check(`판정 문구: "${t}" ${k}`, r === e, r);
+  }
+}
+
 console.log(fail ? `실패 ${fail}건` : "전부 통과");
 process.exit(fail ? 1 : 0);

@@ -139,5 +139,24 @@ for (const [name, text, s, e] of cases) {
   }
 }
 
+// 2026-12-14 해외 박람회·수출 상담회 제외 — 국내 판매·체험 부스 모집(국제 축제 포함)은 제외하지 않는다
+{
+  const target = [
+    ["2027 보스턴 국제수산박람회 참가업체 모집 공고", true], // 실측: 통영시 eminwon
+    ["2027 도쿄 국제식품박람회(FOODEX) 한국관 참가업체 모집", true],
+    ["상하이 수출상담회 참가기업 모집", true],
+    ["2026 안동국제탈춤페스티벌 플리마켓 판매부스 참가자 모집", false],
+    ["부산국제수산엑스포 판매부스 참가업체 모집", false],
+    ["제8회 선진리성 벚꽃축제 판매부스 참가자 모집", false],
+    ["경주 크리스마스 페어 판매부스 모집", false],
+    ["세계 음식 페스티벌 셀러 모집", false],
+    ["미국 독립기념일 행사 푸드트럭 모집(평택 미군기지 인근)", false],
+  ];
+  for (const [t, overseas] of target) {
+    const why = c.checkCollectTarget({ name: t, noticeType: "recruit" });
+    check(`해외 박람회 제외: ${t.slice(0, 28)}`, /해외 박람회/.test(why || "") === overseas, why);
+  }
+}
+
 console.log(fail ? `실패 ${fail}건` : "전부 통과");
 process.exit(fail ? 1 : 0);

@@ -1106,7 +1106,9 @@ function extractChangwonNewsCandidates(html) {
   }
   return out;
 }
-const CHANGWON_NEWS_BOARDS = ["부스", "셀러", "플리마켓", "프리마켓", "야시장", "입점", "장터", "먹거리"].map((kw) => ({
+// 2026-12-14(요청사항 — 2027 진해 벚꽃 시즌 감시 강화): "벚꽃"·"군항"도 제목 검색한다. 제목에 모집·공모와 부스·판매 등 주제어가 함께 있어야 하는 조건은 그대로
+// (2022~2026 실측: 이 두 낱말의 모집 글은 문화아카데미·자원봉사·공모전뿐이라 걸러지고, 판매 부스 모집이 올라오면 잡힌다).
+const CHANGWON_NEWS_BOARDS = ["부스", "셀러", "플리마켓", "프리마켓", "야시장", "입점", "장터", "먹거리", "벚꽃", "군항"].map((kw) => ({
   org: "창원시청 새소식(제목 검색)",
   sourceOrg: "창원시청 새소식(제목 검색)",
   url: `https://www.changwon.go.kr/cwportal/10310/10429/10430.web?gcode=1009&amode=list&cpage=1&stype=title&sstring=${encodeURIComponent(kw)}`,

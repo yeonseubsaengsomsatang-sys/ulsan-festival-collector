@@ -4346,5 +4346,45 @@
   "https://eminwon.ulsannamgu.go.kr/emwp/gov/mogaha/ntis/web/ofr/action/OfrAction.do?pageIndex=&jndinm=OfrNotAncmtEJB&context=NTIS&method=selectOfrNotAncmt&methodnm=selectOfrNotAncmtRegst&not_ancmt_mgt_no=55396&homepage_pbs_yn=Y&subCheck=Y&ofr_pageSize=10&not_ancmt_se_code=&title=&cha_dep_code_nm=&initValue=Y&countYn=Y&list_gubun=&not_ancmt_sj=": {
     "firstSeen": "2026-12-13T21:27:43.255Z",
     "org": "울산광역시 남구청"
+  },
+  "https://www.saha.go.kr/portal/bbs/view.do?bIdx=155865&ptIdx=22&mId=0301010000": {
+    "firstSeen": "2026-12-14T02:40:55.952Z",
+    "org": "부산광역시 사하구청"
+  },
+  "https://eminwon.ulsannamgu.go.kr/emwp/gov/mogaha/ntis/web/ofr/action/OfrAction.do?pageIndex=&jndinm=OfrNotAncmtEJB&context=NTIS&method=selectOfrNotAncmt&methodnm=selectOfrNotAncmtRegst&not_ancmt_mgt_no=55467&homepage_pbs_yn=Y&subCheck=Y&ofr_pageSize=10&not_ancmt_se_code=&title=&cha_dep_code_nm=&initValue=Y&countYn=Y&list_gubun=&not_ancmt_sj=": {
+    "firstSeen": "2026-12-14T02:44:23.189Z",
+    "org": "울산광역시 남구청"
+  },
+  "https://fleamoa.com/market-detail.html?id=k8qOxVb7dRIjN1AjQP28": {
+    "firstSeen": "2026-12-14T02:53:16.720Z",
+    "org": "플리모아(부산)"
+  },
+  "https://fleamoa.com/market-detail.html?id=w5urTqhLZ8JgNd8K14MM": {
+    "firstSeen": "2026-12-14T02:53:16.722Z",
+    "org": "플리모아(부산)"
+  },
+  "https://www.truckgonggo.com/notice/keuriseumaseu-haengsa-1219/": {
+    "firstSeen": "2026-12-14T02:53:17.611Z",
+    "org": "트럭공고(부산)"
+  },
+  "https://www.truckgonggo.com/notice/gyeonggi-yangju-sujechyureoseu-keiteoring-1229/": {
+    "firstSeen": "2026-12-14T02:53:18.190Z",
+    "org": "트럭공고",
+    "note": "사이트맵 — 수집 지역 밖·지역 불명확"
+  },
+  "https://www.truckgonggo.com/notice/gyeongnamyangsan-sojae-apateu-keuriseumaseu-haengsa-ee705b/": {
+    "firstSeen": "2026-12-14T02:53:18.486Z",
+    "org": "트럭공고(경남)",
+    "pendingRegion": "경남",
+    "note": "사이트맵 — 해당 지역 수집 때 담음"
+  },
+  "https://www.truckgonggo.com/notice/keuriseumaseu-haengsa-1224/": {
+    "firstSeen": "2026-12-14T02:53:18.742Z",
+    "org": "트럭공고(부산)"
+  },
+  "https://xn--oy2b2b112gxof.com/forum/view/370904": {
+    "firstSeen": "2026-12-14T02:53:26.313Z",
+    "org": "플리마켓 닷컴",
+    "note": "5개 지역 밖"
   }
 }

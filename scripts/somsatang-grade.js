@@ -201,10 +201,21 @@ function saleModes(terms, text) {
     vending: /자판기/.test(text) ? "likely" : "unknown",
   };
 }
+// 금액(원·%)·무료·"참가비/입점비/수수료 없음"이 있으면 확인, "금액 표기 없음·미기재·미정·추후·문의"뿐이면 미확인
+// (실측 — 황리단길 "신청서에 금액 표기 없음"의 '없음'이 참가비 없음으로 잡혔음).
+function hasConfirmedFee(fee) {
+  if (!fee || /^참가비 원문 미기재/.test(fee)) return false;
+  const t = fee.replace(/0\d{1,2}[-.\s]?\d{3,4}[-.\s]?\d{4}/g, "");
+  if (/\d[\d,.]*\s*(?:만\s*|천\s*)?원|\d+(?:\.\d+)?\s*%|무료|(?:참가비|입점비|부스비|수수료|비용)\s*(?:은\s*|는\s*)?없음/.test(t)) return true;
+  // 요율 없는 "수수료 베이스"는 손익분기점을 계산할 수 없어 미확인으로 둔다.
+  if (/미기재|표기\s*없음|미정|추후|문의|원문 확인|수수료\s*베이스/.test(t)) return false;
+  return /\d|무료|없음|수수료/.test(t);
+}
 // 수익성 판단에 필요한 정보(원문에 있는 값만): 참가비·행사기간·운영시간·장소·실내외·전기·테이블/텐트·방문객 수
 function profitInfo(item, terms, text) {
   const has = {
-    fee: !!(item.fee && /\d|무료|없음|수수료/.test(item.fee) && !/원문 확인$|운영자 문의$/.test(item.fee)),
+    // 2026-12-15: 문의 전화번호 숫자를 금액으로 보지 않는다(실측 — 동성로 놀장 연간 먹거리 "운영사무국 문의(010-…)"가 참가비 확인으로 잡힘).
+    fee: hasConfirmedFee(item.fee),
     period: !!item.festivalStart,
     hours: /\d{1,2}\s*[:시]\s*\d{0,2}\s*[~∼-]\s*\d{1,2}\s*[:시]|운영\s*시간/.test(text),
     place: !!item.venue,

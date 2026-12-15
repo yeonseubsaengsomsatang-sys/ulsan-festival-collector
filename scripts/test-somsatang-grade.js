@@ -83,5 +83,23 @@ for (const [label, extra, want] of gradeCases) {
     console.log(`FAIL 등급 [${label}] 기대 ${want}, 실제 ${got} — ${gradeItem({ ...base, ...extra }, TODAY).note}`);
   }
 }
-console.log(fail ? `실패 ${fail}건` : `통과 (판매 조건 ${cases.length}건, 등급 ${gradeCases.length}건)`);
+// 2026-12-15: 참가비 확인 여부 — 문의 전화번호·"원문 미기재"는 금액이 아니다
+const feeCases = [
+  ["문의 전화번호만", "연간계약금·회차별 참가비: 운영사무국 문의(010-9351-7702)", false],
+  ["원문 미기재 + 전화번호", "참가비 원문 미기재 — 부스신청서 참조·운영사무국 문의(010-9351-7702)", false],
+  ["금액 + 전화번호", "A구역 부스1개 39만원 — 문의 010-9351-7702", true],
+  ["무료", "무료", true],
+  ["금액 표기 없음", "신청서에 금액 표기 없음 — 확정 연락 시 안내(입금 후 확정)", false],
+  ["입점비 없음 · 수수료", "입점비 없음 · 수수료 매출 5%", true],
+  ["수수료 베이스(요율 없음)", "수수료 베이스", false],
+  ["원문 확인만", "입점비 원문 확인", false],
+];
+for (const [label, fee, want] of feeCases) {
+  const got = gradeItem({ ...base, fee }, TODAY).profit.has.fee;
+  if (got !== want) {
+    fail++;
+    console.log(`FAIL 참가비 [${label}] 기대 ${want}, 실제 ${got}`);
+  }
+}
+console.log(fail ? `실패 ${fail}건` : `통과 (판매 조건 ${cases.length}건, 등급 ${gradeCases.length}건, 참가비 ${feeCases.length}건)`);
 process.exit(fail ? 1 : 0);

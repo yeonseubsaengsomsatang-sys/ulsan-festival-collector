@@ -1,99 +1,5 @@
 [
   {
-    "at": "2026-12-10T10:09:13.770Z",
-    "runId": "local",
-    "event": "local",
-    "retryOf": null,
-    "retryReason": null,
-    "govAllFailed": false,
-    "retryResult": null,
-    "okOrgs": 15,
-    "failedOrgs": [],
-    "newItems": 0
-  },
-  {
-    "at": "2026-12-10T10:16:09.462Z",
-    "runId": "local",
-    "event": "local",
-    "retryOf": null,
-    "retryReason": null,
-    "govAllFailed": false,
-    "retryResult": null,
-    "okOrgs": 16,
-    "failedOrgs": [
-      {
-        "org": "충청남도 청양군청",
-        "cause": "서버 오류(HTTP 400)"
-      }
-    ],
-    "newItems": 0
-  },
-  {
-    "at": "2026-12-10T10:21:20.551Z",
-    "runId": "local",
-    "event": "local",
-    "retryOf": null,
-    "retryReason": null,
-    "govAllFailed": false,
-    "retryResult": null,
-    "okOrgs": 16,
-    "failedOrgs": [],
-    "newItems": 2
-  },
-  {
-    "at": "2026-12-10T10:37:31.165Z",
-    "runId": "local",
-    "event": "local",
-    "retryOf": null,
-    "retryReason": null,
-    "govAllFailed": false,
-    "retryResult": null,
-    "okOrgs": 19,
-    "failedOrgs": [],
-    "newItems": 2
-  },
-  {
-    "at": "2026-12-10T10:40:14.534Z",
-    "runId": "48524323633",
-    "event": "workflow_dispatch",
-    "retryOf": null,
-    "retryReason": null,
-    "govAllFailed": false,
-    "retryResult": null,
-    "okOrgs": 40,
-    "failedOrgs": [
-      {
-        "org": "부산광역시 사상구청",
-        "cause": "기타"
-      }
-    ],
-    "newItems": 0
-  },
-  {
-    "at": "2026-12-10T10:40:14.797Z",
-    "runId": "local",
-    "event": "local",
-    "retryOf": null,
-    "retryReason": null,
-    "govAllFailed": false,
-    "retryResult": null,
-    "okOrgs": 16,
-    "failedOrgs": [],
-    "newItems": 0
-  },
-  {
-    "at": "2026-12-10T10:49:33.765Z",
-    "runId": "local",
-    "event": "local",
-    "retryOf": null,
-    "retryReason": null,
-    "govAllFailed": false,
-    "retryResult": null,
-    "okOrgs": 29,
-    "failedOrgs": [],
-    "newItems": 3
-  },
-  {
     "at": "2026-12-10T10:56:27.232Z",
     "runId": "local",
     "event": "local",
@@ -1096,5 +1002,94 @@
       }
     ],
     "newItems": 0
+  },
+  {
+    "at": "2026-12-15T06:39:22.779Z",
+    "runId": "local",
+    "event": "local",
+    "retryOf": null,
+    "retryReason": null,
+    "govAllFailed": false,
+    "retryResult": null,
+    "okOrgs": 8,
+    "failedOrgs": [],
+    "newItems": 0
+  },
+  {
+    "at": "2026-12-15T06:53:31.200Z",
+    "runId": "local",
+    "event": "local",
+    "retryOf": null,
+    "retryReason": null,
+    "govAllFailed": false,
+    "retryResult": null,
+    "okOrgs": 49,
+    "failedOrgs": [
+      {
+        "org": "부산광역시 남구청",
+        "cause": "접속 시간 초과"
+      }
+    ],
+    "newItems": 3
+  },
+  {
+    "at": "2026-12-15T07:02:45.394Z",
+    "runId": "local",
+    "event": "local",
+    "retryOf": null,
+    "retryReason": null,
+    "govAllFailed": false,
+    "retryResult": null,
+    "okOrgs": 29,
+    "failedOrgs": [],
+    "newItems": 0
+  },
+  {
+    "at": "2026-12-15T07:09:45.711Z",
+    "runId": "local",
+    "event": "local",
+    "retryOf": null,
+    "retryReason": null,
+    "govAllFailed": false,
+    "retryResult": null,
+    "okOrgs": 34,
+    "failedOrgs": [],
+    "newItems": 1
+  },
+  {
+    "at": "2026-12-15T07:12:37.591Z",
+    "runId": "local",
+    "event": "local",
+    "retryOf": null,
+    "retryReason": null,
+    "govAllFailed": false,
+    "retryResult": null,
+    "okOrgs": 18,
+    "failedOrgs": [],
+    "newItems": 0
+  },
+  {
+    "at": "2026-12-15T07:18:44.288Z",
+    "runId": "local",
+    "event": "local",
+    "retryOf": null,
+    "retryReason": null,
+    "govAllFailed": false,
+    "retryResult": null,
+    "okOrgs": 20,
+    "failedOrgs": [],
+    "newItems": 3
+  },
+  {
+    "at": "2026-12-15T07:22:44.658Z",
+    "runId": "local",
+    "event": "local",
+    "retryOf": null,
+    "retryReason": null,
+    "govAllFailed": false,
+    "retryResult": null,
+    "okOrgs": 15,
+    "failedOrgs": [],
+    "newItems": 1
   }
 ]

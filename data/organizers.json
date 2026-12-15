@@ -2384,11 +2384,11 @@
       "feePublic": "미확인",
       "reliability": "상 — 공식 공지(해외 IP 차단 — PC 수집)",
       "autoCollect": "자동 — 공식 모집 채널 수집 중",
-      "checkedAt": "2026-12-10",
+      "checkedAt": "2026-12-16",
       "id": "ulsan-madooheui",
       "name": "태화강마두희축제·태화나루 치맥페스티벌(울산 중구)",
       "type": "지역 축제(공공)",
-      "aliases": "마두희|치맥페스티벌|ulsanmaduhee",
+      "aliases": "마두희|태화나루\\s*치맥|ulsanmaduhee",
       "regions": [
         "울산"
       ],
@@ -3496,7 +3496,7 @@
       "id": "daegu-chimac-festival",
       "name": "대구치맥페스티벌 조직위원회((사)한국치맥산업협회)",
       "type": "지역 축제(민간 조직위)",
-      "aliases": "치맥페스티벌|chimacfestival",
+      "aliases": "^(?![\\s\\S]*태화나루)[\\s\\S]*치맥페스티벌|chimacfestival",
       "homepage": "https://www.chimacfestival.com",
       "recruitPage": "chimacfestival.com 공지(부스 참여업체 모집 공고 — 2025 #432, 2026 #447)",
       "sns": [],
@@ -3517,7 +3517,7 @@
       "reliability": "중 — 공식 누리집이나 본문 미확인",
       "grade": "C",
       "gradeReason": "robots.txt가 ClaudeBot 전체 금지라 본문을 확인하지 않음. 치킨·맥주 업체 중심이라 솜사탕 적합성 낮음 — 근거 부족",
-      "checkedAt": "2026-12-12",
+      "checkedAt": "2026-12-16",
       "collectStatus": {
         "class": "inaccessible",
         "channel": "chimacfestival.com(robots: ClaudeBot Disallow /)",
@@ -3684,11 +3684,11 @@
       "feePublic": "공개 — 4일 전일 40만원(부가세 별도), 얼리버드(11/3~11/11) 별도(원문 기록은 수집 항목 '경주 크리스마스페어' 참조)",
       "reliability": "중",
       "autoCollect": "부분 자동 — 핀틀·플리마켓 닷컴 경유 수집(실적 있음), 주최 측 원문은 SNS",
-      "checkedAt": "2026-12-13",
+      "checkedAt": "2026-12-16",
       "id": "teumi-gyeongju",
       "name": "틈이(경주 크리스마스 페어 주최)",
       "type": "시즌 페어 운영",
-      "aliases": "틈이|경주 크리스마스 페어|경주 크리스마스페어",
+      "aliases": "틈이",
       "recruitPage": "핀틀 모집 상세(pintl.so/recruitments/gyeongbuk-gyeongjusi-20231224)",
       "regions": [
         "경북"
@@ -3697,7 +3697,7 @@
       "frequency": "시즌(2026-12-24~27)",
       "pastRecord": "핀틀 1건 — 2026 경주 크리스마스 페어 판매부스 모집(모집 마감 시까지)",
       "grade": "B",
-      "gradeReason": "유효 공고 1건(2026-12) — 식품 판매 가능(현장 조리는 인덕션만), 솜사탕 허용 미확인. 반복 개최 여부 확인 전이라 B",
+      "gradeReason": "유효 공고 1건(2026-12) — 식품 판매 가능(현장 조리는 인덕션만), 솜사탕 허용 미확인. 반복 개최 여부 확인 전이라 B / 2026-12-16 확인: 핀틀 공고 게시자(host)는 '틈이'이나 같은 행사(2026 경주 크리스마스페어) 요약·운영사 블로그·플리마켓닷컴 원문의 주최는 '도담마켓' — 같은 업체라는 직접 근거가 없어 별칭 통합하지 않음(게시 대행·공동 운영 가능성). 이중 집계를 막으려고 별칭을 '틈이'로 좁힘(행사 공고 실적은 도담마켓에 집계)",
       "collectStatus": {
         "class": "auto-platform-only",
         "channel": "핀틀·플리마켓 닷컴",

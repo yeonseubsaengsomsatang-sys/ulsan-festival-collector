@@ -26080,7 +26080,7 @@
     "organizerType": "private",
     "noticeType": "review",
     "recruitStatus": "closed",
-    "memo": "자동수집(플리모아 외부마켓소식 — 모음 사이트 공고, 원문: 네이버 블로그). 원문을 사람이 확인하기 전이라 자동 승인하지 않고 관리자 검토 대기로 둠. 플리모아 표시값: 일시 11/14(토)~11/15(일), 장소 경북 포항시 오천읍 해병의 거리(서문사거리)와 해병대 제1사단 일원, 부스비 무료, 선정 심사제. 원문 링크: https://blog.naver.com/peacebok/224464163660 [자동 승인 안 함: 원문이 블로그·카페·SNS(blog.naver.com)라 주최 측 원문인지 확인 불가] [2026-12-03 플리모아 재확인: boothCount]",
+    "memo": "자동수집(플리모아 외부마켓소식 — 모음 사이트 공고, 원문: 네이버 블로그). 원문을 사람이 확인하기 전이라 자동 승인하지 않고 관리자 검토 대기로 둠. 플리모아 표시값: 일시 11/14(토)~11/15(일), 장소 경북 포항시 오천읍 해병의 거리(서문사거리)와 해병대 제1사단 일원, 부스비 무료, 선정 심사제. 원문 링크: https://blog.naver.com/peacebok/224464163660 [자동 승인 안 함: 원문이 블로그·카페·SNS(blog.naver.com)라 주최 측 원문인지 확인 불가] [2026-12-03 플리모아 재확인: boothCount] [2026-12-16 중복 표시: 같은 행사(2026-11-14~15 포항 오천읍 서문사거리)·같은 모집 유형(플리마켓 부스, 참가비 무료) — 포항시청 공식 공고 「2026 포항 해병대문화 축제」플리마켓 부스 모집(gh-vzcsKaWRqsQ76eCN)과 동일. 먹거리 부스 모집(gh-EOjKhWzYVZ6841IA)은 다른 모집이라 별도 유지. 삭제 아님]",
     "somsatangGrade": "closed",
     "somsatangNote": "모집 마감(2026-11-15)",
     "ulsanApplicable": "unknown",
@@ -26115,7 +26115,8 @@
     },
     "kidsFamily": false,
     "touristSpot": false,
-    "regularEvent": false
+    "regularEvent": false,
+    "duplicateOf": "gh-vzcsKaWRqsQ76eCN"
   },
   {
     "id": "gh-aw8GYLIBta2qa5z0",

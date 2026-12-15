@@ -891,6 +891,24 @@
     cursor: pointer;
   }
 
+  /* 2026-12-16 메뉴 통합 화면(행사 모집공고·운영업체·모집처) */
+  .ev-seg { display: flex; flex-wrap: wrap; gap: 6px; margin: 8px 0; }
+  .ev-chip { border: 1px solid var(--line); background: transparent; color: var(--ink); border-radius: 999px; padding: 6px 12px; font-size: 14px; cursor: pointer; line-height: 1.2; }
+  .ev-chip.on { background: var(--accent); border-color: var(--accent); color: #fff; }
+  .ev-chip .ev-n { opacity: .75; font-size: 12px; margin-left: 2px; }
+  .ev-tools { display: flex; flex-wrap: wrap; gap: 8px; margin: 8px 0; }
+  .ev-tools select, .ev-tools input { border: 1px solid var(--line); border-radius: 8px; padding: 7px 10px; font-size: 14px; background: transparent; color: var(--ink); min-width: 0; }
+  .ev-tools input { flex: 1 1 200px; }
+  .ev-more { margin: 6px 0; }
+  .ev-more > summary { cursor: pointer; color: var(--ink-muted); font-size: 14px; padding: 4px 0; }
+  .ev-count { margin: 6px 0; }
+  tr.ev-pending td { background: color-mix(in srgb, var(--line) 22%, transparent); }
+  .org-sub { font-size: 12px; color: var(--ink-muted); margin-top: 2px; }
+  .org-detail { font-size: 13px; line-height: 1.6; margin-top: 4px; word-break: break-word; }
+  @media (max-width: 860px) {
+    .ev-chip { padding: 6px 10px; font-size: 13px; }
+    .ev-tools input { flex-basis: 100%; }
+  }
   @media (max-width: 860px) {
     .app { grid-template-columns: 1fr; }
     .sidebar {
@@ -1500,45 +1518,222 @@
     bindDetailClicks();
   }
 
+  // 2026-12-16 신설(사용자 승인 — 메뉴 5개 통합): "행사 모집공고" 한 화면에 전국 모집공고·확인 필요 공고·수익형 행사 찾기·
+  // 모집 중 전체·마감 전체·지역 화면을 합친다. 데이터는 그대로(승인 공고 + 검토 대기 공고), 보기·모집 상태·지역은 필터로 고른다.
+  // 기본은 수익형(A+·A·B) + 마감 숨김, 모집 중 → 모집 예정 → 모집 여부 미확인 순. 검토 대기(미승인) 공고는 '미검토' 표시로 구분하고
+  // 승인·거절은 지금처럼 관리자(로컬) 화면에서만 한다. 옛 주소(#browse·#biz·#unreviewed·#open-all·#closed-all·#region-…)는 route()에서 이 화면으로 연결.
+  const COLLECTED_REGIONS = ["울산", "부산", "대구", "경남", "경북", "충남", "충북", "대전", "세종"];
+  const EVENT_VIEWS = [["biz", "수익형"], ["all", "전체"], ["review", "확인 필요"]];
+  const EVENT_STATUSES = [["active", "마감 제외"], ["open", "모집 중"], ["before", "모집 예정"], ["unknown", "모집 여부 미확인"], ["closed", "마감"]];
+  const EVENT_PHASE_LABEL = { open: "모집 중", before: "모집 예정", unknown: "모집 여부 미확인", closed: "마감" };
+  const EVENT_EXTRA_FILTERS = BIZ_FILTERS.filter(([k]) => !["open", "before", "phaseUnknown"].includes(k));
+  let eventsState = { view: "biz", status: "active", region: "all", q: "", extra: new Set() };
+  function eventPhaseOf(f) {
+    if (getStatus(f) === "closed" || f.recruitPhase === "closed" || f.somsatangGrade === "closed") return "closed";
+    if (f.recruitPhase) return f.recruitPhase;
+    const s = getStatus(f);
+    return s === "open" ? "open" : s === "upcoming" ? "before" : "unknown";
+  }
+  function eventsHashFromState(st) {
+    const p = new URLSearchParams();
+    if (st.view !== "biz") p.set("view", st.view);
+    if (st.status !== "active") p.set("status", st.status);
+    if (st.region !== "all") p.set("region", st.region);
+    const qs = p.toString();
+    return "#events" + (qs ? "?" + qs : "");
+  }
+  function renderEvents() {
+    DETAIL_LOOKUP = {};
+    const st = eventsState;
+    const pendingIds = new Set(pendingAutoCache.map(f => f.id));
+    const approved = getAllFestivals();
+    const viewPool = {
+      biz: [...approved, ...pendingAutoCache].filter(f => ["A+", "A", "B"].includes(somsatangGradeOf(f) || (f.somsatangGrade === "closed" ? "" : f.somsatangGrade))),
+      all: [...approved, ...pendingAutoCache],
+      review: pendingAutoCache.slice(),
+    };
+    const q = st.q.trim().toLowerCase();
+    const byRegionQ = f => (st.region === "all" || f.region === st.region) &&
+      (!q || `${f.name || ""} ${f.organizer || f.sourceOrg || ""} ${f.venue || ""}`.toLowerCase().includes(q)) &&
+      [...st.extra].every(k => EVENT_EXTRA_FILTERS.find(x => x[0] === k)[2](f));
+    const byStatus = (f, s) => s === "active" ? eventPhaseOf(f) !== "closed" : eventPhaseOf(f) === s;
+    const pool = viewPool[st.view].filter(byRegionQ);
+    const items = pool.filter(f => byStatus(f, st.status));
+    const phaseRank = { open: 0, before: 1, unknown: 2, closed: 3 };
+    const gradeRank = { "A+": 0, A: 1, B: 2, C: 3 };
+    const due = f => f.applyEnd || f.festivalStart || "";
+    items.sort((a, b) => (phaseRank[eventPhaseOf(a)] - phaseRank[eventPhaseOf(b)]) ||
+      ((gradeRank[a.somsatangGrade] ?? 4) - (gradeRank[b.somsatangGrade] ?? 4)) ||
+      (st.status === "closed" ? due(b).localeCompare(due(a)) : (due(a) || "9").localeCompare(due(b) || "9")));
+
+    const seg = (name, defs, cur, countOf) => `<div class="ev-seg" role="group">${defs.map(([k, label]) =>
+      `<button type="button" class="ev-chip${cur === k ? " on" : ""}" data-${name}="${k}" aria-pressed="${cur === k}">${label}${countOf ? ` <span class="ev-n">${countOf(k)}</span>` : ""}</button>`).join("")}</div>`;
+    const viewCount = k => viewPool[k].filter(byRegionQ).filter(f => byStatus(f, st.status)).length;
+    const statusCount = k => pool.filter(f => byStatus(f, k)).length;
+    const regionsWithData = new Set([...approved, ...pendingAutoCache].map(f => f.region).filter(Boolean));
+    const regionOptions = [["all", "수집 지역 전체"], ...COLLECTED_REGIONS.map(r => [r, r])];
+    if (st.region !== "all" && !COLLECTED_REGIONS.includes(st.region)) regionOptions.push([st.region, `${st.region}(수집 안 함)`]);
+    const extraChips = EVENT_EXTRA_FILTERS.map(([k, label]) => `<button type="button" class="ev-chip${st.extra.has(k) ? " on" : ""}" data-extra="${k}" aria-pressed="${st.extra.has(k)}">${label}</button>`).join("");
+    const phasePill = f => { const p = eventPhaseOf(f); const cls = { open: "open", before: "upcoming", unknown: "unknown", closed: "closed" }[p]; return `<span class="status-pill ${cls}">${EVENT_PHASE_LABEL[p]}</span>`; };
+    // 관리 버튼: 자동 수집 공고는 관리자(로컬)에서만 '제외', 직접 추가한 공고는 기존 수정·삭제(원문 버튼은 신청 칸과 겹쳐 뺌)
+    const evManage = f => { if (f.source === "auto") return isLocalEnvironment() ? ` <button class="icon-btn danger" data-auto-reject="${f.id}">제외</button>` : ""; const c = festivalManageCell(f); return c && c !== "-" ? ` ${c}` : ""; };
+    const rows = items.map(f => {
+      const pending = pendingIds.has(f.id);
+      return `<tr class="${pending ? "ev-pending" : ""}">
+        <td>${gradeBadge(f) || "-"}</td>
+        <td>${phasePill(f)}</td>
+        <td class="fest-name-cell">${detailTrigger(f, f.name)}${pending ? ` <span class="org-badge review" title="자동 수집 후 아직 사람이 검토하지 않은 공고 — 원문 확인 필요">미검토</span>` : ""}</td>
+        <td>${escapeHtml(f.region || "-")}${f.city ? ` · ${escapeHtml(f.city)}` : ""}</td>
+        <td>${escapeHtml(periodText(f.festivalStart, f.festivalEnd))}</td>
+        <td>${f.applyEnd ? escapeHtml(fmtDate(f.applyEnd)) + (f.applyEndTime ? " " + escapeHtml(f.applyEndTime) : "") : "미확인"}</td>
+        <td>${f.fee ? escapeHtml(String(f.fee).slice(0, 40)) : "미확인"}</td>
+        <td>${applyBtn(f, true)}${evManage(f)}</td></tr>`;
+    }).join("");
+    const emptyMsg = st.view === "biz" && st.status === "active" && !st.extra.size && st.region === "all" && !q
+      ? "지금 수익형(A+·A·B) 공고가 없습니다. '전체'를 눌러 다른 공고를 확인하세요."
+      : "조건에 맞는 공고가 없습니다.";
+    document.getElementById("main").innerHTML = `
+      <div class="page-head"><h1 class="page-title">행사 모집공고</h1>
+        <div class="page-actions"><button class="view-all-btn" id="openAddFestival">+ 직접 추가</button></div></div>
+      ${seg("view", EVENT_VIEWS, st.view, viewCount)}
+      ${seg("status", EVENT_STATUSES, st.status, statusCount)}
+      <div class="ev-tools">
+        <select id="evRegion" aria-label="지역">${regionOptions.map(([k, label]) => `<option value="${escapeHtml(k)}" ${k === st.region ? "selected" : ""}>${escapeHtml(label)}${k !== "all" && !regionsWithData.has(k) ? " (공고 없음)" : ""}</option>`).join("")}</select>
+        <input id="evQ" type="search" placeholder="행사명·주최·장소 검색" value="${escapeHtml(st.q)}" aria-label="검색">
+      </div>
+      <details class="ev-more" ${st.extra.size ? "open" : ""}><summary>조건 더보기${st.extra.size ? ` (${st.extra.size})` : ""}</summary><div class="ev-seg">${extraChips}</div></details>
+      <p class="page-sub ev-count">${items.length}건${st.view !== "review" ? ` · <span class="org-badge review">미검토</span> 표시는 아직 검토 전인 자동 수집 공고` : ""}</p>
+      <div class="table-wrap stack-table"><table>
+        <thead><tr><th>등급</th><th>모집 상태</th><th>행사</th><th>지역</th><th>행사기간</th><th>모집 마감</th><th>참가비</th><th>신청</th></tr></thead>
+        <tbody>${rows || `<tr><td colspan="8">${emptyMsg}</td></tr>`}</tbody></table></div>`;
+    const rerender = () => { history.replaceState(null, "", eventsHashFromState(eventsState)); renderEvents(); };
+    document.querySelectorAll("[data-view]").forEach(el => el.addEventListener("click", () => { eventsState.view = el.dataset.view; rerender(); }));
+    document.querySelectorAll("[data-status]").forEach(el => el.addEventListener("click", () => { eventsState.status = el.dataset.status; rerender(); }));
+    document.querySelectorAll("[data-extra]").forEach(el => el.addEventListener("click", () => { const k = el.dataset.extra; eventsState.extra.has(k) ? eventsState.extra.delete(k) : eventsState.extra.add(k); renderEvents(); }));
+    document.getElementById("evRegion").addEventListener("change", ev => { eventsState.region = ev.target.value; rerender(); });
+    let qTimer = null;
+    document.getElementById("evQ").addEventListener("input", ev => { clearTimeout(qTimer); qTimer = setTimeout(() => { eventsState.q = ev.target.value; renderEvents(); const el = document.getElementById("evQ"); if (el) { el.focus(); el.setSelectionRange(el.value.length, el.value.length); } }, 250); });
+    const add = document.getElementById("openAddFestival");
+    if (add) add.addEventListener("click", () => openFestivalModal());
+    labelStackTables();
+    bindFestivalManageButtons();
+    bindDetailClicks();
+  }
+
   // "운영업체" — data/organizers.json(사람이 확인한 근거) + 공고 실적은 지금 데이터에서 aliases로 계산.
   let organizersCache = null;
+  // 2026-12-16(사용자 승인 — 메뉴 5개 통합): 운영업체·수집처(data/organizers.json)와 네이버·민간 모집처(data/manual_sources.json)를
+  // 한 화면에. 원본 파일은 각각 그대로 두고 화면에서만 합친다. 유형 필터: 공공기관·재단 / 민간 / 네이버 / 당근 / 기타 플랫폼.
+  // 모집처 파일 항목이 운영업체 DB 업체와 같은 곳이면(별칭 일치) 따로 줄을 만들지 않고 그 업체 줄에 '네이버 모집처'로 붙인다.
+  const ORG_TYPES = [["all", "전체"], ["public", "공공기관·재단"], ["private", "민간"], ["naver", "네이버"], ["daangn", "당근"], ["platform", "기타 플랫폼"]];
+  let orgState = { type: "all", grade: "all", region: "all", q: "" };
+  function orgTypeOf(o) {
+    const blob = JSON.stringify([o.homepage, o.sns, o.recruitPage, o.collectStatus]);
+    if (/^platform-/.test(o.id || "")) return "platform";
+    if (/공공|시청|군청|구청|도청|재단|공사|위원회|진흥원|문화원|중소벤처|지자체|지역 축제/.test(`${o.type || ""} ${o.name || ""}`)) return "public";
+    if (/daangn\.com/.test(blob)) return "daangn";
+    if (/(?:cafe|blog)\.naver\.com/.test(blob)) return "naver";
+    return "private";
+  }
   async function renderOrganizers() {
     const main = document.getElementById("main");
-    if (!organizersCache) {
-      main.innerHTML = `<p class="page-sub">운영업체 목록을 불러오는 중…</p>`;
-      try { organizersCache = await fetchDataJson("organizers.json"); } catch (e) { organizersCache = { organizers: [] }; }
+    if (!organizersCache || !manualSourcesCache) {
+      main.innerHTML = `<p class="page-sub">운영업체·모집처 목록을 불러오는 중…</p>`;
+      if (!organizersCache) { try { organizersCache = await fetchDataJson("organizers.json"); } catch (e) { organizersCache = { organizers: [] }; } }
+      if (!manualSourcesCache) { try { manualSourcesCache = await fetchDataJson("manual_sources.json"); } catch (e) { manualSourcesCache = { sources: [], searchGroups: [] }; } }
     }
     const all = autoRawItems || [];
     const stats = o => {
-      let re; try { re = new RegExp(o.aliases); } catch (e) { return { n: 0, valid: 0, live: 0, last: "-" }; }
+      let re; try { re = new RegExp(o.aliases); } catch (e) { return { valid: 0, live: 0, last: "-" }; }
+      if (!o.aliases) return { valid: 0, live: 0, last: "-" };
       const its = all.filter(i => !i.duplicateOf && re.test([i.name, i.memo, i.organizer, i.sourceUrl, i.originalUrl, i.applyLink, i.sourceOrg].join(" ")));
       const valid = its.filter(i => !i.outOfScope);
       const live = valid.filter(i => i.somsatangGrade && !["closed", "excluded"].includes(i.somsatangGrade));
       const last = valid.map(i => (i.postedDate || i.collectedAt || "").slice(0, 10)).sort().pop() || "-";
-      return { n: its.length, valid: valid.length, live: live.length, last };
+      return { valid: valid.length, live: live.length, last };
     };
+    const orgs = (organizersCache.organizers || []).map(o => ({ kind: "org", o, type: orgTypeOf(o), name: o.name, grade: o.grade, regions: o.regions || [] }));
+    // 모집처 파일 항목: 같은 업체가 DB에 있으면 그 업체에 붙이고, 없으면 별도 줄(네이버 카페·블로그 → 네이버, 기관 누리집 → 공공)
+    const today = new Date();
+    const extras = [];
+    for (const src of manualSourcesCache.sources || []) {
+      const text = `${src.name} ${(src.mainEvents || []).join(" ")} ${src.url}`;
+      const host = orgs.find(r => { try { return r.o.aliases && new RegExp(r.o.aliases).test(text); } catch (e) { return false; } });
+      const status = sourceCheckStatus(src, today);
+      if (host) { (host.sources = host.sources || []).push({ src, status }); continue; }
+      extras.push({ kind: "src", src, status, type: src.kind === "institution" ? "public" : "naver", name: src.name, grade: null, regions: src.city ? [String(src.city).split(/\s/)[0]] : [] });
+    }
+    const rowsAll = [...orgs, ...extras];
+    const typeOfRow = r => r.sources && r.type === "private" ? "naver" : r.type;
+    const st = orgState;
+    const q = st.q.trim().toLowerCase();
+    const matchExceptType = r => (st.grade === "all" || r.grade === st.grade) &&
+      (st.region === "all" || r.regions.some(x => String(x).includes(st.region))) &&
+      (!q || `${r.name} ${r.kind === "org" ? `${r.o.aliases || ""} ${r.o.type || ""} ${r.o.venues || ""}` : (r.src.mainEvents || []).join(" ")}`.toLowerCase().includes(q));
+    const shown = rowsAll.filter(r => matchExceptType(r) && (st.type === "all" || typeOfRow(r) === st.type));
     const order = { S: 0, A: 1, B: 2, C: 3 };
-    const list = (organizersCache.organizers || []).slice().sort((a, b) => (order[a.grade] - order[b.grade]) || a.name.localeCompare(b.name, "ko"));
+    shown.sort((a, b) => ((order[a.grade] ?? 4) - (order[b.grade] ?? 4)) || a.name.localeCompare(b.name, "ko"));
+    const typeLabel = Object.fromEntries(ORG_TYPES);
     const yn = v => v === true ? "예" : v === false ? "아니오" : v ? escapeHtml(String(v)) : "미확인";
-    const rows = list.map(o => { const s = stats(o); return `<tr>
+    const link = t => /^https?:/.test(t || "") ? `<a href="${escapeHtml(t.split(" ")[0])}" target="_blank" rel="noopener noreferrer">${escapeHtml(t)}</a>` : escapeHtml(t || "");
+    const srcLine = ({ src, status }) => `<div style="margin-top:4px;"><span class="org-badge private">${escapeHtml(SOURCE_KIND_LABEL[src.kind] || src.kind)}</span> <a href="${escapeHtml(src.url)}" target="_blank" rel="noopener">${escapeHtml(src.name)}</a> <span class="status-pill src-${status.state}">${status.label}</span>${src.loginRequired ? ` <span class="org-badge review">로그인 필요</span>` : ""}</div>`;
+    const rows = shown.map(r => {
+      if (r.kind === "src") {
+        const src = r.src;
+        return `<tr>
+          <td>-</td>
+          <td class="fest-name-cell"><b>${escapeHtml(src.name)}</b><div class="org-sub">${typeLabel[typeOfRow(r)]} · 수동 확인 모집처</div></td>
+          <td>${escapeHtml(src.city || "-")}</td>
+          <td>-</td>
+          <td><span class="status-pill src-${r.status.state}">${r.status.label}</span></td>
+          <td><details><summary>보기</summary><div class="org-detail">주요 행사: ${escapeHtml((src.mainEvents || []).join(", ") || "-")}<br>모집 유형: ${escapeHtml((src.recruitTypes || []).join(", ") || "-")}<br>마지막 확인 ${escapeHtml(src.lastChecked || "-")} · 다음 확인 ${escapeHtml(r.status.nextCheck || "-")}${src.note ? `<br>${escapeHtml(src.note)}` : ""}<br><a href="${escapeHtml(src.url)}" target="_blank" rel="noopener">원본 보기</a>${src.naverQuery ? ` · <a href="${naverSearchUrl(src.naverQuery, src.kind === "naver_cafe" ? "article" : "blog")}" target="_blank" rel="noopener">네이버에서 검색</a>` : ""}</div></details></td></tr>`;
+      }
+      const o = r.o; const s = stats(o);
+      return `<tr>
         <td><b>${o.grade}</b></td>
-        <td class="fest-name-cell"><b>${escapeHtml(o.name)}</b><div style="font-size:12px; color:var(--ink-muted);">${escapeHtml(o.type || "")}</div></td>
+        <td class="fest-name-cell"><b>${escapeHtml(o.name)}</b><div class="org-sub">${typeLabel[typeOfRow(r)]}${o.type ? ` · ${escapeHtml(o.type)}` : ""}</div></td>
         <td>${escapeHtml((o.regions || []).join("·"))}</td>
-        <td>${escapeHtml(o.frequency || "-")}</td>
-        <td>유효 ${s.valid} · 진행 중 ${s.live}</td>
-        <td>${escapeHtml(s.last)}</td>
-        <td>${yn(o.foodSellers)}</td>
-        <td>${escapeHtml(o.feePublic || "미확인")}</td>
-        <td>${escapeHtml(o.autoCollect || "-")}</td>
-        <td>${escapeHtml(o.nextExpected ? o.nextExpected.text : "-")}${o.nextExpected && !o.nextExpected.confirmed ? ` <span class="org-badge review">예상(확정 아님)</span>` : ""}</td>
-        <td style="font-size:12px;">${escapeHtml(o.gradeReason || "")}${o.recruitPage ? `<div>모집: ${/^https?:/.test(o.recruitPage) ? `<a href="${escapeHtml(o.recruitPage.split(" ")[0])}" target="_blank" rel="noopener noreferrer">${escapeHtml(o.recruitPage)}</a>` : escapeHtml(o.recruitPage)}</div>` : ""}</td></tr>`; }).join("");
+        <td>유효 ${s.valid} · 진행 중 ${s.live}<div class="org-sub">최근 ${escapeHtml(s.last)}</div></td>
+        <td>${escapeHtml(o.nextExpected ? o.nextExpected.text : "-")}${o.nextExpected && !o.nextExpected.confirmed ? ` <span class="org-badge review">예상</span>` : ""}</td>
+        <td><details><summary>보기</summary><div class="org-detail">빈도: ${escapeHtml(o.frequency || "-")}<br>먹거리 셀러: ${yn(o.foodSellers)} · 참가비: ${escapeHtml(o.feePublic || "미확인")}<br>수집: ${escapeHtml(o.autoCollect || "-")}<br>등급 근거: ${escapeHtml(o.gradeReason || "-")}${o.recruitPage ? `<br>모집 경로: ${link(o.recruitPage)}` : ""}${o.homepage ? `<br>누리집: ${link(o.homepage)}` : ""}${(o.sns || []).length ? `<br>채널: ${o.sns.map(link).join(" · ")}` : ""}${(r.sources || []).map(srcLine).join("")}</div></details></td></tr>`;
+    }).join("");
+    const typeCount = k => rowsAll.filter(r => matchExceptType(r) && (k === "all" || typeOfRow(r) === k)).length;
+    const regionSet = [...new Set(COLLECTED_REGIONS)];
+    const searchPeriod = loadSearchPeriod();
+    const shortcutCount = (manualSourcesCache.searchGroups || []).reduce((a, g) => a + (g.items || []).length, 0);
     main.innerHTML = `
-      <div class="page-head"><h1 class="page-title">운영업체·수집처</h1></div>
-      <p class="page-sub">수집처 품질 등급(S·A·B·C)은 공고의 참가 가능성 등급과 별개입니다. 근거 없이 높은 등급을 주지 않으며, 공고 수·진행 중·최근 게시일은 지금 데이터에서 계산합니다. "다음 모집 예상"은 과거 패턴에서 본 예상이며 확정 일정이 아닙니다.
-      ${Object.entries(organizersCache.gradeGuide || {}).map(([g, t]) => `<br><b>${g}</b> ${escapeHtml(t)}`).join("")}</p>
+      <div class="page-head"><h1 class="page-title">운영업체·모집처</h1></div>
+      <div class="ev-seg" role="group">${ORG_TYPES.map(([k, label]) => `<button type="button" class="ev-chip${st.type === k ? " on" : ""}" data-orgtype="${k}" aria-pressed="${st.type === k}">${label} <span class="ev-n">${typeCount(k)}</span></button>`).join("")}</div>
+      <div class="ev-tools">
+        <select id="orgGrade" aria-label="등급">${[["all", "등급 전체"], ["S", "S"], ["A", "A"], ["B", "B"], ["C", "C"]].map(([k, l]) => `<option value="${k}" ${k === st.grade ? "selected" : ""}>${l}</option>`).join("")}</select>
+        <select id="orgRegion" aria-label="지역">${[["all", "수집 지역 전체"], ...regionSet.map(x => [x, x])].map(([k, l]) => `<option value="${k}" ${k === st.region ? "selected" : ""}>${l}</option>`).join("")}</select>
+        <input id="orgQ" type="search" placeholder="업체·행사 검색" value="${escapeHtml(st.q)}" aria-label="검색">
+      </div>
+      <p class="page-sub ev-count">${shown.length}곳 · 등급(S·A·B·C)은 수집처 품질이며 공고 참가 등급과 별개입니다. '예상'은 과거 패턴 기준이며 확정 일정이 아닙니다.</p>
       <div class="table-wrap stack-table"><table>
-        <thead><tr><th>등급</th><th>업체</th><th>지역</th><th>빈도</th><th>공고</th><th>최근 게시</th><th>먹거리</th><th>참가비 공개</th><th>자동 수집</th><th>다음 모집 예상</th><th>근거·모집 경로</th></tr></thead>
-        <tbody>${rows}</tbody></table></div>`;
+        <thead><tr><th>등급</th><th>업체·모집처</th><th>지역</th><th>공고</th><th>다음 모집</th><th>상세</th></tr></thead>
+        <tbody>${rows || `<tr><td colspan="6">조건에 맞는 곳이 없습니다.</td></tr>`}</tbody></table></div>
+      <details class="ev-more src-shortcuts"><summary>네이버 검색 바로가기 (${shortcutCount})</summary>
+        <p class="src-help">네이버(블로그·카페)·밴드 검색 화면이 새 창으로 열립니다. 이 사이트는 검색 결과를 가져오거나 저장하지 않습니다.</p>
+        <div class="src-period" role="group" aria-label="네이버 검색 기간">
+          <span class="src-period-label">최신순 ·</span>
+          <button type="button" class="src-period-btn" data-period="all" aria-pressed="${searchPeriod === "all"}">전체 기간</button>
+          <button type="button" class="src-period-btn" data-period="1m" aria-pressed="${searchPeriod === "1m"}">최근 1개월</button>
+        </div>
+        <div class="src-groups">${renderSearchGroups(manualSourcesCache.searchGroups || [], searchPeriod)}</div>
+      </details>`;
+    const rerender = () => { history.replaceState(null, "", "#organizers" + (st.type !== "all" ? "?type=" + st.type : "")); renderOrganizers(); };
+    main.querySelectorAll("[data-orgtype]").forEach(el => el.addEventListener("click", () => { orgState.type = el.dataset.orgtype; rerender(); }));
+    main.querySelector("#orgGrade").addEventListener("change", ev => { orgState.grade = ev.target.value; renderOrganizers(); });
+    main.querySelector("#orgRegion").addEventListener("change", ev => { orgState.region = ev.target.value; renderOrganizers(); });
+    let qTimer = null;
+    main.querySelector("#orgQ").addEventListener("input", ev => { clearTimeout(qTimer); qTimer = setTimeout(() => { orgState.q = ev.target.value; renderOrganizers(); const el = document.getElementById("orgQ"); if (el) { el.focus(); el.setSelectionRange(el.value.length, el.value.length); } }, 250); });
+    main.querySelectorAll(".src-period-btn").forEach(btn => btn.addEventListener("click", () => {
+      const period = btn.dataset.period === "1m" ? "1m" : "all";
+      saveSearchPeriod(period);
+      main.querySelectorAll(".src-period-btn").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.period === period)));
+      main.querySelectorAll(".src-search-btn").forEach(a => { a.href = shortcutUrl(a.dataset.query, a.dataset.target, period); });
+    }));
     labelStackTables();
   }
 
@@ -2063,19 +2258,15 @@
       <div class="brand"><span class="mark">🎪</span><span class="name">축제 신청 캘린더</span></div>
       <div class="nav-group">
         <a class="nav-item ${activeKey === "home" ? "active" : ""}" href="#home">홈</a>
-        <a class="nav-item ${activeKey === "browse" ? "active" : ""}" href="#browse">전국 모집공고</a>
-        <a class="nav-item ${activeKey === "unreviewed" ? "active" : ""}" href="#unreviewed">
-          <span>확인 필요 공고</span>${unreviewedCount > 0 ? `<span class="count">${unreviewedCount}</span>` : ""}
-        </a>
-        <a class="nav-item ${activeKey === "biz" ? "active" : ""}" href="#biz">수익형 행사 찾기</a>
-        <a class="nav-item ${activeKey === "organizers" ? "active" : ""}" href="#organizers">운영업체·수집처</a>
-        <a class="nav-item ${activeKey === "sources" ? "active" : ""}" href="#sources">네이버·민간 모집처</a>
+        <a class="nav-item ${activeKey === "events" ? "active" : ""}" href="#events">행사 모집공고</a>
+        <a class="nav-item ${activeKey === "organizers" ? "active" : ""}" href="#organizers">운영업체·모집처</a>
         <a class="nav-item ${activeKey === "myevents" ? "active" : ""}" href="#myevents">내 행사 관리</a>
-        ${adminNavHtml}
         <a class="nav-item ${activeKey === "about" ? "active" : ""}" href="#about">서비스 안내</a>
+        ${adminNavHtml}
       </div>`;
 
-    REGION_GROUPS.forEach(group => {
+    // 2026-12-16(메뉴 5개 통합): 지역 목록은 사이드바에서 빼고 행사 모집공고의 지역 필터(수집 지역만)로 옮겼다.
+    if (false) REGION_GROUPS.forEach(group => {
       html += `<div class="nav-group"><div class="nav-group-label group-${group.color}">${group.label}</div>`;
       group.regions.forEach(r => {
         const c = counts[r] || 0;
@@ -2392,7 +2583,8 @@
       <div class="page-head" style="margin-top:28px;"><h2 class="page-title" style="font-size:20px;">지금 바로 쓸 수 있는 기능</h2></div>
       <ul class="about-list">
         <li><b>홈</b> — 모집중 · 모집예정 · 마감임박 · 최신 공고를 한 화면에서 확인합니다. 실제로 신청 기간이 확인된 공고만 "모집중"으로 표시하며, 확인되지 않은 공고는 "확인 필요"로 남겨둡니다.</li>
-        <li><b>전국 모집공고</b> — 17개 시·도, 시·군·구, 부스 유형(판매·체험·프리마켓·푸드트럭), 키워드로 전체 공고를 검색합니다.</li>
+        <li><b>행사 모집공고</b> — 수익형(A+·A·B) · 전체 · 확인 필요(검토 전 자동 수집 공고, '미검토' 표시)를 고르고, 모집 중 · 모집 예정 · 모집 여부 미확인 · 마감(기본 숨김)과 수집 지역·검색어로 좁혀 봅니다.</li>
+        <li><b>운영업체·모집처</b> — 공공기관·재단, 민간, 네이버, 당근, 기타 플랫폼으로 나눠 모집처의 등급·공고 실적·다음 모집 예상을 봅니다. 네이버 검색 바로가기는 화면 아래 접이식으로 있습니다.</li>
         <li><b>모집공고 상세</b> — 공고명을 누르면 일정·장소·신청 마감일·참가비·참가 자격·공식 신청 링크를 모아서 보여줍니다.</li>
         <li><b>내 행사 관리</b> — 관심 있는 행사를 등록하고, 신청·선정·참가 완료 상태와 매출·비용을 기록해 순수익을 자동 계산합니다.</li>
         <li><b>관리자</b> — 자동수집된 공고를 검토해 승인·거절하고, 원문에 없는 공고를 직접 등록·수정할 수 있습니다. 로그인 기능이 없어 공개된 주소에서는 비활성화되어 있고, 로컬(개발자 PC) 환경에서만 사용할 수 있습니다.</li>
@@ -2461,7 +2653,7 @@
     const closedRecentSection = `
       <div class="page-head" style="margin-top:32px;">
         <h2 class="page-title" style="font-size:20px;">최근 마감된 공고</h2>
-        <a class="view-all-btn" href="#closed-all">마감 전체 보기${closedCount > 0 ? ` (${closedCount})` : ""} →</a>
+        <a class="view-all-btn" href="#events?view=all&status=closed">마감 전체 보기${closedCount > 0 ? ` (${closedCount})` : ""} →</a>
       </div>
       ${closedRecentFeatured.length > 0
         ? `<div class="card-grid">${closedRecentFeatured.map(({ f, status }) => festivalCardHtml(f, status, false)).join("")}</div>`
@@ -2478,7 +2670,7 @@
     const latestSection = `
       <div class="page-head" style="margin-top:32px;">
         <h2 class="page-title" style="font-size:20px;">최신 공고</h2>
-        <a class="view-all-btn" href="#browse">전국 모집공고 전체 보기 →</a>
+        <a class="view-all-btn" href="#events?view=all">전체 보기 →</a>
       </div>
       <p class="page-sub" style="margin-top:0;">자동수집·수동등록된 공고 중 가장 최근에 들어온 순서입니다. "확인 필요"로 표시된 공고는 아직 모집 여부가 확정되지 않았으니 원문을 직접 확인해주세요.</p>
       ${latestFeatured.length > 0
@@ -2491,11 +2683,8 @@
         <h1 class="page-title">지금 접수해야 할 축제</h1>
         <div class="page-actions">
           <button class="view-all-btn" id="openAddFestival">+ 축제 추가</button>
-          <a class="view-all-btn" href="#browse">전국 모집공고 →</a>
-          <a class="view-all-btn" href="#unreviewed">확인 필요 공고 (${pickUnreviewed().length}) →</a>
-          <a class="view-all-btn" href="#sources">네이버·민간 모집처 →</a>
-          <a class="view-all-btn" href="#open-all">모집 중 전체 보기${openCount > 0 ? ` (${openCount})` : ""} →</a>
-          <a class="view-all-btn" href="#closed-all">마감 전체 보기${closedCount > 0 ? ` (${closedCount})` : ""} →</a>
+          <a class="view-all-btn" href="#events">행사 모집공고 →</a>
+          <a class="view-all-btn" href="#events?view=review">확인 필요 (${pickUnreviewed().length}) →</a>
         </div>
       </div>
       <p class="page-sub">실제로 신청 기간이 진행 중이고 모집공고로 확인된 축제만, 마감이 가까운 순으로 최대 8개 보여줍니다. 일반 축제 소식이나 아직 확인되지 않은 공고는 제외됩니다.</p>
@@ -3418,8 +3607,54 @@
     editingEventId = null;
   }
 
+  // 2026-12-16(메뉴 5개 통합): 옛 주소는 새 화면+필터로 연결한다(주소창은 새 주소로 바꿔 두되 즐겨찾기·외부 링크는 그대로 동작).
+  function legacyEventsState(hash) {
+    const base = { view: "all", status: "active", region: "all", q: "", extra: new Set() };
+    if (hash === "browse") return base;
+    if (hash === "biz") return { ...base, view: "biz" };
+    if (hash === "unreviewed") return { ...base, view: "review" };
+    if (hash === "open-all") return { ...base, status: "open" };
+    if (hash === "closed-all") return { ...base, status: "closed" };
+    if (hash.startsWith("region-")) {
+      const parts = decodeURIComponent(hash.slice("region-".length)).split("-");
+      const tabMap = { open: "open", upcoming: "before", closed: "closed", unknown: "unknown" };
+      const tab = parts.length > 1 && tabMap[parts[parts.length - 1]] ? tabMap[parts.pop()] : "active";
+      return { ...base, region: parts.join("-"), status: tab };
+    }
+    return null;
+  }
   function route() {
-    const hash = location.hash.replace(/^#/, "");
+    const [hashPath, hashQuery] = location.hash.replace(/^#/, "").split("?");
+    const legacy = legacyEventsState(hashPath);
+    if (legacy || hashPath === "events") {
+      if (legacy) {
+        eventsState = legacy;
+        history.replaceState(null, "", eventsHashFromState(eventsState));
+      } else {
+        const qp = new URLSearchParams(hashQuery || "");
+        eventsState = {
+          view: EVENT_VIEWS.some(([k]) => k === qp.get("view")) ? qp.get("view") : "biz",
+          status: EVENT_STATUSES.some(([k]) => k === qp.get("status")) ? qp.get("status") : "active",
+          region: qp.get("region") || "all",
+          q: eventsState.q || "",
+          extra: eventsState.extra || new Set(),
+        };
+      }
+      renderSidebar("events");
+      renderEvents();
+      window.scrollTo(0, 0);
+      return;
+    }
+    if (hashPath === "organizers" || hashPath === "sources") {
+      const t = hashPath === "sources" ? "naver" : new URLSearchParams(hashQuery || "").get("type");
+      orgState.type = ORG_TYPES.some(([k]) => k === t) ? t : "all";
+      if (hashPath === "sources") history.replaceState(null, "", "#organizers?type=naver");
+      renderSidebar("organizers");
+      renderOrganizers();
+      window.scrollTo(0, 0);
+      return;
+    }
+    const hash = hashPath;
     if (hash === "open-all") {
       renderSidebar(null);
       renderAllOpen();

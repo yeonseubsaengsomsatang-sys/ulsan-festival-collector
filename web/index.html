@@ -1454,6 +1454,9 @@
   // "수익형 행사 찾기" — 마감·제외·C를 뺀 공고를 조건 칩으로 좁혀 본다(검토 대기 공고 포함).
   const BIZ_FILTERS = [
     ["open", "모집 중", f => f.recruitPhase === "open"],
+    // 2026-12-15: 모집 상태 4단계를 칩으로도 구분(모집 시작 전 = 모집 예정, 원문에 모집 여부가 없는 공고는 따로)
+    ["before", "모집 예정", f => f.recruitPhase === "before"],
+    ["phaseUnknown", "모집 여부 미확인", f => f.recruitPhase === "unknown"],
     ["soon", "마감 임박(7일)", f => { const d = parseDate(f.applyEnd || f.festivalStart); if (!d) return false; const t = new Date(); t.setHours(0, 0, 0, 0); const n = (d - t) / 86400000; return n >= 0 && n <= 7; }],
     ["regular", "정기·상시", f => f.regularEvent],
     ["kids", "어린이·가족", f => f.kidsFamily],

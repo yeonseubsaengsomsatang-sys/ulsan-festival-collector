@@ -4689,9 +4689,21 @@ function parseTruckgonggoDetail(html) {
   const start = lines.indexOf("핵심 정보");
   const fields = {};
   if (start !== -1) {
+    // 2026-12-15 수정(실측 — 부산아파트 장터 등 21건 참가비가 "입점비 전기·가스"로 저장): 화면이 바뀌어 돈 칸 이름이
+    // "입점비(주최측)"·"수수료"가 됐고, 옛 이름 "입점비"는 화면 맨 아래 범례("입점비 / 전기·가스")에만 남았다.
+    // 핵심 정보 칸("AI 에게 물어보기" 앞)까지만 보고, 새 칸 이름도 같은 항목으로 읽는다.
+    const endAt = lines.indexOf("AI 에게 물어보기", start);
+    const section = lines.slice(start, endAt === -1 ? undefined : endAt);
+    const aliases = { "입점비": ["입점비", "입점비(주최측)"], "수수료(오더자)": ["수수료(오더자)", "수수료"] };
+    const isLabel = (s) => TRUCKGONGGO_LABELS.includes(s) || Object.values(aliases).some((names) => names.includes(s));
     for (const label of TRUCKGONGGO_LABELS) {
-      const i = lines.indexOf(label, start);
-      if (i !== -1 && lines[i + 1] && !TRUCKGONGGO_LABELS.includes(lines[i + 1])) fields[label] = lines[i + 1];
+      for (const name of aliases[label] || [label]) {
+        const i = section.indexOf(name);
+        if (i !== -1 && section[i + 1] && !isLabel(section[i + 1])) {
+          fields[label] = section[i + 1];
+          break;
+        }
+      }
     }
   }
   const og = (html.match(/<meta property="og:description" content="([^"]*)"/) || [])[1] || "";
@@ -4878,6 +4890,9 @@ function buildPintlItem(row, detail, nowIso = new Date().toISOString(), board = 
   const venue = [venueObj.name, venueObj.address && `(${venueObj.address})`].filter(Boolean).join(" ") || null;
   const channel = ((row.tags || []).find((t) => t.key === "channel") || {}).label || null;
   const eligibility = lines.filter((l) => l.heading === "참가 자격").map((l) => l.text).join(" / ") || null;
+  // 2026-12-15: 참가 자격·"모집 대상" 줄의 지역 한정 문구도 관공서 공고와 같은 판정기로 읽는다
+  // (실측 — 기장 크리스마스 팝업 "모집 대상: 부산광역시 소재 사업자등록 업체"가 지역 제한 미확인(B)으로 남았음).
+  const elig = detectEligibility([eligibility, labeled(/^모집 대상:\s*/)].filter(Boolean).join("\n"), board.region);
   const today = nowIso.slice(0, 10);
   const applyEnd = row.deadline_on || null;
   const count = (row.seats && row.seats.recruited) || labeled(/^모집 (규모|팀 수):\s*/);
@@ -4903,9 +4918,9 @@ function buildPintlItem(row, detail, nowIso = new Date().toISOString(), board = 
     applyMethod: labeled(/^(신청|접수) 방법:\s*/) || (channel ? `${channel} 접수(주최 측 안내)` : null),
     boothType: row.kind && row.kind.value === "food_truck" ? "푸드트럭" : null,
     eligibility,
-    ulsanEligible: "unknown",
-    eligibilityCategory: "unknown",
-    restrictedRegion: null,
+    ulsanEligible: elig.ulsanEligible,
+    eligibilityCategory: elig.eligibilityCategory,
+    restrictedRegion: elig.restrictedRegion,
     attachmentParsed: false,
     linkStatus: "ok",
     linkCheckedAt: nowIso,
@@ -8392,7 +8407,8 @@ async function main() {
   const failedOrgs = boardStatusList.filter((o) => o.status === "fetch_failed");
   console.log(`\n=== 기관별 수집 상태 (${boardStatusList.length}개 기관, 실패 ${failedOrgs.length}개) ===`);
   if (failedOrgs.length > 0) {
-    failedOrgs.forEach((o) => console.log(` - [실패] ${o.region} ${o.org}: ${o.lastError}`));
+    // 2026-12-15: 이 목록은 이번 실행만이 아니라 누적 기관 상태라(실측 — 전날 당진 실패가 오늘 로그에 새 실패처럼 보였음) 기록 시각을 붙인다.
+    failedOrgs.forEach((o) => console.log(` - [실패] ${o.region} ${o.org}: ${o.lastError} (기록 ${o.checkedAt ? o.checkedAt.slice(0, 16).replace("T", " ") + " UTC" : "시각 없음"})`));
   }
 }
 

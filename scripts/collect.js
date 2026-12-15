@@ -1207,6 +1207,73 @@ const KAKAO_CHANNEL_BOARDS = [
     extractor: extractKakaoChannelCandidates,
   },
 ];
+// 2026-12-15 신설(요청사항 — 신규 민간 모집 경로): 당근 동네업체(비즈프로필) 공개 화면. robots.txt "User-agent: *"는 /kr/local-profile/을
+// 막지 않는다(실측). 프로필 HTML에 든 소식 목록(bizPosts: 주소·제목·작성일·본문)에서 셀러·입점 모집 글만 고른다. 운영자가 옛 모집 글을
+// 지우지 않아 첫 실행에 2024년 글이 새 공고처럼 들어오지 않도록 최근 120일 안에 쓴 글만 담는다.
+// 대상은 셀러 모집 글이 실제로 확인된 운영자만(2026-12-15 확인): 태화강 에코마켓(2024-05·09 셀러 모집), 마켓보인동(2024-09·2025-04·2026-04),
+// 경주 밤도깨비마켓(2025-03), SC플리마켓(2025-02 상시 모집), 창원프리마켓(창플 — 먹거리업체 선주문·회차 안내), 마켓 담다(진해 — 회차 안내 감시).
+const DAANGN_SELLER_RE = /(?:셀러|샐러|판매자|입점|참가\s*업체|먹거리\s*업체|부스)[^\n]{0,30}(?:모집|공모|신청)/;
+const DAANGN_RECENT_DAYS = 120;
+function extractDaangnProfileCandidates(html, boardUrl, nowMs = Date.now()) {
+  const at = html.indexOf('"bizPosts":[');
+  if (at < 0) {
+    if (!/당근/.test(html)) throw new Error("당근 프로필 화면 형식 변경 의심");
+    return []; // 소식이 없는 프로필
+  }
+  // 글마다 content 배열이 들어 있어 정규식으로는 끝을 못 찾는다 — 문자열 안을 건너뛰며 대괄호 짝으로 배열 끝을 찾는다.
+  const start = at + '"bizPosts":'.length;
+  let depth = 0;
+  let end = -1;
+  for (let i = start, inStr = false; i < html.length; i++) {
+    const ch = html[i];
+    if (inStr) {
+      if (ch === "\\") i++;
+      else if (ch === '"') inStr = false;
+    } else if (ch === '"') inStr = true;
+    else if (ch === "[") depth++;
+    else if (ch === "]" && --depth === 0) {
+      end = i + 1;
+      break;
+    }
+  }
+  let posts;
+  try {
+    posts = JSON.parse(html.slice(start, end));
+  } catch {
+    throw new Error("당근 프로필 소식 목록 형식 변경 의심");
+  }
+  const esc = (s) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+  const out = [];
+  for (const p of posts) {
+    const body = (p.content || []).map((c) => c.value || "").join("");
+    if (!DAANGN_SELLER_RE.test(`${p.title || ""}\n${body}`)) continue;
+    const created = Date.parse(p.createdAt || "");
+    if (!created || nowMs - created > DAANGN_RECENT_DAYS * 86400e3) continue;
+    out.push({
+      title: cleanTitle(p.title || "") || "당근 소식(제목 없음)",
+      url: new URL(p.id, "https://www.daangn.com").href,
+      postedDate: new Date(created + 9 * 3600e3).toISOString().slice(0, 10),
+      detailHtml: `<div class="post"><h1>${esc(p.title || "")}</h1><p>${esc(body).replace(/\n/g, "<br>")}</p></div>`,
+    });
+  }
+  return out;
+}
+const DAANGN_PROFILE_BOARDS = [
+  ["태화강 에코마켓", "태화강-에코마켓-g371zp8q1e83", "울산", "중구"],
+  ["마켓보인동", "마켓보인동-nxpgua8zkau2", "경북", "경산시"],
+  ["경주 밤도깨비마켓", "경주-밤도깨비마켓-6c1q5xrsd9rw", "경북", "경주시"],
+  ["SC플리마켓", "에스씨플리마켓-qej7x8bb4r7a", "대구", null],
+  ["창원프리마켓(창플)", "창원프리마켓-9e2zt4mb6mba", "경남", "창원시"],
+  ["마켓 담다(진해)", "마켓-담다-koahk6d819oz", "경남", "창원시 진해구"],
+].map(([name, slug, region, city]) => ({
+  org: `${name}(당근 비즈프로필)`,
+  sourceOrg: `${name} 당근 비즈프로필 소식`,
+  url: `https://www.daangn.com/kr/local-profile/${encodeURIComponent(slug)}/`,
+  region,
+  city,
+  sourceCategory: "organizer",
+  extractor: extractDaangnProfileCandidates,
+}));
 // 2026-12-11 신설(robots 준수 점검 — 등록 URL 298개를 각 사이트 robots.txt "User-agent: *" 규칙과 대조): 아래 사이트는 일반 수집기에
 // 사이트 전체(Disallow: /) 또는 해당 게시판 경로를 금지한다 — 충북도청·세종시청·대구시 뉴스룸·부산 남구청·대구 달서구청·산청군청·
 // 서귀포시청·마포구청(전체 금지), 부산관광공사(전체 + /*Board.do), 남양주시청(/*selectBbsNttList.do*), 송파구청(/www/selectBbsNttList.do).
@@ -7409,6 +7476,7 @@ async function main() {
     ...CHANGWON_NEWS_BOARDS,
     ...CHANGWON_GUNHANG_BOARDS,
     ...KAKAO_CHANNEL_BOARDS,
+    ...DAANGN_PROFILE_BOARDS,
     ...GYEONGJU_GIMHAE_BOARDS,
     ...MIRYANG_BOARDS,
     ...YEONGJU_GYEONGSAN_BOARDS,
@@ -8455,6 +8523,7 @@ const ALL_BOARDS = [
   ...CHANGWON_NEWS_BOARDS,
   ...CHANGWON_GUNHANG_BOARDS,
   ...KAKAO_CHANNEL_BOARDS,
+  ...DAANGN_PROFILE_BOARDS,
   ...GYEONGJU_GIMHAE_BOARDS,
   ...MIRYANG_BOARDS,
   ...YEONGJU_GYEONGSAN_BOARDS,
@@ -8536,6 +8605,8 @@ module.exports = {
   CHANGWON_GUNHANG_BOARDS,
   extractKakaoChannelCandidates,
   KAKAO_CHANNEL_BOARDS,
+  extractDaangnProfileCandidates,
+  DAANGN_PROFILE_BOARDS,
   ROBOTS_DISALLOWED_URL_RE,
   expandDocumentWriteBlocks,
   ALL_BOARDS,

@@ -4546,5 +4546,16 @@
     "firstSeen": "2026-12-15T09:07:55.610Z",
     "org": "트럭공고",
     "note": "사이트맵 — 수집 지역 밖·지역 불명확"
+  },
+  "https://www.truckgonggo.com/notice/bupyeong-1500sedae-apateu-altteuljang-haru-2a4a75/": {
+    "firstSeen": "2026-12-16T01:40:43.245Z",
+    "org": "트럭공고",
+    "note": "사이트맵 — 수집 지역 밖·지역 불명확"
+  },
+  "https://www.truckgonggo.com/notice/cheonansi-apateu-1217/": {
+    "firstSeen": "2026-12-16T01:40:43.364Z",
+    "org": "트럭공고(충남)",
+    "pendingRegion": "충남",
+    "note": "사이트맵 — 해당 지역 수집 때 담음"
   }
 }

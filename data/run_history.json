@@ -1,132 +1,5 @@
 [
   {
-    "at": "2026-12-10T13:13:11.217Z",
-    "runId": "local",
-    "event": "local",
-    "retryOf": null,
-    "retryReason": null,
-    "govAllFailed": false,
-    "retryResult": null,
-    "okOrgs": 26,
-    "failedOrgs": [],
-    "newItems": 2
-  },
-  {
-    "at": "2026-12-10T15:52:28.181Z",
-    "runId": "local",
-    "event": "local",
-    "retryOf": null,
-    "retryReason": null,
-    "govAllFailed": false,
-    "retryResult": null,
-    "okOrgs": 31,
-    "failedOrgs": [],
-    "newItems": 2
-  },
-  {
-    "at": "2026-12-10T16:33:18.858Z",
-    "runId": "local",
-    "event": "local",
-    "retryOf": null,
-    "retryReason": null,
-    "govAllFailed": false,
-    "retryResult": null,
-    "okOrgs": 27,
-    "failedOrgs": [],
-    "newItems": 1
-  },
-  {
-    "at": "2026-12-10T16:49:11.499Z",
-    "runId": "local",
-    "event": "local",
-    "retryOf": null,
-    "retryReason": null,
-    "govAllFailed": false,
-    "retryResult": null,
-    "okOrgs": 11,
-    "failedOrgs": [
-      {
-        "org": "대구광역시청",
-        "cause": "접속 시간 초과"
-      },
-      {
-        "org": "대구광역시 동구청",
-        "cause": "접속 시간 초과"
-      },
-      {
-        "org": "대구광역시 서구청",
-        "cause": "접속 시간 초과"
-      },
-      {
-        "org": "대구광역시 남구청",
-        "cause": "접속 시간 초과"
-      },
-      {
-        "org": "대구광역시 달성군청",
-        "cause": "접속 시간 초과"
-      },
-      {
-        "org": "대구광역시 수성구청",
-        "cause": "접속 시간 초과"
-      },
-      {
-        "org": "대구광역시 군위군청",
-        "cause": "기타"
-      }
-    ],
-    "newItems": 1
-  },
-  {
-    "at": "2026-12-10T16:56:14.684Z",
-    "runId": "local",
-    "event": "local",
-    "retryOf": null,
-    "retryReason": null,
-    "govAllFailed": false,
-    "retryResult": null,
-    "okOrgs": 32,
-    "failedOrgs": [],
-    "newItems": 4
-  },
-  {
-    "at": "2026-12-10T17:17:44.307Z",
-    "runId": "local",
-    "event": "local",
-    "retryOf": null,
-    "retryReason": null,
-    "govAllFailed": false,
-    "retryResult": null,
-    "okOrgs": 31,
-    "failedOrgs": [
-      {
-        "org": "안동문화원",
-        "cause": "연결 끊김"
-      },
-      {
-        "org": "경상북도 포항시청",
-        "cause": "접속 시간 초과"
-      }
-    ],
-    "newItems": 27
-  },
-  {
-    "at": "2026-12-10T17:27:32.628Z",
-    "runId": "local",
-    "event": "local",
-    "retryOf": null,
-    "retryReason": null,
-    "govAllFailed": false,
-    "retryResult": null,
-    "okOrgs": 32,
-    "failedOrgs": [
-      {
-        "org": "안동문화원",
-        "cause": "연결 끊김"
-      }
-    ],
-    "newItems": 2
-  },
-  {
     "at": "2026-12-10T18:00:45.524Z",
     "runId": "local",
     "event": "local",
@@ -1076,6 +949,90 @@
         "cause": "기타"
       }
     ],
+    "newItems": 0
+  },
+  {
+    "at": "2026-12-16T05:31:01.049Z",
+    "runId": "local",
+    "event": "local",
+    "retryOf": null,
+    "retryReason": null,
+    "govAllFailed": false,
+    "retryResult": null,
+    "okOrgs": 8,
+    "failedOrgs": [],
+    "newItems": 0
+  },
+  {
+    "at": "2026-12-16T05:43:32.811Z",
+    "runId": "local",
+    "event": "local",
+    "retryOf": null,
+    "retryReason": null,
+    "govAllFailed": false,
+    "retryResult": null,
+    "okOrgs": 51,
+    "failedOrgs": [],
+    "newItems": 0
+  },
+  {
+    "at": "2026-12-16T05:50:47.779Z",
+    "runId": "local",
+    "event": "local",
+    "retryOf": null,
+    "retryReason": null,
+    "govAllFailed": false,
+    "retryResult": null,
+    "okOrgs": 31,
+    "failedOrgs": [],
+    "newItems": 1
+  },
+  {
+    "at": "2026-12-16T05:57:41.277Z",
+    "runId": "local",
+    "event": "local",
+    "retryOf": null,
+    "retryReason": null,
+    "govAllFailed": false,
+    "retryResult": null,
+    "okOrgs": 36,
+    "failedOrgs": [],
+    "newItems": 1
+  },
+  {
+    "at": "2026-12-16T06:02:02.130Z",
+    "runId": "local",
+    "event": "local",
+    "retryOf": null,
+    "retryReason": null,
+    "govAllFailed": false,
+    "retryResult": null,
+    "okOrgs": 19,
+    "failedOrgs": [],
+    "newItems": 0
+  },
+  {
+    "at": "2026-12-16T06:07:58.675Z",
+    "runId": "local",
+    "event": "local",
+    "retryOf": null,
+    "retryReason": null,
+    "govAllFailed": false,
+    "retryResult": null,
+    "okOrgs": 20,
+    "failedOrgs": [],
+    "newItems": 1
+  },
+  {
+    "at": "2026-12-16T06:12:03.507Z",
+    "runId": "local",
+    "event": "local",
+    "retryOf": null,
+    "retryReason": null,
+    "govAllFailed": false,
+    "retryResult": null,
+    "okOrgs": 15,
+    "failedOrgs": [],
     "newItems": 0
   }
 ]

@@ -4553,9 +4553,31 @@
     "note": "사이트맵 — 수집 지역 밖·지역 불명확"
   },
   "https://www.truckgonggo.com/notice/cheonansi-apateu-1217/": {
-    "firstSeen": "2026-12-16T01:40:43.364Z",
-    "org": "트럭공고(충남)",
-    "pendingRegion": "충남",
-    "note": "사이트맵 — 해당 지역 수집 때 담음"
+    "firstSeen": "2026-12-16T06:07:55.378Z",
+    "org": "트럭공고(충남)"
+  },
+  "https://eminwon.hygn.go.kr/emwp/gov/mogaha/ntis/web/ofr/action/OfrAction.do?pageIndex=&jndinm=OfrNotAncmtEJB&context=NTIS&method=selectOfrNotAncmt&methodnm=selectOfrNotAncmtRegst&not_ancmt_mgt_no=41828&homepage_pbs_yn=Y&subCheck=Y&ofr_pageSize=10&not_ancmt_se_code=&title=&cha_dep_code_nm=&initValue=Y&countYn=Y&list_gubun=&not_ancmt_sj=": {
+    "firstSeen": "2026-12-16T05:47:21.712Z",
+    "org": "경상남도 함양군청"
+  },
+  "https://eminwon.yyg.go.kr/emwp/gov/mogaha/ntis/web/ofr/action/OfrAction.do?pageIndex=&jndinm=OfrNotAncmtEJB&context=NTIS&method=selectOfrNotAncmt&methodnm=selectOfrNotAncmtRegst&not_ancmt_mgt_no=27928&homepage_pbs_yn=Y&subCheck=Y&ofr_pageSize=10&not_ancmt_se_code=&title=&cha_dep_code_nm=&initValue=Y&countYn=Y&list_gubun=&not_ancmt_sj=": {
+    "firstSeen": "2026-12-16T05:55:29.456Z",
+    "org": "경상북도 영양군청"
+  },
+  "https://pintl.so/recruitments/gyeongbuk-pohangsi-20261231": {
+    "firstSeen": "2026-12-16T05:57:38.467Z",
+    "org": "핀틀(경북)"
+  },
+  "https://eminwon.buyeo.go.kr/emwp/gov/mogaha/ntis/web/ofr/action/OfrAction.do?pageIndex=&jndinm=OfrNotAncmtEJB&context=NTIS&method=selectOfrNotAncmt&methodnm=selectOfrNotAncmtRegst&not_ancmt_mgt_no=46337&homepage_pbs_yn=Y&subCheck=Y&ofr_pageSize=10&not_ancmt_se_code=&title=&cha_dep_code_nm=&initValue=Y&countYn=Y&list_gubun=&not_ancmt_sj=": {
+    "firstSeen": "2026-12-16T06:05:41.473Z",
+    "org": "충청남도 부여군청"
+  },
+  "https://www.jecheon.go.kr/www/selectBbsNttView.do?key=5233&id=&&bbsNo=18&nttNo=407952&searchCtgry=&searchCnd=&searchKrwd=&pageIndex=3&integrDeptCode=": {
+    "firstSeen": "2026-12-16T06:08:03.973Z",
+    "org": "충청북도 제천시청"
+  },
+  "https://eminwon.yd21.go.kr/emwp/gov/mogaha/ntis/web/ofr/action/OfrAction.do?pageIndex=&jndinm=OfrNotAncmtEJB&context=NTIS&method=selectOfrNotAncmt&methodnm=selectOfrNotAncmtRegst&not_ancmt_mgt_no=42268&homepage_pbs_yn=Y&subCheck=Y&ofr_pageSize=10&not_ancmt_se_code=&title=&cha_dep_code_nm=&initValue=Y&countYn=Y&list_gubun=&not_ancmt_sj=": {
+    "firstSeen": "2026-12-16T06:09:27.331Z",
+    "org": "충청북도 영동군청"
   }
 }

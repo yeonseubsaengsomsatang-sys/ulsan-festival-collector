@@ -1,99 +1,5 @@
 [
   {
-    "at": "2026-12-10T18:37:47.179Z",
-    "runId": "local",
-    "event": "local",
-    "retryOf": null,
-    "retryReason": null,
-    "govAllFailed": false,
-    "retryResult": null,
-    "okOrgs": 27,
-    "failedOrgs": [],
-    "newItems": 5
-  },
-  {
-    "at": "2026-12-10T21:21:21.101Z",
-    "runId": "48647123984",
-    "event": "schedule",
-    "retryOf": null,
-    "retryReason": null,
-    "govAllFailed": false,
-    "retryResult": null,
-    "okOrgs": 42,
-    "failedOrgs": [
-      {
-        "org": "부산광역시 사상구청",
-        "cause": "접속 시간 초과"
-      }
-    ],
-    "newItems": 0
-  },
-  {
-    "at": "2026-12-11T04:58:34.246Z",
-    "runId": "48714933060",
-    "event": "schedule",
-    "retryOf": null,
-    "retryReason": null,
-    "govAllFailed": false,
-    "retryResult": null,
-    "okOrgs": 42,
-    "failedOrgs": [
-      {
-        "org": "부산광역시 사상구청",
-        "cause": "기타"
-      }
-    ],
-    "newItems": 0
-  },
-  {
-    "at": "2026-12-11T14:20:15.758Z",
-    "runId": "local",
-    "event": "local",
-    "retryOf": null,
-    "retryReason": null,
-    "govAllFailed": false,
-    "retryResult": null,
-    "okOrgs": 7,
-    "failedOrgs": [],
-    "newItems": 0
-  },
-  {
-    "at": "2026-12-11T14:36:44.282Z",
-    "runId": "local",
-    "event": "local",
-    "retryOf": null,
-    "retryReason": null,
-    "govAllFailed": false,
-    "retryResult": null,
-    "okOrgs": 49,
-    "failedOrgs": [],
-    "newItems": 0
-  },
-  {
-    "at": "2026-12-11T14:49:13.536Z",
-    "runId": "local",
-    "event": "local",
-    "retryOf": null,
-    "retryReason": null,
-    "govAllFailed": false,
-    "retryResult": null,
-    "okOrgs": 27,
-    "failedOrgs": [],
-    "newItems": 2
-  },
-  {
-    "at": "2026-12-11T14:57:04.532Z",
-    "runId": "local",
-    "event": "local",
-    "retryOf": null,
-    "retryReason": null,
-    "govAllFailed": false,
-    "retryResult": null,
-    "okOrgs": 34,
-    "failedOrgs": [],
-    "newItems": 1
-  },
-  {
     "at": "2026-12-11T15:00:10.248Z",
     "runId": "local",
     "event": "local",
@@ -1038,6 +944,95 @@
         "cause": "기타"
       }
     ],
+    "newItems": 0
+  },
+  {
+    "at": "2026-12-17T06:05:21.521Z",
+    "runId": "local",
+    "event": "local",
+    "retryOf": null,
+    "retryReason": null,
+    "govAllFailed": false,
+    "retryResult": null,
+    "okOrgs": 8,
+    "failedOrgs": [],
+    "newItems": 0
+  },
+  {
+    "at": "2026-12-17T06:18:08.626Z",
+    "runId": "local",
+    "event": "local",
+    "retryOf": null,
+    "retryReason": null,
+    "govAllFailed": false,
+    "retryResult": null,
+    "okOrgs": 51,
+    "failedOrgs": [],
+    "newItems": 0
+  },
+  {
+    "at": "2026-12-17T06:27:43.102Z",
+    "runId": "local",
+    "event": "local",
+    "retryOf": null,
+    "retryReason": null,
+    "govAllFailed": false,
+    "retryResult": null,
+    "okOrgs": 31,
+    "failedOrgs": [],
+    "newItems": 1
+  },
+  {
+    "at": "2026-12-17T06:36:50.985Z",
+    "runId": "local",
+    "event": "local",
+    "retryOf": null,
+    "retryReason": null,
+    "govAllFailed": false,
+    "retryResult": null,
+    "okOrgs": 35,
+    "failedOrgs": [
+      {
+        "org": "경상북도 문경시청",
+        "cause": "접속 시간 초과"
+      }
+    ],
+    "newItems": 1
+  },
+  {
+    "at": "2026-12-17T06:39:43.740Z",
+    "runId": "local",
+    "event": "local",
+    "retryOf": null,
+    "retryReason": null,
+    "govAllFailed": false,
+    "retryResult": null,
+    "okOrgs": 19,
+    "failedOrgs": [],
+    "newItems": 0
+  },
+  {
+    "at": "2026-12-17T06:45:14.273Z",
+    "runId": "local",
+    "event": "local",
+    "retryOf": null,
+    "retryReason": null,
+    "govAllFailed": false,
+    "retryResult": null,
+    "okOrgs": 20,
+    "failedOrgs": [],
+    "newItems": 1
+  },
+  {
+    "at": "2026-12-17T06:49:17.260Z",
+    "runId": "local",
+    "event": "local",
+    "retryOf": null,
+    "retryReason": null,
+    "govAllFailed": false,
+    "retryResult": null,
+    "okOrgs": 15,
+    "failedOrgs": [],
     "newItems": 0
   }
 ]

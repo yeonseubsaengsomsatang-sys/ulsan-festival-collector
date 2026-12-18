@@ -52,7 +52,7 @@
     "failedBoards": 3,
     "lastError": "page.goto: Timeout 40000ms exceeded.\nCall log:\n  - navigating to \"https://eminwon.suyeong.go.kr/emwp/jsp/ofr/OfrNotAncmtLSub.jsp?list_gubun=A&not_ancmt_se_code=01,02,04\", waiting until \"networkidle\"\n",
     "failureType": "접속 시간 초과",
-    "checkedAt": "2026-12-18T18:04:02.093Z",
+    "checkedAt": "2026-12-18T19:16:24.366Z",
     "collectedBy": "github"
   },
   {
@@ -64,7 +64,7 @@
     "failedBoards": 1,
     "lastError": "page.goto: Timeout 40000ms exceeded.\nCall log:\n  - navigating to \"https://eminwon.bsnamgu.go.kr/emwp/jsp/ofr/OfrNotAncmtLSub.jsp?list_gubun=A&not_ancmt_se_code=01,02,04\", waiting until \"networkidle\"\n",
     "failureType": "접속 시간 초과",
-    "checkedAt": "2026-12-18T18:04:02.093Z",
+    "checkedAt": "2026-12-18T19:16:24.366Z",
     "collectedBy": "github"
   },
   {
@@ -76,7 +76,7 @@
     "failedBoards": 2,
     "lastError": "page.goto: Timeout 40000ms exceeded.\nCall log:\n  - navigating to \"https://eminwon.haeundae.go.kr/emwp/jsp/ofr/OfrNotAncmtLSub.jsp?list_gubun=A&not_ancmt_se_code=01,02,04\", waiting until \"networkidle\"\n",
     "failureType": "접속 시간 초과",
-    "checkedAt": "2026-12-18T18:04:02.093Z",
+    "checkedAt": "2026-12-18T19:16:24.366Z",
     "collectedBy": "github"
   },
   {
@@ -88,7 +88,7 @@
     "failedBoards": 1,
     "lastError": "page.goto: Timeout 40000ms exceeded.\nCall log:\n  - navigating to \"https://eminwon.gijang.go.kr/emwp/jsp/ofr/OfrNotAncmtLSub.jsp?list_gubun=A&not_ancmt_se_code=01,02,04\", waiting until \"networkidle\"\n",
     "failureType": "접속 시간 초과",
-    "checkedAt": "2026-12-18T18:04:02.093Z",
+    "checkedAt": "2026-12-18T19:16:24.366Z",
     "collectedBy": "github"
   },
   {
@@ -100,7 +100,7 @@
     "failedBoards": 2,
     "lastError": "page.goto: Timeout 40000ms exceeded.\nCall log:\n  - navigating to \"https://eminwon.bsseogu.go.kr/emwp/jsp/ofr/OfrNotAncmtLSub.jsp?list_gubun=A&not_ancmt_se_code=01,02,04\", waiting until \"networkidle\"\n",
     "failureType": "접속 시간 초과",
-    "checkedAt": "2026-12-18T18:04:02.093Z",
+    "checkedAt": "2026-12-18T19:16:24.366Z",
     "collectedBy": "github"
   },
   {
@@ -112,7 +112,7 @@
     "failedBoards": 2,
     "lastError": "fetch failed (원인: UND_ERR_CONNECT_TIMEOUT)",
     "failureType": "접속 시간 초과",
-    "checkedAt": "2026-12-18T18:04:02.093Z",
+    "checkedAt": "2026-12-18T19:16:24.366Z",
     "collectedBy": "github"
   },
   {
@@ -124,7 +124,7 @@
     "failedBoards": 3,
     "lastError": "page.goto: Timeout 40000ms exceeded.\nCall log:\n  - navigating to \"https://eminwon.yeongdo.go.kr/emwp/jsp/ofr/OfrNotAncmtLSub.jsp?list_gubun=A&not_ancmt_se_code=01,02,04\", waiting until \"networkidle\"\n",
     "failureType": "접속 시간 초과",
-    "checkedAt": "2026-12-18T18:04:02.093Z",
+    "checkedAt": "2026-12-18T19:16:24.366Z",
     "collectedBy": "github"
   },
   {
@@ -136,7 +136,7 @@
     "failedBoards": 2,
     "lastError": "page.goto: Timeout 40000ms exceeded.\nCall log:\n  - navigating to \"https://eminwon.dongnae.go.kr/emwp/jsp/ofr/OfrNotAncmtLSub.jsp?list_gubun=A&not_ancmt_se_code=01,02,04\", waiting until \"networkidle\"\n",
     "failureType": "접속 시간 초과",
-    "checkedAt": "2026-12-18T18:04:02.093Z",
+    "checkedAt": "2026-12-18T19:16:24.366Z",
     "collectedBy": "github"
   },
   {
@@ -148,7 +148,7 @@
     "failedBoards": 2,
     "lastError": "page.goto: Timeout 40000ms exceeded.\nCall log:\n  - navigating to \"https://eminwon.bsbukgu.go.kr/emwp/jsp/ofr/OfrNotAncmtLSub.jsp?list_gubun=A&not_ancmt_se_code=01,02,04\", waiting until \"networkidle\"\n",
     "failureType": "접속 시간 초과",
-    "checkedAt": "2026-12-18T18:04:02.093Z",
+    "checkedAt": "2026-12-18T19:16:24.366Z",
     "collectedBy": "github"
   },
   {
@@ -160,7 +160,7 @@
     "failedBoards": 2,
     "lastError": "page.goto: Timeout 40000ms exceeded.\nCall log:\n  - navigating to \"https://eminwon.saha.go.kr/emwp/jsp/ofr/OfrNotAncmtLSub.jsp?list_gubun=A&not_ancmt_se_code=01,02,04\", waiting until \"networkidle\"\n",
     "failureType": "접속 시간 초과",
-    "checkedAt": "2026-12-18T18:04:02.093Z",
+    "checkedAt": "2026-12-18T19:16:24.366Z",
     "collectedBy": "github"
   },
   {
@@ -172,7 +172,7 @@
     "failedBoards": 2,
     "lastError": "page.goto: Timeout 40000ms exceeded.\nCall log:\n  - navigating to \"https://eminwon.geumjeong.go.kr/emwp/jsp/ofr/OfrNotAncmtLSub.jsp?list_gubun=A&not_ancmt_se_code=01,02,04\", waiting until \"networkidle\"\n",
     "failureType": "접속 시간 초과",
-    "checkedAt": "2026-12-18T18:04:02.093Z",
+    "checkedAt": "2026-12-18T19:16:24.366Z",
     "collectedBy": "github"
   },
   {
@@ -184,7 +184,7 @@
     "failedBoards": 3,
     "lastError": "page.goto: Timeout 40000ms exceeded.\nCall log:\n  - navigating to \"https://eminwon.yeonje.go.kr/emwp/jsp/ofr/OfrNotAncmtLSub.jsp?list_gubun=A&not_ancmt_se_code=01,02,04\", waiting until \"networkidle\"\n",
     "failureType": "접속 시간 초과",
-    "checkedAt": "2026-12-18T18:04:02.093Z",
+    "checkedAt": "2026-12-18T19:16:24.366Z",
     "collectedBy": "github"
   },
   {
@@ -196,7 +196,7 @@
     "failedBoards": 1,
     "lastError": "page.goto: Timeout 40000ms exceeded.\nCall log:\n  - navigating to \"https://eminwon.bsgangseo.go.kr/emwp/jsp/ofr/OfrNotAncmtLSub.jsp?list_gubun=A&not_ancmt_se_code=01,02,04\", waiting until \"networkidle\"\n",
     "failureType": "접속 시간 초과",
-    "checkedAt": "2026-12-18T18:04:02.093Z",
+    "checkedAt": "2026-12-18T19:16:24.366Z",
     "collectedBy": "github"
   },
   {
@@ -208,7 +208,7 @@
     "failedBoards": 7,
     "lastError": "fetch failed (원인: UND_ERR_CONNECT_TIMEOUT)",
     "failureType": "접속 시간 초과",
-    "checkedAt": "2026-12-18T18:04:02.093Z",
+    "checkedAt": "2026-12-18T19:16:24.366Z",
     "collectedBy": "github"
   },
   {
@@ -220,7 +220,7 @@
     "failedBoards": 4,
     "lastError": "page.goto: net::ERR_FAILED at https://eminwon.junggu.ulsan.kr/emwp/jsp/ofr/OfrNotAncmtLSub.jsp?list_gubun=A&not_ancmt_se_code=01,02,04\nCall log:\n  - navigating to \"https://eminwon.junggu.ulsan.kr/emwp/jsp/ofr/OfrNotAncmtLSub.jsp?list_gubun=A&not_ancmt_se_code=01,02,04\", waiting until \"networkidle\"\n",
     "failureType": "기타",
-    "checkedAt": "2026-12-18T18:04:02.092Z",
+    "checkedAt": "2026-12-18T19:16:24.366Z",
     "collectedBy": "github",
     "coverage": [
       "중구청 새소식: 접속 실패로 범위 미확인 (접속 시간 초과 — 1쪽부터 실패, 추가 쪽 요청 안 함)",
@@ -237,7 +237,7 @@
     "failedBoards": 3,
     "lastError": "page.goto: Timeout 40000ms exceeded.\nCall log:\n  - navigating to \"https://eminwon.donggu.ulsan.kr/emwp/jsp/ofr/OfrNotAncmtLSub.jsp\", waiting until \"networkidle\"\n",
     "failureType": "접속 시간 초과",
-    "checkedAt": "2026-12-18T18:04:02.092Z",
+    "checkedAt": "2026-12-18T19:16:24.366Z",
     "collectedBy": "github",
     "coverage": [
       "동구청 알림사항: 접속 실패로 범위 미확인 (접속 시간 초과 — 1쪽부터 실패, 추가 쪽 요청 안 함)",
@@ -253,7 +253,7 @@
     "failedBoards": 2,
     "lastError": "page.goto: Timeout 40000ms exceeded.\nCall log:\n  - navigating to \"https://eminwon.ulsannamgu.go.kr/emwp/jsp/ofr/OfrNotAncmtLSub.jsp\", waiting until \"networkidle\"\n",
     "failureType": "접속 시간 초과",
-    "checkedAt": "2026-12-18T18:04:02.093Z",
+    "checkedAt": "2026-12-18T19:16:24.366Z",
     "collectedBy": "github",
     "coverage": [
       "남구청 보도자료: 접속 실패로 범위 미확인 (접속 시간 초과 — 1쪽부터 실패, 추가 쪽 요청 안 함)"
@@ -268,7 +268,7 @@
     "failedBoards": 8,
     "lastError": "page.goto: Timeout 40000ms exceeded.\nCall log:\n  - navigating to \"https://eminwon.ulju.ulsan.kr/emwp/jsp/ofr/OfrNotAncmtLSub.jsp?list_gubun=A&not_ancmt_se_code=01,02,04\", waiting until \"networkidle\"\n",
     "failureType": "접속 시간 초과",
-    "checkedAt": "2026-12-18T18:04:02.093Z",
+    "checkedAt": "2026-12-18T19:16:24.366Z",
     "collectedBy": "github"
   },
   {
@@ -280,7 +280,7 @@
     "failedBoards": 1,
     "lastError": "fetch failed (원인: UND_ERR_CONNECT_TIMEOUT)",
     "failureType": "접속 시간 초과",
-    "checkedAt": "2026-12-18T18:04:02.093Z",
+    "checkedAt": "2026-12-18T19:16:24.366Z",
     "collectedBy": "github",
     "coverage": [
       "울산시청 울산소식: 접속 실패로 범위 미확인 (접속 시간 초과 — 1쪽부터 실패, 추가 쪽 요청 안 함)"
@@ -295,7 +295,7 @@
     "failedBoards": 8,
     "lastError": "page.goto: Timeout 40000ms exceeded.\nCall log:\n  - navigating to \"https://eminwon.bukgu.ulsan.kr/emwp/jsp/ofr/OfrNotAncmtLSub.jsp?list_gubun=A&not_ancmt_se_code=01,02,04\", waiting until \"networkidle\"\n",
     "failureType": "접속 시간 초과",
-    "checkedAt": "2026-12-18T18:04:02.092Z",
+    "checkedAt": "2026-12-18T19:16:24.366Z",
     "collectedBy": "github",
     "coverage": [
       "북구청 알림사항: 접속 실패로 범위 미확인 (접속 시간 초과 — 1쪽부터 실패, 추가 쪽 요청 안 함) [지연 재시도 결과]",
@@ -312,7 +312,7 @@
     "failedBoards": 1,
     "lastError": "fetch failed (원인: UND_ERR_CONNECT_TIMEOUT)",
     "failureType": "접속 시간 초과",
-    "checkedAt": "2026-12-18T18:04:02.093Z",
+    "checkedAt": "2026-12-18T19:16:24.366Z",
     "collectedBy": "github"
   },
   {
@@ -1337,7 +1337,7 @@
     "okBoards": 1,
     "failedBoards": 0,
     "lastError": null,
-    "checkedAt": "2026-12-18T18:04:02.093Z",
+    "checkedAt": "2026-12-18T19:16:24.366Z",
     "collectedBy": "github"
   },
   {
@@ -1381,7 +1381,7 @@
     "okBoards": 1,
     "failedBoards": 0,
     "lastError": null,
-    "checkedAt": "2026-12-18T18:04:02.093Z",
+    "checkedAt": "2026-12-18T19:16:24.366Z",
     "collectedBy": "github"
   },
   {
@@ -1392,7 +1392,7 @@
     "okBoards": 1,
     "failedBoards": 0,
     "lastError": null,
-    "checkedAt": "2026-12-18T18:04:02.093Z",
+    "checkedAt": "2026-12-18T19:16:24.366Z",
     "collectedBy": "github"
   },
   {
@@ -1403,7 +1403,7 @@
     "okBoards": 1,
     "failedBoards": 0,
     "lastError": null,
-    "checkedAt": "2026-12-18T18:04:02.093Z",
+    "checkedAt": "2026-12-18T19:16:24.366Z",
     "collectedBy": "github"
   },
   {
@@ -1425,7 +1425,7 @@
     "okBoards": 1,
     "failedBoards": 0,
     "lastError": null,
-    "checkedAt": "2026-12-18T18:04:02.093Z",
+    "checkedAt": "2026-12-18T19:16:24.366Z",
     "collectedBy": "github"
   },
   {
@@ -1436,7 +1436,7 @@
     "okBoards": 2,
     "failedBoards": 0,
     "lastError": null,
-    "checkedAt": "2026-12-18T18:04:02.093Z",
+    "checkedAt": "2026-12-18T19:16:24.366Z",
     "collectedBy": "github"
   },
   {
@@ -1447,7 +1447,7 @@
     "okBoards": 1,
     "failedBoards": 0,
     "lastError": null,
-    "checkedAt": "2026-12-18T18:04:02.093Z",
+    "checkedAt": "2026-12-18T19:16:24.366Z",
     "collectedBy": "github"
   },
   {
@@ -1458,7 +1458,7 @@
     "okBoards": 4,
     "failedBoards": 0,
     "lastError": null,
-    "checkedAt": "2026-12-18T18:04:02.093Z",
+    "checkedAt": "2026-12-18T19:16:24.366Z",
     "collectedBy": "github"
   },
   {
@@ -1509,7 +1509,7 @@
     "okBoards": 1,
     "failedBoards": 0,
     "lastError": null,
-    "checkedAt": "2026-12-18T18:04:02.093Z",
+    "checkedAt": "2026-12-18T19:16:24.366Z",
     "collectedBy": "github"
   },
   {
@@ -1553,7 +1553,7 @@
     "okBoards": 1,
     "failedBoards": 0,
     "lastError": null,
-    "checkedAt": "2026-12-18T18:04:02.093Z",
+    "checkedAt": "2026-12-18T19:16:24.366Z",
     "collectedBy": "github"
   },
   {
@@ -1564,7 +1564,7 @@
     "okBoards": 3,
     "failedBoards": 0,
     "lastError": null,
-    "checkedAt": "2026-12-18T18:04:02.093Z",
+    "checkedAt": "2026-12-18T19:16:24.366Z",
     "collectedBy": "github"
   },
   {
@@ -1575,7 +1575,7 @@
     "okBoards": 2,
     "failedBoards": 0,
     "lastError": null,
-    "checkedAt": "2026-12-18T18:04:02.093Z",
+    "checkedAt": "2026-12-18T19:16:24.366Z",
     "collectedBy": "github"
   },
   {
@@ -1586,7 +1586,7 @@
     "okBoards": 1,
     "failedBoards": 0,
     "lastError": null,
-    "checkedAt": "2026-12-18T18:04:02.093Z",
+    "checkedAt": "2026-12-18T19:16:24.366Z",
     "collectedBy": "github"
   },
   {
@@ -1597,7 +1597,7 @@
     "okBoards": 1,
     "failedBoards": 0,
     "lastError": null,
-    "checkedAt": "2026-12-18T18:04:02.093Z",
+    "checkedAt": "2026-12-18T19:16:24.366Z",
     "collectedBy": "github"
   },
   {
@@ -1608,7 +1608,7 @@
     "okBoards": 1,
     "failedBoards": 0,
     "lastError": null,
-    "checkedAt": "2026-12-18T18:04:02.093Z",
+    "checkedAt": "2026-12-18T19:16:24.366Z",
     "collectedBy": "github"
   },
   {
@@ -1619,7 +1619,7 @@
     "okBoards": 1,
     "failedBoards": 0,
     "lastError": null,
-    "checkedAt": "2026-12-18T18:04:02.093Z",
+    "checkedAt": "2026-12-18T19:16:24.366Z",
     "collectedBy": "github"
   },
   {
@@ -1630,7 +1630,7 @@
     "okBoards": 2,
     "failedBoards": 0,
     "lastError": null,
-    "checkedAt": "2026-12-18T18:04:02.093Z",
+    "checkedAt": "2026-12-18T19:16:24.366Z",
     "collectedBy": "github"
   },
   {
@@ -1641,7 +1641,7 @@
     "okBoards": 2,
     "failedBoards": 0,
     "lastError": null,
-    "checkedAt": "2026-12-18T18:04:02.093Z",
+    "checkedAt": "2026-12-18T19:16:24.366Z",
     "collectedBy": "github"
   },
   {
@@ -1652,7 +1652,7 @@
     "okBoards": 1,
     "failedBoards": 0,
     "lastError": null,
-    "checkedAt": "2026-12-18T18:04:02.093Z",
+    "checkedAt": "2026-12-18T19:16:24.366Z",
     "collectedBy": "github"
   },
   {
@@ -1663,7 +1663,7 @@
     "okBoards": 1,
     "failedBoards": 0,
     "lastError": null,
-    "checkedAt": "2026-12-18T18:04:02.093Z",
+    "checkedAt": "2026-12-18T19:16:24.366Z",
     "collectedBy": "github"
   },
   {
@@ -1685,7 +1685,7 @@
     "okBoards": 1,
     "failedBoards": 0,
     "lastError": null,
-    "checkedAt": "2026-12-18T18:04:02.093Z",
+    "checkedAt": "2026-12-18T19:16:24.366Z",
     "collectedBy": "github"
   },
   {
@@ -1696,7 +1696,7 @@
     "okBoards": 1,
     "failedBoards": 0,
     "lastError": null,
-    "checkedAt": "2026-12-18T18:04:02.093Z",
+    "checkedAt": "2026-12-18T19:16:24.366Z",
     "collectedBy": "github"
   },
   {
@@ -1707,7 +1707,7 @@
     "okBoards": 1,
     "failedBoards": 0,
     "lastError": null,
-    "checkedAt": "2026-12-18T18:04:02.093Z",
+    "checkedAt": "2026-12-18T19:16:24.366Z",
     "collectedBy": "github"
   },
   {

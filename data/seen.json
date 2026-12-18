@@ -4621,16 +4621,12 @@
     "org": "충청북도 옥천군청"
   },
   "https://www.truckgonggo.com/notice/cheongyang-cheongyang-wangjinnaru-2612/": {
-    "firstSeen": "2026-12-17T12:52:30.682Z",
-    "org": "트럭공고(충남)",
-    "pendingRegion": "충남",
-    "note": "사이트맵 — 해당 지역 수집 때 담음"
+    "firstSeen": "2026-12-18T06:07:35.665Z",
+    "org": "트럭공고(충남)"
   },
   "https://www.truckgonggo.com/notice/gyeongbuk-pohang-haengsa-1219-2/": {
-    "firstSeen": "2026-12-17T12:52:30.794Z",
-    "org": "트럭공고(경북)",
-    "pendingRegion": "경북",
-    "note": "사이트맵 — 해당 지역 수집 때 담음"
+    "firstSeen": "2026-12-18T05:58:35.735Z",
+    "org": "트럭공고(경북)"
   },
   "https://www.truckgonggo.com/notice/gyeonggi-suwon-gyeonggisuwon-keiteoring-eumryo-1219/": {
     "firstSeen": "2026-12-17T12:52:30.930Z",
@@ -4641,5 +4637,66 @@
     "firstSeen": "2026-12-17T12:52:31.070Z",
     "org": "트럭공고",
     "note": "사이트맵 — 수집 지역 밖·지역 불명확"
+  },
+  "https://www.haeundae.go.kr/board/view.do?boardId=BBS_0000038&menuCd=DOM_000000104001001000&paging=ok&startPage=1&dataSid=3179480": {
+    "firstSeen": "2026-12-18T05:32:50.394Z",
+    "org": "부산광역시 해운대구청"
+  },
+  "https://www.truckgonggo.com/notice/apateuhaengsa-keuriseumaseu-haengsa-1224/": {
+    "firstSeen": "2026-12-18T05:43:34.189Z",
+    "org": "트럭공고",
+    "note": "사이트맵 — 수집 지역 밖·지역 불명확"
+  },
+  "https://www.truckgonggo.com/notice/gyeongbuk-bonghwa-haengsa-1224/": {
+    "firstSeen": "2026-12-18T05:58:35.275Z",
+    "org": "트럭공고(경북)"
+  },
+  "https://www.truckgonggo.com/notice/gyeongnam-changwon-keiteoring-eumryo-1221/": {
+    "firstSeen": "2026-12-18T05:51:33.738Z",
+    "org": "트럭공고(경남)"
+  },
+  "https://www.jinju.go.kr/00138.web?gcode=1004&idx=39625257&amode=view&": {
+    "firstSeen": "2026-12-18T05:43:57.284Z",
+    "org": "경상남도 진주시청"
+  },
+  "https://www.haman.go.kr/00956/00958.web?gcode=32&idx=17220715&amode=view&": {
+    "firstSeen": "2026-12-18T05:43:59.044Z",
+    "org": "경상남도 함안군청"
+  },
+  "https://eminwon.miryang.go.kr/emwp/gov/mogaha/ntis/web/ofr/action/OfrAction.do?pageIndex=&jndinm=OfrNotAncmtEJB&context=NTIS&method=selectOfrNotAncmt&methodnm=selectOfrNotAncmtRegst&not_ancmt_mgt_no=62006&homepage_pbs_yn=Y&subCheck=Y&ofr_pageSize=10&not_ancmt_se_code=&title=&cha_dep_code_nm=&initValue=Y&countYn=Y&list_gubun=&not_ancmt_sj=": {
+    "firstSeen": "2026-12-18T05:49:56.751Z",
+    "org": "경상남도 밀양시청"
+  },
+  "https://eminwon.dgs.go.kr/emwp/gov/mogaha/ntis/web/ofr/action/OfrAction.do?pageIndex=&jndinm=OfrNotAncmtEJB&context=NTIS&method=selectOfrNotAncmt&methodnm=selectOfrNotAncmtRegst&not_ancmt_mgt_no=36484&homepage_pbs_yn=Y&subCheck=Y&ofr_pageSize=10&not_ancmt_se_code=&title=&cha_dep_code_nm=&initValue=Y&countYn=Y&list_gubun=&not_ancmt_sj=": {
+    "firstSeen": "2026-12-18T05:59:15.031Z",
+    "org": "대구광역시 서구청"
+  },
+  "https://eminwon.buk.daegu.kr/emwp/gov/mogaha/ntis/web/ofr/action/OfrAction.do?pageIndex=&jndinm=OfrNotAncmtEJB&context=NTIS&method=selectOfrNotAncmt&methodnm=selectOfrNotAncmtRegst&not_ancmt_mgt_no=69919&homepage_pbs_yn=Y&subCheck=Y&ofr_pageSize=10&not_ancmt_se_code=&title=&cha_dep_code_nm=&initValue=Y&countYn=Y&list_gubun=&not_ancmt_sj=": {
+    "firstSeen": "2026-12-18T05:59:30.669Z",
+    "org": "대구광역시 북구청"
+  },
+  "https://eminwon.dalseo.daegu.kr/emwp/gov/mogaha/ntis/web/ofr/action/OfrAction.do?pageIndex=&jndinm=OfrNotAncmtEJB&context=NTIS&method=selectOfrNotAncmt&methodnm=selectOfrNotAncmtRegst&not_ancmt_mgt_no=57632&homepage_pbs_yn=Y&subCheck=Y&ofr_pageSize=10&not_ancmt_se_code=&title=&cha_dep_code_nm=&initValue=Y&countYn=Y&list_gubun=&not_ancmt_sj=": {
+    "firstSeen": "2026-12-18T05:59:51.711Z",
+    "org": "대구광역시 달서구청"
+  },
+  "https://fleamoa.com/market-detail.html?id=Rr9Noykq7Zp7S4zDOZNa": {
+    "firstSeen": "2026-12-18T06:01:32.479Z",
+    "org": "플리모아(대구)"
+  },
+  "https://www.gongju.go.kr/prog/saeolNews/sub04_02_01/view.do?nttId=22581": {
+    "firstSeen": "2026-12-18T06:01:43.713Z",
+    "org": "충청남도 공주시청"
+  },
+  "https://eminwon.gongju.go.kr/emwp/gov/mogaha/ntis/web/ofr/action/OfrAction.do?pageIndex=&jndinm=OfrNotAncmtEJB&context=NTIS&method=selectOfrNotAncmt&methodnm=selectOfrNotAncmtRegst&not_ancmt_mgt_no=61357&homepage_pbs_yn=Y&subCheck=Y&ofr_pageSize=10&not_ancmt_se_code=&title=&cha_dep_code_nm=&initValue=Y&countYn=Y&list_gubun=&not_ancmt_sj=": {
+    "firstSeen": "2026-12-18T06:03:14.787Z",
+    "org": "충청남도 공주시청"
+  },
+  "https://www.jecheon.go.kr/www/selectBbsNttView.do?key=5233&id=&&bbsNo=18&nttNo=408156&searchCtgry=&searchCnd=&searchKrwd=&pageIndex=1&integrDeptCode=": {
+    "firstSeen": "2026-12-18T06:07:43.034Z",
+    "org": "충청북도 제천시청"
+  },
+  "https://eminwon.chungju.go.kr/emwp/gov/mogaha/ntis/web/ofr/action/OfrAction.do?pageIndex=&jndinm=OfrNotAncmtEJB&context=NTIS&method=selectOfrNotAncmt&methodnm=selectOfrNotAncmtRegst&not_ancmt_mgt_no=74509&homepage_pbs_yn=Y&subCheck=Y&ofr_pageSize=10&not_ancmt_se_code=&title=&cha_dep_code_nm=&initValue=Y&countYn=Y&list_gubun=&not_ancmt_sj=": {
+    "firstSeen": "2026-12-18T06:08:55.546Z",
+    "org": "충청북도 충주시청"
   }
 }

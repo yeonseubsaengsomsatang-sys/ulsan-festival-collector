@@ -1,188 +1,5 @@
 [
   {
-    "at": "2026-12-11T19:32:00.298Z",
-    "runId": "local",
-    "event": "local",
-    "retryOf": null,
-    "retryReason": null,
-    "govAllFailed": false,
-    "retryResult": null,
-    "okOrgs": 18,
-    "failedOrgs": [],
-    "newItems": 4
-  },
-  {
-    "at": "2026-12-11T19:43:02.405Z",
-    "runId": "local",
-    "event": "local",
-    "retryOf": null,
-    "retryReason": null,
-    "govAllFailed": false,
-    "retryResult": null,
-    "okOrgs": 24,
-    "failedOrgs": [],
-    "newItems": 2
-  },
-  {
-    "at": "2026-12-11T23:24:45.164Z",
-    "runId": "48886447228",
-    "event": "schedule",
-    "retryOf": null,
-    "retryReason": null,
-    "govAllFailed": true,
-    "retryResult": null,
-    "okOrgs": 22,
-    "failedOrgs": [
-      {
-        "org": "울산광역시 북구청",
-        "cause": "접속 시간 초과"
-      },
-      {
-        "org": "울산광역시 중구청",
-        "cause": "접속 시간 초과"
-      },
-      {
-        "org": "울산광역시 동구청",
-        "cause": "접속 시간 초과"
-      },
-      {
-        "org": "울산광역시 남구청",
-        "cause": "접속 시간 초과"
-      },
-      {
-        "org": "울산광역시 울주군청",
-        "cause": "접속 시간 초과"
-      },
-      {
-        "org": "울산광역시청",
-        "cause": "접속 시간 초과"
-      },
-      {
-        "org": "울산지방중소벤처기업청",
-        "cause": "접속 시간 초과"
-      },
-      {
-        "org": "기장군 알림사항(제목 검색)",
-        "cause": "접속 시간 초과"
-      },
-      {
-        "org": "부산광역시 서구청",
-        "cause": "접속 시간 초과"
-      },
-      {
-        "org": "부산광역시 동구청",
-        "cause": "접속 시간 초과"
-      },
-      {
-        "org": "부산광역시 영도구청",
-        "cause": "접속 시간 초과"
-      },
-      {
-        "org": "부산광역시 동래구청",
-        "cause": "접속 시간 초과"
-      },
-      {
-        "org": "부산광역시 북구청",
-        "cause": "접속 시간 초과"
-      },
-      {
-        "org": "부산광역시 해운대구청",
-        "cause": "접속 시간 초과"
-      },
-      {
-        "org": "부산광역시 사하구청",
-        "cause": "접속 시간 초과"
-      },
-      {
-        "org": "부산광역시 금정구청",
-        "cause": "접속 시간 초과"
-      },
-      {
-        "org": "부산광역시 연제구청",
-        "cause": "접속 시간 초과"
-      },
-      {
-        "org": "부산광역시 수영구청",
-        "cause": "접속 시간 초과"
-      },
-      {
-        "org": "부산광역시 사상구청",
-        "cause": "접속 시간 초과"
-      },
-      {
-        "org": "부산광역시 남구청",
-        "cause": "접속 시간 초과"
-      },
-      {
-        "org": "부산광역시 강서구청",
-        "cause": "접속 시간 초과"
-      },
-      {
-        "org": "부산광역시 기장군청",
-        "cause": "접속 시간 초과"
-      }
-    ],
-    "newItems": 0
-  },
-  {
-    "at": "2026-12-11T23:43:07.130Z",
-    "runId": "48897616165",
-    "event": "workflow_dispatch",
-    "retryOf": "48886447228",
-    "retryReason": "접속 시간 초과",
-    "govAllFailed": false,
-    "retryResult": "재실행 성공",
-    "okOrgs": 43,
-    "failedOrgs": [
-      {
-        "org": "부산광역시 사상구청",
-        "cause": "접속 시간 초과"
-      }
-    ],
-    "newItems": 0
-  },
-  {
-    "at": "2026-12-12T04:47:09.104Z",
-    "runId": "48930892196",
-    "event": "schedule",
-    "retryOf": null,
-    "retryReason": null,
-    "govAllFailed": false,
-    "retryResult": null,
-    "okOrgs": 43,
-    "failedOrgs": [
-      {
-        "org": "부산광역시 사상구청",
-        "cause": "접속 시간 초과"
-      }
-    ],
-    "newItems": 0
-  },
-  {
-    "at": "2026-12-12T05:59:28.853Z",
-    "runId": "local",
-    "event": "local",
-    "retryOf": null,
-    "retryReason": null,
-    "govAllFailed": false,
-    "retryResult": null,
-    "okOrgs": 7,
-    "failedOrgs": [],
-    "newItems": 0
-  },
-  {
-    "at": "2026-12-12T06:14:53.850Z",
-    "runId": "local",
-    "event": "local",
-    "retryOf": null,
-    "retryReason": null,
-    "govAllFailed": false,
-    "retryResult": null,
-    "okOrgs": 50,
-    "failedOrgs": [],
-    "newItems": 0
-  },
-  {
     "at": "2026-12-12T15:12:20.820Z",
     "runId": "local",
     "event": "local",
@@ -1123,6 +940,95 @@
         "cause": "기타"
       }
     ],
+    "newItems": 0
+  },
+  {
+    "at": "2026-12-18T05:31:08.967Z",
+    "runId": "local",
+    "event": "local",
+    "retryOf": null,
+    "retryReason": null,
+    "govAllFailed": false,
+    "retryResult": null,
+    "okOrgs": 8,
+    "failedOrgs": [],
+    "newItems": 0
+  },
+  {
+    "at": "2026-12-18T05:43:43.777Z",
+    "runId": "local",
+    "event": "local",
+    "retryOf": null,
+    "retryReason": null,
+    "govAllFailed": false,
+    "retryResult": null,
+    "okOrgs": 51,
+    "failedOrgs": [],
+    "newItems": 0
+  },
+  {
+    "at": "2026-12-18T05:51:37.295Z",
+    "runId": "local",
+    "event": "local",
+    "retryOf": null,
+    "retryReason": null,
+    "govAllFailed": false,
+    "retryResult": null,
+    "okOrgs": 30,
+    "failedOrgs": [
+      {
+        "org": "경상남도 양산시청",
+        "cause": "접속 시간 초과"
+      }
+    ],
+    "newItems": 1
+  },
+  {
+    "at": "2026-12-18T05:58:39.284Z",
+    "runId": "local",
+    "event": "local",
+    "retryOf": null,
+    "retryReason": null,
+    "govAllFailed": false,
+    "retryResult": null,
+    "okOrgs": 36,
+    "failedOrgs": [],
+    "newItems": 1
+  },
+  {
+    "at": "2026-12-18T06:01:39.115Z",
+    "runId": "local",
+    "event": "local",
+    "retryOf": null,
+    "retryReason": null,
+    "govAllFailed": false,
+    "retryResult": null,
+    "okOrgs": 19,
+    "failedOrgs": [],
+    "newItems": 1
+  },
+  {
+    "at": "2026-12-18T06:07:40.404Z",
+    "runId": "local",
+    "event": "local",
+    "retryOf": null,
+    "retryReason": null,
+    "govAllFailed": false,
+    "retryResult": null,
+    "okOrgs": 20,
+    "failedOrgs": [],
+    "newItems": 1
+  },
+  {
+    "at": "2026-12-18T06:11:49.553Z",
+    "runId": "local",
+    "event": "local",
+    "retryOf": null,
+    "retryReason": null,
+    "govAllFailed": false,
+    "retryResult": null,
+    "okOrgs": 15,
+    "failedOrgs": [],
     "newItems": 0
   }
 ]

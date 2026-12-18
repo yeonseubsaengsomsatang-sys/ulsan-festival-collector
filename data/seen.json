@@ -4698,5 +4698,18 @@
   "https://eminwon.chungju.go.kr/emwp/gov/mogaha/ntis/web/ofr/action/OfrAction.do?pageIndex=&jndinm=OfrNotAncmtEJB&context=NTIS&method=selectOfrNotAncmt&methodnm=selectOfrNotAncmtRegst&not_ancmt_mgt_no=74509&homepage_pbs_yn=Y&subCheck=Y&ofr_pageSize=10&not_ancmt_se_code=&title=&cha_dep_code_nm=&initValue=Y&countYn=Y&list_gubun=&not_ancmt_sj=": {
     "firstSeen": "2026-12-18T06:08:55.546Z",
     "org": "충청북도 충주시청"
+  },
+  "https://www.dongnae.go.kr/board/view.dongnae?boardId=BBS_0000012&menuCd=DOM_000000103001001000&startPage=1&dataSid=901557": {
+    "firstSeen": "2026-12-18T11:31:41.014Z",
+    "org": "부산광역시 동래구청"
+  },
+  "https://eminwon.bsseogu.go.kr/emwp/gov/mogaha/ntis/web/ofr/action/OfrAction.do?pageIndex=&jndinm=OfrNotAncmtEJB&context=NTIS&method=selectOfrNotAncmt&methodnm=selectOfrNotAncmtRegst&not_ancmt_mgt_no=37458&homepage_pbs_yn=Y&subCheck=Y&ofr_pageSize=10&not_ancmt_se_code=&title=&cha_dep_code_nm=&initValue=Y&countYn=Y&list_gubun=&not_ancmt_sj=": {
+    "firstSeen": "2026-12-18T11:37:19.745Z",
+    "org": "부산광역시 서구청"
+  },
+  "https://www.truckgonggo.com/notice/seoul-meinsanggwon-buseuhaengsa-1231/": {
+    "firstSeen": "2026-12-18T11:47:16.485Z",
+    "org": "트럭공고",
+    "note": "사이트맵 — 수집 지역 밖·지역 불명확"
   }
 }

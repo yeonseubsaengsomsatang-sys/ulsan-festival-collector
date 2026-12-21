@@ -4723,5 +4723,27 @@
   "https://fleamoa.com/market-detail.html?id=bpXZvLq34YfbIbiXGw3i": {
     "firstSeen": "2026-12-19T11:10:39.598Z",
     "org": "플리모아(부산)"
+  },
+  "https://xn--oy2b2b112gxof.com/forum/view/371566": {
+    "firstSeen": "2026-12-20T07:14:54.248Z",
+    "org": "플리마켓 닷컴",
+    "note": "5개 지역 밖"
+  },
+  "https://www.truckgonggo.com/notice/3wol-jeonnam-maehwachukje-0301/": {
+    "firstSeen": "2026-12-20T07:23:22.970Z",
+    "org": "트럭공고",
+    "note": "사이트맵 — 수집 지역 밖·지역 불명확"
+  },
+  "https://eminwon.cheongdo.go.kr/emwp/gov/mogaha/ntis/web/ofr/action/OfrAction.do?pageIndex=&jndinm=OfrNotAncmtEJB&context=NTIS&method=selectOfrNotAncmt&methodnm=selectOfrNotAncmtRegst&not_ancmt_mgt_no=24851&homepage_pbs_yn=Y&subCheck=Y&ofr_pageSize=10&not_ancmt_se_code=&title=&cha_dep_code_nm=&initValue=Y&countYn=Y&list_gubun=&not_ancmt_sj=": {
+    "firstSeen": "2026-12-20T07:27:52.404Z",
+    "org": "경상북도 청도군청"
+  },
+  "https://eminwon.cheongdo.go.kr/emwp/gov/mogaha/ntis/web/ofr/action/OfrAction.do?pageIndex=&jndinm=OfrNotAncmtEJB&context=NTIS&method=selectOfrNotAncmt&methodnm=selectOfrNotAncmtRegst&not_ancmt_mgt_no=24850&homepage_pbs_yn=Y&subCheck=Y&ofr_pageSize=10&not_ancmt_se_code=&title=&cha_dep_code_nm=&initValue=Y&countYn=Y&list_gubun=&not_ancmt_sj=": {
+    "firstSeen": "2026-12-20T07:27:53.742Z",
+    "org": "경상북도 청도군청"
+  },
+  "https://eminwon.cheongdo.go.kr/emwp/gov/mogaha/ntis/web/ofr/action/OfrAction.do?pageIndex=&jndinm=OfrNotAncmtEJB&context=NTIS&method=selectOfrNotAncmt&methodnm=selectOfrNotAncmtRegst&not_ancmt_mgt_no=24849&homepage_pbs_yn=Y&subCheck=Y&ofr_pageSize=10&not_ancmt_se_code=&title=&cha_dep_code_nm=&initValue=Y&countYn=Y&list_gubun=&not_ancmt_sj=": {
+    "firstSeen": "2026-12-20T07:27:54.320Z",
+    "org": "경상북도 청도군청"
   }
 }

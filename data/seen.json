@@ -4745,5 +4745,68 @@
   "https://eminwon.cheongdo.go.kr/emwp/gov/mogaha/ntis/web/ofr/action/OfrAction.do?pageIndex=&jndinm=OfrNotAncmtEJB&context=NTIS&method=selectOfrNotAncmt&methodnm=selectOfrNotAncmtRegst&not_ancmt_mgt_no=24849&homepage_pbs_yn=Y&subCheck=Y&ofr_pageSize=10&not_ancmt_se_code=&title=&cha_dep_code_nm=&initValue=Y&countYn=Y&list_gubun=&not_ancmt_sj=": {
     "firstSeen": "2026-12-20T07:27:54.320Z",
     "org": "경상북도 청도군청"
+  },
+  "https://www.truckgonggo.com/notice/gyeongbuk-gumi-xxjunghakgyo-keiteoring-eumryo-1224/": {
+    "firstSeen": "2026-12-21T05:59:21.284Z",
+    "org": "트럭공고(경북)"
+  },
+  "https://www.truckgonggo.com/notice/keuriseumaseu-haengsa-1223/": {
+    "firstSeen": "2026-12-21T05:42:53.738Z",
+    "org": "트럭공고",
+    "note": "사이트맵 — 수집 지역 밖·지역 불명확"
+  },
+  "https://pintl.so/recruitments/busan-bukgu-20261223": {
+    "firstSeen": "2026-12-21T05:42:56.241Z",
+    "org": "핀틀(부산)"
+  },
+  "https://pintl.so/recruitments/busan-gangseogu-20261227": {
+    "firstSeen": "2026-12-21T05:42:56.747Z",
+    "org": "핀틀(부산)"
+  },
+  "https://www.jinju.go.kr/00138.web?gcode=1004&idx=39625362&amode=view&": {
+    "firstSeen": "2026-12-21T05:43:18.685Z",
+    "org": "경상남도 진주시청"
+  },
+  "https://www.tongyeong.go.kr/00852/00853/00859.web?gcode=9078&idx=664965&amode=view&": {
+    "firstSeen": "2026-12-21T05:43:20.775Z",
+    "org": "경상남도 통영시청"
+  },
+  "https://eminwon.sancheong.go.kr/emwp/gov/mogaha/ntis/web/ofr/action/OfrAction.do?pageIndex=&jndinm=OfrNotAncmtEJB&context=NTIS&method=selectOfrNotAncmt&methodnm=selectOfrNotAncmtRegst&not_ancmt_mgt_no=35253&homepage_pbs_yn=Y&subCheck=Y&ofr_pageSize=10&not_ancmt_se_code=&title=&cha_dep_code_nm=&initValue=Y&countYn=Y&list_gubun=&not_ancmt_sj=": {
+    "firstSeen": "2026-12-21T05:47:57.544Z",
+    "org": "경상남도 산청군청"
+  },
+  "https://www.yeongju.go.kr/open_content/main/page.do?pageNo=1&pagePrvNxt=1&pageRef=0&pageOrder=0&step=258&parm_bod_uid=1232651&srchVoteType=-1&srchBookType=&srchEnable=-1&srchBgpUid=-1&srchKeyword=&srchSDate=1990-01-01&srchPubYear=&srchColumn=&srchEDate=2100-01-01&mnu_uid=1521&": {
+    "firstSeen": "2026-12-21T05:51:17.604Z",
+    "org": "경상북도 영주시청"
+  },
+  "https://eminwon.suseong.kr/emwp/gov/mogaha/ntis/web/ofr/action/OfrAction.do?pageIndex=&jndinm=OfrNotAncmtEJB&context=NTIS&method=selectOfrNotAncmt&methodnm=selectOfrNotAncmtRegst&not_ancmt_mgt_no=53623&homepage_pbs_yn=Y&subCheck=Y&ofr_pageSize=10&not_ancmt_se_code=&title=&cha_dep_code_nm=&initValue=Y&countYn=Y&list_gubun=&not_ancmt_sj=": {
+    "firstSeen": "2026-12-21T06:01:41.992Z",
+    "org": "대구광역시 수성구청"
+  },
+  "https://pintl.so/recruitments/daegu-bukgu-20270305": {
+    "firstSeen": "2026-12-21T06:02:52.366Z",
+    "org": "핀틀(대구)"
+  },
+  "https://pintl.so/recruitments/gyeonggi-seongnamsi-bundanggu-20261225": {
+    "firstSeen": "2026-12-21T06:02:52.606Z",
+    "org": "핀틀(대구)"
+  },
+  "https://pintl.so/recruitments/gyeonggi-20261230": {
+    "firstSeen": "2026-12-21T06:08:01.408Z",
+    "org": "핀틀(충남)"
+  },
+  "https://www.jecheon.go.kr/www/selectBbsNttView.do?key=5233&id=&&bbsNo=18&nttNo=408156&searchCtgry=&searchCnd=&searchKrwd=&pageIndex=3&integrDeptCode=": {
+    "firstSeen": "2026-12-21T06:08:12.255Z",
+    "org": "충청북도 제천시청"
+  },
+  "https://www.truckgonggo.com/notice/busanapateu-jangteo-1226/": {
+    "firstSeen": "2026-12-21T06:11:35.839Z",
+    "org": "트럭공고(부산)",
+    "pendingRegion": "부산",
+    "note": "사이트맵 — 해당 지역 수집 때 담음"
+  },
+  "https://xn--oy2b2b112gxof.com/forum/view/371496": {
+    "firstSeen": "2026-12-21T06:11:39.497Z",
+    "org": "플리마켓 닷컴"
   }
 }

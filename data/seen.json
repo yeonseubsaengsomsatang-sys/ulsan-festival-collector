@@ -4800,13 +4800,25 @@
     "org": "충청북도 제천시청"
   },
   "https://www.truckgonggo.com/notice/busanapateu-jangteo-1226/": {
-    "firstSeen": "2026-12-21T06:11:35.839Z",
-    "org": "트럭공고(부산)",
-    "pendingRegion": "부산",
-    "note": "사이트맵 — 해당 지역 수집 때 담음"
+    "firstSeen": "2026-12-21T13:36:36.990Z",
+    "org": "트럭공고(부산)"
   },
   "https://xn--oy2b2b112gxof.com/forum/view/371496": {
     "firstSeen": "2026-12-21T06:11:39.497Z",
     "org": "플리마켓 닷컴"
+  },
+  "https://www.junggu.ulsan.kr/board/view.ulsan?boardId=BBS_0000090&menuCd=DOM_000000102003002000&orderBy=TMP_FIELD4%20DESC,REGISTER_DATE%20DESC&paging=ok&startPage=1&dataSid=729064": {
+    "firstSeen": "2026-12-21T13:19:18.822Z",
+    "org": "울산광역시 중구청"
+  },
+  "https://www.dongnae.go.kr/board/view.dongnae?boardId=BBS_0000012&menuCd=DOM_000000103001001000&startPage=1&dataSid=901598": {
+    "firstSeen": "2026-12-21T13:21:37.905Z",
+    "org": "부산광역시 동래구청"
+  },
+  "https://www.truckgonggo.com/notice/cheonansi-apateu-1223/": {
+    "firstSeen": "2026-12-21T13:36:37.134Z",
+    "org": "트럭공고(충남)",
+    "pendingRegion": "충남",
+    "note": "사이트맵 — 해당 지역 수집 때 담음"
   }
 }

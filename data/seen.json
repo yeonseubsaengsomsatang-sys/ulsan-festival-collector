@@ -4816,9 +4816,36 @@
     "org": "부산광역시 동래구청"
   },
   "https://www.truckgonggo.com/notice/cheonansi-apateu-1223/": {
-    "firstSeen": "2026-12-21T13:36:37.134Z",
-    "org": "트럭공고(충남)",
-    "pendingRegion": "충남",
-    "note": "사이트맵 — 해당 지역 수집 때 담음"
+    "firstSeen": "2026-12-22T06:57:54.333Z",
+    "org": "트럭공고(충남)"
+  },
+  "https://www.truckgonggo.com/notice/gyeonggi-goyang-deokyanggu-keiteoring-eomuk-eumryo-1224/": {
+    "firstSeen": "2026-12-22T06:35:53.689Z",
+    "org": "트럭공고",
+    "note": "사이트맵 — 수집 지역 밖·지역 불명확"
+  },
+  "https://www.hygn.go.kr/01997/02007.web?gcode=2001&idx=953862&amode=view&": {
+    "firstSeen": "2026-12-22T06:36:19.330Z",
+    "org": "경상남도 함양군청"
+  },
+  "https://www.cng.go.kr/01541/01552.web?gcode=1016&idx=585285&amode=view&": {
+    "firstSeen": "2026-12-22T06:36:27.515Z",
+    "org": "경상남도 창녕군청"
+  },
+  "https://eminwon.sancheong.go.kr/emwp/gov/mogaha/ntis/web/ofr/action/OfrAction.do?pageIndex=&jndinm=OfrNotAncmtEJB&context=NTIS&method=selectOfrNotAncmt&methodnm=selectOfrNotAncmtRegst&not_ancmt_mgt_no=35296&homepage_pbs_yn=Y&subCheck=Y&ofr_pageSize=10&not_ancmt_se_code=&title=&cha_dep_code_nm=&initValue=Y&countYn=Y&list_gubun=&not_ancmt_sj=": {
+    "firstSeen": "2026-12-22T06:40:41.608Z",
+    "org": "경상남도 산청군청"
+  },
+  "https://pintl.so/recruitments/gyeongnam-changwonsi-20261224": {
+    "firstSeen": "2026-12-22T06:42:59.232Z",
+    "org": "핀틀(경남)"
+  },
+  "https://xn--oy2b2b112gxof.com/forum/view/371760": {
+    "firstSeen": "2026-12-22T06:48:54.431Z",
+    "org": "플리마켓 닷컴"
+  },
+  "https://pintl.so/recruitments/chungnam-asansi-20261224": {
+    "firstSeen": "2026-12-22T06:57:55.852Z",
+    "org": "핀틀(충남)"
   }
 }

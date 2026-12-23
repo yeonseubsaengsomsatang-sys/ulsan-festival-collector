@@ -1,17 +1,5 @@
 [
   {
-    "at": "2026-12-16T06:02:02.130Z",
-    "runId": "local",
-    "event": "local",
-    "retryOf": null,
-    "retryReason": null,
-    "govAllFailed": false,
-    "retryResult": null,
-    "okOrgs": 19,
-    "failedOrgs": [],
-    "newItems": 0
-  },
-  {
     "at": "2026-12-16T06:07:58.675Z",
     "runId": "local",
     "event": "local",
@@ -1320,6 +1308,31 @@
       {
         "org": "부산광역시 기장군청",
         "cause": "접속 시간 초과"
+      },
+      {
+        "org": "플리모아",
+        "cause": "접속 시간 초과"
+      },
+      {
+        "org": "플리모아(부산)",
+        "cause": "접속 시간 초과"
+      }
+    ],
+    "newItems": 0
+  },
+  {
+    "at": "2026-12-23T19:32:08.754Z",
+    "runId": "51417051579",
+    "event": "workflow_dispatch",
+    "retryOf": "51402765741",
+    "retryReason": "접속 시간 초과, 기타",
+    "govAllFailed": false,
+    "retryResult": "재실행 성공",
+    "okOrgs": 41,
+    "failedOrgs": [
+      {
+        "org": "부산광역시 수영구청",
+        "cause": "기타"
       },
       {
         "org": "플리모아",

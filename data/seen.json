@@ -4847,5 +4847,25 @@
   "https://pintl.so/recruitments/chungnam-asansi-20261224": {
     "firstSeen": "2026-12-22T06:57:55.852Z",
     "org": "핀틀(충남)"
+  },
+  "https://eminwon.ulsannamgu.go.kr/emwp/gov/mogaha/ntis/web/ofr/action/OfrAction.do?pageIndex=&jndinm=OfrNotAncmtEJB&context=NTIS&method=selectOfrNotAncmt&methodnm=selectOfrNotAncmtRegst&not_ancmt_mgt_no=55641&homepage_pbs_yn=Y&subCheck=Y&ofr_pageSize=10&not_ancmt_se_code=&title=&cha_dep_code_nm=&initValue=Y&countYn=Y&list_gubun=&not_ancmt_sj=": {
+    "firstSeen": "2026-12-23T12:36:43.034Z",
+    "org": "울산광역시 남구청"
+  },
+  "https://www.truckgonggo.com/notice/cs-uiaa-cheongsong-2612/": {
+    "firstSeen": "2026-12-23T12:45:31.184Z",
+    "org": "트럭공고(경북)",
+    "pendingRegion": "경북",
+    "note": "사이트맵 — 해당 지역 수집 때 담음"
+  },
+  "https://www.truckgonggo.com/notice/mapo-ateusenteo-keuriseumaseu-gwangjang-1224/": {
+    "firstSeen": "2026-12-23T12:45:31.326Z",
+    "org": "트럭공고",
+    "note": "사이트맵 — 수집 지역 밖·지역 불명확"
+  },
+  "https://www.truckgonggo.com/notice/cheongryangri-keiteoring-eomuk-1223/": {
+    "firstSeen": "2026-12-23T12:45:31.469Z",
+    "org": "트럭공고",
+    "note": "사이트맵 — 수집 지역 밖·지역 불명확"
   }
 }

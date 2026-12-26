@@ -1,17 +1,5 @@
 [
   {
-    "at": "2026-12-17T06:05:21.521Z",
-    "runId": "local",
-    "event": "local",
-    "retryOf": null,
-    "retryReason": null,
-    "govAllFailed": false,
-    "retryResult": null,
-    "okOrgs": 8,
-    "failedOrgs": [],
-    "newItems": 0
-  },
-  {
     "at": "2026-12-17T06:18:08.626Z",
     "runId": "local",
     "event": "local",
@@ -1390,5 +1378,38 @@
       }
     ],
     "newItems": 0
+  },
+  {
+    "at": "2026-12-26T12:07:07.095Z",
+    "runId": "51943322108",
+    "event": "schedule",
+    "retryOf": null,
+    "retryReason": null,
+    "govAllFailed": false,
+    "retryResult": null,
+    "okOrgs": 39,
+    "failedOrgs": [
+      {
+        "org": "부산광역시 영도구청",
+        "cause": "접속 시간 초과"
+      },
+      {
+        "org": "부산광역시 북구청",
+        "cause": "기타"
+      },
+      {
+        "org": "부산광역시 수영구청",
+        "cause": "기타"
+      },
+      {
+        "org": "플리모아",
+        "cause": "접속 시간 초과"
+      },
+      {
+        "org": "플리모아(부산)",
+        "cause": "접속 시간 초과"
+      }
+    ],
+    "newItems": 2
   }
 ]

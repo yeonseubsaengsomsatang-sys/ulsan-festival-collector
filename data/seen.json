@@ -4973,5 +4973,24 @@
     "firstSeen": "2026-12-27T12:14:01.026Z",
     "org": "트럭공고",
     "note": "사이트맵 — 수집 지역 밖·지역 불명확"
+  },
+  "https://www.junggu.ulsan.kr/board/view.ulsan?boardId=BBS_0000090&menuCd=DOM_000000102003002000&orderBy=TMP_FIELD4%20DESC,REGISTER_DATE%20DESC&paging=ok&startPage=2&dataSid=729307": {
+    "firstSeen": "2026-12-28T14:37:59.558Z",
+    "org": "울산광역시 중구청"
+  },
+  "https://www.junggu.ulsan.kr/board/view.ulsan?boardId=BBS_0000090&menuCd=DOM_000000102003002000&orderBy=TMP_FIELD4%20DESC,REGISTER_DATE%20DESC&paging=ok&startPage=2&dataSid=729306": {
+    "firstSeen": "2026-12-28T14:38:00.408Z",
+    "org": "울산광역시 중구청"
+  },
+  "https://www.truckgonggo.com/notice/daegudaehakgyo-keiteoring-eomuk-1228/": {
+    "firstSeen": "2026-12-28T14:55:18.795Z",
+    "org": "트럭공고(대구)",
+    "pendingRegion": "대구",
+    "note": "사이트맵 — 해당 지역 수집 때 담음"
+  },
+  "https://www.truckgonggo.com/notice/keiteoring-seoul-1229/": {
+    "firstSeen": "2026-12-28T14:55:18.910Z",
+    "org": "트럭공고",
+    "note": "사이트맵 — 수집 지역 밖·지역 불명확"
   }
 }

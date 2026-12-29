@@ -5121,5 +5121,18 @@
   "https://eminwon.goesan.go.kr/emwp/gov/mogaha/ntis/web/ofr/action/OfrAction.do?pageIndex=&jndinm=OfrNotAncmtEJB&context=NTIS&method=selectOfrNotAncmt&methodnm=selectOfrNotAncmtRegst&not_ancmt_mgt_no=31747&homepage_pbs_yn=Y&subCheck=Y&ofr_pageSize=10&not_ancmt_se_code=&title=&cha_dep_code_nm=&initValue=Y&countYn=Y&list_gubun=&not_ancmt_sj=": {
     "firstSeen": "2026-12-29T09:54:28.369Z",
     "org": "충청북도 괴산군청"
+  },
+  "https://www.yeonje.go.kr/portal/bbs/view.do?bIdx=132775&ptIdx=10&mId=0206010000": {
+    "firstSeen": "2026-12-29T13:49:49.373Z",
+    "org": "부산광역시 연제구청"
+  },
+  "https://www.yeonje.go.kr/portal/bbs/view.do?bIdx=132774&ptIdx=10&mId=0206010000": {
+    "firstSeen": "2026-12-29T13:49:52.952Z",
+    "org": "부산광역시 연제구청"
+  },
+  "https://www.truckgonggo.com/notice/bap-hatdogeu-dakkkochi-teureok-guham/": {
+    "firstSeen": "2026-12-29T14:03:43.454Z",
+    "org": "트럭공고",
+    "note": "사이트맵 — 수집 지역 밖·지역 불명확"
   }
 }

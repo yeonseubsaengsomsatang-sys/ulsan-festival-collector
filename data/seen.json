@@ -4983,14 +4983,143 @@
     "org": "울산광역시 중구청"
   },
   "https://www.truckgonggo.com/notice/daegudaehakgyo-keiteoring-eomuk-1228/": {
-    "firstSeen": "2026-12-28T14:55:18.795Z",
+    "firstSeen": "2026-12-29T09:44:49.378Z",
     "org": "트럭공고(대구)",
-    "pendingRegion": "대구",
-    "note": "사이트맵 — 해당 지역 수집 때 담음"
+    "note": "사이트맵 — 지난 행사·마감 공고"
   },
   "https://www.truckgonggo.com/notice/keiteoring-seoul-1229/": {
     "firstSeen": "2026-12-28T14:55:18.910Z",
     "org": "트럭공고",
     "note": "사이트맵 — 수집 지역 밖·지역 불명확"
+  },
+  "https://www.truckgonggo.com/notice/4wol-gyeonggigwon-beotkkotchukje-0415/": {
+    "firstSeen": "2026-12-29T09:26:08.619Z",
+    "org": "트럭공고",
+    "note": "사이트맵 — 수집 지역 밖·지역 불명확"
+  },
+  "https://www.truckgonggo.com/notice/seoulsijugwan-haengsa-0423/": {
+    "firstSeen": "2026-12-29T09:26:09.024Z",
+    "org": "트럭공고",
+    "note": "사이트맵 — 수집 지역 밖·지역 불명확"
+  },
+  "https://pintl.so/recruitments/busan-haeundaegu-20260101-3": {
+    "firstSeen": "2026-12-29T09:26:11.786Z",
+    "org": "핀틀(부산)"
+  },
+  "https://pintl.so/recruitments/busan-haeundaegu-20260101-2": {
+    "firstSeen": "2026-12-29T09:26:12.247Z",
+    "org": "핀틀(부산)"
+  },
+  "https://pintl.so/recruitments/busan-bukgu-20270106": {
+    "firstSeen": "2026-12-29T09:26:12.701Z",
+    "org": "핀틀(부산)"
+  },
+  "https://www.hygn.go.kr/01997/02007.web?gcode=2001&idx=954095&amode=view&": {
+    "firstSeen": "2026-12-29T09:26:37.126Z",
+    "org": "경상남도 함양군청"
+  },
+  "https://eminwon.sacheon.go.kr/emwp/gov/mogaha/ntis/web/ofr/action/OfrAction.do?pageIndex=&jndinm=OfrNotAncmtEJB&context=NTIS&method=selectOfrNotAncmt&methodnm=selectOfrNotAncmtRegst&not_ancmt_mgt_no=42787&homepage_pbs_yn=Y&subCheck=Y&ofr_pageSize=10&not_ancmt_se_code=&title=&cha_dep_code_nm=&initValue=Y&countYn=Y&list_gubun=&not_ancmt_sj=": {
+    "firstSeen": "2026-12-29T09:27:21.528Z",
+    "org": "경상남도 사천시청"
+  },
+  "https://eminwon.uiryeong.go.kr/emwp/gov/mogaha/ntis/web/ofr/action/OfrAction.do?pageIndex=&jndinm=OfrNotAncmtEJB&context=NTIS&method=selectOfrNotAncmt&methodnm=selectOfrNotAncmtRegst&not_ancmt_mgt_no=37037&homepage_pbs_yn=Y&subCheck=Y&ofr_pageSize=10&not_ancmt_se_code=&title=&cha_dep_code_nm=&initValue=Y&countYn=Y&list_gubun=&not_ancmt_sj=": {
+    "firstSeen": "2026-12-29T09:29:31.406Z",
+    "org": "경상남도 의령군청"
+  },
+  "https://eminwon.hc.go.kr/emwp/gov/mogaha/ntis/web/ofr/action/OfrAction.do?pageIndex=&jndinm=OfrNotAncmtEJB&context=NTIS&method=selectOfrNotAncmt&methodnm=selectOfrNotAncmtRegst&not_ancmt_mgt_no=45329&homepage_pbs_yn=Y&subCheck=Y&ofr_pageSize=10&not_ancmt_se_code=&title=&cha_dep_code_nm=&initValue=Y&countYn=Y&list_gubun=&not_ancmt_sj=": {
+    "firstSeen": "2026-12-29T09:32:22.993Z",
+    "org": "경상남도 합천군청"
+  },
+  "https://www.truckgonggo.com/notice/beibipeeo-0121/": {
+    "firstSeen": "2026-12-29T09:55:33.523Z",
+    "org": "트럭공고(충북)"
+  },
+  "https://pintl.so/recruitments/gyeongnam-gimhaesi-20260108": {
+    "firstSeen": "2026-12-29T09:33:13.244Z",
+    "org": "핀틀(경남)"
+  },
+  "https://pintl.so/recruitments/gyeongnam-changwonsi-seongsangu-20270102": {
+    "firstSeen": "2026-12-29T09:33:13.733Z",
+    "org": "핀틀(경남)"
+  },
+  "https://www.pohang.go.kr/portal/saeol/gosi/view.do?notAncmtMgtNo=77561&mid=0202010000": {
+    "firstSeen": "2026-12-29T09:33:31.002Z",
+    "org": "포항시청 고시/일반 공고(누리집)"
+  },
+  "https://www.yeongju.go.kr/open_content/main/page.do?pageNo=1&pagePrvNxt=1&pageRef=0&pageOrder=0&step=258&parm_bod_uid=1233442&srchVoteType=-1&srchBookType=&srchEnable=-1&srchBgpUid=-1&srchKeyword=&srchSDate=1990-01-01&srchPubYear=&srchColumn=&srchEDate=2100-01-01&mnu_uid=1521&": {
+    "firstSeen": "2026-12-29T09:34:02.361Z",
+    "org": "경상북도 영주시청"
+  },
+  "https://www.yeongju.go.kr/open_content/main/page.do?pageNo=1&pagePrvNxt=1&pageRef=0&pageOrder=0&step=258&parm_bod_uid=1232929&srchVoteType=-1&srchBookType=&srchEnable=-1&srchBgpUid=-1&srchKeyword=&srchSDate=1990-01-01&srchPubYear=&srchColumn=&srchEDate=2100-01-01&mnu_uid=1521&": {
+    "firstSeen": "2026-12-29T09:34:11.445Z",
+    "org": "경상북도 영주시청"
+  },
+  "https://sj.go.kr/page.do?srchEnable=1&srchSDate=&srchKwd=&srchColumn=&srchEDate=&mnu_uid=1044&&srchBgpUid=&srchDept=&bod_uid=629753&pageNo=1&cmd=2": {
+    "firstSeen": "2026-12-29T09:34:15.254Z",
+    "org": "경상북도 성주군청"
+  },
+  "https://eminwon.chilgok.go.kr/emwp/gov/mogaha/ntis/web/ofr/action/OfrAction.do?pageIndex=&jndinm=OfrNotAncmtEJB&context=NTIS&method=selectOfrNotAncmt&methodnm=selectOfrNotAncmtRegst&not_ancmt_mgt_no=34942&homepage_pbs_yn=Y&subCheck=Y&ofr_pageSize=10&not_ancmt_se_code=&title=&cha_dep_code_nm=&initValue=Y&countYn=Y&list_gubun=&not_ancmt_sj=": {
+    "firstSeen": "2026-12-29T09:35:26.972Z",
+    "org": "경상북도 칠곡군청"
+  },
+  "https://eminwon.ycg.kr/emwp/gov/mogaha/ntis/web/ofr/action/OfrAction.do?pageIndex=&jndinm=OfrNotAncmtEJB&context=NTIS&method=selectOfrNotAncmt&methodnm=selectOfrNotAncmtRegst&not_ancmt_mgt_no=32418&homepage_pbs_yn=Y&subCheck=Y&ofr_pageSize=10&not_ancmt_se_code=&title=&cha_dep_code_nm=&initValue=Y&countYn=Y&list_gubun=&not_ancmt_sj=": {
+    "firstSeen": "2026-12-29T09:38:40.333Z",
+    "org": "경상북도 예천군청"
+  },
+  "https://pintl.so/recruitments/gyeongbuk-gyeongjusi-20260101-2": {
+    "firstSeen": "2026-12-29T09:39:48.090Z",
+    "org": "핀틀(경북)"
+  },
+  "https://pintl.so/recruitments/gyeongbuk-cheongsonggun-20270116": {
+    "firstSeen": "2026-12-29T09:39:48.548Z",
+    "org": "핀틀(경북)"
+  },
+  "https://www.suseong.kr/index.do?menu_id=00000063&menu_link=/icms/bbs/selectBoardArticle.do&bbsId=BBSMSTR_000000000015&nttId=141535": {
+    "firstSeen": "2026-12-29T09:40:12.727Z",
+    "org": "대구광역시 수성구청"
+  },
+  "https://eminwon.suseong.kr/emwp/gov/mogaha/ntis/web/ofr/action/OfrAction.do?pageIndex=&jndinm=OfrNotAncmtEJB&context=NTIS&method=selectOfrNotAncmt&methodnm=selectOfrNotAncmtRegst&not_ancmt_mgt_no=53709&homepage_pbs_yn=Y&subCheck=Y&ofr_pageSize=10&not_ancmt_se_code=&title=&cha_dep_code_nm=&initValue=Y&countYn=Y&list_gubun=&not_ancmt_sj=": {
+    "firstSeen": "2026-12-29T09:43:50.414Z",
+    "org": "대구광역시 수성구청"
+  },
+  "https://pintl.so/recruitments/daegu-bukgu-2": {
+    "firstSeen": "2026-12-29T09:44:51.392Z",
+    "org": "핀틀(대구)"
+  },
+  "https://www.gongju.go.kr/prog/saeolNews/sub04_02_01/view.do?nttId=21545": {
+    "firstSeen": "2026-12-29T09:45:16.007Z",
+    "org": "충청남도 공주시청"
+  },
+  "https://eminwon.gongju.go.kr/emwp/gov/mogaha/ntis/web/ofr/action/OfrAction.do?pageIndex=&jndinm=OfrNotAncmtEJB&context=NTIS&method=selectOfrNotAncmt&methodnm=selectOfrNotAncmtRegst&not_ancmt_mgt_no=61435&homepage_pbs_yn=Y&subCheck=Y&ofr_pageSize=10&not_ancmt_se_code=&title=&cha_dep_code_nm=&initValue=Y&countYn=Y&list_gubun=&not_ancmt_sj=": {
+    "firstSeen": "2026-12-29T09:47:52.292Z",
+    "org": "충청남도 공주시청"
+  },
+  "https://eminwon.gongju.go.kr/emwp/gov/mogaha/ntis/web/ofr/action/OfrAction.do?pageIndex=&jndinm=OfrNotAncmtEJB&context=NTIS&method=selectOfrNotAncmt&methodnm=selectOfrNotAncmtRegst&not_ancmt_mgt_no=61434&homepage_pbs_yn=Y&subCheck=Y&ofr_pageSize=10&not_ancmt_se_code=&title=&cha_dep_code_nm=&initValue=Y&countYn=Y&list_gubun=&not_ancmt_sj=": {
+    "firstSeen": "2026-12-29T09:47:57.062Z",
+    "org": "충청남도 공주시청"
+  },
+  "https://eminwon.cheongyang.go.kr/emwp/gov/mogaha/ntis/web/ofr/action/OfrAction.do?pageIndex=&jndinm=OfrNotAncmtEJB&context=NTIS&method=selectOfrNotAncmt&methodnm=selectOfrNotAncmtRegst&not_ancmt_mgt_no=38574&homepage_pbs_yn=Y&subCheck=Y&ofr_pageSize=10&not_ancmt_se_code=&title=&cha_dep_code_nm=&initValue=Y&countYn=Y&list_gubun=&not_ancmt_sj=": {
+    "firstSeen": "2026-12-29T09:50:42.025Z",
+    "org": "충청남도 청양군청"
+  },
+  "https://eminwon.cheongyang.go.kr/emwp/gov/mogaha/ntis/web/ofr/action/OfrAction.do?pageIndex=&jndinm=OfrNotAncmtEJB&context=NTIS&method=selectOfrNotAncmt&methodnm=selectOfrNotAncmtRegst&not_ancmt_mgt_no=38571&homepage_pbs_yn=Y&subCheck=Y&ofr_pageSize=10&not_ancmt_se_code=&title=&cha_dep_code_nm=&initValue=Y&countYn=Y&list_gubun=&not_ancmt_sj=": {
+    "firstSeen": "2026-12-29T09:50:45.599Z",
+    "org": "충청남도 청양군청"
+  },
+  "https://pintl.so/recruitments/chungnam-seosansi-20270123": {
+    "firstSeen": "2026-12-29T09:51:52.519Z",
+    "org": "핀틀(충남)"
+  },
+  "https://pintl.so/recruitments/chungnam-gongjusi-20270120": {
+    "firstSeen": "2026-12-29T09:51:52.979Z",
+    "org": "핀틀(충남)"
+  },
+  "https://pintl.so/recruitments/chungnam-hongseonggun-20270122": {
+    "firstSeen": "2026-12-29T09:51:53.117Z",
+    "org": "핀틀(충남)"
+  },
+  "https://eminwon.goesan.go.kr/emwp/gov/mogaha/ntis/web/ofr/action/OfrAction.do?pageIndex=&jndinm=OfrNotAncmtEJB&context=NTIS&method=selectOfrNotAncmt&methodnm=selectOfrNotAncmtRegst&not_ancmt_mgt_no=31747&homepage_pbs_yn=Y&subCheck=Y&ofr_pageSize=10&not_ancmt_se_code=&title=&cha_dep_code_nm=&initValue=Y&countYn=Y&list_gubun=&not_ancmt_sj=": {
+    "firstSeen": "2026-12-29T09:54:28.369Z",
+    "org": "충청북도 괴산군청"
   }
 }

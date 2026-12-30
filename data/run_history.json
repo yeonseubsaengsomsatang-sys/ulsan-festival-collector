@@ -1,274 +1,5 @@
 [
   {
-    "at": "2026-12-18T06:11:49.553Z",
-    "runId": "local",
-    "event": "local",
-    "retryOf": null,
-    "retryReason": null,
-    "govAllFailed": false,
-    "retryResult": null,
-    "okOrgs": 15,
-    "failedOrgs": [],
-    "newItems": 0
-  },
-  {
-    "at": "2026-12-18T11:47:35.773Z",
-    "runId": "50285911046",
-    "event": "schedule",
-    "retryOf": null,
-    "retryReason": null,
-    "govAllFailed": false,
-    "retryResult": null,
-    "okOrgs": 43,
-    "failedOrgs": [
-      {
-        "org": "부산광역시 수영구청",
-        "cause": "접속 시간 초과"
-      }
-    ],
-    "newItems": 0
-  },
-  {
-    "at": "2026-12-18T18:05:41.604Z",
-    "runId": "50343111310",
-    "event": "schedule",
-    "retryOf": null,
-    "retryReason": null,
-    "govAllFailed": true,
-    "retryResult": null,
-    "okOrgs": 23,
-    "failedOrgs": [
-      {
-        "org": "울산광역시 북구청",
-        "cause": "접속 시간 초과"
-      },
-      {
-        "org": "울산광역시 중구청",
-        "cause": "기타"
-      },
-      {
-        "org": "울산광역시 동구청",
-        "cause": "접속 시간 초과"
-      },
-      {
-        "org": "울산광역시 남구청",
-        "cause": "접속 시간 초과"
-      },
-      {
-        "org": "울산광역시 울주군청",
-        "cause": "접속 시간 초과"
-      },
-      {
-        "org": "울산광역시청",
-        "cause": "접속 시간 초과"
-      },
-      {
-        "org": "울산지방중소벤처기업청",
-        "cause": "접속 시간 초과"
-      },
-      {
-        "org": "기장군 알림사항(제목 검색)",
-        "cause": "접속 시간 초과"
-      },
-      {
-        "org": "부산광역시 서구청",
-        "cause": "접속 시간 초과"
-      },
-      {
-        "org": "부산광역시 동구청",
-        "cause": "접속 시간 초과"
-      },
-      {
-        "org": "부산광역시 영도구청",
-        "cause": "접속 시간 초과"
-      },
-      {
-        "org": "부산광역시 동래구청",
-        "cause": "접속 시간 초과"
-      },
-      {
-        "org": "부산광역시 북구청",
-        "cause": "접속 시간 초과"
-      },
-      {
-        "org": "부산광역시 해운대구청",
-        "cause": "접속 시간 초과"
-      },
-      {
-        "org": "부산광역시 사하구청",
-        "cause": "접속 시간 초과"
-      },
-      {
-        "org": "부산광역시 금정구청",
-        "cause": "접속 시간 초과"
-      },
-      {
-        "org": "부산광역시 연제구청",
-        "cause": "접속 시간 초과"
-      },
-      {
-        "org": "부산광역시 수영구청",
-        "cause": "접속 시간 초과"
-      },
-      {
-        "org": "부산광역시 남구청",
-        "cause": "접속 시간 초과"
-      },
-      {
-        "org": "부산광역시 강서구청",
-        "cause": "접속 시간 초과"
-      },
-      {
-        "org": "부산광역시 기장군청",
-        "cause": "접속 시간 초과"
-      }
-    ],
-    "newItems": 0
-  },
-  {
-    "at": "2026-12-18T19:17:41.878Z",
-    "runId": "50356606621",
-    "event": "workflow_dispatch",
-    "retryOf": "50343111310",
-    "retryReason": "접속 시간 초과, 기타",
-    "govAllFailed": true,
-    "retryResult": "재실행도 실패",
-    "okOrgs": 23,
-    "failedOrgs": [
-      {
-        "org": "울산광역시 북구청",
-        "cause": "접속 시간 초과"
-      },
-      {
-        "org": "울산광역시 중구청",
-        "cause": "기타"
-      },
-      {
-        "org": "울산광역시 동구청",
-        "cause": "접속 시간 초과"
-      },
-      {
-        "org": "울산광역시 남구청",
-        "cause": "접속 시간 초과"
-      },
-      {
-        "org": "울산광역시 울주군청",
-        "cause": "접속 시간 초과"
-      },
-      {
-        "org": "울산광역시청",
-        "cause": "접속 시간 초과"
-      },
-      {
-        "org": "울산지방중소벤처기업청",
-        "cause": "접속 시간 초과"
-      },
-      {
-        "org": "기장군 알림사항(제목 검색)",
-        "cause": "접속 시간 초과"
-      },
-      {
-        "org": "부산광역시 서구청",
-        "cause": "접속 시간 초과"
-      },
-      {
-        "org": "부산광역시 동구청",
-        "cause": "접속 시간 초과"
-      },
-      {
-        "org": "부산광역시 영도구청",
-        "cause": "접속 시간 초과"
-      },
-      {
-        "org": "부산광역시 동래구청",
-        "cause": "접속 시간 초과"
-      },
-      {
-        "org": "부산광역시 북구청",
-        "cause": "접속 시간 초과"
-      },
-      {
-        "org": "부산광역시 해운대구청",
-        "cause": "접속 시간 초과"
-      },
-      {
-        "org": "부산광역시 사하구청",
-        "cause": "접속 시간 초과"
-      },
-      {
-        "org": "부산광역시 금정구청",
-        "cause": "접속 시간 초과"
-      },
-      {
-        "org": "부산광역시 연제구청",
-        "cause": "접속 시간 초과"
-      },
-      {
-        "org": "부산광역시 수영구청",
-        "cause": "접속 시간 초과"
-      },
-      {
-        "org": "부산광역시 남구청",
-        "cause": "접속 시간 초과"
-      },
-      {
-        "org": "부산광역시 강서구청",
-        "cause": "접속 시간 초과"
-      },
-      {
-        "org": "부산광역시 기장군청",
-        "cause": "접속 시간 초과"
-      }
-    ],
-    "newItems": 0
-  },
-  {
-    "at": "2026-12-19T11:10:59.915Z",
-    "runId": "50478612248",
-    "event": "schedule",
-    "retryOf": null,
-    "retryReason": null,
-    "govAllFailed": false,
-    "retryResult": null,
-    "okOrgs": 43,
-    "failedOrgs": [
-      {
-        "org": "부산광역시 수영구청",
-        "cause": "기타"
-      }
-    ],
-    "newItems": 2
-  },
-  {
-    "at": "2026-12-19T16:20:10.204Z",
-    "runId": "50508299911",
-    "event": "schedule",
-    "retryOf": null,
-    "retryReason": null,
-    "govAllFailed": false,
-    "retryResult": null,
-    "okOrgs": 43,
-    "failedOrgs": [
-      {
-        "org": "부산광역시 수영구청",
-        "cause": "기타"
-      }
-    ],
-    "newItems": 0
-  },
-  {
-    "at": "2026-12-20T07:02:36.229Z",
-    "runId": "local",
-    "event": "local",
-    "retryOf": null,
-    "retryReason": null,
-    "govAllFailed": false,
-    "retryResult": null,
-    "okOrgs": 8,
-    "failedOrgs": [],
-    "newItems": 0
-  },
-  {
     "at": "2026-12-20T07:15:02.213Z",
     "runId": "local",
     "event": "local",
@@ -1564,6 +1295,128 @@
       },
       {
         "org": "플리모아(부산)",
+        "cause": "접속 시간 초과"
+      }
+    ],
+    "newItems": 0
+  },
+  {
+    "at": "2026-12-30T08:02:44.787Z",
+    "runId": "local",
+    "event": "local",
+    "retryOf": null,
+    "retryReason": null,
+    "govAllFailed": false,
+    "retryResult": null,
+    "okOrgs": 8,
+    "failedOrgs": [],
+    "newItems": 0
+  },
+  {
+    "at": "2026-12-30T08:15:51.392Z",
+    "runId": "local",
+    "event": "local",
+    "retryOf": null,
+    "retryReason": null,
+    "govAllFailed": false,
+    "retryResult": null,
+    "okOrgs": 49,
+    "failedOrgs": [
+      {
+        "org": "플리모아",
+        "cause": "접속 시간 초과"
+      },
+      {
+        "org": "플리모아(부산)",
+        "cause": "접속 시간 초과"
+      }
+    ],
+    "newItems": 0
+  },
+  {
+    "at": "2026-12-30T08:23:39.431Z",
+    "runId": "local",
+    "event": "local",
+    "retryOf": null,
+    "retryReason": null,
+    "govAllFailed": false,
+    "retryResult": null,
+    "okOrgs": 30,
+    "failedOrgs": [
+      {
+        "org": "플리모아(경남)",
+        "cause": "접속 시간 초과"
+      }
+    ],
+    "newItems": 1
+  },
+  {
+    "at": "2026-12-30T08:32:30.998Z",
+    "runId": "local",
+    "event": "local",
+    "retryOf": null,
+    "retryReason": null,
+    "govAllFailed": false,
+    "retryResult": null,
+    "okOrgs": 34,
+    "failedOrgs": [
+      {
+        "org": "경상북도 영양군청",
+        "cause": "접속 시간 초과"
+      },
+      {
+        "org": "플리모아(경북)",
+        "cause": "접속 시간 초과"
+      }
+    ],
+    "newItems": 0
+  },
+  {
+    "at": "2026-12-30T08:35:41.358Z",
+    "runId": "local",
+    "event": "local",
+    "retryOf": null,
+    "retryReason": null,
+    "govAllFailed": false,
+    "retryResult": null,
+    "okOrgs": 18,
+    "failedOrgs": [
+      {
+        "org": "플리모아(대구)",
+        "cause": "접속 시간 초과"
+      }
+    ],
+    "newItems": 1
+  },
+  {
+    "at": "2026-12-30T08:40:51.544Z",
+    "runId": "local",
+    "event": "local",
+    "retryOf": null,
+    "retryReason": null,
+    "govAllFailed": false,
+    "retryResult": null,
+    "okOrgs": 19,
+    "failedOrgs": [
+      {
+        "org": "플리모아(충남)",
+        "cause": "접속 시간 초과"
+      }
+    ],
+    "newItems": 0
+  },
+  {
+    "at": "2026-12-30T08:44:21.697Z",
+    "runId": "local",
+    "event": "local",
+    "retryOf": null,
+    "retryReason": null,
+    "govAllFailed": false,
+    "retryResult": null,
+    "okOrgs": 14,
+    "failedOrgs": [
+      {
+        "org": "플리모아(충북)",
         "cause": "접속 시간 초과"
       }
     ],

@@ -5179,5 +5179,16 @@
   "https://eminwon.hongseong.go.kr/emwp/gov/mogaha/ntis/web/ofr/action/OfrAction.do?pageIndex=&jndinm=OfrNotAncmtEJB&context=NTIS&method=selectOfrNotAncmt&methodnm=selectOfrNotAncmtRegst&not_ancmt_mgt_no=46619&homepage_pbs_yn=Y&subCheck=Y&ofr_pageSize=10&not_ancmt_se_code=&title=&cha_dep_code_nm=&initValue=Y&countYn=Y&list_gubun=&not_ancmt_sj=": {
     "firstSeen": "2026-12-30T08:39:48.364Z",
     "org": "충청남도 홍성군청"
+  },
+  "https://www.truckgonggo.com/notice/chungnam-asan-haengsa-0106/": {
+    "firstSeen": "2026-12-30T14:01:46.481Z",
+    "org": "트럭공고(충남)",
+    "pendingRegion": "충남",
+    "note": "사이트맵 — 해당 지역 수집 때 담음"
+  },
+  "https://xn--oy2b2b112gxof.com/forum/view/372650": {
+    "firstSeen": "2026-12-30T14:01:53.489Z",
+    "org": "플리마켓 닷컴",
+    "note": "5개 지역 아님·불명확"
   }
 }

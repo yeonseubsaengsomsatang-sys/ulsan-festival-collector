@@ -5181,14 +5181,36 @@
     "org": "충청남도 홍성군청"
   },
   "https://www.truckgonggo.com/notice/chungnam-asan-haengsa-0106/": {
-    "firstSeen": "2026-12-30T14:01:46.481Z",
-    "org": "트럭공고(충남)",
-    "pendingRegion": "충남",
-    "note": "사이트맵 — 해당 지역 수집 때 담음"
+    "firstSeen": "2026-12-31T13:26:41.820Z",
+    "org": "트럭공고(충남)"
   },
   "https://xn--oy2b2b112gxof.com/forum/view/372650": {
     "firstSeen": "2026-12-30T14:01:53.489Z",
     "org": "플리마켓 닷컴",
     "note": "5개 지역 아님·불명확"
+  },
+  "https://www.dongnae.go.kr/board/view.dongnae?boardId=BBS_0000012&menuCd=DOM_000000103001001000&startPage=1&dataSid=901909": {
+    "firstSeen": "2026-12-31T12:42:22.185Z",
+    "org": "부산광역시 동래구청"
+  },
+  "https://pintl.so/recruitments/busan-haeundaegu-20270122": {
+    "firstSeen": "2026-12-31T12:55:34.337Z",
+    "org": "핀틀(부산)"
+  },
+  "https://eminwon.yyg.go.kr/emwp/gov/mogaha/ntis/web/ofr/action/OfrAction.do?pageIndex=&jndinm=OfrNotAncmtEJB&context=NTIS&method=selectOfrNotAncmt&methodnm=selectOfrNotAncmtRegst&not_ancmt_mgt_no=27992&homepage_pbs_yn=Y&subCheck=Y&ofr_pageSize=10&not_ancmt_se_code=&title=&cha_dep_code_nm=&initValue=Y&countYn=Y&list_gubun=&not_ancmt_sj=": {
+    "firstSeen": "2026-12-31T13:10:11.276Z",
+    "org": "경상북도 영양군청"
+  },
+  "https://pintl.so/recruitments/gyeongbuk-pohangsi-20261229": {
+    "firstSeen": "2026-12-31T13:12:21.755Z",
+    "org": "핀틀(경북)"
+  },
+  "https://www.buk.daegu.kr/index.do?menu_id=00000195&menu_link=/icms/bbs/selectBoardArticle.do&bbsId=BBSMSTR_000000001176&nttId=75225": {
+    "firstSeen": "2026-12-31T13:12:35.230Z",
+    "org": "대구광역시 북구청"
+  },
+  "https://pintl.so/recruitments/daegu-junggu-20270206": {
+    "firstSeen": "2026-12-31T13:16:21.428Z",
+    "org": "핀틀(대구)"
   }
 }

@@ -18,7 +18,7 @@
     "failedBoards": 1,
     "lastError": "locator.click: Timeout 30000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('#rfSheet').getByText('적용하기')\u001b[22m\n",
     "failureType": "접속 시간 초과",
-    "checkedAt": "2026-12-30T08:23:34.547Z",
+    "checkedAt": "2026-12-31T13:03:25.781Z",
     "collectedBy": "local"
   },
   {
@@ -30,19 +30,7 @@
     "failedBoards": 1,
     "lastError": "locator.click: Timeout 30000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('#rfSheet').getByText('적용하기')\u001b[22m\n",
     "failureType": "접속 시간 초과",
-    "checkedAt": "2026-12-30T08:32:25.610Z",
-    "collectedBy": "local"
-  },
-  {
-    "org": "경상북도 영양군청",
-    "region": "경북",
-    "status": "fetch_failed",
-    "boards": 1,
-    "okBoards": 0,
-    "failedBoards": 1,
-    "lastError": "page.goto: Timeout 40000ms exceeded.\nCall log:\n\u001b[2m  - navigating to \"https://eminwon.yyg.go.kr/emwp/jsp/ofr/OfrNotAncmtLSub.jsp?list_gubun=A&not_ancmt_se_code=01,02,04\", waiting until \"networkidle\"\u001b[22m\n",
-    "failureType": "접속 시간 초과",
-    "checkedAt": "2026-12-30T08:32:25.610Z",
+    "checkedAt": "2026-12-31T13:12:23.016Z",
     "collectedBy": "local"
   },
   {
@@ -76,7 +64,7 @@
     "failedBoards": 1,
     "lastError": "locator.click: Timeout 30000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('#rfSheet').getByText('적용하기')\u001b[22m\n",
     "failureType": "접속 시간 초과",
-    "checkedAt": "2026-12-30T08:35:35.965Z",
+    "checkedAt": "2026-12-31T13:16:22.530Z",
     "collectedBy": "local"
   },
   {
@@ -90,6 +78,1024 @@
     "failureType": "접속 시간 초과",
     "checkedAt": "2026-12-31T14:26:57.605Z",
     "collectedBy": "github"
+  },
+  {
+    "org": "플리모아",
+    "region": "울산",
+    "status": "fetch_failed",
+    "boards": 1,
+    "okBoards": 0,
+    "failedBoards": 1,
+    "lastError": "locator.click: Timeout 30000ms exceeded.\nCall log:\n  - waiting for locator('#rfSheet').getByText('적용하기')\n",
+    "failureType": "접속 시간 초과",
+    "checkedAt": "2026-12-31T14:26:57.605Z",
+    "collectedBy": "github"
+  },
+  {
+    "org": "전라남도 목포시청",
+    "region": "전남",
+    "status": "fetch_failed",
+    "boards": 1,
+    "okBoards": 0,
+    "failedBoards": 1,
+    "lastError": "fetch failed (원인: UND_ERR_CONNECT_TIMEOUT)",
+    "checkedAt": "2026-10-24T05:57:56.587Z"
+  },
+  {
+    "org": "전라남도 여수시청",
+    "region": "전남",
+    "status": "fetch_failed",
+    "boards": 1,
+    "okBoards": 0,
+    "failedBoards": 1,
+    "lastError": "fetch failed (원인: UND_ERR_CONNECT_TIMEOUT)",
+    "checkedAt": "2026-10-24T05:57:56.587Z"
+  },
+  {
+    "org": "전라남도 함평군청",
+    "region": "전남",
+    "status": "fetch_failed",
+    "boards": 1,
+    "okBoards": 0,
+    "failedBoards": 1,
+    "lastError": "fetch failed (원인: UND_ERR_CONNECT_TIMEOUT)",
+    "checkedAt": "2026-10-24T05:57:56.587Z"
+  },
+  {
+    "org": "플리모아(충남)",
+    "region": "충남",
+    "status": "fetch_failed",
+    "boards": 1,
+    "okBoards": 0,
+    "failedBoards": 1,
+    "lastError": "locator.click: Timeout 30000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('#rfSheet').getByText('적용하기')\u001b[22m\n",
+    "failureType": "접속 시간 초과",
+    "checkedAt": "2026-12-31T13:26:44.247Z",
+    "collectedBy": "local"
+  },
+  {
+    "org": "충청남도 천안시청",
+    "region": "충남",
+    "status": "fetch_failed",
+    "boards": 1,
+    "okBoards": 0,
+    "failedBoards": 1,
+    "lastError": "page.goto: Timeout 70000ms exceeded.\nCall log:\n\u001b[2m  - navigating to \"https://eminwon.cheonan.go.kr/emwp/jsp/ofr/OfrNotAncmtLSub.jsp?list_gubun=A&not_ancmt_se_code=01,02,04\", waiting until \"networkidle\"\u001b[22m\n",
+    "failureType": "접속 시간 초과",
+    "checkedAt": "2026-12-31T13:26:44.246Z",
+    "collectedBy": "local"
+  },
+  {
+    "org": "플리모아(충북)",
+    "region": "충북",
+    "status": "fetch_failed",
+    "boards": 1,
+    "okBoards": 0,
+    "failedBoards": 1,
+    "lastError": "locator.click: Timeout 30000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('#rfSheet').getByText('적용하기')\u001b[22m\n",
+    "failureType": "접속 시간 초과",
+    "checkedAt": "2026-12-31T13:31:31.794Z",
+    "collectedBy": "local"
+  },
+  {
+    "org": "강원특별자치도청",
+    "region": "강원",
+    "status": "ok",
+    "boards": 1,
+    "okBoards": 1,
+    "failedBoards": 0,
+    "lastError": null,
+    "checkedAt": "2026-10-24T05:57:56.587Z"
+  },
+  {
+    "org": "강원특별자치도 춘천시청",
+    "region": "강원",
+    "status": "ok",
+    "boards": 1,
+    "okBoards": 1,
+    "failedBoards": 0,
+    "lastError": null,
+    "checkedAt": "2026-10-24T05:57:56.587Z"
+  },
+  {
+    "org": "경기도 화성특례시청",
+    "region": "경기",
+    "status": "ok",
+    "boards": 1,
+    "okBoards": 1,
+    "failedBoards": 0,
+    "lastError": null,
+    "checkedAt": "2026-10-24T05:57:56.587Z"
+  },
+  {
+    "org": "경기도 남양주시청",
+    "region": "경기",
+    "status": "ok",
+    "boards": 1,
+    "okBoards": 1,
+    "failedBoards": 0,
+    "lastError": null,
+    "checkedAt": "2026-10-24T05:57:56.587Z"
+  },
+  {
+    "org": "경상남도 양산시청",
+    "region": "경남",
+    "status": "ok",
+    "boards": 1,
+    "okBoards": 1,
+    "failedBoards": 0,
+    "lastError": null,
+    "checkedAt": "2026-12-31T13:03:25.780Z",
+    "collectedBy": "local"
+  },
+  {
+    "org": "경상남도 합천군청",
+    "region": "경남",
+    "status": "ok",
+    "boards": 2,
+    "okBoards": 2,
+    "failedBoards": 0,
+    "lastError": null,
+    "checkedAt": "2026-12-31T13:03:25.780Z",
+    "collectedBy": "local"
+  },
+  {
+    "org": "김해시청",
+    "region": "경남",
+    "status": "ok",
+    "boards": 2,
+    "okBoards": 1,
+    "failedBoards": 1,
+    "lastError": null,
+    "checkedAt": "2026-12-31T13:03:25.780Z",
+    "collectedBy": "local"
+  },
+  {
+    "org": "경상남도 밀양시청",
+    "region": "경남",
+    "status": "ok",
+    "boards": 1,
+    "okBoards": 1,
+    "failedBoards": 0,
+    "lastError": null,
+    "checkedAt": "2026-12-31T13:03:25.780Z",
+    "collectedBy": "local"
+  },
+  {
+    "org": "경상남도 창원특례시청",
+    "region": "경남",
+    "status": "ok",
+    "boards": 2,
+    "okBoards": 2,
+    "failedBoards": 0,
+    "lastError": null,
+    "checkedAt": "2026-12-31T13:03:25.780Z",
+    "collectedBy": "local"
+  },
+  {
+    "org": "경상남도 진주시청",
+    "region": "경남",
+    "status": "ok",
+    "boards": 2,
+    "okBoards": 2,
+    "failedBoards": 0,
+    "lastError": null,
+    "checkedAt": "2026-12-31T13:03:25.780Z",
+    "collectedBy": "local"
+  },
+  {
+    "org": "경상남도 통영시청",
+    "region": "경남",
+    "status": "ok",
+    "boards": 2,
+    "okBoards": 2,
+    "failedBoards": 0,
+    "lastError": null,
+    "checkedAt": "2026-12-31T13:03:25.780Z",
+    "collectedBy": "local"
+  },
+  {
+    "org": "경상남도 사천시청",
+    "region": "경남",
+    "status": "ok",
+    "boards": 2,
+    "okBoards": 2,
+    "failedBoards": 0,
+    "lastError": null,
+    "checkedAt": "2026-12-31T13:03:25.780Z",
+    "collectedBy": "local"
+  },
+  {
+    "org": "경상남도 함안군청",
+    "region": "경남",
+    "status": "ok",
+    "boards": 2,
+    "okBoards": 2,
+    "failedBoards": 0,
+    "lastError": null,
+    "checkedAt": "2026-12-31T13:03:25.780Z",
+    "collectedBy": "local"
+  },
+  {
+    "org": "경상남도 함양군청",
+    "region": "경남",
+    "status": "ok",
+    "boards": 2,
+    "okBoards": 2,
+    "failedBoards": 0,
+    "lastError": null,
+    "checkedAt": "2026-12-31T13:03:25.780Z",
+    "collectedBy": "local"
+  },
+  {
+    "org": "경상남도 하동군청",
+    "region": "경남",
+    "status": "ok",
+    "boards": 2,
+    "okBoards": 2,
+    "failedBoards": 0,
+    "lastError": null,
+    "checkedAt": "2026-12-31T13:03:25.780Z",
+    "collectedBy": "local"
+  },
+  {
+    "org": "경상남도 거제시청",
+    "region": "경남",
+    "status": "ok",
+    "boards": 2,
+    "okBoards": 2,
+    "failedBoards": 0,
+    "lastError": null,
+    "checkedAt": "2026-12-31T13:03:25.780Z",
+    "collectedBy": "local"
+  },
+  {
+    "org": "경상남도 고성군청",
+    "region": "경남",
+    "status": "ok",
+    "boards": 2,
+    "okBoards": 2,
+    "failedBoards": 0,
+    "lastError": null,
+    "checkedAt": "2026-12-31T13:03:25.780Z",
+    "collectedBy": "local"
+  },
+  {
+    "org": "경남문화예술진흥원",
+    "region": "경남",
+    "status": "ok",
+    "boards": 1,
+    "okBoards": 1,
+    "failedBoards": 0,
+    "lastError": null,
+    "checkedAt": "2026-12-31T13:03:25.780Z",
+    "collectedBy": "local"
+  },
+  {
+    "org": "경상남도 산청군청",
+    "region": "경남",
+    "status": "ok",
+    "boards": 1,
+    "okBoards": 1,
+    "failedBoards": 0,
+    "lastError": null,
+    "checkedAt": "2026-12-31T13:03:25.780Z",
+    "collectedBy": "local"
+  },
+  {
+    "org": "경상남도 남해군청",
+    "region": "경남",
+    "status": "ok",
+    "boards": 3,
+    "okBoards": 3,
+    "failedBoards": 0,
+    "lastError": null,
+    "checkedAt": "2026-12-31T13:03:25.780Z",
+    "collectedBy": "local"
+  },
+  {
+    "org": "경상남도 거창군청",
+    "region": "경남",
+    "status": "ok",
+    "boards": 2,
+    "okBoards": 2,
+    "failedBoards": 0,
+    "lastError": null,
+    "checkedAt": "2026-12-31T13:03:25.780Z",
+    "collectedBy": "local"
+  },
+  {
+    "org": "경상남도 창녕군청",
+    "region": "경남",
+    "status": "ok",
+    "boards": 2,
+    "okBoards": 2,
+    "failedBoards": 0,
+    "lastError": null,
+    "checkedAt": "2026-12-31T13:03:25.780Z",
+    "collectedBy": "local"
+  },
+  {
+    "org": "경남관광재단",
+    "region": "경남",
+    "status": "ok",
+    "boards": 2,
+    "okBoards": 2,
+    "failedBoards": 0,
+    "lastError": null,
+    "checkedAt": "2026-12-31T13:03:25.780Z",
+    "collectedBy": "local"
+  },
+  {
+    "org": "트럭공고(경남)",
+    "region": "경남",
+    "status": "ok",
+    "boards": 1,
+    "okBoards": 1,
+    "failedBoards": 0,
+    "lastError": null,
+    "checkedAt": "2026-12-31T13:03:25.781Z",
+    "collectedBy": "local"
+  },
+  {
+    "org": "핀틀(경남)",
+    "region": "경남",
+    "status": "ok",
+    "boards": 1,
+    "okBoards": 1,
+    "failedBoards": 0,
+    "lastError": null,
+    "checkedAt": "2026-12-31T13:03:25.781Z",
+    "collectedBy": "local"
+  },
+  {
+    "org": "경상남도 의령군청",
+    "region": "경남",
+    "status": "ok",
+    "boards": 1,
+    "okBoards": 1,
+    "failedBoards": 0,
+    "lastError": null,
+    "checkedAt": "2026-12-31T13:03:25.780Z",
+    "collectedBy": "local"
+  },
+  {
+    "org": "플릿(경남)",
+    "region": "경남",
+    "status": "ok",
+    "boards": 1,
+    "okBoards": 1,
+    "failedBoards": 0,
+    "lastError": null,
+    "checkedAt": "2026-12-31T13:03:25.781Z",
+    "collectedBy": "local"
+  },
+  {
+    "org": "진주문화예술재단(진주남강유등축제)",
+    "region": "경남",
+    "status": "ok",
+    "boards": 1,
+    "okBoards": 1,
+    "failedBoards": 0,
+    "lastError": null,
+    "checkedAt": "2026-12-31T13:03:25.780Z",
+    "collectedBy": "local"
+  },
+  {
+    "org": "창원시청 새소식(제목 검색)",
+    "region": "경남",
+    "status": "ok",
+    "boards": 10,
+    "okBoards": 10,
+    "failedBoards": 0,
+    "lastError": null,
+    "checkedAt": "2026-12-31T13:03:25.780Z",
+    "collectedBy": "local"
+  },
+  {
+    "org": "창원시 진해군항제 공지사항",
+    "region": "경남",
+    "status": "ok",
+    "boards": 4,
+    "okBoards": 4,
+    "failedBoards": 0,
+    "lastError": null,
+    "checkedAt": "2026-12-31T13:03:25.780Z",
+    "collectedBy": "local"
+  },
+  {
+    "org": "진해군항상권활성화센터(카카오 채널)",
+    "region": "경남",
+    "status": "ok",
+    "boards": 1,
+    "okBoards": 1,
+    "failedBoards": 0,
+    "lastError": null,
+    "checkedAt": "2026-12-31T13:03:25.780Z",
+    "collectedBy": "local"
+  },
+  {
+    "org": "창원프리마켓(창플)(당근 비즈프로필)",
+    "region": "경남",
+    "status": "ok",
+    "boards": 1,
+    "okBoards": 1,
+    "failedBoards": 0,
+    "lastError": null,
+    "checkedAt": "2026-12-31T13:03:25.780Z",
+    "collectedBy": "local"
+  },
+  {
+    "org": "마켓 담다(진해)(당근 비즈프로필)",
+    "region": "경남",
+    "status": "ok",
+    "boards": 1,
+    "okBoards": 1,
+    "failedBoards": 0,
+    "lastError": null,
+    "checkedAt": "2026-12-31T13:03:25.780Z",
+    "collectedBy": "local"
+  },
+  {
+    "org": "경상북도 영양군청",
+    "region": "경북",
+    "status": "ok",
+    "boards": 1,
+    "okBoards": 1,
+    "failedBoards": 0,
+    "lastError": null,
+    "checkedAt": "2026-12-31T13:12:23.014Z",
+    "collectedBy": "local"
+  },
+  {
+    "org": "경상북도 문경시청",
+    "region": "경북",
+    "status": "ok",
+    "boards": 1,
+    "okBoards": 1,
+    "failedBoards": 0,
+    "lastError": null,
+    "checkedAt": "2026-12-31T13:12:23.014Z",
+    "collectedBy": "local"
+  },
+  {
+    "org": "경상북도 안동시청",
+    "region": "경북",
+    "status": "ok",
+    "boards": 1,
+    "okBoards": 1,
+    "failedBoards": 0,
+    "lastError": null,
+    "checkedAt": "2026-12-31T13:12:23.014Z",
+    "collectedBy": "local"
+  },
+  {
+    "org": "경상북도 포항시청",
+    "region": "경북",
+    "status": "ok",
+    "boards": 1,
+    "okBoards": 1,
+    "failedBoards": 0,
+    "lastError": null,
+    "checkedAt": "2026-12-31T13:12:23.014Z",
+    "collectedBy": "local"
+  },
+  {
+    "org": "안동문화원",
+    "region": "경북",
+    "status": "ok",
+    "boards": 2,
+    "okBoards": 2,
+    "failedBoards": 0,
+    "lastError": null,
+    "checkedAt": "2026-12-31T13:12:23.014Z",
+    "collectedBy": "local"
+  },
+  {
+    "org": "경상북도 칠곡군청",
+    "region": "경북",
+    "status": "ok",
+    "boards": 2,
+    "okBoards": 2,
+    "failedBoards": 0,
+    "lastError": null,
+    "checkedAt": "2026-12-31T13:12:23.014Z",
+    "collectedBy": "local"
+  },
+  {
+    "org": "경상북도 고령군청",
+    "region": "경북",
+    "status": "ok",
+    "boards": 2,
+    "okBoards": 2,
+    "failedBoards": 0,
+    "lastError": null,
+    "checkedAt": "2026-12-31T13:12:23.014Z",
+    "collectedBy": "local"
+  },
+  {
+    "org": "경상북도 김천시청",
+    "region": "경북",
+    "status": "ok",
+    "boards": 2,
+    "okBoards": 2,
+    "failedBoards": 0,
+    "lastError": null,
+    "checkedAt": "2026-12-31T13:12:23.014Z",
+    "collectedBy": "local"
+  },
+  {
+    "org": "경상북도 청송군청",
+    "region": "경북",
+    "status": "ok",
+    "boards": 2,
+    "okBoards": 2,
+    "failedBoards": 0,
+    "lastError": null,
+    "checkedAt": "2026-12-31T13:12:23.014Z",
+    "collectedBy": "local"
+  },
+  {
+    "org": "경주시청",
+    "region": "경북",
+    "status": "ok",
+    "boards": 2,
+    "okBoards": 2,
+    "failedBoards": 0,
+    "lastError": null,
+    "checkedAt": "2026-12-31T13:12:23.014Z",
+    "collectedBy": "local"
+  },
+  {
+    "org": "신라문화제추진위원회",
+    "region": "경북",
+    "status": "ok",
+    "boards": 1,
+    "okBoards": 1,
+    "failedBoards": 0,
+    "lastError": null,
+    "checkedAt": "2026-12-31T13:12:23.014Z",
+    "collectedBy": "local"
+  },
+  {
+    "org": "경상북도 영주시청",
+    "region": "경북",
+    "status": "ok",
+    "boards": 2,
+    "okBoards": 2,
+    "failedBoards": 0,
+    "lastError": null,
+    "checkedAt": "2026-12-31T13:12:23.014Z",
+    "collectedBy": "local"
+  },
+  {
+    "org": "경상북도 경산시청",
+    "region": "경북",
+    "status": "ok",
+    "boards": 1,
+    "okBoards": 1,
+    "failedBoards": 0,
+    "lastError": null,
+    "checkedAt": "2026-12-31T13:12:23.014Z",
+    "collectedBy": "local"
+  },
+  {
+    "org": "경상북도 성주군청",
+    "region": "경북",
+    "status": "ok",
+    "boards": 1,
+    "okBoards": 1,
+    "failedBoards": 0,
+    "lastError": null,
+    "checkedAt": "2026-12-31T13:12:23.014Z",
+    "collectedBy": "local"
+  },
+  {
+    "org": "경상북도 울진군청",
+    "region": "경북",
+    "status": "ok",
+    "boards": 2,
+    "okBoards": 2,
+    "failedBoards": 0,
+    "lastError": null,
+    "checkedAt": "2026-12-31T13:12:23.014Z",
+    "collectedBy": "local"
+  },
+  {
+    "org": "경상북도 의성군청",
+    "region": "경북",
+    "status": "ok",
+    "boards": 3,
+    "okBoards": 3,
+    "failedBoards": 0,
+    "lastError": null,
+    "checkedAt": "2026-12-31T13:12:23.014Z",
+    "collectedBy": "local"
+  },
+  {
+    "org": "트럭공고(경북)",
+    "region": "경북",
+    "status": "ok",
+    "boards": 1,
+    "okBoards": 1,
+    "failedBoards": 0,
+    "lastError": null,
+    "checkedAt": "2026-12-31T13:12:23.016Z",
+    "collectedBy": "local"
+  },
+  {
+    "org": "핀틀(경북)",
+    "region": "경북",
+    "status": "ok",
+    "boards": 1,
+    "okBoards": 1,
+    "failedBoards": 0,
+    "lastError": null,
+    "checkedAt": "2026-12-31T13:12:23.016Z",
+    "collectedBy": "local"
+  },
+  {
+    "org": "경상북도 구미시청",
+    "region": "경북",
+    "status": "ok",
+    "boards": 1,
+    "okBoards": 1,
+    "failedBoards": 0,
+    "lastError": null,
+    "checkedAt": "2026-12-31T13:12:23.014Z",
+    "collectedBy": "local"
+  },
+  {
+    "org": "경상북도 영천시청",
+    "region": "경북",
+    "status": "ok",
+    "boards": 1,
+    "okBoards": 1,
+    "failedBoards": 0,
+    "lastError": null,
+    "checkedAt": "2026-12-31T13:12:23.014Z",
+    "collectedBy": "local"
+  },
+  {
+    "org": "경상북도 상주시청",
+    "region": "경북",
+    "status": "ok",
+    "boards": 1,
+    "okBoards": 1,
+    "failedBoards": 0,
+    "lastError": null,
+    "checkedAt": "2026-12-31T13:12:23.014Z",
+    "collectedBy": "local"
+  },
+  {
+    "org": "경상북도 청도군청",
+    "region": "경북",
+    "status": "ok",
+    "boards": 1,
+    "okBoards": 1,
+    "failedBoards": 0,
+    "lastError": null,
+    "checkedAt": "2026-12-31T13:12:23.014Z",
+    "collectedBy": "local"
+  },
+  {
+    "org": "경상북도 봉화군청",
+    "region": "경북",
+    "status": "ok",
+    "boards": 1,
+    "okBoards": 1,
+    "failedBoards": 0,
+    "lastError": null,
+    "checkedAt": "2026-12-31T13:12:23.014Z",
+    "collectedBy": "local"
+  },
+  {
+    "org": "경상북도 울릉군청",
+    "region": "경북",
+    "status": "ok",
+    "boards": 1,
+    "okBoards": 1,
+    "failedBoards": 0,
+    "lastError": null,
+    "checkedAt": "2026-12-31T13:12:23.014Z",
+    "collectedBy": "local"
+  },
+  {
+    "org": "경상북도 영덕군청",
+    "region": "경북",
+    "status": "ok",
+    "boards": 1,
+    "okBoards": 1,
+    "failedBoards": 0,
+    "lastError": null,
+    "checkedAt": "2026-12-31T13:12:23.014Z",
+    "collectedBy": "local"
+  },
+  {
+    "org": "경상북도 예천군청",
+    "region": "경북",
+    "status": "ok",
+    "boards": 1,
+    "okBoards": 1,
+    "failedBoards": 0,
+    "lastError": null,
+    "checkedAt": "2026-12-31T13:12:23.014Z",
+    "collectedBy": "local"
+  },
+  {
+    "org": "플릿(경북)",
+    "region": "경북",
+    "status": "ok",
+    "boards": 1,
+    "okBoards": 1,
+    "failedBoards": 0,
+    "lastError": null,
+    "checkedAt": "2026-12-31T13:12:23.016Z",
+    "collectedBy": "local"
+  },
+  {
+    "org": "경산문화관광재단",
+    "region": "경북",
+    "status": "ok",
+    "boards": 1,
+    "okBoards": 1,
+    "failedBoards": 0,
+    "lastError": null,
+    "checkedAt": "2026-12-31T13:12:23.014Z",
+    "collectedBy": "local"
+  },
+  {
+    "org": "칠곡문화관광재단",
+    "region": "경북",
+    "status": "ok",
+    "boards": 1,
+    "okBoards": 1,
+    "failedBoards": 0,
+    "lastError": null,
+    "checkedAt": "2026-12-31T13:12:23.014Z",
+    "collectedBy": "local"
+  },
+  {
+    "org": "예천문화관광재단",
+    "region": "경북",
+    "status": "ok",
+    "boards": 2,
+    "okBoards": 2,
+    "failedBoards": 0,
+    "lastError": null,
+    "checkedAt": "2026-12-31T13:12:23.014Z",
+    "collectedBy": "local"
+  },
+  {
+    "org": "포항시청 고시/일반 공고(누리집)",
+    "region": "경북",
+    "status": "ok",
+    "boards": 9,
+    "okBoards": 9,
+    "failedBoards": 0,
+    "lastError": null,
+    "checkedAt": "2026-12-31T13:12:23.014Z",
+    "collectedBy": "local"
+  },
+  {
+    "org": "경주시청 공지사항(제목 검색)",
+    "region": "경북",
+    "status": "ok",
+    "boards": 9,
+    "okBoards": 9,
+    "failedBoards": 0,
+    "lastError": null,
+    "checkedAt": "2026-12-31T13:12:23.014Z",
+    "collectedBy": "local"
+  },
+  {
+    "org": "마켓보인동(당근 비즈프로필)",
+    "region": "경북",
+    "status": "ok",
+    "boards": 1,
+    "okBoards": 1,
+    "failedBoards": 0,
+    "lastError": null,
+    "checkedAt": "2026-12-31T13:12:23.014Z",
+    "collectedBy": "local"
+  },
+  {
+    "org": "경주 밤도깨비마켓(당근 비즈프로필)",
+    "region": "경북",
+    "status": "ok",
+    "boards": 1,
+    "okBoards": 1,
+    "failedBoards": 0,
+    "lastError": null,
+    "checkedAt": "2026-12-31T13:12:23.014Z",
+    "collectedBy": "local"
+  },
+  {
+    "org": "광주광역시청",
+    "region": "광주",
+    "status": "ok",
+    "boards": 1,
+    "okBoards": 1,
+    "failedBoards": 0,
+    "lastError": null,
+    "checkedAt": "2026-10-24T05:57:56.587Z"
+  },
+  {
+    "org": "대구광역시 달성군청",
+    "region": "대구",
+    "status": "ok",
+    "boards": 2,
+    "okBoards": 1,
+    "failedBoards": 1,
+    "lastError": null,
+    "checkedAt": "2026-12-31T13:16:22.529Z",
+    "collectedBy": "local"
+  },
+  {
+    "org": "대구광역시 수성구청",
+    "region": "대구",
+    "status": "ok",
+    "boards": 2,
+    "okBoards": 2,
+    "failedBoards": 0,
+    "lastError": null,
+    "checkedAt": "2026-12-31T13:16:22.529Z",
+    "collectedBy": "local"
+  },
+  {
+    "org": "대구광역시 서구청",
+    "region": "대구",
+    "status": "ok",
+    "boards": 3,
+    "okBoards": 3,
+    "failedBoards": 0,
+    "lastError": null,
+    "checkedAt": "2026-12-31T13:16:22.529Z",
+    "collectedBy": "local"
+  },
+  {
+    "org": "대구광역시 남구청",
+    "region": "대구",
+    "status": "ok",
+    "boards": 2,
+    "okBoards": 2,
+    "failedBoards": 0,
+    "lastError": null,
+    "checkedAt": "2026-12-31T13:16:22.529Z",
+    "collectedBy": "local"
+  },
+  {
+    "org": "대구광역시 군위군청",
+    "region": "대구",
+    "status": "ok",
+    "boards": 1,
+    "okBoards": 1,
+    "failedBoards": 0,
+    "lastError": null,
+    "checkedAt": "2026-12-31T13:16:22.529Z",
+    "collectedBy": "local"
+  },
+  {
+    "org": "대구광역시 북구청",
+    "region": "대구",
+    "status": "ok",
+    "boards": 3,
+    "okBoards": 3,
+    "failedBoards": 0,
+    "lastError": null,
+    "checkedAt": "2026-12-31T13:16:22.529Z",
+    "collectedBy": "local"
+  },
+  {
+    "org": "대구광역시 중구청",
+    "region": "대구",
+    "status": "ok",
+    "boards": 1,
+    "okBoards": 1,
+    "failedBoards": 0,
+    "lastError": null,
+    "checkedAt": "2026-12-31T13:16:22.529Z",
+    "collectedBy": "local"
+  },
+  {
+    "org": "대구광역시 달서구청",
+    "region": "대구",
+    "status": "ok",
+    "boards": 1,
+    "okBoards": 1,
+    "failedBoards": 0,
+    "lastError": null,
+    "checkedAt": "2026-12-31T13:16:22.529Z",
+    "collectedBy": "local"
+  },
+  {
+    "org": "대구광역시 동구청",
+    "region": "대구",
+    "status": "ok",
+    "boards": 2,
+    "okBoards": 2,
+    "failedBoards": 0,
+    "lastError": null,
+    "checkedAt": "2026-12-31T13:16:22.529Z",
+    "collectedBy": "local"
+  },
+  {
+    "org": "트럭공고(대구)",
+    "region": "대구",
+    "status": "ok",
+    "boards": 1,
+    "okBoards": 1,
+    "failedBoards": 0,
+    "lastError": null,
+    "checkedAt": "2026-12-31T13:16:22.530Z",
+    "collectedBy": "local"
+  },
+  {
+    "org": "핀틀(대구)",
+    "region": "대구",
+    "status": "ok",
+    "boards": 1,
+    "okBoards": 1,
+    "failedBoards": 0,
+    "lastError": null,
+    "checkedAt": "2026-12-31T13:16:22.530Z",
+    "collectedBy": "local"
+  },
+  {
+    "org": "플릿(대구)",
+    "region": "대구",
+    "status": "ok",
+    "boards": 1,
+    "okBoards": 1,
+    "failedBoards": 0,
+    "lastError": null,
+    "checkedAt": "2026-12-31T13:16:22.530Z",
+    "collectedBy": "local"
+  },
+  {
+    "org": "대구전통시장진흥재단",
+    "region": "대구",
+    "status": "ok",
+    "boards": 1,
+    "okBoards": 1,
+    "failedBoards": 0,
+    "lastError": null,
+    "checkedAt": "2026-12-31T13:16:22.529Z",
+    "collectedBy": "local"
+  },
+  {
+    "org": "서문·칠성야시장(대구전통시장진흥재단)",
+    "region": "대구",
+    "status": "ok",
+    "boards": 1,
+    "okBoards": 1,
+    "failedBoards": 0,
+    "lastError": null,
+    "checkedAt": "2026-12-31T13:16:22.529Z",
+    "collectedBy": "local"
+  },
+  {
+    "org": "대구 북구도시재생지원센터",
+    "region": "대구",
+    "status": "ok",
+    "boards": 2,
+    "okBoards": 2,
+    "failedBoards": 0,
+    "lastError": null,
+    "checkedAt": "2026-12-31T13:16:22.529Z",
+    "collectedBy": "local"
+  },
+  {
+    "org": "동성로 놀장 운영사무국",
+    "region": "대구",
+    "status": "ok",
+    "boards": 1,
+    "okBoards": 1,
+    "failedBoards": 0,
+    "lastError": null,
+    "checkedAt": "2026-12-31T13:16:22.529Z",
+    "collectedBy": "local"
+  },
+  {
+    "org": "SC플리마켓(당근 비즈프로필)",
+    "region": "대구",
+    "status": "ok",
+    "boards": 1,
+    "okBoards": 1,
+    "failedBoards": 0,
+    "lastError": null,
+    "checkedAt": "2026-12-31T13:16:22.529Z",
+    "collectedBy": "local"
+  },
+  {
+    "org": "대전광역시청",
+    "region": "대전",
+    "status": "ok",
+    "boards": 1,
+    "okBoards": 1,
+    "failedBoards": 0,
+    "lastError": null,
+    "checkedAt": "2026-10-24T05:57:56.587Z"
   },
   {
     "org": "부산광역시 수영구청",
@@ -260,1105 +1266,6 @@
     "collectedBy": "github"
   },
   {
-    "org": "플리모아",
-    "region": "울산",
-    "status": "fetch_failed",
-    "boards": 1,
-    "okBoards": 0,
-    "failedBoards": 1,
-    "lastError": "locator.click: Timeout 30000ms exceeded.\nCall log:\n  - waiting for locator('#rfSheet').getByText('적용하기')\n",
-    "failureType": "접속 시간 초과",
-    "checkedAt": "2026-12-31T14:26:57.605Z",
-    "collectedBy": "github"
-  },
-  {
-    "org": "울산광역시 중구청",
-    "region": "울산",
-    "status": "fetch_failed",
-    "boards": 4,
-    "okBoards": 0,
-    "failedBoards": 4,
-    "lastError": "page.goto: net::ERR_FAILED at https://eminwon.junggu.ulsan.kr/emwp/jsp/ofr/OfrNotAncmtLSub.jsp?list_gubun=A&not_ancmt_se_code=01,02,04\nCall log:\n  - navigating to \"https://eminwon.junggu.ulsan.kr/emwp/jsp/ofr/OfrNotAncmtLSub.jsp?list_gubun=A&not_ancmt_se_code=01,02,04\", waiting until \"networkidle\"\n",
-    "failureType": "기타",
-    "checkedAt": "2026-12-31T14:26:57.605Z",
-    "collectedBy": "github",
-    "coverage": [
-      "중구청 새소식: 접속 실패로 범위 미확인 (접속 시간 초과 — 1쪽부터 실패, 추가 쪽 요청 안 함)",
-      "중구청 보도자료: 접속 실패로 범위 미확인 (접속 시간 초과 — 1쪽부터 실패, 추가 쪽 요청 안 함)",
-      "중구청 타기관소식: 접속 실패로 범위 미확인 (접속 시간 초과 — 1쪽부터 실패, 추가 쪽 요청 안 함)"
-    ]
-  },
-  {
-    "org": "울산광역시 동구청",
-    "region": "울산",
-    "status": "fetch_failed",
-    "boards": 3,
-    "okBoards": 0,
-    "failedBoards": 3,
-    "lastError": "page.goto: Timeout 40000ms exceeded.\nCall log:\n  - navigating to \"https://eminwon.donggu.ulsan.kr/emwp/jsp/ofr/OfrNotAncmtLSub.jsp\", waiting until \"networkidle\"\n",
-    "failureType": "접속 시간 초과",
-    "checkedAt": "2026-12-31T14:26:57.605Z",
-    "collectedBy": "github",
-    "coverage": [
-      "동구청 알림사항: 접속 실패로 범위 미확인 (접속 시간 초과 — 1쪽부터 실패, 추가 쪽 요청 안 함)",
-      "동구청 보도자료: 접속 실패로 범위 미확인 (접속 시간 초과 — 1쪽부터 실패, 추가 쪽 요청 안 함)"
-    ]
-  },
-  {
-    "org": "울산광역시 남구청",
-    "region": "울산",
-    "status": "fetch_failed",
-    "boards": 2,
-    "okBoards": 0,
-    "failedBoards": 2,
-    "lastError": "page.goto: Timeout 40000ms exceeded.\nCall log:\n  - navigating to \"https://eminwon.ulsannamgu.go.kr/emwp/jsp/ofr/OfrNotAncmtLSub.jsp\", waiting until \"networkidle\"\n",
-    "failureType": "접속 시간 초과",
-    "checkedAt": "2026-12-31T14:26:57.605Z",
-    "collectedBy": "github",
-    "coverage": [
-      "남구청 보도자료: 접속 실패로 범위 미확인 (접속 시간 초과 — 1쪽부터 실패, 추가 쪽 요청 안 함)"
-    ]
-  },
-  {
-    "org": "울산광역시 울주군청",
-    "region": "울산",
-    "status": "fetch_failed",
-    "boards": 8,
-    "okBoards": 0,
-    "failedBoards": 8,
-    "lastError": "page.goto: Timeout 40000ms exceeded.\nCall log:\n  - navigating to \"https://eminwon.ulju.ulsan.kr/emwp/jsp/ofr/OfrNotAncmtLSub.jsp?list_gubun=A&not_ancmt_se_code=01,02,04\", waiting until \"networkidle\"\n",
-    "failureType": "접속 시간 초과",
-    "checkedAt": "2026-12-31T14:26:57.605Z",
-    "collectedBy": "github"
-  },
-  {
-    "org": "울산광역시청",
-    "region": "울산",
-    "status": "fetch_failed",
-    "boards": 1,
-    "okBoards": 0,
-    "failedBoards": 1,
-    "lastError": "fetch failed (원인: UND_ERR_CONNECT_TIMEOUT)",
-    "failureType": "접속 시간 초과",
-    "checkedAt": "2026-12-31T14:26:57.605Z",
-    "collectedBy": "github",
-    "coverage": [
-      "울산시청 울산소식: 접속 실패로 범위 미확인 (접속 시간 초과 — 1쪽부터 실패, 추가 쪽 요청 안 함)"
-    ]
-  },
-  {
-    "org": "울산광역시 북구청",
-    "region": "울산",
-    "status": "fetch_failed",
-    "boards": 8,
-    "okBoards": 0,
-    "failedBoards": 8,
-    "lastError": "page.goto: Timeout 40000ms exceeded.\nCall log:\n  - navigating to \"https://eminwon.bukgu.ulsan.kr/emwp/jsp/ofr/OfrNotAncmtLSub.jsp?list_gubun=A&not_ancmt_se_code=01,02,04\", waiting until \"networkidle\"\n",
-    "failureType": "접속 시간 초과",
-    "checkedAt": "2026-12-31T14:26:57.605Z",
-    "collectedBy": "github",
-    "coverage": [
-      "북구청 알림사항: 접속 실패로 범위 미확인 (접속 시간 초과 — 1쪽부터 실패, 추가 쪽 요청 안 함) [지연 재시도 결과]",
-      "북구청 북구공보: 접속 실패로 범위 미확인 (접속 시간 초과 — 1쪽부터 실패, 추가 쪽 요청 안 함) [지연 재시도 결과]",
-      "북구청 타기관소식: 접속 실패로 범위 미확인 (접속 시간 초과 — 1쪽부터 실패, 추가 쪽 요청 안 함) [지연 재시도 결과]"
-    ]
-  },
-  {
-    "org": "울산지방중소벤처기업청",
-    "region": "울산",
-    "status": "fetch_failed",
-    "boards": 1,
-    "okBoards": 0,
-    "failedBoards": 1,
-    "lastError": "fetch failed (원인: UND_ERR_CONNECT_TIMEOUT)",
-    "failureType": "접속 시간 초과",
-    "checkedAt": "2026-12-31T14:26:57.605Z",
-    "collectedBy": "github"
-  },
-  {
-    "org": "전라남도 목포시청",
-    "region": "전남",
-    "status": "fetch_failed",
-    "boards": 1,
-    "okBoards": 0,
-    "failedBoards": 1,
-    "lastError": "fetch failed (원인: UND_ERR_CONNECT_TIMEOUT)",
-    "checkedAt": "2026-10-24T05:57:56.587Z"
-  },
-  {
-    "org": "전라남도 여수시청",
-    "region": "전남",
-    "status": "fetch_failed",
-    "boards": 1,
-    "okBoards": 0,
-    "failedBoards": 1,
-    "lastError": "fetch failed (원인: UND_ERR_CONNECT_TIMEOUT)",
-    "checkedAt": "2026-10-24T05:57:56.587Z"
-  },
-  {
-    "org": "전라남도 함평군청",
-    "region": "전남",
-    "status": "fetch_failed",
-    "boards": 1,
-    "okBoards": 0,
-    "failedBoards": 1,
-    "lastError": "fetch failed (원인: UND_ERR_CONNECT_TIMEOUT)",
-    "checkedAt": "2026-10-24T05:57:56.587Z"
-  },
-  {
-    "org": "플리모아(충남)",
-    "region": "충남",
-    "status": "fetch_failed",
-    "boards": 1,
-    "okBoards": 0,
-    "failedBoards": 1,
-    "lastError": "locator.click: Timeout 30000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('#rfSheet').getByText('적용하기')\u001b[22m\n",
-    "failureType": "접속 시간 초과",
-    "checkedAt": "2026-12-30T08:40:46.209Z",
-    "collectedBy": "local"
-  },
-  {
-    "org": "플리모아(충북)",
-    "region": "충북",
-    "status": "fetch_failed",
-    "boards": 1,
-    "okBoards": 0,
-    "failedBoards": 1,
-    "lastError": "locator.click: Timeout 30000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('#rfSheet').getByText('적용하기')\u001b[22m\n",
-    "failureType": "접속 시간 초과",
-    "checkedAt": "2026-12-30T08:44:17.092Z",
-    "collectedBy": "local"
-  },
-  {
-    "org": "강원특별자치도청",
-    "region": "강원",
-    "status": "ok",
-    "boards": 1,
-    "okBoards": 1,
-    "failedBoards": 0,
-    "lastError": null,
-    "checkedAt": "2026-10-24T05:57:56.587Z"
-  },
-  {
-    "org": "강원특별자치도 춘천시청",
-    "region": "강원",
-    "status": "ok",
-    "boards": 1,
-    "okBoards": 1,
-    "failedBoards": 0,
-    "lastError": null,
-    "checkedAt": "2026-10-24T05:57:56.587Z"
-  },
-  {
-    "org": "경기도 화성특례시청",
-    "region": "경기",
-    "status": "ok",
-    "boards": 1,
-    "okBoards": 1,
-    "failedBoards": 0,
-    "lastError": null,
-    "checkedAt": "2026-10-24T05:57:56.587Z"
-  },
-  {
-    "org": "경기도 남양주시청",
-    "region": "경기",
-    "status": "ok",
-    "boards": 1,
-    "okBoards": 1,
-    "failedBoards": 0,
-    "lastError": null,
-    "checkedAt": "2026-10-24T05:57:56.587Z"
-  },
-  {
-    "org": "경상남도 양산시청",
-    "region": "경남",
-    "status": "ok",
-    "boards": 1,
-    "okBoards": 1,
-    "failedBoards": 0,
-    "lastError": null,
-    "checkedAt": "2026-12-30T08:23:34.546Z",
-    "collectedBy": "local"
-  },
-  {
-    "org": "경상남도 합천군청",
-    "region": "경남",
-    "status": "ok",
-    "boards": 2,
-    "okBoards": 2,
-    "failedBoards": 0,
-    "lastError": null,
-    "checkedAt": "2026-12-30T08:23:34.546Z",
-    "collectedBy": "local"
-  },
-  {
-    "org": "김해시청",
-    "region": "경남",
-    "status": "ok",
-    "boards": 2,
-    "okBoards": 1,
-    "failedBoards": 1,
-    "lastError": null,
-    "checkedAt": "2026-12-30T08:23:34.546Z",
-    "collectedBy": "local"
-  },
-  {
-    "org": "경상남도 밀양시청",
-    "region": "경남",
-    "status": "ok",
-    "boards": 1,
-    "okBoards": 1,
-    "failedBoards": 0,
-    "lastError": null,
-    "checkedAt": "2026-12-30T08:23:34.546Z",
-    "collectedBy": "local"
-  },
-  {
-    "org": "경상남도 창원특례시청",
-    "region": "경남",
-    "status": "ok",
-    "boards": 2,
-    "okBoards": 2,
-    "failedBoards": 0,
-    "lastError": null,
-    "checkedAt": "2026-12-30T08:23:34.546Z",
-    "collectedBy": "local"
-  },
-  {
-    "org": "경상남도 진주시청",
-    "region": "경남",
-    "status": "ok",
-    "boards": 2,
-    "okBoards": 2,
-    "failedBoards": 0,
-    "lastError": null,
-    "checkedAt": "2026-12-30T08:23:34.546Z",
-    "collectedBy": "local"
-  },
-  {
-    "org": "경상남도 통영시청",
-    "region": "경남",
-    "status": "ok",
-    "boards": 2,
-    "okBoards": 2,
-    "failedBoards": 0,
-    "lastError": null,
-    "checkedAt": "2026-12-30T08:23:34.546Z",
-    "collectedBy": "local"
-  },
-  {
-    "org": "경상남도 사천시청",
-    "region": "경남",
-    "status": "ok",
-    "boards": 2,
-    "okBoards": 2,
-    "failedBoards": 0,
-    "lastError": null,
-    "checkedAt": "2026-12-30T08:23:34.546Z",
-    "collectedBy": "local"
-  },
-  {
-    "org": "경상남도 함안군청",
-    "region": "경남",
-    "status": "ok",
-    "boards": 2,
-    "okBoards": 2,
-    "failedBoards": 0,
-    "lastError": null,
-    "checkedAt": "2026-12-30T08:23:34.546Z",
-    "collectedBy": "local"
-  },
-  {
-    "org": "경상남도 함양군청",
-    "region": "경남",
-    "status": "ok",
-    "boards": 2,
-    "okBoards": 2,
-    "failedBoards": 0,
-    "lastError": null,
-    "checkedAt": "2026-12-30T08:23:34.546Z",
-    "collectedBy": "local"
-  },
-  {
-    "org": "경상남도 하동군청",
-    "region": "경남",
-    "status": "ok",
-    "boards": 2,
-    "okBoards": 2,
-    "failedBoards": 0,
-    "lastError": null,
-    "checkedAt": "2026-12-30T08:23:34.546Z",
-    "collectedBy": "local"
-  },
-  {
-    "org": "경상남도 거제시청",
-    "region": "경남",
-    "status": "ok",
-    "boards": 2,
-    "okBoards": 2,
-    "failedBoards": 0,
-    "lastError": null,
-    "checkedAt": "2026-12-30T08:23:34.546Z",
-    "collectedBy": "local"
-  },
-  {
-    "org": "경상남도 고성군청",
-    "region": "경남",
-    "status": "ok",
-    "boards": 2,
-    "okBoards": 2,
-    "failedBoards": 0,
-    "lastError": null,
-    "checkedAt": "2026-12-30T08:23:34.546Z",
-    "collectedBy": "local"
-  },
-  {
-    "org": "경남문화예술진흥원",
-    "region": "경남",
-    "status": "ok",
-    "boards": 1,
-    "okBoards": 1,
-    "failedBoards": 0,
-    "lastError": null,
-    "checkedAt": "2026-12-30T08:23:34.546Z",
-    "collectedBy": "local"
-  },
-  {
-    "org": "경상남도 산청군청",
-    "region": "경남",
-    "status": "ok",
-    "boards": 1,
-    "okBoards": 1,
-    "failedBoards": 0,
-    "lastError": null,
-    "checkedAt": "2026-12-30T08:23:34.546Z",
-    "collectedBy": "local"
-  },
-  {
-    "org": "경상남도 남해군청",
-    "region": "경남",
-    "status": "ok",
-    "boards": 3,
-    "okBoards": 3,
-    "failedBoards": 0,
-    "lastError": null,
-    "checkedAt": "2026-12-30T08:23:34.546Z",
-    "collectedBy": "local"
-  },
-  {
-    "org": "경상남도 거창군청",
-    "region": "경남",
-    "status": "ok",
-    "boards": 2,
-    "okBoards": 2,
-    "failedBoards": 0,
-    "lastError": null,
-    "checkedAt": "2026-12-30T08:23:34.546Z",
-    "collectedBy": "local"
-  },
-  {
-    "org": "경상남도 창녕군청",
-    "region": "경남",
-    "status": "ok",
-    "boards": 2,
-    "okBoards": 2,
-    "failedBoards": 0,
-    "lastError": null,
-    "checkedAt": "2026-12-30T08:23:34.546Z",
-    "collectedBy": "local"
-  },
-  {
-    "org": "경남관광재단",
-    "region": "경남",
-    "status": "ok",
-    "boards": 2,
-    "okBoards": 2,
-    "failedBoards": 0,
-    "lastError": null,
-    "checkedAt": "2026-12-30T08:23:34.546Z",
-    "collectedBy": "local"
-  },
-  {
-    "org": "트럭공고(경남)",
-    "region": "경남",
-    "status": "ok",
-    "boards": 1,
-    "okBoards": 1,
-    "failedBoards": 0,
-    "lastError": null,
-    "checkedAt": "2026-12-30T08:23:34.547Z",
-    "collectedBy": "local"
-  },
-  {
-    "org": "핀틀(경남)",
-    "region": "경남",
-    "status": "ok",
-    "boards": 1,
-    "okBoards": 1,
-    "failedBoards": 0,
-    "lastError": null,
-    "checkedAt": "2026-12-30T08:23:34.547Z",
-    "collectedBy": "local"
-  },
-  {
-    "org": "경상남도 의령군청",
-    "region": "경남",
-    "status": "ok",
-    "boards": 1,
-    "okBoards": 1,
-    "failedBoards": 0,
-    "lastError": null,
-    "checkedAt": "2026-12-30T08:23:34.546Z",
-    "collectedBy": "local"
-  },
-  {
-    "org": "플릿(경남)",
-    "region": "경남",
-    "status": "ok",
-    "boards": 1,
-    "okBoards": 1,
-    "failedBoards": 0,
-    "lastError": null,
-    "checkedAt": "2026-12-30T08:23:34.547Z",
-    "collectedBy": "local"
-  },
-  {
-    "org": "진주문화예술재단(진주남강유등축제)",
-    "region": "경남",
-    "status": "ok",
-    "boards": 1,
-    "okBoards": 1,
-    "failedBoards": 0,
-    "lastError": null,
-    "checkedAt": "2026-12-30T08:23:34.546Z",
-    "collectedBy": "local"
-  },
-  {
-    "org": "창원시청 새소식(제목 검색)",
-    "region": "경남",
-    "status": "ok",
-    "boards": 10,
-    "okBoards": 10,
-    "failedBoards": 0,
-    "lastError": null,
-    "checkedAt": "2026-12-30T08:23:34.546Z",
-    "collectedBy": "local"
-  },
-  {
-    "org": "창원시 진해군항제 공지사항",
-    "region": "경남",
-    "status": "ok",
-    "boards": 4,
-    "okBoards": 4,
-    "failedBoards": 0,
-    "lastError": null,
-    "checkedAt": "2026-12-30T08:23:34.546Z",
-    "collectedBy": "local"
-  },
-  {
-    "org": "진해군항상권활성화센터(카카오 채널)",
-    "region": "경남",
-    "status": "ok",
-    "boards": 1,
-    "okBoards": 1,
-    "failedBoards": 0,
-    "lastError": null,
-    "checkedAt": "2026-12-30T08:23:34.546Z",
-    "collectedBy": "local"
-  },
-  {
-    "org": "창원프리마켓(창플)(당근 비즈프로필)",
-    "region": "경남",
-    "status": "ok",
-    "boards": 1,
-    "okBoards": 1,
-    "failedBoards": 0,
-    "lastError": null,
-    "checkedAt": "2026-12-30T08:23:34.546Z",
-    "collectedBy": "local"
-  },
-  {
-    "org": "마켓 담다(진해)(당근 비즈프로필)",
-    "region": "경남",
-    "status": "ok",
-    "boards": 1,
-    "okBoards": 1,
-    "failedBoards": 0,
-    "lastError": null,
-    "checkedAt": "2026-12-30T08:23:34.546Z",
-    "collectedBy": "local"
-  },
-  {
-    "org": "경상북도 문경시청",
-    "region": "경북",
-    "status": "ok",
-    "boards": 1,
-    "okBoards": 1,
-    "failedBoards": 0,
-    "lastError": null,
-    "checkedAt": "2026-12-30T08:32:25.609Z",
-    "collectedBy": "local"
-  },
-  {
-    "org": "경상북도 안동시청",
-    "region": "경북",
-    "status": "ok",
-    "boards": 1,
-    "okBoards": 1,
-    "failedBoards": 0,
-    "lastError": null,
-    "checkedAt": "2026-12-30T08:32:25.609Z",
-    "collectedBy": "local"
-  },
-  {
-    "org": "경상북도 포항시청",
-    "region": "경북",
-    "status": "ok",
-    "boards": 1,
-    "okBoards": 1,
-    "failedBoards": 0,
-    "lastError": null,
-    "checkedAt": "2026-12-30T08:32:25.610Z",
-    "collectedBy": "local"
-  },
-  {
-    "org": "안동문화원",
-    "region": "경북",
-    "status": "ok",
-    "boards": 2,
-    "okBoards": 2,
-    "failedBoards": 0,
-    "lastError": null,
-    "checkedAt": "2026-12-30T08:32:25.609Z",
-    "collectedBy": "local"
-  },
-  {
-    "org": "경상북도 칠곡군청",
-    "region": "경북",
-    "status": "ok",
-    "boards": 2,
-    "okBoards": 2,
-    "failedBoards": 0,
-    "lastError": null,
-    "checkedAt": "2026-12-30T08:32:25.609Z",
-    "collectedBy": "local"
-  },
-  {
-    "org": "경상북도 고령군청",
-    "region": "경북",
-    "status": "ok",
-    "boards": 2,
-    "okBoards": 2,
-    "failedBoards": 0,
-    "lastError": null,
-    "checkedAt": "2026-12-30T08:32:25.609Z",
-    "collectedBy": "local"
-  },
-  {
-    "org": "경상북도 김천시청",
-    "region": "경북",
-    "status": "ok",
-    "boards": 2,
-    "okBoards": 2,
-    "failedBoards": 0,
-    "lastError": null,
-    "checkedAt": "2026-12-30T08:32:25.609Z",
-    "collectedBy": "local"
-  },
-  {
-    "org": "경상북도 청송군청",
-    "region": "경북",
-    "status": "ok",
-    "boards": 2,
-    "okBoards": 2,
-    "failedBoards": 0,
-    "lastError": null,
-    "checkedAt": "2026-12-30T08:32:25.609Z",
-    "collectedBy": "local"
-  },
-  {
-    "org": "경주시청",
-    "region": "경북",
-    "status": "ok",
-    "boards": 2,
-    "okBoards": 2,
-    "failedBoards": 0,
-    "lastError": null,
-    "checkedAt": "2026-12-30T08:32:25.609Z",
-    "collectedBy": "local"
-  },
-  {
-    "org": "신라문화제추진위원회",
-    "region": "경북",
-    "status": "ok",
-    "boards": 1,
-    "okBoards": 1,
-    "failedBoards": 0,
-    "lastError": null,
-    "checkedAt": "2026-12-30T08:32:25.609Z",
-    "collectedBy": "local"
-  },
-  {
-    "org": "경상북도 영주시청",
-    "region": "경북",
-    "status": "ok",
-    "boards": 2,
-    "okBoards": 2,
-    "failedBoards": 0,
-    "lastError": null,
-    "checkedAt": "2026-12-30T08:32:25.609Z",
-    "collectedBy": "local"
-  },
-  {
-    "org": "경상북도 경산시청",
-    "region": "경북",
-    "status": "ok",
-    "boards": 1,
-    "okBoards": 1,
-    "failedBoards": 0,
-    "lastError": null,
-    "checkedAt": "2026-12-30T08:32:25.609Z",
-    "collectedBy": "local"
-  },
-  {
-    "org": "경상북도 성주군청",
-    "region": "경북",
-    "status": "ok",
-    "boards": 1,
-    "okBoards": 1,
-    "failedBoards": 0,
-    "lastError": null,
-    "checkedAt": "2026-12-30T08:32:25.609Z",
-    "collectedBy": "local"
-  },
-  {
-    "org": "경상북도 울진군청",
-    "region": "경북",
-    "status": "ok",
-    "boards": 2,
-    "okBoards": 2,
-    "failedBoards": 0,
-    "lastError": null,
-    "checkedAt": "2026-12-30T08:32:25.609Z",
-    "collectedBy": "local"
-  },
-  {
-    "org": "경상북도 의성군청",
-    "region": "경북",
-    "status": "ok",
-    "boards": 3,
-    "okBoards": 3,
-    "failedBoards": 0,
-    "lastError": null,
-    "checkedAt": "2026-12-30T08:32:25.609Z",
-    "collectedBy": "local"
-  },
-  {
-    "org": "트럭공고(경북)",
-    "region": "경북",
-    "status": "ok",
-    "boards": 1,
-    "okBoards": 1,
-    "failedBoards": 0,
-    "lastError": null,
-    "checkedAt": "2026-12-30T08:32:25.610Z",
-    "collectedBy": "local"
-  },
-  {
-    "org": "핀틀(경북)",
-    "region": "경북",
-    "status": "ok",
-    "boards": 1,
-    "okBoards": 1,
-    "failedBoards": 0,
-    "lastError": null,
-    "checkedAt": "2026-12-30T08:32:25.610Z",
-    "collectedBy": "local"
-  },
-  {
-    "org": "경상북도 구미시청",
-    "region": "경북",
-    "status": "ok",
-    "boards": 1,
-    "okBoards": 1,
-    "failedBoards": 0,
-    "lastError": null,
-    "checkedAt": "2026-12-30T08:32:25.609Z",
-    "collectedBy": "local"
-  },
-  {
-    "org": "경상북도 영천시청",
-    "region": "경북",
-    "status": "ok",
-    "boards": 1,
-    "okBoards": 1,
-    "failedBoards": 0,
-    "lastError": null,
-    "checkedAt": "2026-12-30T08:32:25.609Z",
-    "collectedBy": "local"
-  },
-  {
-    "org": "경상북도 상주시청",
-    "region": "경북",
-    "status": "ok",
-    "boards": 1,
-    "okBoards": 1,
-    "failedBoards": 0,
-    "lastError": null,
-    "checkedAt": "2026-12-30T08:32:25.609Z",
-    "collectedBy": "local"
-  },
-  {
-    "org": "경상북도 청도군청",
-    "region": "경북",
-    "status": "ok",
-    "boards": 1,
-    "okBoards": 1,
-    "failedBoards": 0,
-    "lastError": null,
-    "checkedAt": "2026-12-30T08:32:25.609Z",
-    "collectedBy": "local"
-  },
-  {
-    "org": "경상북도 봉화군청",
-    "region": "경북",
-    "status": "ok",
-    "boards": 1,
-    "okBoards": 1,
-    "failedBoards": 0,
-    "lastError": null,
-    "checkedAt": "2026-12-30T08:32:25.609Z",
-    "collectedBy": "local"
-  },
-  {
-    "org": "경상북도 울릉군청",
-    "region": "경북",
-    "status": "ok",
-    "boards": 1,
-    "okBoards": 1,
-    "failedBoards": 0,
-    "lastError": null,
-    "checkedAt": "2026-12-30T08:32:25.610Z",
-    "collectedBy": "local"
-  },
-  {
-    "org": "경상북도 영덕군청",
-    "region": "경북",
-    "status": "ok",
-    "boards": 1,
-    "okBoards": 1,
-    "failedBoards": 0,
-    "lastError": null,
-    "checkedAt": "2026-12-30T08:32:25.610Z",
-    "collectedBy": "local"
-  },
-  {
-    "org": "경상북도 예천군청",
-    "region": "경북",
-    "status": "ok",
-    "boards": 1,
-    "okBoards": 1,
-    "failedBoards": 0,
-    "lastError": null,
-    "checkedAt": "2026-12-30T08:32:25.610Z",
-    "collectedBy": "local"
-  },
-  {
-    "org": "플릿(경북)",
-    "region": "경북",
-    "status": "ok",
-    "boards": 1,
-    "okBoards": 1,
-    "failedBoards": 0,
-    "lastError": null,
-    "checkedAt": "2026-12-30T08:32:25.610Z",
-    "collectedBy": "local"
-  },
-  {
-    "org": "경산문화관광재단",
-    "region": "경북",
-    "status": "ok",
-    "boards": 1,
-    "okBoards": 1,
-    "failedBoards": 0,
-    "lastError": null,
-    "checkedAt": "2026-12-30T08:32:25.609Z",
-    "collectedBy": "local"
-  },
-  {
-    "org": "칠곡문화관광재단",
-    "region": "경북",
-    "status": "ok",
-    "boards": 1,
-    "okBoards": 1,
-    "failedBoards": 0,
-    "lastError": null,
-    "checkedAt": "2026-12-30T08:32:25.609Z",
-    "collectedBy": "local"
-  },
-  {
-    "org": "예천문화관광재단",
-    "region": "경북",
-    "status": "ok",
-    "boards": 2,
-    "okBoards": 2,
-    "failedBoards": 0,
-    "lastError": null,
-    "checkedAt": "2026-12-30T08:32:25.609Z",
-    "collectedBy": "local"
-  },
-  {
-    "org": "포항시청 고시/일반 공고(누리집)",
-    "region": "경북",
-    "status": "ok",
-    "boards": 9,
-    "okBoards": 9,
-    "failedBoards": 0,
-    "lastError": null,
-    "checkedAt": "2026-12-30T08:32:25.609Z",
-    "collectedBy": "local"
-  },
-  {
-    "org": "경주시청 공지사항(제목 검색)",
-    "region": "경북",
-    "status": "ok",
-    "boards": 9,
-    "okBoards": 9,
-    "failedBoards": 0,
-    "lastError": null,
-    "checkedAt": "2026-12-30T08:32:25.609Z",
-    "collectedBy": "local"
-  },
-  {
-    "org": "마켓보인동(당근 비즈프로필)",
-    "region": "경북",
-    "status": "ok",
-    "boards": 1,
-    "okBoards": 1,
-    "failedBoards": 0,
-    "lastError": null,
-    "checkedAt": "2026-12-30T08:32:25.609Z",
-    "collectedBy": "local"
-  },
-  {
-    "org": "경주 밤도깨비마켓(당근 비즈프로필)",
-    "region": "경북",
-    "status": "ok",
-    "boards": 1,
-    "okBoards": 1,
-    "failedBoards": 0,
-    "lastError": null,
-    "checkedAt": "2026-12-30T08:32:25.609Z",
-    "collectedBy": "local"
-  },
-  {
-    "org": "광주광역시청",
-    "region": "광주",
-    "status": "ok",
-    "boards": 1,
-    "okBoards": 1,
-    "failedBoards": 0,
-    "lastError": null,
-    "checkedAt": "2026-10-24T05:57:56.587Z"
-  },
-  {
-    "org": "대구광역시 달성군청",
-    "region": "대구",
-    "status": "ok",
-    "boards": 2,
-    "okBoards": 1,
-    "failedBoards": 1,
-    "lastError": null,
-    "checkedAt": "2026-12-30T08:35:35.964Z",
-    "collectedBy": "local"
-  },
-  {
-    "org": "대구광역시 수성구청",
-    "region": "대구",
-    "status": "ok",
-    "boards": 2,
-    "okBoards": 2,
-    "failedBoards": 0,
-    "lastError": null,
-    "checkedAt": "2026-12-30T08:35:35.964Z",
-    "collectedBy": "local"
-  },
-  {
-    "org": "대구광역시 서구청",
-    "region": "대구",
-    "status": "ok",
-    "boards": 3,
-    "okBoards": 3,
-    "failedBoards": 0,
-    "lastError": null,
-    "checkedAt": "2026-12-30T08:35:35.964Z",
-    "collectedBy": "local"
-  },
-  {
-    "org": "대구광역시 남구청",
-    "region": "대구",
-    "status": "ok",
-    "boards": 2,
-    "okBoards": 2,
-    "failedBoards": 0,
-    "lastError": null,
-    "checkedAt": "2026-12-30T08:35:35.964Z",
-    "collectedBy": "local"
-  },
-  {
-    "org": "대구광역시 군위군청",
-    "region": "대구",
-    "status": "ok",
-    "boards": 1,
-    "okBoards": 1,
-    "failedBoards": 0,
-    "lastError": null,
-    "checkedAt": "2026-12-30T08:35:35.964Z",
-    "collectedBy": "local"
-  },
-  {
-    "org": "대구광역시 북구청",
-    "region": "대구",
-    "status": "ok",
-    "boards": 3,
-    "okBoards": 3,
-    "failedBoards": 0,
-    "lastError": null,
-    "checkedAt": "2026-12-30T08:35:35.964Z",
-    "collectedBy": "local"
-  },
-  {
-    "org": "대구광역시 중구청",
-    "region": "대구",
-    "status": "ok",
-    "boards": 1,
-    "okBoards": 1,
-    "failedBoards": 0,
-    "lastError": null,
-    "checkedAt": "2026-12-30T08:35:35.964Z",
-    "collectedBy": "local"
-  },
-  {
-    "org": "대구광역시 달서구청",
-    "region": "대구",
-    "status": "ok",
-    "boards": 1,
-    "okBoards": 1,
-    "failedBoards": 0,
-    "lastError": null,
-    "checkedAt": "2026-12-30T08:35:35.964Z",
-    "collectedBy": "local"
-  },
-  {
-    "org": "대구광역시 동구청",
-    "region": "대구",
-    "status": "ok",
-    "boards": 2,
-    "okBoards": 2,
-    "failedBoards": 0,
-    "lastError": null,
-    "checkedAt": "2026-12-30T08:35:35.964Z",
-    "collectedBy": "local"
-  },
-  {
-    "org": "트럭공고(대구)",
-    "region": "대구",
-    "status": "ok",
-    "boards": 1,
-    "okBoards": 1,
-    "failedBoards": 0,
-    "lastError": null,
-    "checkedAt": "2026-12-30T08:35:35.965Z",
-    "collectedBy": "local"
-  },
-  {
-    "org": "핀틀(대구)",
-    "region": "대구",
-    "status": "ok",
-    "boards": 1,
-    "okBoards": 1,
-    "failedBoards": 0,
-    "lastError": null,
-    "checkedAt": "2026-12-30T08:35:35.965Z",
-    "collectedBy": "local"
-  },
-  {
-    "org": "플릿(대구)",
-    "region": "대구",
-    "status": "ok",
-    "boards": 1,
-    "okBoards": 1,
-    "failedBoards": 0,
-    "lastError": null,
-    "checkedAt": "2026-12-30T08:35:35.965Z",
-    "collectedBy": "local"
-  },
-  {
-    "org": "대구전통시장진흥재단",
-    "region": "대구",
-    "status": "ok",
-    "boards": 1,
-    "okBoards": 1,
-    "failedBoards": 0,
-    "lastError": null,
-    "checkedAt": "2026-12-30T08:35:35.964Z",
-    "collectedBy": "local"
-  },
-  {
-    "org": "서문·칠성야시장(대구전통시장진흥재단)",
-    "region": "대구",
-    "status": "ok",
-    "boards": 1,
-    "okBoards": 1,
-    "failedBoards": 0,
-    "lastError": null,
-    "checkedAt": "2026-12-30T08:35:35.964Z",
-    "collectedBy": "local"
-  },
-  {
-    "org": "대구 북구도시재생지원센터",
-    "region": "대구",
-    "status": "ok",
-    "boards": 2,
-    "okBoards": 2,
-    "failedBoards": 0,
-    "lastError": null,
-    "checkedAt": "2026-12-30T08:35:35.964Z",
-    "collectedBy": "local"
-  },
-  {
-    "org": "동성로 놀장 운영사무국",
-    "region": "대구",
-    "status": "ok",
-    "boards": 1,
-    "okBoards": 1,
-    "failedBoards": 0,
-    "lastError": null,
-    "checkedAt": "2026-12-30T08:35:35.964Z",
-    "collectedBy": "local"
-  },
-  {
-    "org": "SC플리마켓(당근 비즈프로필)",
-    "region": "대구",
-    "status": "ok",
-    "boards": 1,
-    "okBoards": 1,
-    "failedBoards": 0,
-    "lastError": null,
-    "checkedAt": "2026-12-30T08:35:35.964Z",
-    "collectedBy": "local"
-  },
-  {
-    "org": "대전광역시청",
-    "region": "대전",
-    "status": "ok",
-    "boards": 1,
-    "okBoards": 1,
-    "failedBoards": 0,
-    "lastError": null,
-    "checkedAt": "2026-10-24T05:57:56.587Z"
-  },
-  {
     "org": "KT&G 상상마당 부산",
     "region": "부산",
     "status": "ok",
@@ -1377,7 +1284,7 @@
     "okBoards": 1,
     "failedBoards": 0,
     "lastError": null,
-    "checkedAt": "2026-12-30T08:15:40.978Z",
+    "checkedAt": "2026-12-31T12:55:37.260Z",
     "collectedBy": "local"
   },
   {
@@ -1388,7 +1295,7 @@
     "okBoards": 3,
     "failedBoards": 0,
     "lastError": null,
-    "checkedAt": "2026-12-30T08:15:40.978Z",
+    "checkedAt": "2026-12-31T12:55:37.260Z",
     "collectedBy": "local"
   },
   {
@@ -1410,7 +1317,7 @@
     "okBoards": 1,
     "failedBoards": 0,
     "lastError": null,
-    "checkedAt": "2026-12-30T08:15:40.978Z",
+    "checkedAt": "2026-12-31T12:55:37.260Z",
     "collectedBy": "local"
   },
   {
@@ -1421,7 +1328,7 @@
     "okBoards": 2,
     "failedBoards": 0,
     "lastError": null,
-    "checkedAt": "2026-12-30T08:15:40.978Z",
+    "checkedAt": "2026-12-31T12:55:37.260Z",
     "collectedBy": "local"
   },
   {
@@ -1542,6 +1449,110 @@
     "checkedAt": "2026-10-24T05:57:56.587Z"
   },
   {
+    "org": "울산광역시 중구청",
+    "region": "울산",
+    "status": "fetch_failed",
+    "boards": 4,
+    "okBoards": 0,
+    "failedBoards": 4,
+    "lastError": "page.goto: net::ERR_FAILED at https://eminwon.junggu.ulsan.kr/emwp/jsp/ofr/OfrNotAncmtLSub.jsp?list_gubun=A&not_ancmt_se_code=01,02,04\nCall log:\n  - navigating to \"https://eminwon.junggu.ulsan.kr/emwp/jsp/ofr/OfrNotAncmtLSub.jsp?list_gubun=A&not_ancmt_se_code=01,02,04\", waiting until \"networkidle\"\n",
+    "failureType": "기타",
+    "checkedAt": "2026-12-31T14:26:57.605Z",
+    "collectedBy": "github",
+    "coverage": [
+      "중구청 새소식: 접속 실패로 범위 미확인 (접속 시간 초과 — 1쪽부터 실패, 추가 쪽 요청 안 함)",
+      "중구청 보도자료: 접속 실패로 범위 미확인 (접속 시간 초과 — 1쪽부터 실패, 추가 쪽 요청 안 함)",
+      "중구청 타기관소식: 접속 실패로 범위 미확인 (접속 시간 초과 — 1쪽부터 실패, 추가 쪽 요청 안 함)"
+    ]
+  },
+  {
+    "org": "울산광역시 동구청",
+    "region": "울산",
+    "status": "fetch_failed",
+    "boards": 3,
+    "okBoards": 0,
+    "failedBoards": 3,
+    "lastError": "page.goto: Timeout 40000ms exceeded.\nCall log:\n  - navigating to \"https://eminwon.donggu.ulsan.kr/emwp/jsp/ofr/OfrNotAncmtLSub.jsp\", waiting until \"networkidle\"\n",
+    "failureType": "접속 시간 초과",
+    "checkedAt": "2026-12-31T14:26:57.605Z",
+    "collectedBy": "github",
+    "coverage": [
+      "동구청 알림사항: 접속 실패로 범위 미확인 (접속 시간 초과 — 1쪽부터 실패, 추가 쪽 요청 안 함)",
+      "동구청 보도자료: 접속 실패로 범위 미확인 (접속 시간 초과 — 1쪽부터 실패, 추가 쪽 요청 안 함)"
+    ]
+  },
+  {
+    "org": "울산광역시 남구청",
+    "region": "울산",
+    "status": "fetch_failed",
+    "boards": 2,
+    "okBoards": 0,
+    "failedBoards": 2,
+    "lastError": "page.goto: Timeout 40000ms exceeded.\nCall log:\n  - navigating to \"https://eminwon.ulsannamgu.go.kr/emwp/jsp/ofr/OfrNotAncmtLSub.jsp\", waiting until \"networkidle\"\n",
+    "failureType": "접속 시간 초과",
+    "checkedAt": "2026-12-31T14:26:57.605Z",
+    "collectedBy": "github",
+    "coverage": [
+      "남구청 보도자료: 접속 실패로 범위 미확인 (접속 시간 초과 — 1쪽부터 실패, 추가 쪽 요청 안 함)"
+    ]
+  },
+  {
+    "org": "울산광역시 울주군청",
+    "region": "울산",
+    "status": "fetch_failed",
+    "boards": 8,
+    "okBoards": 0,
+    "failedBoards": 8,
+    "lastError": "page.goto: Timeout 40000ms exceeded.\nCall log:\n  - navigating to \"https://eminwon.ulju.ulsan.kr/emwp/jsp/ofr/OfrNotAncmtLSub.jsp?list_gubun=A&not_ancmt_se_code=01,02,04\", waiting until \"networkidle\"\n",
+    "failureType": "접속 시간 초과",
+    "checkedAt": "2026-12-31T14:26:57.605Z",
+    "collectedBy": "github"
+  },
+  {
+    "org": "울산광역시청",
+    "region": "울산",
+    "status": "fetch_failed",
+    "boards": 1,
+    "okBoards": 0,
+    "failedBoards": 1,
+    "lastError": "fetch failed (원인: UND_ERR_CONNECT_TIMEOUT)",
+    "failureType": "접속 시간 초과",
+    "checkedAt": "2026-12-31T14:26:57.605Z",
+    "collectedBy": "github",
+    "coverage": [
+      "울산시청 울산소식: 접속 실패로 범위 미확인 (접속 시간 초과 — 1쪽부터 실패, 추가 쪽 요청 안 함)"
+    ]
+  },
+  {
+    "org": "울산광역시 북구청",
+    "region": "울산",
+    "status": "fetch_failed",
+    "boards": 8,
+    "okBoards": 0,
+    "failedBoards": 8,
+    "lastError": "page.goto: Timeout 40000ms exceeded.\nCall log:\n  - navigating to \"https://eminwon.bukgu.ulsan.kr/emwp/jsp/ofr/OfrNotAncmtLSub.jsp?list_gubun=A&not_ancmt_se_code=01,02,04\", waiting until \"networkidle\"\n",
+    "failureType": "접속 시간 초과",
+    "checkedAt": "2026-12-31T14:26:57.605Z",
+    "collectedBy": "github",
+    "coverage": [
+      "북구청 알림사항: 접속 실패로 범위 미확인 (접속 시간 초과 — 1쪽부터 실패, 추가 쪽 요청 안 함) [지연 재시도 결과]",
+      "북구청 북구공보: 접속 실패로 범위 미확인 (접속 시간 초과 — 1쪽부터 실패, 추가 쪽 요청 안 함) [지연 재시도 결과]",
+      "북구청 타기관소식: 접속 실패로 범위 미확인 (접속 시간 초과 — 1쪽부터 실패, 추가 쪽 요청 안 함) [지연 재시도 결과]"
+    ]
+  },
+  {
+    "org": "울산지방중소벤처기업청",
+    "region": "울산",
+    "status": "fetch_failed",
+    "boards": 1,
+    "okBoards": 0,
+    "failedBoards": 1,
+    "lastError": "fetch failed (원인: UND_ERR_CONNECT_TIMEOUT)",
+    "failureType": "접속 시간 초과",
+    "checkedAt": "2026-12-31T14:26:57.605Z",
+    "collectedBy": "github"
+  },
+  {
     "org": "울산쇠부리축제추진위원회",
     "region": "울산",
     "status": "ok",
@@ -1549,7 +1560,7 @@
     "okBoards": 2,
     "failedBoards": 0,
     "lastError": null,
-    "checkedAt": "2026-12-30T08:15:40.978Z",
+    "checkedAt": "2026-12-31T12:55:37.260Z",
     "collectedBy": "local"
   },
   {
@@ -1560,7 +1571,7 @@
     "okBoards": 2,
     "failedBoards": 0,
     "lastError": null,
-    "checkedAt": "2026-12-30T08:15:40.978Z",
+    "checkedAt": "2026-12-31T12:55:37.260Z",
     "collectedBy": "local"
   },
   {
@@ -1571,7 +1582,7 @@
     "okBoards": 1,
     "failedBoards": 0,
     "lastError": null,
-    "checkedAt": "2026-12-30T08:15:40.980Z",
+    "checkedAt": "2026-12-31T12:55:37.261Z",
     "collectedBy": "local"
   },
   {
@@ -1777,7 +1788,7 @@
     "okBoards": 1,
     "failedBoards": 0,
     "lastError": null,
-    "checkedAt": "2026-12-30T08:40:46.208Z",
+    "checkedAt": "2026-12-31T13:26:44.246Z",
     "collectedBy": "local"
   },
   {
@@ -1788,18 +1799,7 @@
     "okBoards": 1,
     "failedBoards": 0,
     "lastError": null,
-    "checkedAt": "2026-12-30T08:40:46.208Z",
-    "collectedBy": "local"
-  },
-  {
-    "org": "충청남도 천안시청",
-    "region": "충남",
-    "status": "ok",
-    "boards": 1,
-    "okBoards": 1,
-    "failedBoards": 0,
-    "lastError": null,
-    "checkedAt": "2026-12-30T08:40:46.208Z",
+    "checkedAt": "2026-12-31T13:26:44.246Z",
     "collectedBy": "local"
   },
   {
@@ -1810,7 +1810,7 @@
     "okBoards": 1,
     "failedBoards": 0,
     "lastError": null,
-    "checkedAt": "2026-12-30T08:40:46.208Z",
+    "checkedAt": "2026-12-31T13:26:44.246Z",
     "collectedBy": "local"
   },
   {
@@ -1821,7 +1821,7 @@
     "okBoards": 2,
     "failedBoards": 0,
     "lastError": null,
-    "checkedAt": "2026-12-30T08:40:46.208Z",
+    "checkedAt": "2026-12-31T13:26:44.246Z",
     "collectedBy": "local"
   },
   {
@@ -1832,7 +1832,7 @@
     "okBoards": 9,
     "failedBoards": 0,
     "lastError": null,
-    "checkedAt": "2026-12-30T08:40:46.208Z",
+    "checkedAt": "2026-12-31T13:26:44.246Z",
     "collectedBy": "local"
   },
   {
@@ -1843,7 +1843,7 @@
     "okBoards": 1,
     "failedBoards": 0,
     "lastError": null,
-    "checkedAt": "2026-12-30T08:40:46.208Z",
+    "checkedAt": "2026-12-31T13:26:44.246Z",
     "collectedBy": "local"
   },
   {
@@ -1854,7 +1854,7 @@
     "okBoards": 1,
     "failedBoards": 0,
     "lastError": null,
-    "checkedAt": "2026-12-30T08:40:46.208Z",
+    "checkedAt": "2026-12-31T13:26:44.246Z",
     "collectedBy": "local"
   },
   {
@@ -1865,7 +1865,7 @@
     "okBoards": 1,
     "failedBoards": 0,
     "lastError": null,
-    "checkedAt": "2026-12-30T08:40:46.208Z",
+    "checkedAt": "2026-12-31T13:26:44.246Z",
     "collectedBy": "local"
   },
   {
@@ -1876,7 +1876,7 @@
     "okBoards": 1,
     "failedBoards": 0,
     "lastError": null,
-    "checkedAt": "2026-12-30T08:40:46.208Z",
+    "checkedAt": "2026-12-31T13:26:44.246Z",
     "collectedBy": "local"
   },
   {
@@ -1887,7 +1887,7 @@
     "okBoards": 1,
     "failedBoards": 0,
     "lastError": null,
-    "checkedAt": "2026-12-30T08:40:46.208Z",
+    "checkedAt": "2026-12-31T13:26:44.246Z",
     "collectedBy": "local"
   },
   {
@@ -1898,7 +1898,7 @@
     "okBoards": 1,
     "failedBoards": 0,
     "lastError": null,
-    "checkedAt": "2026-12-30T08:40:46.208Z",
+    "checkedAt": "2026-12-31T13:26:44.246Z",
     "collectedBy": "local"
   },
   {
@@ -1909,7 +1909,7 @@
     "okBoards": 1,
     "failedBoards": 0,
     "lastError": null,
-    "checkedAt": "2026-12-30T08:40:46.209Z",
+    "checkedAt": "2026-12-31T13:26:44.247Z",
     "collectedBy": "local"
   },
   {
@@ -1920,7 +1920,7 @@
     "okBoards": 1,
     "failedBoards": 0,
     "lastError": null,
-    "checkedAt": "2026-12-30T08:40:46.209Z",
+    "checkedAt": "2026-12-31T13:26:44.247Z",
     "collectedBy": "local"
   },
   {
@@ -1931,7 +1931,7 @@
     "okBoards": 1,
     "failedBoards": 0,
     "lastError": null,
-    "checkedAt": "2026-12-30T08:40:46.209Z",
+    "checkedAt": "2026-12-31T13:26:44.247Z",
     "collectedBy": "local"
   },
   {
@@ -1942,7 +1942,7 @@
     "okBoards": 1,
     "failedBoards": 0,
     "lastError": null,
-    "checkedAt": "2026-12-30T08:40:46.208Z",
+    "checkedAt": "2026-12-31T13:26:44.246Z",
     "collectedBy": "local"
   },
   {
@@ -1953,7 +1953,7 @@
     "okBoards": 1,
     "failedBoards": 0,
     "lastError": null,
-    "checkedAt": "2026-12-30T08:40:46.208Z",
+    "checkedAt": "2026-12-31T13:26:44.246Z",
     "collectedBy": "local"
   },
   {
@@ -1964,7 +1964,7 @@
     "okBoards": 1,
     "failedBoards": 0,
     "lastError": null,
-    "checkedAt": "2026-12-30T08:40:46.208Z",
+    "checkedAt": "2026-12-31T13:26:44.246Z",
     "collectedBy": "local"
   },
   {
@@ -1975,7 +1975,7 @@
     "okBoards": 1,
     "failedBoards": 0,
     "lastError": null,
-    "checkedAt": "2026-12-30T08:44:17.092Z",
+    "checkedAt": "2026-12-31T13:31:31.794Z",
     "collectedBy": "local"
   },
   {
@@ -1997,7 +1997,7 @@
     "okBoards": 2,
     "failedBoards": 0,
     "lastError": null,
-    "checkedAt": "2026-12-30T08:44:17.091Z",
+    "checkedAt": "2026-12-31T13:31:31.793Z",
     "collectedBy": "local"
   },
   {
@@ -2008,7 +2008,7 @@
     "okBoards": 1,
     "failedBoards": 0,
     "lastError": null,
-    "checkedAt": "2026-12-30T08:44:17.091Z",
+    "checkedAt": "2026-12-31T13:31:31.793Z",
     "collectedBy": "local"
   },
   {
@@ -2019,7 +2019,7 @@
     "okBoards": 1,
     "failedBoards": 0,
     "lastError": null,
-    "checkedAt": "2026-12-30T08:44:17.091Z",
+    "checkedAt": "2026-12-31T13:31:31.793Z",
     "collectedBy": "local"
   },
   {
@@ -2030,7 +2030,7 @@
     "okBoards": 1,
     "failedBoards": 0,
     "lastError": null,
-    "checkedAt": "2026-12-30T08:44:17.091Z",
+    "checkedAt": "2026-12-31T13:31:31.793Z",
     "collectedBy": "local"
   },
   {
@@ -2041,7 +2041,7 @@
     "okBoards": 1,
     "failedBoards": 0,
     "lastError": null,
-    "checkedAt": "2026-12-30T08:44:17.091Z",
+    "checkedAt": "2026-12-31T13:31:31.793Z",
     "collectedBy": "local"
   },
   {
@@ -2052,7 +2052,7 @@
     "okBoards": 1,
     "failedBoards": 0,
     "lastError": null,
-    "checkedAt": "2026-12-30T08:44:17.091Z",
+    "checkedAt": "2026-12-31T13:31:31.793Z",
     "collectedBy": "local"
   },
   {
@@ -2063,7 +2063,7 @@
     "okBoards": 1,
     "failedBoards": 0,
     "lastError": null,
-    "checkedAt": "2026-12-30T08:44:17.091Z",
+    "checkedAt": "2026-12-31T13:31:31.793Z",
     "collectedBy": "local"
   },
   {
@@ -2074,7 +2074,7 @@
     "okBoards": 1,
     "failedBoards": 0,
     "lastError": null,
-    "checkedAt": "2026-12-30T08:44:17.091Z",
+    "checkedAt": "2026-12-31T13:31:31.793Z",
     "collectedBy": "local"
   },
   {
@@ -2085,7 +2085,7 @@
     "okBoards": 1,
     "failedBoards": 0,
     "lastError": null,
-    "checkedAt": "2026-12-30T08:44:17.091Z",
+    "checkedAt": "2026-12-31T13:31:31.793Z",
     "collectedBy": "local"
   },
   {
@@ -2096,7 +2096,7 @@
     "okBoards": 1,
     "failedBoards": 0,
     "lastError": null,
-    "checkedAt": "2026-12-30T08:44:17.092Z",
+    "checkedAt": "2026-12-31T13:31:31.794Z",
     "collectedBy": "local"
   },
   {
@@ -2107,7 +2107,7 @@
     "okBoards": 1,
     "failedBoards": 0,
     "lastError": null,
-    "checkedAt": "2026-12-30T08:44:17.092Z",
+    "checkedAt": "2026-12-31T13:31:31.794Z",
     "collectedBy": "local"
   },
   {
@@ -2118,7 +2118,7 @@
     "okBoards": 3,
     "failedBoards": 0,
     "lastError": null,
-    "checkedAt": "2026-12-30T08:44:17.091Z",
+    "checkedAt": "2026-12-31T13:31:31.793Z",
     "collectedBy": "local"
   }
 ]

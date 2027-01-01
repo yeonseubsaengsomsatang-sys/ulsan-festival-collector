@@ -12953,8 +12953,8 @@
     "status": "pending",
     "organizerType": "official",
     "noticeType": "review",
-    "recruitStatus": "unknown",
-    "memo": "로컬 수집(2026-11-08, 태화강마두희축제추진위원회 — 검증된 공식 URL; GitHub Actions 접속이 HTTP 403으로 차단돼 이 PC에서 수집함). 제목은 일반 참가자·프로그램 모집으로 보이지만 본문에 부스 관련 표현이 있어 사람 확인 필요.",
+    "recruitStatus": "closed",
+    "memo": "로컬 수집(2026-11-08, 태화강마두희축제추진위원회 — 검증된 공식 URL; GitHub Actions 접속이 HTTP 403으로 차단돼 이 PC에서 수집함). 제목은 일반 참가자·프로그램 모집으로 보이지만 본문에 부스 관련 표현이 있어 사람 확인 필요. [제목의 연도(2026)가 지나 마감으로 처리]",
     "boothEvidence": false,
     "outOfScope": "본문·첨부에서 판매자·부스 운영자 모집 근거를 찾지 못함",
     "somsatangGrade": "excluded",
@@ -12991,7 +12991,8 @@
     },
     "kidsFamily": false,
     "touristSpot": false,
-    "regularEvent": false
+    "regularEvent": false,
+    "titleRefined": "제목의 연도(2026)가 지나 마감으로 처리"
   },
   {
     "id": "gh-C-jtxChdte6miqzs",
@@ -13025,7 +13026,7 @@
     "organizerType": "official",
     "noticeType": "recruit",
     "recruitStatus": "closed",
-    "memo": "로컬 수집(2026-11-08, 태화강마두희축제추진위원회 — 검증된 공식 URL; GitHub Actions 접속이 HTTP 403으로 차단돼 이 PC에서 수집함). 제목에 판매부스/체험부스/프리마켓/셀러 등 부스 모집 키워드가 명확히 포함됨 — 우선 검토 대상. 모집기간(2026-04-29~2026-05-15) 확인됨. 첨부 PDF·HWPX·HWP 공고문에서 세부정보를 추가로 확인함. [2026-11-08 확인] 셀러(판매자) 모집이 아니라 플리마켓 운영 총괄(관리자) 모집이라 자동 승인하지 않고 검토 대기로 둠(원문: \"참가 셀러는 사무국에서 모집 후 운영자에게 전달\").",
+    "memo": "로컬 수집(2026-11-08, 태화강마두희축제추진위원회 — 검증된 공식 URL; GitHub Actions 접속이 HTTP 403으로 차단돼 이 PC에서 수집함). 제목에 판매부스/체험부스/프리마켓/셀러 등 부스 모집 키워드가 명확히 포함됨 — 우선 검토 대상. 모집기간(2026-04-29~2026-05-15) 확인됨. 첨부 PDF·HWPX·HWP 공고문에서 세부정보를 추가로 확인함. [2026-11-08 확인] 셀러(판매자) 모집이 아니라 플리마켓 운영 총괄(관리자) 모집이라 자동 승인하지 않고 검토 대기로 둠(원문: \"참가 셀러는 사무국에서 모집 후 운영자에게 전달\"). [제목의 연도(2026)가 지나 마감으로 처리]",
     "boothEvidence": true,
     "outOfScope": "행사 운영 인력·용역 모집",
     "somsatangGrade": "excluded",
@@ -13062,7 +13063,8 @@
     },
     "kidsFamily": false,
     "touristSpot": false,
-    "regularEvent": false
+    "regularEvent": false,
+    "titleRefined": "제목의 연도(2026)가 지나 마감으로 처리"
   },
   {
     "id": "gh-KoB1S5IUbFJSYvPl",
@@ -15068,7 +15070,7 @@
     "organizerType": "official",
     "noticeType": "review",
     "recruitStatus": "closed",
-    "memo": "자동수집(GitHub Actions, 고래문화재단 — 검증된 공식 URL). 제목은 일반 모집으로 보이지만 첨부 공고문에 부스 관련 표현이 있어 사람 확인 필요. [2026-12-02 현재 분석 코드로 재확인: applyStart, applyEnd, festivalStart, festivalEnd, venue, facilities, eligibility, restrictedRegion 보완, 마감 확인] [2026-12-02 현재 분석 코드로 재확인: - 보완, 마감 확인]",
+    "memo": "자동수집(GitHub Actions, 고래문화재단 — 검증된 공식 URL). 제목은 일반 모집으로 보이지만 첨부 공고문에 부스 관련 표현이 있어 사람 확인 필요. [2026-12-02 현재 분석 코드로 재확인: applyStart, applyEnd, festivalStart, festivalEnd, venue, facilities, eligibility, restrictedRegion 보완, 마감 확인] [2026-12-02 현재 분석 코드로 재확인: - 보완, 마감 확인] [제목의 연도(2026)가 지나 마감으로 처리]",
     "boothEvidence": true,
     "somsatangGrade": "closed",
     "somsatangNote": "모집 마감(2026-09-16) · 원문 근거: 식품 판매 가능(\"먹거리부스\")",
@@ -15104,7 +15106,8 @@
     },
     "kidsFamily": false,
     "touristSpot": false,
-    "regularEvent": false
+    "regularEvent": false,
+    "titleRefined": "제목의 연도(2026)가 지나 마감으로 처리"
   },
   {
     "id": "gh-rqWz2yltnm_L6QjT",
@@ -15423,7 +15426,7 @@
     "organizerType": "official",
     "noticeType": "review",
     "recruitStatus": "closed",
-    "memo": "자동수집(GitHub Actions, 고래문화재단 — 검증된 공식 URL). 제목은 일반 모집으로 보이지만 첨부 공고문에 부스 관련 표현이 있어 사람 확인 필요. [2026-12-02 현재 분석 코드로 재확인: applyStart, applyEnd, festivalStart, festivalEnd, venue, facilities, eligibility, restrictedRegion 보완, 마감 확인] [2026-12-02 현재 분석 코드로 재확인: - 보완, 마감 확인]",
+    "memo": "자동수집(GitHub Actions, 고래문화재단 — 검증된 공식 URL). 제목은 일반 모집으로 보이지만 첨부 공고문에 부스 관련 표현이 있어 사람 확인 필요. [2026-12-02 현재 분석 코드로 재확인: applyStart, applyEnd, festivalStart, festivalEnd, venue, facilities, eligibility, restrictedRegion 보완, 마감 확인] [2026-12-02 현재 분석 코드로 재확인: - 보완, 마감 확인] [제목의 연도(2026)가 지나 마감으로 처리]",
     "boothEvidence": true,
     "somsatangGrade": "closed",
     "somsatangNote": "모집 마감(2026-09-11) · 원문 근거: 식품 판매 가능(\"먹거리부스\")",
@@ -15459,7 +15462,8 @@
     },
     "kidsFamily": false,
     "touristSpot": false,
-    "regularEvent": false
+    "regularEvent": false,
+    "titleRefined": "제목의 연도(2026)가 지나 마감으로 처리"
   },
   {
     "id": "gh-lby2b6dJACq7BLtS",
@@ -18056,7 +18060,7 @@
     "organizerType": "official",
     "noticeType": "recruit",
     "recruitStatus": "closed",
-    "memo": "자동수집(울산대공원 장미축제 준비사무국 공식 홈페이지에 게시된 공고문 파일을 직접 분석). 제목에 판매부스/체험부스/프리마켓/셀러 등 부스 모집 키워드가 명확히 포함됨 — 우선 검토 대상. 신규 수집처라 관리자 승인 전까지 검토 대기. 참가자격 근거: \"3. 참가자격 ○ 울산광역시에 주민등록을 두고 거주하는 내․외국인으로서 차량 구조변경승\" (제한 지역: 울산광역시). 공고문 파일: http://www.ulsanrosefestival.com/images/pop/2026%20%EC%A0%9C18%ED%9A%8C%20%EC%9A%B8%EC%82%B0%EB%8C%80%EA%B3%B5%EC%9B%90%20%EC%9E%A5%EB%AF%B8%EC%B6%95%EC%A0%9C%20%ED%91%B8%EB%93%9C%ED%8A%B8%EB%9F%AD%20%EC%8B%A0%EC%B2%AD%EC%84%9C.hwp",
+    "memo": "자동수집(울산대공원 장미축제 준비사무국 공식 홈페이지에 게시된 공고문 파일을 직접 분석). 제목에 판매부스/체험부스/프리마켓/셀러 등 부스 모집 키워드가 명확히 포함됨 — 우선 검토 대상. 신규 수집처라 관리자 승인 전까지 검토 대기. 참가자격 근거: \"3. 참가자격 ○ 울산광역시에 주민등록을 두고 거주하는 내․외국인으로서 차량 구조변경승\" (제한 지역: 울산광역시). 공고문 파일: http://www.ulsanrosefestival.com/images/pop/2026%20%EC%A0%9C18%ED%9A%8C%20%EC%9A%B8%EC%82%B0%EB%8C%80%EA%B3%B5%EC%9B%90%20%EC%9E%A5%EB%AF%B8%EC%B6%95%EC%A0%9C%20%ED%91%B8%EB%93%9C%ED%8A%B8%EB%9F%AD%20%EC%8B%A0%EC%B2%AD%EC%84%9C.hwp [제목의 연도(2026)가 지나 마감으로 처리]",
     "boothEvidence": false,
     "somsatangGrade": "closed",
     "somsatangNote": "모집 마감(2026-04-22) · 원문 근거: 식품 판매 가능(\"푸드트럭 참가자 공개모집\")",
@@ -18092,7 +18096,8 @@
     },
     "kidsFamily": false,
     "touristSpot": false,
-    "regularEvent": false
+    "regularEvent": false,
+    "titleRefined": "제목의 연도(2026)가 지나 마감으로 처리"
   },
   {
     "id": "gh-3j8wCqDw5Gs9Bwz5",
@@ -19832,7 +19837,7 @@
     "organizerType": "official",
     "noticeType": "recruit",
     "recruitStatus": "closed",
-    "memo": "자동수집(울산연극협회 공식 홈페이지에 게시된 공고문 파일을 직접 분석). 제목에 판매부스/체험부스/프리마켓/셀러 등 부스 모집 키워드가 명확히 포함됨 — 우선 검토 대상. 신규 수집처라 관리자 승인 전까지 검토 대기. 원문 행사 날짜 \"2025. 8. 14(금)\"의 요일이 달력과 달라 표기 오류가 의심됨 — 행사기간은 미확인으로 둠. 공고문 파일: http://www.ulsantheatre.or.kr/nc_board/download.php?table=LimBo&bid=1634&num=1 (원문 게시글: http://www.ulsantheatre.or.kr/news_01.html?query=view&table=LimBo&botype=LIS_B01_01&bid=1634)",
+    "memo": "자동수집(울산연극협회 공식 홈페이지에 게시된 공고문 파일을 직접 분석). 제목에 판매부스/체험부스/프리마켓/셀러 등 부스 모집 키워드가 명확히 포함됨 — 우선 검토 대상. 신규 수집처라 관리자 승인 전까지 검토 대기. 원문 행사 날짜 \"2025. 8. 14(금)\"의 요일이 달력과 달라 표기 오류가 의심됨 — 행사기간은 미확인으로 둠. 공고문 파일: http://www.ulsantheatre.or.kr/nc_board/download.php?table=LimBo&bid=1634&num=1 (원문 게시글: http://www.ulsantheatre.or.kr/news_01.html?query=view&table=LimBo&botype=LIS_B01_01&bid=1634) [제목의 연도(2026)가 지나 마감으로 처리]",
     "boothEvidence": false,
     "somsatangGrade": "closed",
     "somsatangNote": "모집 마감(2026-08-05)",
@@ -19868,7 +19873,8 @@
     },
     "kidsFamily": false,
     "touristSpot": false,
-    "regularEvent": false
+    "regularEvent": false,
+    "titleRefined": "제목의 연도(2026)가 지나 마감으로 처리"
   },
   {
     "id": "gh-oj4jZCQNUDAd9nz6",
@@ -24489,7 +24495,7 @@
     "organizerType": "private",
     "noticeType": "review",
     "recruitStatus": "closed",
-    "memo": "자동수집(플리모아 외부마켓소식 — 모음 사이트 공고, 원문: 네이버 블로그). 원문을 사람이 확인하기 전이라 자동 승인하지 않고 관리자 검토 대기로 둠. 플리모아 표시값: 일시 10/30(금)~31(토), 장소 경남 통영시 강구안 오행당 골목 일원, 부스비 운영자 문의, 선정 심사제. 원문 링크: https://blog.naver.com/ykm0346/224444031804 [자동 승인 안 함: 원문이 블로그·카페·SNS(blog.naver.com)라 주최 측 원문인지 확인 불가] [2026-12-03 플리모아 재확인: boothCount] [2026-12-03 행사 종료일 정정: 일시 표시값의 끝 날짜(10/30(금)~31(토)) 반영]",
+    "memo": "자동수집(플리모아 외부마켓소식 — 모음 사이트 공고, 원문: 네이버 블로그). 원문을 사람이 확인하기 전이라 자동 승인하지 않고 관리자 검토 대기로 둠. 플리모아 표시값: 일시 10/30(금)~31(토), 장소 경남 통영시 강구안 오행당 골목 일원, 부스비 운영자 문의, 선정 심사제. 원문 링크: https://blog.naver.com/ykm0346/224444031804 [자동 승인 안 함: 원문이 블로그·카페·SNS(blog.naver.com)라 주최 측 원문인지 확인 불가] [2026-12-03 플리모아 재확인: boothCount] [2026-12-03 행사 종료일 정정: 일시 표시값의 끝 날짜(10/30(금)~31(토)) 반영] [제목의 연도(2026)가 지나 마감으로 처리]",
     "somsatangGrade": "closed",
     "somsatangNote": "모집 마감(2026-10-22)",
     "ulsanApplicable": "unknown",
@@ -24524,7 +24530,8 @@
     },
     "kidsFamily": false,
     "touristSpot": false,
-    "regularEvent": false
+    "regularEvent": false,
+    "titleRefined": "제목의 연도(2026)가 지나 마감으로 처리"
   },
   {
     "id": "gh-wfaG7NEClriaB5oY",
@@ -24631,7 +24638,7 @@
     "organizerType": "private",
     "noticeType": "review",
     "recruitStatus": "closed",
-    "memo": "자동수집(플리모아 외부마켓소식 — 모음 사이트 공고, 원문: 네이버 블로그). 원문을 사람이 확인하기 전이라 자동 승인하지 않고 관리자 검토 대기로 둠. 플리모아 표시값: 일시 10/18(일), 장소 경남 밀양시 삼문동 둔치 코스모스 꽃밭, 부스비 운영자 문의, 선정 심사제. 원문 링크: https://blog.naver.com/miryangsi/224433231162 [자동 승인 안 함: 원문이 블로그·카페·SNS(blog.naver.com)라 주최 측 원문인지 확인 불가]",
+    "memo": "자동수집(플리모아 외부마켓소식 — 모음 사이트 공고, 원문: 네이버 블로그). 원문을 사람이 확인하기 전이라 자동 승인하지 않고 관리자 검토 대기로 둠. 플리모아 표시값: 일시 10/18(일), 장소 경남 밀양시 삼문동 둔치 코스모스 꽃밭, 부스비 운영자 문의, 선정 심사제. 원문 링크: https://blog.naver.com/miryangsi/224433231162 [자동 승인 안 함: 원문이 블로그·카페·SNS(blog.naver.com)라 주최 측 원문인지 확인 불가] [제목의 연도(2026)가 지나 마감으로 처리]",
     "somsatangGrade": "closed",
     "somsatangNote": "모집 마감(2026-10-18)",
     "ulsanApplicable": "unknown",
@@ -24666,7 +24673,8 @@
     },
     "kidsFamily": false,
     "touristSpot": false,
-    "regularEvent": false
+    "regularEvent": false,
+    "titleRefined": "제목의 연도(2026)가 지나 마감으로 처리"
   },
   {
     "id": "gh-K-jr8xIhD2u4z6or",
@@ -24986,7 +24994,7 @@
     "organizerType": "private",
     "noticeType": "review",
     "recruitStatus": "closed",
-    "memo": "자동수집(플리모아 외부마켓소식 — 모음 사이트 공고, 원문: 네이버 카페 (살통영 [통영 대표 카페 - 동호회,맛집,여행,낚시,거제,부동산])). 원문을 사람이 확인하기 전이라 자동 승인하지 않고 관리자 검토 대기로 둠. 플리모아 표시값: 일시 9/20(일), 9/26(토), 장소 경남 통영시 삼도수군통제영, 부스비 무료, 선정 심사제. 원문 링크: https://cafe.naver.com/tgpia/1038067 [자동 승인 안 함: 원문이 블로그·카페·SNS(cafe.naver.com)라 주최 측 원문인지 확인 불가] [2026-12-03 플리모아 재확인: boothCount]",
+    "memo": "자동수집(플리모아 외부마켓소식 — 모음 사이트 공고, 원문: 네이버 카페 (살통영 [통영 대표 카페 - 동호회,맛집,여행,낚시,거제,부동산])). 원문을 사람이 확인하기 전이라 자동 승인하지 않고 관리자 검토 대기로 둠. 플리모아 표시값: 일시 9/20(일), 9/26(토), 장소 경남 통영시 삼도수군통제영, 부스비 무료, 선정 심사제. 원문 링크: https://cafe.naver.com/tgpia/1038067 [자동 승인 안 함: 원문이 블로그·카페·SNS(cafe.naver.com)라 주최 측 원문인지 확인 불가] [2026-12-03 플리모아 재확인: boothCount] [제목의 연도(2026)가 지나 마감으로 처리]",
     "somsatangGrade": "closed",
     "somsatangNote": "모집 마감(2026-09-26)",
     "ulsanApplicable": "unknown",
@@ -25021,7 +25029,8 @@
     },
     "kidsFamily": false,
     "touristSpot": false,
-    "regularEvent": false
+    "regularEvent": false,
+    "titleRefined": "제목의 연도(2026)가 지나 마감으로 처리"
   },
   {
     "id": "gh-ShUiRfthcMohkTsB",
@@ -25341,7 +25350,7 @@
     "organizerType": "private",
     "noticeType": "review",
     "recruitStatus": "closed",
-    "memo": "자동수집(플리모아 외부마켓소식 — 모음 사이트 공고, 원문: 네이버 블로그). 원문을 사람이 확인하기 전이라 자동 승인하지 않고 관리자 검토 대기로 둠. 플리모아 표시값: 일시 9/10(목)~9/13(일), 장소 경남 밀양시, 부스비 시내업체 1만원/1일, 시외업체 3만원/1일, 선정 심사제. 원문 링크: https://blog.naver.com/musubimusuvi/224399016476 [자동 승인 안 함: 원문이 블로그·카페·SNS(blog.naver.com)라 주최 측 원문인지 확인 불가] [2026-12-03 플리모아 재확인: boothCount]",
+    "memo": "자동수집(플리모아 외부마켓소식 — 모음 사이트 공고, 원문: 네이버 블로그). 원문을 사람이 확인하기 전이라 자동 승인하지 않고 관리자 검토 대기로 둠. 플리모아 표시값: 일시 9/10(목)~9/13(일), 장소 경남 밀양시, 부스비 시내업체 1만원/1일, 시외업체 3만원/1일, 선정 심사제. 원문 링크: https://blog.naver.com/musubimusuvi/224399016476 [자동 승인 안 함: 원문이 블로그·카페·SNS(blog.naver.com)라 주최 측 원문인지 확인 불가] [2026-12-03 플리모아 재확인: boothCount] [제목의 연도(2026)가 지나 마감으로 처리]",
     "somsatangGrade": "closed",
     "somsatangNote": "모집 마감(2026-09-06)",
     "ulsanApplicable": "unknown",
@@ -25376,7 +25385,8 @@
     },
     "kidsFamily": false,
     "touristSpot": false,
-    "regularEvent": false
+    "regularEvent": false,
+    "titleRefined": "제목의 연도(2026)가 지나 마감으로 처리"
   },
   {
     "id": "gh-H8rm10zJU5DBmsVK",
@@ -26080,7 +26090,7 @@
     "organizerType": "private",
     "noticeType": "review",
     "recruitStatus": "closed",
-    "memo": "자동수집(플리모아 외부마켓소식 — 모음 사이트 공고, 원문: 네이버 블로그). 원문을 사람이 확인하기 전이라 자동 승인하지 않고 관리자 검토 대기로 둠. 플리모아 표시값: 일시 11/14(토)~11/15(일), 장소 경북 포항시 오천읍 해병의 거리(서문사거리)와 해병대 제1사단 일원, 부스비 무료, 선정 심사제. 원문 링크: https://blog.naver.com/peacebok/224464163660 [자동 승인 안 함: 원문이 블로그·카페·SNS(blog.naver.com)라 주최 측 원문인지 확인 불가] [2026-12-03 플리모아 재확인: boothCount] [2026-12-16 중복 표시: 같은 행사(2026-11-14~15 포항 오천읍 서문사거리)·같은 모집 유형(플리마켓 부스, 참가비 무료) — 포항시청 공식 공고 「2026 포항 해병대문화 축제」플리마켓 부스 모집(gh-vzcsKaWRqsQ76eCN)과 동일. 먹거리 부스 모집(gh-EOjKhWzYVZ6841IA)은 다른 모집이라 별도 유지. 삭제 아님]",
+    "memo": "자동수집(플리모아 외부마켓소식 — 모음 사이트 공고, 원문: 네이버 블로그). 원문을 사람이 확인하기 전이라 자동 승인하지 않고 관리자 검토 대기로 둠. 플리모아 표시값: 일시 11/14(토)~11/15(일), 장소 경북 포항시 오천읍 해병의 거리(서문사거리)와 해병대 제1사단 일원, 부스비 무료, 선정 심사제. 원문 링크: https://blog.naver.com/peacebok/224464163660 [자동 승인 안 함: 원문이 블로그·카페·SNS(blog.naver.com)라 주최 측 원문인지 확인 불가] [2026-12-03 플리모아 재확인: boothCount] [2026-12-16 중복 표시: 같은 행사(2026-11-14~15 포항 오천읍 서문사거리)·같은 모집 유형(플리마켓 부스, 참가비 무료) — 포항시청 공식 공고 「2026 포항 해병대문화 축제」플리마켓 부스 모집(gh-vzcsKaWRqsQ76eCN)과 동일. 먹거리 부스 모집(gh-EOjKhWzYVZ6841IA)은 다른 모집이라 별도 유지. 삭제 아님] [제목의 연도(2026)가 지나 마감으로 처리]",
     "somsatangGrade": "excluded",
     "somsatangNote": "중복(같은 공고 gh-vzcsKaWRqsQ76eCN) · 원문 근거: 식품 판매 가능(\"먹거리 부스 모집\")",
     "ulsanApplicable": "unknown",
@@ -26116,7 +26126,8 @@
     "kidsFamily": false,
     "touristSpot": false,
     "regularEvent": false,
-    "duplicateOf": "gh-vzcsKaWRqsQ76eCN"
+    "duplicateOf": "gh-vzcsKaWRqsQ76eCN",
+    "titleRefined": "제목의 연도(2026)가 지나 마감으로 처리"
   },
   {
     "id": "gh-aw8GYLIBta2qa5z0",
@@ -26365,7 +26376,7 @@
     "organizerType": "private",
     "noticeType": "review",
     "recruitStatus": "closed",
-    "memo": "자동수집(플리모아 외부마켓소식 — 모음 사이트 공고, 원문: 네이버 블로그). 원문을 사람이 확인하기 전이라 자동 승인하지 않고 관리자 검토 대기로 둠. 플리모아 표시값: 일시 11/6(금)~11/8(일), 장소 영주 선비로79번길 9 신영주번개시장, 부스비 운영자 문의, 선정 심사제. 원문 링크: https://blog.naver.com/hyein_cooper/224455338476 [자동 승인 안 함: 원문이 블로그·카페·SNS(blog.naver.com)라 주최 측 원문인지 확인 불가]",
+    "memo": "자동수집(플리모아 외부마켓소식 — 모음 사이트 공고, 원문: 네이버 블로그). 원문을 사람이 확인하기 전이라 자동 승인하지 않고 관리자 검토 대기로 둠. 플리모아 표시값: 일시 11/6(금)~11/8(일), 장소 영주 선비로79번길 9 신영주번개시장, 부스비 운영자 문의, 선정 심사제. 원문 링크: https://blog.naver.com/hyein_cooper/224455338476 [자동 승인 안 함: 원문이 블로그·카페·SNS(blog.naver.com)라 주최 측 원문인지 확인 불가] [제목의 연도(2026)가 지나 마감으로 처리]",
     "somsatangGrade": "closed",
     "somsatangNote": "모집 마감(2026-10-30)",
     "ulsanApplicable": "unknown",
@@ -26400,7 +26411,8 @@
     },
     "kidsFamily": false,
     "touristSpot": false,
-    "regularEvent": false
+    "regularEvent": false,
+    "titleRefined": "제목의 연도(2026)가 지나 마감으로 처리"
   },
   {
     "id": "gh-f7gmAfhiOPOEKb5a",
@@ -26791,7 +26803,7 @@
     "organizerType": "private",
     "noticeType": "review",
     "recruitStatus": "closed",
-    "memo": "자동수집(플리모아 외부마켓소식 — 모음 사이트 공고, 원문: 네이버 블로그). 원문을 사람이 확인하기 전이라 자동 승인하지 않고 관리자 검토 대기로 둠. 플리모아 표시값: 일시 9/4(금)~9/6(일), 10월 중 1회 추가, 장소 경북 칠곡군, 부스비 운영자 문의, 선정 심사제. 원문 링크: https://blog.naver.com/chilgok6043/224360342720 [자동 승인 안 함: 원문이 블로그·카페·SNS(blog.naver.com)라 주최 측 원문인지 확인 불가]",
+    "memo": "자동수집(플리모아 외부마켓소식 — 모음 사이트 공고, 원문: 네이버 블로그). 원문을 사람이 확인하기 전이라 자동 승인하지 않고 관리자 검토 대기로 둠. 플리모아 표시값: 일시 9/4(금)~9/6(일), 10월 중 1회 추가, 장소 경북 칠곡군, 부스비 운영자 문의, 선정 심사제. 원문 링크: https://blog.naver.com/chilgok6043/224360342720 [자동 승인 안 함: 원문이 블로그·카페·SNS(blog.naver.com)라 주최 측 원문인지 확인 불가] [제목의 연도(2026)가 지나 마감으로 처리]",
     "somsatangGrade": "closed",
     "somsatangNote": "모집 마감(2026-08-06)",
     "ulsanApplicable": "unknown",
@@ -26826,7 +26838,8 @@
     },
     "kidsFamily": false,
     "touristSpot": false,
-    "regularEvent": false
+    "regularEvent": false,
+    "titleRefined": "제목의 연도(2026)가 지나 마감으로 처리"
   },
   {
     "id": "gh-NBVtrHdWWsPBtw-D",
@@ -27972,7 +27985,7 @@
     "organizerType": "private",
     "noticeType": "review",
     "recruitStatus": "closed",
-    "memo": "자동수집(플리모아 외부마켓소식 — 모음 사이트 공고, 원문: 네이버 블로그). 원문을 사람이 확인하기 전이라 자동 승인하지 않고 관리자 검토 대기로 둠. 플리모아 표시값: 일시 11/25(수), 장소 부산 동구 구청로 1 동구청 L층, 부스비 운영자 문의, 선정 심사제. 원문 링크: https://blog.naver.com/voyage01_/224459688469 [자동 승인 안 함: 원문이 블로그·카페·SNS(blog.naver.com)라 주최 측 원문인지 확인 불가] [2026-12-02 플리모아 재확인: boothCount]",
+    "memo": "자동수집(플리모아 외부마켓소식 — 모음 사이트 공고, 원문: 네이버 블로그). 원문을 사람이 확인하기 전이라 자동 승인하지 않고 관리자 검토 대기로 둠. 플리모아 표시값: 일시 11/25(수), 장소 부산 동구 구청로 1 동구청 L층, 부스비 운영자 문의, 선정 심사제. 원문 링크: https://blog.naver.com/voyage01_/224459688469 [자동 승인 안 함: 원문이 블로그·카페·SNS(blog.naver.com)라 주최 측 원문인지 확인 불가] [2026-12-02 플리모아 재확인: boothCount] [제목의 연도(2026)가 지나 마감으로 처리]",
     "somsatangGrade": "closed",
     "somsatangNote": "모집 마감(2026-11-05)",
     "ulsanApplicable": "unknown",
@@ -28007,7 +28020,8 @@
     },
     "kidsFamily": false,
     "touristSpot": false,
-    "regularEvent": false
+    "regularEvent": false,
+    "titleRefined": "제목의 연도(2026)가 지나 마감으로 처리"
   },
   {
     "id": "gh-Akx_ugStxZYe9_Eq",
@@ -28256,7 +28270,7 @@
     "organizerType": "private",
     "noticeType": "review",
     "recruitStatus": "closed",
-    "memo": "자동수집(플리모아 외부마켓소식 — 모음 사이트 공고, 원문: 플리마켓닷컴). 원문을 사람이 확인하기 전이라 자동 승인하지 않고 관리자 검토 대기로 둠. 플리모아 표시값: 일시 10/21(수)~10/25(일), 장소 부산 기장군 철마도시농업공원 일원, 부스비 운영자 문의, 선정 심사제. 원문 링크: https://xn--oy2b2b112gxof.com/forum/view/363353 [자동 승인 안 함: 주최 측 원문(xn--oy2b2b112gxof.com)에서 판매·체험부스 모집 근거·모집기간·신청방법 확인 안 됨]",
+    "memo": "자동수집(플리모아 외부마켓소식 — 모음 사이트 공고, 원문: 플리마켓닷컴). 원문을 사람이 확인하기 전이라 자동 승인하지 않고 관리자 검토 대기로 둠. 플리모아 표시값: 일시 10/21(수)~10/25(일), 장소 부산 기장군 철마도시농업공원 일원, 부스비 운영자 문의, 선정 심사제. 원문 링크: https://xn--oy2b2b112gxof.com/forum/view/363353 [자동 승인 안 함: 주최 측 원문(xn--oy2b2b112gxof.com)에서 판매·체험부스 모집 근거·모집기간·신청방법 확인 안 됨] [제목의 연도(2026)가 지나 마감으로 처리]",
     "somsatangGrade": "closed",
     "somsatangNote": "모집 마감(2026-10-25)",
     "ulsanApplicable": "unknown",
@@ -28291,7 +28305,8 @@
     },
     "kidsFamily": false,
     "touristSpot": false,
-    "regularEvent": false
+    "regularEvent": false,
+    "titleRefined": "제목의 연도(2026)가 지나 마감으로 처리"
   },
   {
     "id": "gh-HklHRS3P8QjvrcK2",
@@ -28327,7 +28342,7 @@
     "organizerType": "private",
     "noticeType": "review",
     "recruitStatus": "closed",
-    "memo": "자동수집(플리모아 외부마켓소식 — 모음 사이트 공고, 원문: 네이버 블로그). 원문을 사람이 확인하기 전이라 자동 승인하지 않고 관리자 검토 대기로 둠. 플리모아 표시값: 일시 10/23(금)~10/25(일), 장소 부산 금정구 장전온천천로 48 온천천 어울마당, 부스비 무료 입장, 선정 심사제. 원문 링크: https://blog.naver.com/mellow_17/224431606255 [자동 승인 안 함: 원문이 블로그·카페·SNS(blog.naver.com)라 주최 측 원문인지 확인 불가]",
+    "memo": "자동수집(플리모아 외부마켓소식 — 모음 사이트 공고, 원문: 네이버 블로그). 원문을 사람이 확인하기 전이라 자동 승인하지 않고 관리자 검토 대기로 둠. 플리모아 표시값: 일시 10/23(금)~10/25(일), 장소 부산 금정구 장전온천천로 48 온천천 어울마당, 부스비 무료 입장, 선정 심사제. 원문 링크: https://blog.naver.com/mellow_17/224431606255 [자동 승인 안 함: 원문이 블로그·카페·SNS(blog.naver.com)라 주최 측 원문인지 확인 불가] [제목의 연도(2026)가 지나 마감으로 처리]",
     "somsatangGrade": "closed",
     "somsatangNote": "모집 마감(2026-10-25)",
     "ulsanApplicable": "unknown",
@@ -28362,7 +28377,8 @@
     },
     "kidsFamily": false,
     "touristSpot": false,
-    "regularEvent": false
+    "regularEvent": false,
+    "titleRefined": "제목의 연도(2026)가 지나 마감으로 처리"
   },
   {
     "id": "gh-ZVMy3HuDgV4dSu1F",
@@ -28540,7 +28556,7 @@
     "organizerType": "private",
     "noticeType": "review",
     "recruitStatus": "closed",
-    "memo": "자동수집(플리모아 외부마켓소식 — 모음 사이트 공고, 원문: 네이버 카페 (문화상점: 프리마켓 플리마켓 팝업스토어 원데이클래스 셀러모집)). 원문을 사람이 확인하기 전이라 자동 승인하지 않고 관리자 검토 대기로 둠. 플리모아 표시값: 일시 10/16(금)~10/17(토), 장소 부산 동구 이순신대로 164 바이킹 비어밤, 부스비 운영자 문의, 선정 심사제. 원문 링크: https://cafe.naver.com/pandamarket/663240 [자동 승인 안 함: 원문이 블로그·카페·SNS(cafe.naver.com)라 주최 측 원문인지 확인 불가]",
+    "memo": "자동수집(플리모아 외부마켓소식 — 모음 사이트 공고, 원문: 네이버 카페 (문화상점: 프리마켓 플리마켓 팝업스토어 원데이클래스 셀러모집)). 원문을 사람이 확인하기 전이라 자동 승인하지 않고 관리자 검토 대기로 둠. 플리모아 표시값: 일시 10/16(금)~10/17(토), 장소 부산 동구 이순신대로 164 바이킹 비어밤, 부스비 운영자 문의, 선정 심사제. 원문 링크: https://cafe.naver.com/pandamarket/663240 [자동 승인 안 함: 원문이 블로그·카페·SNS(cafe.naver.com)라 주최 측 원문인지 확인 불가] [제목의 연도(2026)가 지나 마감으로 처리]",
     "somsatangGrade": "closed",
     "somsatangNote": "모집 마감(2026-10-17)",
     "ulsanApplicable": "unknown",
@@ -28575,7 +28591,8 @@
     },
     "kidsFamily": false,
     "touristSpot": false,
-    "regularEvent": false
+    "regularEvent": false,
+    "titleRefined": "제목의 연도(2026)가 지나 마감으로 처리"
   },
   {
     "id": "gh-Jm2GWeZmtkkDZKbE",
@@ -28824,7 +28841,7 @@
     "organizerType": "private",
     "noticeType": "review",
     "recruitStatus": "closed",
-    "memo": "자동수집(플리모아 외부마켓소식 — 모음 사이트 공고, 원문: 네이버 블로그). 원문을 사람이 확인하기 전이라 자동 승인하지 않고 관리자 검토 대기로 둠. 플리모아 표시값: 일시 10/18(일), 장소 부산 기장군 기장읍 새마을어린이공원, 부스비 운영자 문의, 선정 심사제. 원문 링크: https://blog.naver.com/parkjw2020/224428589767 [자동 승인 안 함: 원문이 블로그·카페·SNS(blog.naver.com)라 주최 측 원문인지 확인 불가] [2026-12-02 플리모아 재확인: boothCount]",
+    "memo": "자동수집(플리모아 외부마켓소식 — 모음 사이트 공고, 원문: 네이버 블로그). 원문을 사람이 확인하기 전이라 자동 승인하지 않고 관리자 검토 대기로 둠. 플리모아 표시값: 일시 10/18(일), 장소 부산 기장군 기장읍 새마을어린이공원, 부스비 운영자 문의, 선정 심사제. 원문 링크: https://blog.naver.com/parkjw2020/224428589767 [자동 승인 안 함: 원문이 블로그·카페·SNS(blog.naver.com)라 주최 측 원문인지 확인 불가] [2026-12-02 플리모아 재확인: boothCount] [제목의 연도(2026)가 지나 마감으로 처리]",
     "somsatangGrade": "closed",
     "somsatangNote": "모집 마감(2026-10-02)",
     "ulsanApplicable": "unknown",
@@ -28859,7 +28876,8 @@
     },
     "kidsFamily": true,
     "touristSpot": false,
-    "regularEvent": false
+    "regularEvent": false,
+    "titleRefined": "제목의 연도(2026)가 지나 마감으로 처리"
   },
   {
     "id": "gh-hsJIZHtEAVseGosP",
@@ -28895,7 +28913,7 @@
     "organizerType": "private",
     "noticeType": "review",
     "recruitStatus": "closed",
-    "memo": "자동수집(플리모아 외부마켓소식 — 모음 사이트 공고, 원문: 네이버 블로그). 원문을 사람이 확인하기 전이라 자동 승인하지 않고 관리자 검토 대기로 둠. 플리모아 표시값: 일시 10/9(금), 장소 부산 동구 이순신대로 164 북항 친수공원, 부스비 무료, 선정 심사제. 원문 링크: https://blog.naver.com/kimbebe_mom/224429915285 [자동 승인 안 함: 원문이 블로그·카페·SNS(blog.naver.com)라 주최 측 원문인지 확인 불가] [2026-12-02 플리모아 재확인: boothCount]",
+    "memo": "자동수집(플리모아 외부마켓소식 — 모음 사이트 공고, 원문: 네이버 블로그). 원문을 사람이 확인하기 전이라 자동 승인하지 않고 관리자 검토 대기로 둠. 플리모아 표시값: 일시 10/9(금), 장소 부산 동구 이순신대로 164 북항 친수공원, 부스비 무료, 선정 심사제. 원문 링크: https://blog.naver.com/kimbebe_mom/224429915285 [자동 승인 안 함: 원문이 블로그·카페·SNS(blog.naver.com)라 주최 측 원문인지 확인 불가] [2026-12-02 플리모아 재확인: boothCount] [제목의 연도(2026)가 지나 마감으로 처리]",
     "somsatangGrade": "closed",
     "somsatangNote": "모집 마감(2026-10-02)",
     "ulsanApplicable": "unknown",
@@ -28930,7 +28948,8 @@
     },
     "kidsFamily": false,
     "touristSpot": false,
-    "regularEvent": false
+    "regularEvent": false,
+    "titleRefined": "제목의 연도(2026)가 지나 마감으로 처리"
   },
   {
     "id": "gh-afUD6hP7LK_GejS6",
@@ -28966,7 +28985,7 @@
     "organizerType": "private",
     "noticeType": "review",
     "recruitStatus": "closed",
-    "memo": "자동수집(플리모아 외부마켓소식 — 모음 사이트 공고, 원문: 주최(모이다아트협동조합) 공고). 원문을 사람이 확인하기 전이라 자동 승인하지 않고 관리자 검토 대기로 둠. 플리모아 표시값: 일시 9/5(토)~9/27(일) 주말, 장소 부산 수영구 광안해변로 219 맞은편 광안리해변 테마거리, 부스비 1일 49,500~55,000원, 선정 심사제. 원문 링크: http://www.xn--oy2b2b112gxof.com/forum/view/360725 [자동 승인 안 함: 주최 측 원문(www.xn--oy2b2b112gxof.com)에서 판매·체험부스 모집 근거·모집기간·신청방법 확인 안 됨] [2026-12-02 플리모아 재확인: boothCount]",
+    "memo": "자동수집(플리모아 외부마켓소식 — 모음 사이트 공고, 원문: 주최(모이다아트협동조합) 공고). 원문을 사람이 확인하기 전이라 자동 승인하지 않고 관리자 검토 대기로 둠. 플리모아 표시값: 일시 9/5(토)~9/27(일) 주말, 장소 부산 수영구 광안해변로 219 맞은편 광안리해변 테마거리, 부스비 1일 49,500~55,000원, 선정 심사제. 원문 링크: http://www.xn--oy2b2b112gxof.com/forum/view/360725 [자동 승인 안 함: 주최 측 원문(www.xn--oy2b2b112gxof.com)에서 판매·체험부스 모집 근거·모집기간·신청방법 확인 안 됨] [2026-12-02 플리모아 재확인: boothCount] [제목의 연도(2026)가 지나 마감으로 처리]",
     "somsatangGrade": "closed",
     "somsatangNote": "모집 마감(2026-09-27)",
     "ulsanApplicable": "unknown",
@@ -29001,7 +29020,8 @@
     },
     "kidsFamily": false,
     "touristSpot": true,
-    "regularEvent": false
+    "regularEvent": false,
+    "titleRefined": "제목의 연도(2026)가 지나 마감으로 처리"
   },
   {
     "id": "gh-bQgcm6kDzo6pkkuZ",
@@ -29179,7 +29199,7 @@
     "organizerType": "private",
     "noticeType": "review",
     "recruitStatus": "closed",
-    "memo": "자동수집(플리모아 외부마켓소식 — 모음 사이트 공고, 원문: 네이버 블로그). 원문을 사람이 확인하기 전이라 자동 승인하지 않고 관리자 검토 대기로 둠. 플리모아 표시값: 일시 9/12(토), 장소 부산 연제구, 부스비 무료, 선정 심사제. 원문 링크: https://blog.naver.com/musubimusuvi/224398797221 [자동 승인 안 함: 원문이 블로그·카페·SNS(blog.naver.com)라 주최 측 원문인지 확인 불가] [2026-12-02 플리모아 재확인: boothCount]",
+    "memo": "자동수집(플리모아 외부마켓소식 — 모음 사이트 공고, 원문: 네이버 블로그). 원문을 사람이 확인하기 전이라 자동 승인하지 않고 관리자 검토 대기로 둠. 플리모아 표시값: 일시 9/12(토), 장소 부산 연제구, 부스비 무료, 선정 심사제. 원문 링크: https://blog.naver.com/musubimusuvi/224398797221 [자동 승인 안 함: 원문이 블로그·카페·SNS(blog.naver.com)라 주최 측 원문인지 확인 불가] [2026-12-02 플리모아 재확인: boothCount] [제목의 연도(2026)가 지나 마감으로 처리]",
     "somsatangGrade": "closed",
     "somsatangNote": "모집 마감(2026-09-08)",
     "ulsanApplicable": "unknown",
@@ -29214,7 +29234,8 @@
     },
     "kidsFamily": false,
     "touristSpot": false,
-    "regularEvent": false
+    "regularEvent": false,
+    "titleRefined": "제목의 연도(2026)가 지나 마감으로 처리"
   },
   {
     "id": "gh-zp7olbKKVOjDovki",
@@ -29321,7 +29342,7 @@
     "organizerType": "private",
     "noticeType": "review",
     "recruitStatus": "closed",
-    "memo": "자동수집(플리모아 외부마켓소식 — 모음 사이트 공고, 원문: 네이버 블로그). 원문을 사람이 확인하기 전이라 자동 승인하지 않고 관리자 검토 대기로 둠. 플리모아 표시값: 일시 10/16(금)~10/18(일), 장소 부산 금정구 금정산성, 부스비 운영자 문의, 선정 심사제. 원문 링크: https://blog.naver.com/gjfac03/224370808091 [자동 승인 안 함: 원문이 블로그·카페·SNS(blog.naver.com)라 주최 측 원문인지 확인 불가]",
+    "memo": "자동수집(플리모아 외부마켓소식 — 모음 사이트 공고, 원문: 네이버 블로그). 원문을 사람이 확인하기 전이라 자동 승인하지 않고 관리자 검토 대기로 둠. 플리모아 표시값: 일시 10/16(금)~10/18(일), 장소 부산 금정구 금정산성, 부스비 운영자 문의, 선정 심사제. 원문 링크: https://blog.naver.com/gjfac03/224370808091 [자동 승인 안 함: 원문이 블로그·카페·SNS(blog.naver.com)라 주최 측 원문인지 확인 불가] [제목의 연도(2026)가 지나 마감으로 처리]",
     "somsatangGrade": "closed",
     "somsatangNote": "모집 마감(2026-09-04)",
     "ulsanApplicable": "unknown",
@@ -29356,7 +29377,8 @@
     },
     "kidsFamily": false,
     "touristSpot": false,
-    "regularEvent": false
+    "regularEvent": false,
+    "titleRefined": "제목의 연도(2026)가 지나 마감으로 처리"
   },
   {
     "id": "gh-OHwKhJWHiQoliQBA",
@@ -29392,7 +29414,7 @@
     "organizerType": "private",
     "noticeType": "review",
     "recruitStatus": "closed",
-    "memo": "자동수집(플리모아 외부마켓소식 — 모음 사이트 공고, 원문: 네이버 블로그). 원문을 사람이 확인하기 전이라 자동 승인하지 않고 관리자 검토 대기로 둠. 플리모아 표시값: 일시 10/17(토)~10/18(일), 장소 부산 부산진구 전포카페거리, 부스비 무료, 선정 심사제. 원문 링크: https://blog.naver.com/unidusdesign/224363807867 [자동 승인 안 함: 원문이 블로그·카페·SNS(blog.naver.com)라 주최 측 원문인지 확인 불가] [2026-12-02 플리모아 재확인: boothCount]",
+    "memo": "자동수집(플리모아 외부마켓소식 — 모음 사이트 공고, 원문: 네이버 블로그). 원문을 사람이 확인하기 전이라 자동 승인하지 않고 관리자 검토 대기로 둠. 플리모아 표시값: 일시 10/17(토)~10/18(일), 장소 부산 부산진구 전포카페거리, 부스비 무료, 선정 심사제. 원문 링크: https://blog.naver.com/unidusdesign/224363807867 [자동 승인 안 함: 원문이 블로그·카페·SNS(blog.naver.com)라 주최 측 원문인지 확인 불가] [2026-12-02 플리모아 재확인: boothCount] [제목의 연도(2026)가 지나 마감으로 처리]",
     "somsatangGrade": "closed",
     "somsatangNote": "모집 마감(2026-08-23)",
     "ulsanApplicable": "unknown",
@@ -29427,7 +29449,8 @@
     },
     "kidsFamily": false,
     "touristSpot": false,
-    "regularEvent": false
+    "regularEvent": false,
+    "titleRefined": "제목의 연도(2026)가 지나 마감으로 처리"
   },
   {
     "id": "gh-rKGHa5KfqqTBH8LQ",
@@ -29534,7 +29557,7 @@
     "organizerType": "private",
     "noticeType": "review",
     "recruitStatus": "closed",
-    "memo": "자동수집(플리모아 외부마켓소식 — 모음 사이트 공고, 원문: 네이버 블로그). 원문을 사람이 확인하기 전이라 자동 승인하지 않고 관리자 검토 대기로 둠. 플리모아 표시값: 일시 9/18(금)~9/20(일), 장소 부산, 부스비 무료, 선정 심사제. 원문 링크: https://blog.naver.com/bepa_sns/224374999465 [자동 승인 안 함: 원문이 블로그·카페·SNS(blog.naver.com)라 주최 측 원문인지 확인 불가]",
+    "memo": "자동수집(플리모아 외부마켓소식 — 모음 사이트 공고, 원문: 네이버 블로그). 원문을 사람이 확인하기 전이라 자동 승인하지 않고 관리자 검토 대기로 둠. 플리모아 표시값: 일시 9/18(금)~9/20(일), 장소 부산, 부스비 무료, 선정 심사제. 원문 링크: https://blog.naver.com/bepa_sns/224374999465 [자동 승인 안 함: 원문이 블로그·카페·SNS(blog.naver.com)라 주최 측 원문인지 확인 불가] [제목의 연도(2026)가 지나 마감으로 처리]",
     "somsatangGrade": "closed",
     "somsatangNote": "모집 마감(2026-08-14)",
     "ulsanApplicable": "unknown",
@@ -29569,7 +29592,8 @@
     },
     "kidsFamily": false,
     "touristSpot": false,
-    "regularEvent": false
+    "regularEvent": false,
+    "titleRefined": "제목의 연도(2026)가 지나 마감으로 처리"
   },
   {
     "id": "gh-R9TenqXAP5Wwfn4r",
@@ -29903,7 +29927,7 @@
     "organizerType": "private",
     "noticeType": "review",
     "recruitStatus": "closed",
-    "memo": "자동수집(플리모아 외부마켓소식 — 모음 사이트 공고, 원문: 네이버 블로그). 원문을 사람이 확인하기 전이라 자동 승인하지 않고 관리자 검토 대기로 둠. 플리모아 표시값: 일시 10/23(금)~10/24(토), 장소 대구 동구 동촌유원지 해맞이다리 광장, 부스비 운영자 문의, 선정 심사제. 원문 링크: https://blog.naver.com/ririhuhu/224448498464 [자동 승인 안 함: 원문이 블로그·카페·SNS(blog.naver.com)라 주최 측 원문인지 확인 불가] [2026-12-03 플리모아 재확인: boothCount]",
+    "memo": "자동수집(플리모아 외부마켓소식 — 모음 사이트 공고, 원문: 네이버 블로그). 원문을 사람이 확인하기 전이라 자동 승인하지 않고 관리자 검토 대기로 둠. 플리모아 표시값: 일시 10/23(금)~10/24(토), 장소 대구 동구 동촌유원지 해맞이다리 광장, 부스비 운영자 문의, 선정 심사제. 원문 링크: https://blog.naver.com/ririhuhu/224448498464 [자동 승인 안 함: 원문이 블로그·카페·SNS(blog.naver.com)라 주최 측 원문인지 확인 불가] [2026-12-03 플리모아 재확인: boothCount] [제목의 연도(2026)가 지나 마감으로 처리]",
     "somsatangGrade": "closed",
     "somsatangNote": "모집 마감(2026-10-24)",
     "ulsanApplicable": "unknown",
@@ -29938,7 +29962,8 @@
     },
     "kidsFamily": false,
     "touristSpot": true,
-    "regularEvent": false
+    "regularEvent": false,
+    "titleRefined": "제목의 연도(2026)가 지나 마감으로 처리"
   },
   {
     "id": "gh-Cd3WiLXVdwzkMKq6",
@@ -29974,7 +29999,7 @@
     "organizerType": "private",
     "noticeType": "review",
     "recruitStatus": "closed",
-    "memo": "자동수집(플리모아 외부마켓소식 — 모음 사이트 공고, 원문: 네이버 블로그). 원문을 사람이 확인하기 전이라 자동 승인하지 않고 관리자 검토 대기로 둠. 플리모아 표시값: 일시 10/21(수)~23(금), 장소 대구 중구 달구벌대로 2077 대구경북패션사업협동조합 패션디자인개발지원센터, 부스비 운영자 문의, 선정 심사제. 원문 링크: https://blog.naver.com/peoplegate1/224441695570 [자동 승인 안 함: 원문이 블로그·카페·SNS(blog.naver.com)라 주최 측 원문인지 확인 불가] [2026-12-03 플리모아 재확인: boothCount] [2026-12-03 행사 종료일 정정: 일시 표시값의 끝 날짜(10/21(수)~23(금)) 반영]",
+    "memo": "자동수집(플리모아 외부마켓소식 — 모음 사이트 공고, 원문: 네이버 블로그). 원문을 사람이 확인하기 전이라 자동 승인하지 않고 관리자 검토 대기로 둠. 플리모아 표시값: 일시 10/21(수)~23(금), 장소 대구 중구 달구벌대로 2077 대구경북패션사업협동조합 패션디자인개발지원센터, 부스비 운영자 문의, 선정 심사제. 원문 링크: https://blog.naver.com/peoplegate1/224441695570 [자동 승인 안 함: 원문이 블로그·카페·SNS(blog.naver.com)라 주최 측 원문인지 확인 불가] [2026-12-03 플리모아 재확인: boothCount] [2026-12-03 행사 종료일 정정: 일시 표시값의 끝 날짜(10/21(수)~23(금)) 반영] [제목의 연도(2026)가 지나 마감으로 처리]",
     "somsatangGrade": "closed",
     "somsatangNote": "모집 마감(2026-10-23)",
     "ulsanApplicable": "unknown",
@@ -30009,7 +30034,8 @@
     },
     "kidsFamily": false,
     "touristSpot": false,
-    "regularEvent": false
+    "regularEvent": false,
+    "titleRefined": "제목의 연도(2026)가 지나 마감으로 처리"
   },
   {
     "id": "gh-MIj3NROzd4mQfJtr",
@@ -30045,7 +30071,7 @@
     "organizerType": "private",
     "noticeType": "review",
     "recruitStatus": "closed",
-    "memo": "자동수집(플리모아 외부마켓소식 — 모음 사이트 공고, 원문: 네이버 블로그). 원문을 사람이 확인하기 전이라 자동 승인하지 않고 관리자 검토 대기로 둠. 플리모아 표시값: 일시 10/10(토), 장소 대구광역시 수성구 무학로 112 수성못 상화동산, 부스비 운영자 문의, 선정 심사제. 원문 링크: https://blog.naver.com/modernsociety/224419653184 [자동 승인 안 함: 원문이 블로그·카페·SNS(blog.naver.com)라 주최 측 원문인지 확인 불가]",
+    "memo": "자동수집(플리모아 외부마켓소식 — 모음 사이트 공고, 원문: 네이버 블로그). 원문을 사람이 확인하기 전이라 자동 승인하지 않고 관리자 검토 대기로 둠. 플리모아 표시값: 일시 10/10(토), 장소 대구광역시 수성구 무학로 112 수성못 상화동산, 부스비 운영자 문의, 선정 심사제. 원문 링크: https://blog.naver.com/modernsociety/224419653184 [자동 승인 안 함: 원문이 블로그·카페·SNS(blog.naver.com)라 주최 측 원문인지 확인 불가] [제목의 연도(2026)가 지나 마감으로 처리]",
     "somsatangGrade": "closed",
     "somsatangNote": "모집 마감(2026-10-02)",
     "ulsanApplicable": "unknown",
@@ -30080,7 +30106,8 @@
     },
     "kidsFamily": false,
     "touristSpot": false,
-    "regularEvent": false
+    "regularEvent": false,
+    "titleRefined": "제목의 연도(2026)가 지나 마감으로 처리"
   },
   {
     "id": "gh-gplNAcDeMYjv1gz4",
@@ -30809,11 +30836,11 @@
     "organizerType": "official",
     "noticeType": "review",
     "boothEvidence": true,
-    "recruitStatus": "unknown",
-    "memo": "자동수집(GitHub Actions, 부산광역시 사회적경제지원센터 — 검증된 공식 URL). 제목에 판매·체험업체 모집으로 보이는 표현(먹거리쉼터·운영자·매대·마켓 셀러·부스 분양 등)이 있어 사람 확인 필요(자동 승인 안 함). 모집기간을 확인하지 못함 — 원문을 직접 확인하세요. 참가자격 근거: \"부산시 소재의 사회적경제기업\" (제한 지역: 부산시). 첨부 PDF·HWPX·HWP 공고문에서 세부정보를 추가로 확인함. [2026-12-02 현재 분석 코드로 재확인: applyMethod 보완] [2026-12-10 원문 확인: 신청기간 2026.11.25~모집마감 시까지(선착순), 행사 12/11~13 농심호텔 야외광장, 부산시 소재 사회적경제기업 대상]",
+    "recruitStatus": "closed",
+    "memo": "자동수집(GitHub Actions, 부산광역시 사회적경제지원센터 — 검증된 공식 URL). 제목에 판매·체험업체 모집으로 보이는 표현(먹거리쉼터·운영자·매대·마켓 셀러·부스 분양 등)이 있어 사람 확인 필요(자동 승인 안 함). 모집기간을 확인하지 못함 — 원문을 직접 확인하세요. 참가자격 근거: \"부산시 소재의 사회적경제기업\" (제한 지역: 부산시). 첨부 PDF·HWPX·HWP 공고문에서 세부정보를 추가로 확인함. [2026-12-02 현재 분석 코드로 재확인: applyMethod 보완] [2026-12-10 원문 확인: 신청기간 2026.11.25~모집마감 시까지(선착순), 행사 12/11~13 농심호텔 야외광장, 부산시 소재 사회적경제기업 대상] [제목의 연도(2026)가 지나 마감으로 처리]",
     "somsatangGrade": "closed",
-    "somsatangNote": "행사 종료(2026-12-13) · 사람 확인(2026-12-10): 참가자격 '부산시 소재 사회적경제기업'(원문) — 울산 사업자 신청 불가.",
-    "somsatangCheckedAt": "2026-12-14",
+    "somsatangNote": "모집 종료 표시 · 사람 확인(2026-12-10): 참가자격 '부산시 소재 사회적경제기업'(원문) — 울산 사업자 신청 불가.",
+    "somsatangCheckedAt": "2027-01-01",
     "somsatangManual": {
       "note": "참가자격 '부산시 소재 사회적경제기업'(원문) — 울산 사업자 신청 불가.",
       "checkedAt": "2026-12-10",
@@ -30850,7 +30877,8 @@
     },
     "kidsFamily": false,
     "touristSpot": false,
-    "regularEvent": false
+    "regularEvent": false,
+    "titleRefined": "제목의 연도(2026)가 지나 마감으로 처리"
   },
   {
     "id": "gh-kw8H26Qe0UjDpTiF",
@@ -30885,7 +30913,7 @@
     "noticeType": "review",
     "boothEvidence": false,
     "recruitStatus": "closed",
-    "memo": "자동수집(GitHub Actions, 부산광역시 사회적경제지원센터 — 검증된 공식 URL). 제목에 판매·체험업체 모집으로 보이는 표현(먹거리쉼터·운영자·매대·마켓 셀러·부스 분양 등)이 있어 사람 확인 필요(자동 승인 안 함). 모집기간(2026-10-22~2026-10-28) 확인됨. 참가자격 근거: \"부산시 소재의 사회적경제기업\" (제한 지역: 부산시). 첨부 PDF·HWPX·HWP 공고문에서 세부정보를 추가로 확인함.",
+    "memo": "자동수집(GitHub Actions, 부산광역시 사회적경제지원센터 — 검증된 공식 URL). 제목에 판매·체험업체 모집으로 보이는 표현(먹거리쉼터·운영자·매대·마켓 셀러·부스 분양 등)이 있어 사람 확인 필요(자동 승인 안 함). 모집기간(2026-10-22~2026-10-28) 확인됨. 참가자격 근거: \"부산시 소재의 사회적경제기업\" (제한 지역: 부산시). 첨부 PDF·HWPX·HWP 공고문에서 세부정보를 추가로 확인함. [제목의 연도(2026)가 지나 마감으로 처리]",
     "somsatangGrade": "closed",
     "somsatangNote": "모집 마감(2026-10-28)",
     "ulsanApplicable": "no",
@@ -30920,7 +30948,8 @@
     },
     "kidsFamily": false,
     "touristSpot": false,
-    "regularEvent": false
+    "regularEvent": false,
+    "titleRefined": "제목의 연도(2026)가 지나 마감으로 처리"
   },
   {
     "id": "gh-34aQwAckCAlFVheh",
@@ -31174,10 +31203,10 @@
     "status": "pending",
     "organizerType": "private",
     "noticeType": "review",
-    "recruitStatus": "open",
-    "memo": "수동 확인(2026-12-03, 핀틀 공개 모집 화면 — 주최 동천은행나무길 아트프리마켓). [2026-12-03 핀틀(pintl.so) 지역별 모집 목록에서 모집 중(모집 마감시까지) 확인 — 주최 측 원문 미확인(SNS·카페)] 원문 링크: https://instagram.com/p/Dfylc-duy1V [2026-12-10 핀틀 공개 상세에서 보충: 제공사항·전기·모집·제한 품목]",
+    "recruitStatus": "closed",
+    "memo": "수동 확인(2026-12-03, 핀틀 공개 모집 화면 — 주최 동천은행나무길 아트프리마켓). [2026-12-03 핀틀(pintl.so) 지역별 모집 목록에서 모집 중(모집 마감시까지) 확인 — 주최 측 원문 미확인(SNS·카페)] 원문 링크: https://instagram.com/p/Dfylc-duy1V [2026-12-10 핀틀 공개 상세에서 보충: 제공사항·전기·모집·제한 품목] [제목의 연도(2026)가 지나 마감으로 처리]",
     "somsatangGrade": "closed",
-    "somsatangNote": "행사 종료(2026-12-31) · 원문 근거: 식품 판매 불가(\"참여 제한: 식음료\") · 사람 확인(2026-12-10): 참여 제한에 '식음료' 명시(핀틀 공개 상세) — 솜사탕 판매 불가.",
+    "somsatangNote": "모집 종료 표시 · 원문 근거: 식품 판매 불가(\"참여 제한: 식음료\") · 사람 확인(2026-12-10): 참여 제한에 '식음료' 명시(핀틀 공개 상세) — 솜사탕 판매 불가.",
     "somsatangCheckedAt": "2027-01-01",
     "somsatangManual": {
       "note": "참여 제한에 '식음료' 명시(핀틀 공개 상세) — 솜사탕 판매 불가.",
@@ -31216,7 +31245,8 @@
     },
     "kidsFamily": false,
     "touristSpot": false,
-    "regularEvent": false
+    "regularEvent": false,
+    "titleRefined": "제목의 연도(2026)가 지나 마감으로 처리"
   },
   {
     "id": "gh-O6MlT5al2DVEOAgX",
@@ -31408,7 +31438,7 @@
     "organizerType": "private",
     "noticeType": "review",
     "recruitStatus": "closed",
-    "memo": "수동 확인(2026-12-03, 웹 검색으로 발견한 주관사 신청서 원문). 주최 (주)푸드트래블·(재)영화의전당, 주관 마켓창고. 라이프스타일(마켓·체험) 40팀, 운영 11/26~12/25 중 지정일(주차별 목~일). 웹 검색 결과에 모집기간 2026-10-19~10-31로 소개되어 그 기간을 기록함(마감). 신청서 자체는 2026-12-03 현재 응답을 받고 있어 추가 모집 가능성은 주관사 확인 필요.",
+    "memo": "수동 확인(2026-12-03, 웹 검색으로 발견한 주관사 신청서 원문). 주최 (주)푸드트래블·(재)영화의전당, 주관 마켓창고. 라이프스타일(마켓·체험) 40팀, 운영 11/26~12/25 중 지정일(주차별 목~일). 웹 검색 결과에 모집기간 2026-10-19~10-31로 소개되어 그 기간을 기록함(마감). 신청서 자체는 2026-12-03 현재 응답을 받고 있어 추가 모집 가능성은 주관사 확인 필요. [제목의 연도(2026)가 지나 마감으로 처리]",
     "somsatangGrade": "closed",
     "somsatangNote": "모집 마감(2026-10-31) · 사람 확인(2026-12-10): 모집기간 10/19~10/31로 기록(마감). 주관사 신청 폼(tally.so/r/WJ9BrR)은 12/10에도 열려 있어 남은 주차(12/17~25) 추가 참여 여부는 주관사(마켓창고)에 확인 필요. 모집 대상은 라이프스타일(마켓·체험) — 식품 판매 가능 여부 미확인.",
     "somsatangCheckedAt": "2026-12-10",
@@ -31448,7 +31478,8 @@
     },
     "kidsFamily": false,
     "touristSpot": false,
-    "regularEvent": false
+    "regularEvent": false,
+    "titleRefined": "제목의 연도(2026)가 지나 마감으로 처리"
   },
   {
     "id": "gh-wjKyqdl_G1To8X1J",
@@ -31939,7 +31970,7 @@
     "organizerType": "private",
     "noticeType": "review",
     "recruitStatus": "closed",
-    "memo": "자동수집(네이버 블로그 RSS — 무수비 블로그). 블로그 글이라 주최 측 원문인지 자동 확인이 안 돼 관리자 검토 대기. 모집기간·참가비·신청방법은 원문에서 확인하세요. 글 요약: 출처 https://cafe.naver.com/kumiya/5878 구미코 시즌제 행사 2026 구미코 윈터스토리 #다섯번째 이야기와 함께 하는 크리스마스 마켓 체험 진행팀과 판매셀러를 모집합니다. *행사 일시 : 2026년 12월 12일~13일 12시~19시 *행사 장소 : 구미코 1층 홍보관 전체 * 모집분야 및 참가비 ( 동일 분야의 경우 신청 선착순 선정 ) 체험 프로그램 팀 _12팀 참가비 일 60,000원 총 120,000원 판매셀러 _38팀 참가비 일 50,000원 총 100,000원 (전기사용팀 2일 40.000원 별 [2026-12-03 원문 확인: 행사 12.12.~13. 구미코, 참가 선정팀 발표 11.26. — 모집 마감, 구미 사업자 한정]",
+    "memo": "자동수집(네이버 블로그 RSS — 무수비 블로그). 블로그 글이라 주최 측 원문인지 자동 확인이 안 돼 관리자 검토 대기. 모집기간·참가비·신청방법은 원문에서 확인하세요. 글 요약: 출처 https://cafe.naver.com/kumiya/5878 구미코 시즌제 행사 2026 구미코 윈터스토리 #다섯번째 이야기와 함께 하는 크리스마스 마켓 체험 진행팀과 판매셀러를 모집합니다. *행사 일시 : 2026년 12월 12일~13일 12시~19시 *행사 장소 : 구미코 1층 홍보관 전체 * 모집분야 및 참가비 ( 동일 분야의 경우 신청 선착순 선정 ) 체험 프로그램 팀 _12팀 참가비 일 60,000원 총 120,000원 판매셀러 _38팀 참가비 일 50,000원 총 100,000원 (전기사용팀 2일 40.000원 별 [2026-12-03 원문 확인: 행사 12.12.~13. 구미코, 참가 선정팀 발표 11.26. — 모집 마감, 구미 사업자 한정] [제목의 연도(2026)가 지나 마감으로 처리]",
     "somsatangGrade": "closed",
     "somsatangNote": "모집 종료 표시 · 원문 근거: 식품 판매 가능(\"식음료 부스는 한시적영업 허가 가능\") · 사람 확인(2026-12-10): 참가 선정팀 발표 11/26(원문) — 모집 종료.",
     "somsatangCheckedAt": "2026-12-10",
@@ -31979,7 +32010,8 @@
     },
     "kidsFamily": false,
     "touristSpot": false,
-    "regularEvent": true
+    "regularEvent": true,
+    "titleRefined": "제목의 연도(2026)가 지나 마감으로 처리"
   },
   {
     "id": "gh-jVBKT1tnRT5SQZ2-",
@@ -32388,8 +32420,8 @@
     "status": "pending",
     "organizerType": "private",
     "noticeType": "review",
-    "recruitStatus": "open",
-    "memo": "자동수집(핀틀 — 셀러 모집 모음 사이트, 주최 모이다아트협동조합). 핀틀 \"모집 중\" 목록에서 확인. 주최 측 원문(blog.naver.com)을 사람이 확인하기 전이라 관리자 검토 대기로 둠. 핀틀 표시값: 일정 2026-12-18~2026-12-19, 마감 2026-12-16, 접수 전화. 원문 링크: https://blog.naver.com/moidaart/224502435212 [자동 승인 안 함: 원문이 블로그·카페·SNS(blog.naver.com)라 주최 측 원문인지 확인 불가] [2026-12-10 핀틀 공개 상세에서 보충: 제공사항·전기·운영시간 — 일정: 2026년 12월 18일 ~ 2026년 12월 19일운영 시간: 16:00 ~ 21:00장소: 부산광역시 수영구 광안리 만남의광장 일원 (부산 수영구)주최: 모이다아트협동조합 / 행사 운영 시간: 매일 16:00~21:00]",
+    "recruitStatus": "closed",
+    "memo": "자동수집(핀틀 — 셀러 모집 모음 사이트, 주최 모이다아트협동조합). 핀틀 \"모집 중\" 목록에서 확인. 주최 측 원문(blog.naver.com)을 사람이 확인하기 전이라 관리자 검토 대기로 둠. 핀틀 표시값: 일정 2026-12-18~2026-12-19, 마감 2026-12-16, 접수 전화. 원문 링크: https://blog.naver.com/moidaart/224502435212 [자동 승인 안 함: 원문이 블로그·카페·SNS(blog.naver.com)라 주최 측 원문인지 확인 불가] [2026-12-10 핀틀 공개 상세에서 보충: 제공사항·전기·운영시간 — 일정: 2026년 12월 18일 ~ 2026년 12월 19일운영 시간: 16:00 ~ 21:00장소: 부산광역시 수영구 광안리 만남의광장 일원 (부산 수영구)주최: 모이다아트협동조합 / 행사 운영 시간: 매일 16:00~21:00] [제목의 연도(2026)가 지나 마감으로 처리]",
     "somsatangGrade": "closed",
     "somsatangNote": "모집 마감(2026-12-16) · 원문 근거: 전기 없음(자체 수급)(\"전기 지원 불가\") · 사람 확인(2026-12-10): 공방 운영 작가·청년 작가의 작품 전시·판매 모집, 전기 지원 불가(핀틀 공개 상세) — 솜사탕 판매 대상 아님.",
     "somsatangCheckedAt": "2026-12-17",
@@ -32430,7 +32462,8 @@
     },
     "kidsFamily": false,
     "touristSpot": true,
-    "regularEvent": false
+    "regularEvent": false,
+    "titleRefined": "제목의 연도(2026)가 지나 마감으로 처리"
   },
   {
     "id": "gh-OWG24Xbd9kSSRL-n",
@@ -33928,7 +33961,7 @@
     "noticeType": "review",
     "boothEvidence": true,
     "recruitStatus": "closed",
-    "memo": "자동수집(GitHub Actions, 부산축제조직위원회 — 검증된 공식 URL). 제목은 일반 참가자·프로그램 모집으로 보이지만 본문에 부스 관련 표현이 있어 사람 확인 필요. 모집기간을 확인하지 못함 — 원문을 직접 확인하세요. [2026-12-10 본문이 이미지 포스터뿐이라 포스터를 직접 읽어 모집기간·행사기간·비용·신청방법을 채움 — 모집 마감]",
+    "memo": "자동수집(GitHub Actions, 부산축제조직위원회 — 검증된 공식 URL). 제목은 일반 참가자·프로그램 모집으로 보이지만 본문에 부스 관련 표현이 있어 사람 확인 필요. 모집기간을 확인하지 못함 — 원문을 직접 확인하세요. [2026-12-10 본문이 이미지 포스터뿐이라 포스터를 직접 읽어 모집기간·행사기간·비용·신청방법을 채움 — 모집 마감] [제목의 연도(2026)가 지나 마감으로 처리]",
     "somsatangGrade": "closed",
     "somsatangNote": "모집 마감(2026-04-15) · 원문 근거: 식품 판매 가능(\"음식점 참여 브랜드 공개 모집\"), 전기 제공(\"전기(3kW)\")",
     "ulsanApplicable": "unknown",
@@ -33963,7 +33996,8 @@
     },
     "kidsFamily": false,
     "touristSpot": false,
-    "regularEvent": false
+    "regularEvent": false,
+    "titleRefined": "제목의 연도(2026)가 지나 마감으로 처리"
   },
   {
     "id": "gh-CdzaDZXKH4K5410I",
@@ -34214,7 +34248,7 @@
     "noticeType": "review",
     "boothEvidence": false,
     "recruitStatus": "closed",
-    "memo": "자동수집(GitHub Actions, 진주문화예술재단(진주남강유등축제) — 검증된 공식 URL). 제목에 판매·체험업체 모집으로 보이는 표현(먹거리쉼터·운영자·매대·마켓 셀러·부스 분양 등)이 있어 사람 확인 필요(자동 승인 안 함). 모집기간을 확인하지 못함 — 원문을 직접 확인하세요. [2026-12-10 원문(공고 제2026-8호) 확인해 모집 8/26~9/6, 운영 10/3~10/18, 임대료, 진주시 소재 업체 한정 요건을 채움 — 모집 마감]",
+    "memo": "자동수집(GitHub Actions, 진주문화예술재단(진주남강유등축제) — 검증된 공식 URL). 제목에 판매·체험업체 모집으로 보이는 표현(먹거리쉼터·운영자·매대·마켓 셀러·부스 분양 등)이 있어 사람 확인 필요(자동 승인 안 함). 모집기간을 확인하지 못함 — 원문을 직접 확인하세요. [2026-12-10 원문(공고 제2026-8호) 확인해 모집 8/26~9/6, 운영 10/3~10/18, 임대료, 진주시 소재 업체 한정 요건을 채움 — 모집 마감] [제목의 연도(2026)가 지나 마감으로 처리]",
     "somsatangGrade": "closed",
     "somsatangNote": "모집 마감(2026-09-06)",
     "ulsanApplicable": "no",
@@ -34249,7 +34283,8 @@
     },
     "kidsFamily": false,
     "touristSpot": false,
-    "regularEvent": false
+    "regularEvent": false,
+    "titleRefined": "제목의 연도(2026)가 지나 마감으로 처리"
   },
   {
     "id": "gh-xFKYIjsGdGNasYR9",
@@ -34593,7 +34628,7 @@
     "organizerType": "private",
     "noticeType": "review",
     "recruitStatus": "closed",
-    "memo": "자동수집(플리모아 외부마켓소식 — 모음 사이트 공고, 원문: 네이버 블로그). 원문을 사람이 확인하기 전이라 자동 승인하지 않고 관리자 검토 대기로 둠. 플리모아 표시값: 일시 12/11(금)~12/13(일), 장소 충남 논산시 양촌면 양촌리 454 양촌리체육공원, 부스비 운영자 문의, 선정 심사제. 원문 링크: https://blog.naver.com/akrud1357/224474767629 [자동 승인 안 함: 원문이 블로그·카페·SNS(blog.naver.com)라 주최 측 원문인지 확인 불가] [2026-12-12 플리모아 재확인: 모집 마감 반영, applyEnd] [2026-12-13 마감일 연도 정정: 2025-12-13 → 2026-12-13 — 플리모아 '모집이 끝났어요' 문구 날짜(행사 마지막 날)를 작년으로 잘못 계산했던 오류]",
+    "memo": "자동수집(플리모아 외부마켓소식 — 모음 사이트 공고, 원문: 네이버 블로그). 원문을 사람이 확인하기 전이라 자동 승인하지 않고 관리자 검토 대기로 둠. 플리모아 표시값: 일시 12/11(금)~12/13(일), 장소 충남 논산시 양촌면 양촌리 454 양촌리체육공원, 부스비 운영자 문의, 선정 심사제. 원문 링크: https://blog.naver.com/akrud1357/224474767629 [자동 승인 안 함: 원문이 블로그·카페·SNS(blog.naver.com)라 주최 측 원문인지 확인 불가] [2026-12-12 플리모아 재확인: 모집 마감 반영, applyEnd] [2026-12-13 마감일 연도 정정: 2025-12-13 → 2026-12-13 — 플리모아 '모집이 끝났어요' 문구 날짜(행사 마지막 날)를 작년으로 잘못 계산했던 오류] [제목의 연도(2026)가 지나 마감으로 처리]",
     "somsatangGrade": "closed",
     "somsatangNote": "모집 마감(2026-12-13) · 원문 근거: 식품 판매 가능(\"푸드트럭\") · 사람 확인(2026-12-10): 12/11~13 축제(플리모아 표기 푸드트럭). 추가 확인: 모집 마감·자격·식품 품목(원문 네이버 블로그 미확인).",
     "somsatangCheckedAt": "2026-12-13",
@@ -34636,7 +34671,8 @@
     "kidsFamily": false,
     "touristSpot": false,
     "regularEvent": false,
-    "alwaysOpen": false
+    "alwaysOpen": false,
+    "titleRefined": "제목의 연도(2026)가 지나 마감으로 처리"
   },
   {
     "id": "gh-jW_9K_qwVyWlHFVS",
@@ -34671,11 +34707,11 @@
     "status": "pending",
     "organizerType": "private",
     "noticeType": "review",
-    "recruitStatus": "unknown",
-    "memo": "자동수집(플리모아 외부마켓소식 — 모음 사이트 공고, 원문: 네이버 블로그). 원문을 사람이 확인하기 전이라 자동 승인하지 않고 관리자 검토 대기로 둠. 플리모아 표시값: 일시 12/18(금)~12/25(금), 장소 충남 천안시 동남구 충절로 410 천안 삼거리공원, 부스비 운영자 문의, 선정 심사제. 원문 링크: https://blog.naver.com/heesukk111/224510313788 [자동 승인 안 함: 원문이 블로그·카페·SNS(blog.naver.com)라 주최 측 원문인지 확인 불가]",
+    "recruitStatus": "closed",
+    "memo": "자동수집(플리모아 외부마켓소식 — 모음 사이트 공고, 원문: 네이버 블로그). 원문을 사람이 확인하기 전이라 자동 승인하지 않고 관리자 검토 대기로 둠. 플리모아 표시값: 일시 12/18(금)~12/25(금), 장소 충남 천안시 동남구 충절로 410 천안 삼거리공원, 부스비 운영자 문의, 선정 심사제. 원문 링크: https://blog.naver.com/heesukk111/224510313788 [자동 승인 안 함: 원문이 블로그·카페·SNS(blog.naver.com)라 주최 측 원문인지 확인 불가] [제목의 연도(2026)가 지나 마감으로 처리]",
     "somsatangGrade": "closed",
-    "somsatangNote": "행사 종료(2026-12-25) · 사람 확인(2026-12-10): 12/18~25 축제 체험부스(플리모아 표기). 추가 확인: 모집 마감·참가자격·체험 품목(원문 네이버 블로그 미확인).",
-    "somsatangCheckedAt": "2026-12-26",
+    "somsatangNote": "모집 종료 표시 · 사람 확인(2026-12-10): 12/18~25 축제 체험부스(플리모아 표기). 추가 확인: 모집 마감·참가자격·체험 품목(원문 네이버 블로그 미확인).",
+    "somsatangCheckedAt": "2027-01-01",
     "somsatangManual": {
       "note": "12/18~25 축제 체험부스(플리모아 표기). 추가 확인: 모집 마감·참가자격·체험 품목(원문 네이버 블로그 미확인).",
       "checkedAt": "2026-12-10",
@@ -34714,7 +34750,8 @@
     },
     "kidsFamily": false,
     "touristSpot": false,
-    "regularEvent": false
+    "regularEvent": false,
+    "titleRefined": "제목의 연도(2026)가 지나 마감으로 처리"
   },
   {
     "id": "gh-baI6GKlxXrxNtIPk",
@@ -35105,7 +35142,7 @@
     "organizerType": "private",
     "noticeType": "review",
     "recruitStatus": "closed",
-    "memo": "자동수집(플리모아 외부마켓소식 — 모음 사이트 공고, 원문: 네이버 블로그). 원문을 사람이 확인하기 전이라 자동 승인하지 않고 관리자 검토 대기로 둠. 플리모아 표시값: 일시 10/30~11/1, 장소 충남 천안시 서북구 서부역9로 38 천안역 서부광장, 부스비 운영자 문의, 선정 심사제. 원문 링크: https://blog.naver.com/gmdaewoogo/224457934355 [자동 승인 안 함: 원문이 블로그·카페·SNS(blog.naver.com)라 주최 측 원문인지 확인 불가]",
+    "memo": "자동수집(플리모아 외부마켓소식 — 모음 사이트 공고, 원문: 네이버 블로그). 원문을 사람이 확인하기 전이라 자동 승인하지 않고 관리자 검토 대기로 둠. 플리모아 표시값: 일시 10/30~11/1, 장소 충남 천안시 서북구 서부역9로 38 천안역 서부광장, 부스비 운영자 문의, 선정 심사제. 원문 링크: https://blog.naver.com/gmdaewoogo/224457934355 [자동 승인 안 함: 원문이 블로그·카페·SNS(blog.naver.com)라 주최 측 원문인지 확인 불가] [제목의 연도(2026)가 지나 마감으로 처리]",
     "somsatangGrade": "closed",
     "somsatangNote": "모집 마감(2026-11-01)",
     "ulsanApplicable": "unknown",
@@ -35140,7 +35177,8 @@
     },
     "kidsFamily": false,
     "touristSpot": false,
-    "regularEvent": false
+    "regularEvent": false,
+    "titleRefined": "제목의 연도(2026)가 지나 마감으로 처리"
   },
   {
     "id": "gh-SHJlF4aDRZv3SbFw",
@@ -35318,7 +35356,7 @@
     "organizerType": "private",
     "noticeType": "review",
     "recruitStatus": "closed",
-    "memo": "자동수집(플리모아 외부마켓소식 — 모음 사이트 공고, 원문: 네이버 블로그). 원문을 사람이 확인하기 전이라 자동 승인하지 않고 관리자 검토 대기로 둠. 플리모아 표시값: 일시 10/17(토), 장소 충남 계룡시 서금암3길 14 금암수변공원, 부스비 10,000원, 선정 심사제. 원문 링크: https://blog.naver.com/gyeryongcity1/224399521106 [자동 승인 안 함: 원문이 블로그·카페·SNS(blog.naver.com)라 주최 측 원문인지 확인 불가]",
+    "memo": "자동수집(플리모아 외부마켓소식 — 모음 사이트 공고, 원문: 네이버 블로그). 원문을 사람이 확인하기 전이라 자동 승인하지 않고 관리자 검토 대기로 둠. 플리모아 표시값: 일시 10/17(토), 장소 충남 계룡시 서금암3길 14 금암수변공원, 부스비 10,000원, 선정 심사제. 원문 링크: https://blog.naver.com/gyeryongcity1/224399521106 [자동 승인 안 함: 원문이 블로그·카페·SNS(blog.naver.com)라 주최 측 원문인지 확인 불가] [제목의 연도(2026)가 지나 마감으로 처리]",
     "somsatangGrade": "closed",
     "somsatangNote": "모집 마감(2026-10-17)",
     "ulsanApplicable": "unknown",
@@ -35353,7 +35391,8 @@
     },
     "kidsFamily": false,
     "touristSpot": false,
-    "regularEvent": false
+    "regularEvent": false,
+    "titleRefined": "제목의 연도(2026)가 지나 마감으로 처리"
   },
   {
     "id": "gh-r-JrUJ3t_GbOAyOP",
@@ -35531,7 +35570,7 @@
     "organizerType": "private",
     "noticeType": "review",
     "recruitStatus": "closed",
-    "memo": "자동수집(플리모아 외부마켓소식 — 모음 사이트 공고, 원문: 네이버 카페 (천안아산줌마렐라 [천안.아산 대표지역카페, 정보.교육.부동산])). 원문을 사람이 확인하기 전이라 자동 승인하지 않고 관리자 검토 대기로 둠. 플리모아 표시값: 일시 9/19(토), 장소 충남, 부스비 운영자 문의, 선정 심사제. 원문 링크: https://cafe.naver.com/no1cheonan/4317458 [자동 승인 안 함: 원문이 블로그·카페·SNS(cafe.naver.com)라 주최 측 원문인지 확인 불가]",
+    "memo": "자동수집(플리모아 외부마켓소식 — 모음 사이트 공고, 원문: 네이버 카페 (천안아산줌마렐라 [천안.아산 대표지역카페, 정보.교육.부동산])). 원문을 사람이 확인하기 전이라 자동 승인하지 않고 관리자 검토 대기로 둠. 플리모아 표시값: 일시 9/19(토), 장소 충남, 부스비 운영자 문의, 선정 심사제. 원문 링크: https://cafe.naver.com/no1cheonan/4317458 [자동 승인 안 함: 원문이 블로그·카페·SNS(cafe.naver.com)라 주최 측 원문인지 확인 불가] [제목의 연도(2026)가 지나 마감으로 처리]",
     "somsatangGrade": "closed",
     "somsatangNote": "모집 마감(2026-09-19)",
     "ulsanApplicable": "unknown",
@@ -35566,7 +35605,8 @@
     },
     "kidsFamily": false,
     "touristSpot": false,
-    "regularEvent": false
+    "regularEvent": false,
+    "titleRefined": "제목의 연도(2026)가 지나 마감으로 처리"
   },
   {
     "id": "gh-9Du-7JG8d1G2hXRK",
@@ -35602,7 +35642,7 @@
     "organizerType": "private",
     "noticeType": "review",
     "recruitStatus": "closed",
-    "memo": "자동수집(플리모아 외부마켓소식 — 모음 사이트 공고, 원문: 네이버 블로그). 원문을 사람이 확인하기 전이라 자동 승인하지 않고 관리자 검토 대기로 둠. 플리모아 표시값: 일시 9/19(토), 10/17(토), 장소 충남 서천군 서천특화시장, 부스비 운영자 문의, 선정 심사제. 원문 링크: https://blog.naver.com/scctf1206/224390071444 [자동 승인 안 함: 원문이 블로그·카페·SNS(blog.naver.com)라 주최 측 원문인지 확인 불가]",
+    "memo": "자동수집(플리모아 외부마켓소식 — 모음 사이트 공고, 원문: 네이버 블로그). 원문을 사람이 확인하기 전이라 자동 승인하지 않고 관리자 검토 대기로 둠. 플리모아 표시값: 일시 9/19(토), 10/17(토), 장소 충남 서천군 서천특화시장, 부스비 운영자 문의, 선정 심사제. 원문 링크: https://blog.naver.com/scctf1206/224390071444 [자동 승인 안 함: 원문이 블로그·카페·SNS(blog.naver.com)라 주최 측 원문인지 확인 불가] [제목의 연도(2026)가 지나 마감으로 처리]",
     "somsatangGrade": "closed",
     "somsatangNote": "모집 마감(2026-09-07)",
     "ulsanApplicable": "unknown",
@@ -35637,7 +35677,8 @@
     },
     "kidsFamily": false,
     "touristSpot": false,
-    "regularEvent": false
+    "regularEvent": false,
+    "titleRefined": "제목의 연도(2026)가 지나 마감으로 처리"
   },
   {
     "id": "gh-eQOvUhHZ98uj6ZHn",
@@ -37511,7 +37552,7 @@
     "organizerType": "private",
     "noticeType": "review",
     "recruitStatus": "closed",
-    "memo": "자동수집(플리모아 외부마켓소식 — 모음 사이트 공고, 원문: 네이버 블로그). 원문을 사람이 확인하기 전이라 자동 승인하지 않고 관리자 검토 대기로 둠. 플리모아 표시값: 일시 10/17(토)~10/18(일), 장소 충북 충주시 남한강로 46 탄금공원 일원, 부스비 운영자 문의, 선정 심사제. 원문 링크: https://blog.naver.com/jsy792712/224435606400 [자동 승인 안 함: 원문이 블로그·카페·SNS(blog.naver.com)라 주최 측 원문인지 확인 불가]",
+    "memo": "자동수집(플리모아 외부마켓소식 — 모음 사이트 공고, 원문: 네이버 블로그). 원문을 사람이 확인하기 전이라 자동 승인하지 않고 관리자 검토 대기로 둠. 플리모아 표시값: 일시 10/17(토)~10/18(일), 장소 충북 충주시 남한강로 46 탄금공원 일원, 부스비 운영자 문의, 선정 심사제. 원문 링크: https://blog.naver.com/jsy792712/224435606400 [자동 승인 안 함: 원문이 블로그·카페·SNS(blog.naver.com)라 주최 측 원문인지 확인 불가] [제목의 연도(2026)가 지나 마감으로 처리]",
     "somsatangGrade": "closed",
     "somsatangNote": "모집 마감(2026-10-18)",
     "ulsanApplicable": "unknown",
@@ -37546,7 +37587,8 @@
     },
     "kidsFamily": false,
     "touristSpot": false,
-    "regularEvent": false
+    "regularEvent": false,
+    "titleRefined": "제목의 연도(2026)가 지나 마감으로 처리"
   },
   {
     "id": "gh-1rH1llvysfyPRnwV",
@@ -37795,7 +37837,7 @@
     "organizerType": "private",
     "noticeType": "review",
     "recruitStatus": "closed",
-    "memo": "자동수집(플리모아 외부마켓소식 — 모음 사이트 공고, 원문: 네이버 블로그). 원문을 사람이 확인하기 전이라 자동 승인하지 않고 관리자 검토 대기로 둠. 플리모아 표시값: 일시 2026-09-26, 장소 충북 음성군 설성공원, 부스비 운영자 문의, 선정 심사제. 원문 링크: https://blog.naver.com/esmjf/224302606060 [자동 승인 안 함: 원문이 블로그·카페·SNS(blog.naver.com)라 주최 측 원문인지 확인 불가]",
+    "memo": "자동수집(플리모아 외부마켓소식 — 모음 사이트 공고, 원문: 네이버 블로그). 원문을 사람이 확인하기 전이라 자동 승인하지 않고 관리자 검토 대기로 둠. 플리모아 표시값: 일시 2026-09-26, 장소 충북 음성군 설성공원, 부스비 운영자 문의, 선정 심사제. 원문 링크: https://blog.naver.com/esmjf/224302606060 [자동 승인 안 함: 원문이 블로그·카페·SNS(blog.naver.com)라 주최 측 원문인지 확인 불가] [제목의 연도(2026)가 지나 마감으로 처리]",
     "somsatangGrade": "closed",
     "somsatangNote": "모집 마감(2026-08-26)",
     "ulsanApplicable": "unknown",
@@ -37830,7 +37872,8 @@
     },
     "kidsFamily": false,
     "touristSpot": false,
-    "regularEvent": false
+    "regularEvent": false,
+    "titleRefined": "제목의 연도(2026)가 지나 마감으로 처리"
   },
   {
     "id": "gh-JBqt2mUNW1tvESOX",
@@ -38625,7 +38668,7 @@
     "organizerType": "private",
     "noticeType": "review",
     "recruitStatus": "closed",
-    "memo": "자동수집(트럭공고 — 푸드트럭 모집 모음 사이트). 원문(단체 대화방 등)을 사람이 확인하기 전이라 자동 승인하지 않고 관리자 검토 대기로 둠. 연락처는 사이트 로그인 필요(수집 안 함). 트럭공고 표시값: 일시 2026. 11. 6. ~ 11. 17., 장소 경남 합천 · 합천군 군민체육공원 내, 입점비 원문 확인, 시간 10:00 ~ 16:00, 모집 2대, 참고 선정방법: 공개추첨(2026. 10. 26.(월) 14:00, 최초선정자가 영업을 하지 못하는 경우 차순위자 선정, 지원자 2명인 경우 추첨 미. [사이트맵에서 발견 — 지역 페이지 목록에는 없던 공고]",
+    "memo": "자동수집(트럭공고 — 푸드트럭 모집 모음 사이트). 원문(단체 대화방 등)을 사람이 확인하기 전이라 자동 승인하지 않고 관리자 검토 대기로 둠. 연락처는 사이트 로그인 필요(수집 안 함). 트럭공고 표시값: 일시 2026. 11. 6. ~ 11. 17., 장소 경남 합천 · 합천군 군민체육공원 내, 입점비 원문 확인, 시간 10:00 ~ 16:00, 모집 2대, 참고 선정방법: 공개추첨(2026. 10. 26.(월) 14:00, 최초선정자가 영업을 하지 못하는 경우 차순위자 선정, 지원자 2명인 경우 추첨 미. [사이트맵에서 발견 — 지역 페이지 목록에는 없던 공고] [제목의 연도(2026)가 지나 마감으로 처리]",
     "somsatangGrade": "closed",
     "somsatangNote": "모집 마감(2026-10-23) · 원문 근거: 식품 판매 가능(\"푸드트럭\")",
     "ulsanApplicable": "unknown",
@@ -38660,7 +38703,8 @@
     },
     "kidsFamily": false,
     "touristSpot": false,
-    "regularEvent": false
+    "regularEvent": false,
+    "titleRefined": "제목의 연도(2026)가 지나 마감으로 처리"
   },
   {
     "id": "gh-_U9uPTeQQ1xhZvyT",
@@ -38696,7 +38740,7 @@
     "organizerType": "private",
     "noticeType": "review",
     "recruitStatus": "closed",
-    "memo": "자동수집(트럭공고 — 푸드트럭 모집 모음 사이트). 원문(단체 대화방 등)을 사람이 확인하기 전이라 자동 승인하지 않고 관리자 검토 대기로 둠. 연락처는 사이트 로그인 필요(수집 안 함). 트럭공고 표시값: 일시 2026. 11. 14.(토) 10:00 ~ 17:30, 장소 경남 양산시 · 양산시 물금읍 물금리 215번지 황산공원 이색광장 사회연대경제한마당 행사장 내 푸드트럭존, 입점비 원문 확인, 시간 10:00 ~ 17:30 (행사장 운영시간 11:00 ~ 17:00) (입차 10:00 · 출차 17:30), 모집 3, 참고 1대당 10㎡(L5m×B2m) 면적. [사이트맵에서 발견 — 지역 페이지 목록에는 없던 공고]",
+    "memo": "자동수집(트럭공고 — 푸드트럭 모집 모음 사이트). 원문(단체 대화방 등)을 사람이 확인하기 전이라 자동 승인하지 않고 관리자 검토 대기로 둠. 연락처는 사이트 로그인 필요(수집 안 함). 트럭공고 표시값: 일시 2026. 11. 14.(토) 10:00 ~ 17:30, 장소 경남 양산시 · 양산시 물금읍 물금리 215번지 황산공원 이색광장 사회연대경제한마당 행사장 내 푸드트럭존, 입점비 원문 확인, 시간 10:00 ~ 17:30 (행사장 운영시간 11:00 ~ 17:00) (입차 10:00 · 출차 17:30), 모집 3, 참고 1대당 10㎡(L5m×B2m) 면적. [사이트맵에서 발견 — 지역 페이지 목록에는 없던 공고] [제목의 연도(2026)가 지나 마감으로 처리]",
     "somsatangGrade": "closed",
     "somsatangNote": "모집 마감(2026-10-23) · 원문 근거: 식품 판매 가능(\"푸드트럭 영업자 모집\")",
     "ulsanApplicable": "unknown",
@@ -38731,7 +38775,8 @@
     },
     "kidsFamily": false,
     "touristSpot": false,
-    "regularEvent": false
+    "regularEvent": false,
+    "titleRefined": "제목의 연도(2026)가 지나 마감으로 처리"
   },
   {
     "id": "gh-fRk2Q8UHB039wD9c",
@@ -38984,7 +39029,7 @@
     "organizerType": "private",
     "noticeType": "review",
     "recruitStatus": "closed",
-    "memo": "자동수집(트럭공고 — 푸드트럭 모집 모음 사이트). 원문(단체 대화방 등)을 사람이 확인하기 전이라 자동 승인하지 않고 관리자 검토 대기로 둠. 연락처는 사이트 로그인 필요(수집 안 함). 트럭공고 표시값: 일시 10월~12월, 장소 충북 청주 · 육거리종합시장, 입점비 회당 8.8만원, 시간 19:00~23:00, 모집 이동식판매대 40팀 / 푸드트럭 7팀. [사이트맵에서 발견 — 지역 페이지 목록에는 없던 공고] [2026-12-10 마감일 정정: 트럭공고 \"마감 9/13\"을 2027년으로 잘못 해석 — 제목의 2026 하반기 기준 2026-09-13(마감)]",
+    "memo": "자동수집(트럭공고 — 푸드트럭 모집 모음 사이트). 원문(단체 대화방 등)을 사람이 확인하기 전이라 자동 승인하지 않고 관리자 검토 대기로 둠. 연락처는 사이트 로그인 필요(수집 안 함). 트럭공고 표시값: 일시 10월~12월, 장소 충북 청주 · 육거리종합시장, 입점비 회당 8.8만원, 시간 19:00~23:00, 모집 이동식판매대 40팀 / 푸드트럭 7팀. [사이트맵에서 발견 — 지역 페이지 목록에는 없던 공고] [2026-12-10 마감일 정정: 트럭공고 \"마감 9/13\"을 2027년으로 잘못 해석 — 제목의 2026 하반기 기준 2026-09-13(마감)] [제목의 연도(2026)가 지나 마감으로 처리]",
     "applyLinkStatus": "ok",
     "applyLinkCheckedAt": "2026-12-10",
     "somsatangGrade": "closed",
@@ -39021,7 +39066,8 @@
     },
     "kidsFamily": false,
     "touristSpot": false,
-    "regularEvent": false
+    "regularEvent": false,
+    "titleRefined": "제목의 연도(2026)가 지나 마감으로 처리"
   },
   {
     "id": "gh-XhVQja2DyVzoNpj1",
@@ -39419,8 +39465,8 @@
     "organizerType": "official",
     "noticeType": "review",
     "boothEvidence": true,
-    "recruitStatus": "unknown",
-    "memo": "자동수집(GitHub Actions, 경산문화관광재단 — 검증된 공식 URL). 제목만으로는 모집공고 여부가 불분명하지만 본문에 부스 관련 표현이 있어 사람 확인 필요. 모집기간을 확인하지 못함 — 원문을 직접 확인하세요. [2026-12-10 제목·본문 확인: 이미 선정된 참여부스의 배치도·운영 안내 — 모집공고 아님(숨김, 보존)]",
+    "recruitStatus": "closed",
+    "memo": "자동수집(GitHub Actions, 경산문화관광재단 — 검증된 공식 URL). 제목만으로는 모집공고 여부가 불분명하지만 본문에 부스 관련 표현이 있어 사람 확인 필요. 모집기간을 확인하지 못함 — 원문을 직접 확인하세요. [2026-12-10 제목·본문 확인: 이미 선정된 참여부스의 배치도·운영 안내 — 모집공고 아님(숨김, 보존)] [제목의 연도(2026)가 지나 마감으로 처리]",
     "applyLinkStatus": "ok",
     "applyLinkCheckedAt": "2026-12-10",
     "somsatangGrade": "excluded",
@@ -39458,7 +39504,8 @@
     },
     "kidsFamily": false,
     "touristSpot": true,
-    "regularEvent": false
+    "regularEvent": false,
+    "titleRefined": "제목의 연도(2026)가 지나 마감으로 처리"
   },
   {
     "id": "gh-iGnINCsJJmX0dYb9",
@@ -39493,7 +39540,7 @@
     "noticeType": "review",
     "boothEvidence": true,
     "recruitStatus": "closed",
-    "memo": "자동수집(GitHub Actions, 서문·칠성야시장(대구전통시장진흥재단) — 검증된 공식 URL). 제목에 판매·체험업체 모집으로 보이는 표현(먹거리쉼터·운영자·매대·마켓 셀러·부스 분양 등)이 있어 사람 확인 필요(자동 승인 안 함). 모집기간(2026-06-19~2026-06-30) 확인됨.",
+    "memo": "자동수집(GitHub Actions, 서문·칠성야시장(대구전통시장진흥재단) — 검증된 공식 URL). 제목에 판매·체험업체 모집으로 보이는 표현(먹거리쉼터·운영자·매대·마켓 셀러·부스 분양 등)이 있어 사람 확인 필요(자동 승인 안 함). 모집기간(2026-06-19~2026-06-30) 확인됨. [제목의 연도(2026)가 지나 마감으로 처리]",
     "somsatangGrade": "closed",
     "somsatangNote": "모집 마감(2026-06-30) · 원문 근거: 식품 판매 가능(\"푸드트럭\")",
     "ulsanApplicable": "unknown",
@@ -39528,7 +39575,8 @@
     "kidsFamily": false,
     "touristSpot": false,
     "regularEvent": false,
-    "somsatangCheckedAt": "2026-12-10"
+    "somsatangCheckedAt": "2026-12-10",
+    "titleRefined": "제목의 연도(2026)가 지나 마감으로 처리"
   },
   {
     "id": "gh-mLFIM2U1qUSLTeRf",
@@ -39563,7 +39611,7 @@
     "noticeType": "review",
     "boothEvidence": true,
     "recruitStatus": "closed",
-    "memo": "자동수집(GitHub Actions, 서문·칠성야시장(대구전통시장진흥재단) — 검증된 공식 URL). 제목에 판매·체험업체 모집으로 보이는 표현(먹거리쉼터·운영자·매대·마켓 셀러·부스 분양 등)이 있어 사람 확인 필요(자동 승인 안 함). 모집기간(2026-06-04~2026-06-17) 확인됨.",
+    "memo": "자동수집(GitHub Actions, 서문·칠성야시장(대구전통시장진흥재단) — 검증된 공식 URL). 제목에 판매·체험업체 모집으로 보이는 표현(먹거리쉼터·운영자·매대·마켓 셀러·부스 분양 등)이 있어 사람 확인 필요(자동 승인 안 함). 모집기간(2026-06-04~2026-06-17) 확인됨. [제목의 연도(2026)가 지나 마감으로 처리]",
     "somsatangGrade": "closed",
     "somsatangNote": "모집 마감(2026-06-17) · 원문 근거: 식품 판매 가능(\"푸드트럭\")",
     "ulsanApplicable": "unknown",
@@ -39598,7 +39646,8 @@
     "kidsFamily": false,
     "touristSpot": false,
     "regularEvent": false,
-    "somsatangCheckedAt": "2026-12-10"
+    "somsatangCheckedAt": "2026-12-10",
+    "titleRefined": "제목의 연도(2026)가 지나 마감으로 처리"
   },
   {
     "id": "gh-4ci7aEoH4i3IHpXI",
@@ -39710,7 +39759,7 @@
     "noticeType": "review",
     "boothEvidence": true,
     "recruitStatus": "closed",
-    "memo": "자동수집(GitHub Actions, 서문·칠성야시장(대구전통시장진흥재단) — 검증된 공식 URL). 제목에 판매·체험업체 모집으로 보이는 표현(먹거리쉼터·운영자·매대·마켓 셀러·부스 분양 등)이 있어 사람 확인 필요(자동 승인 안 함). 모집기간(2026-03-20~2026-04-08) 확인됨.",
+    "memo": "자동수집(GitHub Actions, 서문·칠성야시장(대구전통시장진흥재단) — 검증된 공식 URL). 제목에 판매·체험업체 모집으로 보이는 표현(먹거리쉼터·운영자·매대·마켓 셀러·부스 분양 등)이 있어 사람 확인 필요(자동 승인 안 함). 모집기간(2026-03-20~2026-04-08) 확인됨. [제목의 연도(2026)가 지나 마감으로 처리]",
     "somsatangGrade": "closed",
     "somsatangNote": "모집 마감(2026-04-08) · 원문 근거: 식품 판매 가능(\"푸드트럭\")",
     "ulsanApplicable": "unknown",
@@ -39745,7 +39794,8 @@
     "kidsFamily": false,
     "touristSpot": false,
     "regularEvent": false,
-    "somsatangCheckedAt": "2026-12-10"
+    "somsatangCheckedAt": "2026-12-10",
+    "titleRefined": "제목의 연도(2026)가 지나 마감으로 처리"
   },
   {
     "id": "gh-rTywRG2Ix2ycnSJ4",
@@ -39849,10 +39899,10 @@
     "organizerType": "official",
     "noticeType": "review",
     "boothEvidence": true,
-    "recruitStatus": "unknown",
-    "memo": "자동수집(GitHub Actions, 서문·칠성야시장(대구전통시장진흥재단) — 검증된 공식 URL). 제목에 판매·체험업체 모집으로 보이는 표현(먹거리쉼터·운영자·매대·마켓 셀러·부스 분양 등)이 있어 사람 확인 필요(자동 승인 안 함). 모집기간을 확인하지 못함 — 원문을 직접 확인하세요.",
+    "recruitStatus": "closed",
+    "memo": "자동수집(GitHub Actions, 서문·칠성야시장(대구전통시장진흥재단) — 검증된 공식 URL). 제목에 판매·체험업체 모집으로 보이는 표현(먹거리쉼터·운영자·매대·마켓 셀러·부스 분양 등)이 있어 사람 확인 필요(자동 승인 안 함). 모집기간을 확인하지 못함 — 원문을 직접 확인하세요. [제목의 연도(2026)가 지나 마감으로 처리]",
     "somsatangGrade": "closed",
-    "somsatangNote": "행사 종료(2026-03-07) · 원문 근거: 식품 판매 가능(\"푸드트럭\")",
+    "somsatangNote": "모집 종료 표시 · 원문 근거: 식품 판매 가능(\"푸드트럭\")",
     "ulsanApplicable": "unknown",
     "foodSale": "allowed",
     "packagedFood": "unknown",
@@ -39885,7 +39935,8 @@
     "kidsFamily": false,
     "touristSpot": false,
     "regularEvent": false,
-    "somsatangCheckedAt": "2026-12-10"
+    "somsatangCheckedAt": "2027-01-01",
+    "titleRefined": "제목의 연도(2026)가 지나 마감으로 처리"
   },
   {
     "id": "gh-yArnW4Zbjwh1teCy",
@@ -39990,7 +40041,7 @@
     "noticeType": "review",
     "boothEvidence": true,
     "recruitStatus": "closed",
-    "memo": "자동수집(GitHub Actions, 서문·칠성야시장(대구전통시장진흥재단) — 검증된 공식 URL). 제목에 판매·체험업체 모집으로 보이는 표현(먹거리쉼터·운영자·매대·마켓 셀러·부스 분양 등)이 있어 사람 확인 필요(자동 승인 안 함). 모집기간(2026-01-19~2026-02-22) 확인됨.",
+    "memo": "자동수집(GitHub Actions, 서문·칠성야시장(대구전통시장진흥재단) — 검증된 공식 URL). 제목에 판매·체험업체 모집으로 보이는 표현(먹거리쉼터·운영자·매대·마켓 셀러·부스 분양 등)이 있어 사람 확인 필요(자동 승인 안 함). 모집기간(2026-01-19~2026-02-22) 확인됨. [제목의 연도(2026)가 지나 마감으로 처리]",
     "somsatangGrade": "closed",
     "somsatangNote": "모집 마감(2026-02-22) · 원문 근거: 식품 판매 가능(\"푸드트럭\")",
     "ulsanApplicable": "unknown",
@@ -40025,7 +40076,8 @@
     "kidsFamily": false,
     "touristSpot": false,
     "regularEvent": false,
-    "somsatangCheckedAt": "2026-12-10"
+    "somsatangCheckedAt": "2026-12-10",
+    "titleRefined": "제목의 연도(2026)가 지나 마감으로 처리"
   },
   {
     "id": "gh-9ndtEPNpUVIihDdw",
@@ -40271,7 +40323,7 @@
     "noticeType": "recruit",
     "boothEvidence": true,
     "recruitStatus": "closed",
-    "memo": "자동수집(GitHub Actions, 안동문화원 — 검증된 공식 URL). 제목은 일반 참가자·프로그램 모집으로 보이지만 본문에 부스 관련 표현이 있어 사람 확인 필요. 모집기간을 확인하지 못함 — 원문을 직접 확인하세요. [2026-12-11 첨부 공고문 원문으로 날짜·조건 보충]",
+    "memo": "자동수집(GitHub Actions, 안동문화원 — 검증된 공식 URL). 제목은 일반 참가자·프로그램 모집으로 보이지만 본문에 부스 관련 표현이 있어 사람 확인 필요. 모집기간을 확인하지 못함 — 원문을 직접 확인하세요. [2026-12-11 첨부 공고문 원문으로 날짜·조건 보충] [제목의 연도(2026)가 지나 마감으로 처리]",
     "applyLinkStatus": "ok",
     "applyLinkCheckedAt": "2026-12-11",
     "somsatangGrade": "closed",
@@ -40315,7 +40367,8 @@
       "checkedAt": "2026-12-11",
       "previousGrade": "B",
       "grade": "closed"
-    }
+    },
+    "titleRefined": "제목의 연도(2026)가 지나 마감으로 처리"
   },
   {
     "id": "gh-XnNGkDyEc9I6HXCF",
@@ -41923,7 +41976,7 @@
     "noticeType": "review",
     "boothEvidence": true,
     "recruitStatus": "closed",
-    "memo": "자동수집(GitHub Actions, 포항시청 고시/일반 공고(누리집) — 검증된 공식 URL). 제목에 판매·체험업체 모집으로 보이는 표현(먹거리쉼터·운영자·매대·마켓 셀러·부스 분양 등)이 있어 사람 확인 필요(자동 승인 안 함). 모집기간(2026-05-27~2026-07-10) 확인됨. 참가자격 근거: \"거주지 제한 없\". 첨부 PDF·HWPX·HWP 공고문에서 세부정보를 추가로 확인함.",
+    "memo": "자동수집(GitHub Actions, 포항시청 고시/일반 공고(누리집) — 검증된 공식 URL). 제목에 판매·체험업체 모집으로 보이는 표현(먹거리쉼터·운영자·매대·마켓 셀러·부스 분양 등)이 있어 사람 확인 필요(자동 승인 안 함). 모집기간(2026-05-27~2026-07-10) 확인됨. 참가자격 근거: \"거주지 제한 없\". 첨부 PDF·HWPX·HWP 공고문에서 세부정보를 추가로 확인함. [제목의 연도(2026)가 지나 마감으로 처리]",
     "somsatangGrade": "closed",
     "somsatangNote": "모집 마감(2026-07-10) · 원문 근거: 식품 판매 가능(\"먹거리 판매대 운영자 모집\")",
     "ulsanApplicable": "yes",
@@ -41958,7 +42011,8 @@
     "kidsFamily": false,
     "touristSpot": false,
     "regularEvent": false,
-    "somsatangCheckedAt": "2026-12-11"
+    "somsatangCheckedAt": "2026-12-11",
+    "titleRefined": "제목의 연도(2026)가 지나 마감으로 처리"
   },
   {
     "id": "gh-ZYQq1EeoizFNRKOZ",
@@ -42778,12 +42832,12 @@
     "organizerType": "official",
     "noticeType": "review",
     "boothEvidence": true,
-    "recruitStatus": "unknown",
-    "memo": "자동수집(GitHub Actions, 포항시청 고시/일반 공고(누리집) — 검증된 공식 URL). 제목에 판매·체험업체 모집으로 보이는 표현(먹거리쉼터·운영자·매대·마켓 셀러·부스 분양 등)이 있어 사람 확인 필요(자동 승인 안 함). 모집기간을 확인하지 못함 — 원문을 직접 확인하세요. 첨부 PDF·HWPX·HWP 공고문에서 세부정보를 추가로 확인함.",
+    "recruitStatus": "closed",
+    "memo": "자동수집(GitHub Actions, 포항시청 고시/일반 공고(누리집) — 검증된 공식 URL). 제목에 판매·체험업체 모집으로 보이는 표현(먹거리쉼터·운영자·매대·마켓 셀러·부스 분양 등)이 있어 사람 확인 필요(자동 승인 안 함). 모집기간을 확인하지 못함 — 원문을 직접 확인하세요. 첨부 PDF·HWPX·HWP 공고문에서 세부정보를 추가로 확인함. [제목의 연도(2026)가 지나 마감으로 처리]",
     "applyLinkStatus": "ok",
     "applyLinkCheckedAt": "2026-12-11",
     "somsatangGrade": "closed",
-    "somsatangNote": "행사 종료(2026-12-27) · 사람 확인(2026-12-11): 원문 공고문 모집 대상: 농수산물 판매업체·경관농업 관련 먹거리 판매업체·호미곶 굿즈 — 솜사탕 판매 목적과 맞지 않음(운영 9/26~12/27)",
+    "somsatangNote": "모집 종료 표시 · 사람 확인(2026-12-11): 원문 공고문 모집 대상: 농수산물 판매업체·경관농업 관련 먹거리 판매업체·호미곶 굿즈 — 솜사탕 판매 목적과 맞지 않음(운영 9/26~12/27)",
     "ulsanApplicable": "unknown",
     "foodSale": "unknown",
     "packagedFood": "unknown",
@@ -42816,13 +42870,14 @@
     "kidsFamily": false,
     "touristSpot": false,
     "regularEvent": false,
-    "somsatangCheckedAt": "2026-12-28",
+    "somsatangCheckedAt": "2027-01-01",
     "somsatangManual": {
       "note": "원문 공고문 모집 대상: 농수산물 판매업체·경관농업 관련 먹거리 판매업체·호미곶 굿즈 — 솜사탕 판매 목적과 맞지 않음(운영 9/26~12/27)",
       "checkedAt": "2026-12-11",
       "previousGrade": "B",
       "grade": "C"
-    }
+    },
+    "titleRefined": "제목의 연도(2026)가 지나 마감으로 처리"
   },
   {
     "id": "gh-pA-kTB_A9JCH0iSP",
@@ -42857,7 +42912,7 @@
     "noticeType": "review",
     "boothEvidence": true,
     "recruitStatus": "closed",
-    "memo": "자동수집(GitHub Actions, 포항시청 고시/일반 공고(누리집) — 검증된 공식 URL). 제목에 판매·체험업체 모집으로 보이는 표현(먹거리쉼터·운영자·매대·마켓 셀러·부스 분양 등)이 있어 사람 확인 필요(자동 승인 안 함). 모집기간(2026-09-01~2026-09-10) 확인됨. 첨부 PDF·HWPX·HWP 공고문에서 세부정보를 추가로 확인함.",
+    "memo": "자동수집(GitHub Actions, 포항시청 고시/일반 공고(누리집) — 검증된 공식 URL). 제목에 판매·체험업체 모집으로 보이는 표현(먹거리쉼터·운영자·매대·마켓 셀러·부스 분양 등)이 있어 사람 확인 필요(자동 승인 안 함). 모집기간(2026-09-01~2026-09-10) 확인됨. 첨부 PDF·HWPX·HWP 공고문에서 세부정보를 추가로 확인함. [제목의 연도(2026)가 지나 마감으로 처리]",
     "somsatangGrade": "closed",
     "somsatangNote": "모집 마감(2026-09-10) · 사람 확인(2026-12-11): 원문 공고문 모집 대상: 농수산물 판매업체·경관농업 관련 먹거리 판매업체·호미곶 굿즈 — 솜사탕 판매 목적과 맞지 않음(운영 9/26~12/27)",
     "ulsanApplicable": "unknown",
@@ -42898,7 +42953,8 @@
       "checkedAt": "2026-12-11",
       "previousGrade": "closed",
       "grade": "C"
-    }
+    },
+    "titleRefined": "제목의 연도(2026)가 지나 마감으로 처리"
   },
   {
     "id": "gh-1FH-Rl7EkFALb4PB",
@@ -43150,8 +43206,8 @@
     "organizerType": "official",
     "noticeType": "review",
     "boothEvidence": true,
-    "recruitStatus": "unknown",
-    "memo": "자동수집(GitHub Actions, 경주시청 공지사항(제목 검색) — 검증된 공식 URL). 제목에 판매·체험업체 모집으로 보이는 표현(먹거리쉼터·운영자·매대·마켓 셀러·부스 분양 등)이 있어 사람 확인 필요(자동 승인 안 함). 모집기간을 확인하지 못함 — 원문을 직접 확인하세요. [2026-12-11 사람 확인: 온라인 셀러 교육생 모집 — 행사 부스 모집 아님]",
+    "recruitStatus": "closed",
+    "memo": "자동수집(GitHub Actions, 경주시청 공지사항(제목 검색) — 검증된 공식 URL). 제목에 판매·체험업체 모집으로 보이는 표현(먹거리쉼터·운영자·매대·마켓 셀러·부스 분양 등)이 있어 사람 확인 필요(자동 승인 안 함). 모집기간을 확인하지 못함 — 원문을 직접 확인하세요. [2026-12-11 사람 확인: 온라인 셀러 교육생 모집 — 행사 부스 모집 아님] [제목의 연도(2026)가 지나 마감으로 처리]",
     "applyLinkStatus": "ok",
     "applyLinkCheckedAt": "2026-12-11",
     "somsatangGrade": "excluded",
@@ -43189,7 +43245,8 @@
     "touristSpot": false,
     "regularEvent": false,
     "somsatangCheckedAt": "2026-12-11",
-    "outOfScope": "일반 행사 참가자 모집"
+    "outOfScope": "일반 행사 참가자 모집",
+    "titleRefined": "제목의 연도(2026)가 지나 마감으로 처리"
   },
   {
     "id": "gh-SRgFaGn9Hqf_agmB",
@@ -46302,12 +46359,12 @@
     "status": "pending",
     "organizerType": "private",
     "noticeType": "review",
-    "recruitStatus": "open",
-    "memo": "자동수집(핀틀 — 셀러 모집 모음 사이트, 주최 행복마켓). 핀틀 \"모집 중\" 목록에서 확인. 주최 측 원문(cafe.naver.com)을 사람이 확인하기 전이라 관리자 검토 대기로 둠. 핀틀 표시값: 일정 2026-12-21~2026-12-21, 마감 모집 마감시까지, 접수 신청 링크. 원문 링크: https://cafe.naver.com/f-e/cafes/29149760/articles/5965 [자동 승인 안 함: 원문이 블로그·카페·SNS(cafe.naver.com)라 주최 측 원문인지 확인 불가] [2026-12-15 핀틀 상세 재확인: 일정 칸은 2026-12-21·부산 강서구, 본문은 \"12월 16일(수) 11~14시\"·\"서울 강서구\"로 서로 다름(12-16은 수요일, 12-21은 월요일) — 장소 \"국제 대방디엠시티\"는 부산 강서구 명지국제신도시로 보임. 행사일은 주최 카페 원문 확인 필요. 참가비 1자리 3만원(VAT 별도), 식품셀러 영업허가증 사본 제출(식품 판매 가능), 단일 품목 우선, 경품 1만원 상당 제출 필수]",
+    "recruitStatus": "closed",
+    "memo": "자동수집(핀틀 — 셀러 모집 모음 사이트, 주최 행복마켓). 핀틀 \"모집 중\" 목록에서 확인. 주최 측 원문(cafe.naver.com)을 사람이 확인하기 전이라 관리자 검토 대기로 둠. 핀틀 표시값: 일정 2026-12-21~2026-12-21, 마감 모집 마감시까지, 접수 신청 링크. 원문 링크: https://cafe.naver.com/f-e/cafes/29149760/articles/5965 [자동 승인 안 함: 원문이 블로그·카페·SNS(cafe.naver.com)라 주최 측 원문인지 확인 불가] [2026-12-15 핀틀 상세 재확인: 일정 칸은 2026-12-21·부산 강서구, 본문은 \"12월 16일(수) 11~14시\"·\"서울 강서구\"로 서로 다름(12-16은 수요일, 12-21은 월요일) — 장소 \"국제 대방디엠시티\"는 부산 강서구 명지국제신도시로 보임. 행사일은 주최 카페 원문 확인 필요. 참가비 1자리 3만원(VAT 별도), 식품셀러 영업허가증 사본 제출(식품 판매 가능), 단일 품목 우선, 경품 1만원 상당 제출 필수] [제목의 연도(2026)가 지나 마감으로 처리]",
     "applyLinkStatus": "login",
     "applyLinkCheckedAt": "2026-12-21",
     "somsatangGrade": "closed",
-    "somsatangNote": "행사 종료(2026-12-21) · 원문 근거: 식품 판매 가능(\"식품 판매 가능\")",
+    "somsatangNote": "모집 종료 표시 · 원문 근거: 식품 판매 가능(\"식품 판매 가능\")",
     "ulsanApplicable": "unknown",
     "foodSale": "allowed",
     "packagedFood": "unknown",
@@ -46340,7 +46397,8 @@
     "kidsFamily": false,
     "touristSpot": false,
     "regularEvent": false,
-    "somsatangCheckedAt": "2026-12-22"
+    "somsatangCheckedAt": "2027-01-01",
+    "titleRefined": "제목의 연도(2026)가 지나 마감으로 처리"
   },
   {
     "id": "gh-Nw5pZlrs2jtOrlPH",
